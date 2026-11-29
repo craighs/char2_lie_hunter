@@ -1,0 +1,28 @@
+{
+  "stage": "13_arbitrary_dgrid",
+  "count": 22,
+  "entries": [
+    {"name":"W(1;6_prime)_d63","D":1,"dim":63,"derived_dim":63,"simple":true,"adrk_min":2,"adrk_max":62,"sq0":56},
+    {"name":"Simple_H2(2,4)_Phi1_d63","D":2,"dim":63,"derived_dim":63,"simple":true,"adrk_min":2,"adrk_max":60,"sq0":53},
+    {"name":"Simple_H3_I3(1,1,4)_Klein4_d63","D":3,"dim":63,"derived_dim":63,"simple":true,"adrk_min":4,"adrk_max":59,"sq0":49},
+    {"name":"Simple_H3_I3(1,2,3)_d63","D":3,"dim":63,"derived_dim":63,"simple":true,"adrk_min":4,"adrk_max":55,"sq0":47},
+    {"name":"Simple_H3_Pi12I3(1,2,3)_d63","D":3,"dim":63,"derived_dim":63,"simple":true,"adrk_min":4,"adrk_max":55,"sq0":53},
+    {"name":"H4_I4(1,1,2,2)_d63","D":4,"dim":63,"derived_dim":63,"simple":true,"adrk_min":5,"adrk_max":47,"sq0":45},
+    {"name":"H4_Pi12I2(1,1,2,2)_d63","D":4,"dim":63,"derived_dim":63,"simple":true,"adrk_min":5,"adrk_max":47,"sq0":49},
+    {"name":"Undeformed_H4_Pi12I2(2,2,1,1)_d63","D":4,"dim":63,"derived_dim":62,"simple":false,"adrk_min":4,"adrk_max":47,"sq0":48},
+    {"name":"Rescued_H4_Pi12I2(2,2,1,1)_W+4_KK_d63","D":4,"dim":63,"derived_dim":63,"simple":true,"adrk_min":4,"adrk_max":55,"sq0":47},
+    {"name":"Fano_H4_I4(1,1,1,3)_PG22_d63","D":4,"dim":63,"derived_dim":63,"simple":true,"adrk_min":5,"adrk_max":55,"sq0":47},
+    {"name":"Projective_H5_I5(1,1,1,1,2)_PG32_d63","D":5,"dim":63,"derived_dim":63,"simple":true,"adrk_min":6,"adrk_max":47,"sq0":46},
+    {"name":"Kaplansky_Kap1(6)_DerivedCore_d62","D":6,"dim":62,"derived_dim":62,"simple":true,"adrk_min":10,"adrk_max":32,"sq0":47},
+    {"name":"Triality_H3_I3(1,1,5)_Klein4_d127","D":3,"dim":127,"derived_dim":127,"simple":true,"adrk_min":4,"adrk_max":123,"sq0":110},
+    {"name":"Fano_H4_I4(1,1,1,4)_PG22_d127","D":4,"dim":127,"derived_dim":127,"simple":true,"adrk_min":5,"adrk_max":119,"sq0":107},
+    {"name":"H4_I4(1,1,2,3)_d127","D":4,"dim":127,"derived_dim":127,"simple":true,"adrk_min":5,"adrk_max":111,"sq0":105},
+    {"name":"H4_Pi12I2(1,1,2,3)_d127","D":4,"dim":127,"derived_dim":127,"simple":true,"adrk_min":5,"adrk_max":111,"sq0":111},
+    {"name":"Projective_H5_I5(1,1,1,1,3)_PG32_d127","D":5,"dim":127,"derived_dim":127,"simple":true,"adrk_min":6,"adrk_max":111,"sq0":105},
+    {"name":"SympDiag_H5_Pi4I1(1,1,1,1,3)_d127","D":5,"dim":127,"derived_dim":127,"simple":true,"adrk_min":6,"adrk_max":111,"sq0":117},
+    {"name":"Fano_H4_I4(1,1,1,5)_PG22_d255","D":4,"dim":255,"derived_dim":255,"simple":true,"adrk_min":5,"adrk_max":247,"sq0":231},
+    {"name":"Hypercube_H4_I4(2,2,2,2)_d255","D":4,"dim":255,"derived_dim":255,"simple":true,"adrk_min":5,"adrk_max":191,"sq0":225},
+    {"name":"Projective_H5_I5(1,1,1,1,4)_PG32_d255","D":5,"dim":255,"derived_dim":255,"simple":true,"adrk_min":6,"adrk_max":239,"sq0":228},
+    {"name":"Projective_H6_I6(1,1,1,1,1,3)_PG42_d255","D":6,"dim":255,"derived_dim":255,"simple":true,"adrk_min":7,"adrk_max":223,"sq0":226}
+  ]
+}

@@ -1,0 +1,12 @@
+[package]
+name = "char2_lie_hunter"
+version = "0.2.0"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[dependencies]
+rayon = "1.10"

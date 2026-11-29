@@ -1,0 +1,11 @@
+{"even_core":"sl_4(F_2)_d15","odd_module":"gl4_conj_16","d0":15,"d1":16,"veq_mask":1,"reason":"Non-trivial even supercenter Z_s(g)_0 != 0"}
+{"even_core":"sl_4(F_2)_d15","odd_module":"gl4_conj_16","d0":15,"d1":16,"veq_mask":2,"reason":"Non-trivial even supercenter Z_s(g)_0 != 0"}
+{"even_core":"sl_4(F_2)_d15","odd_module":"gl4_conj_16","d0":15,"d1":16,"veq_mask":3,"reason":"BLLS Lemma 4.1: [g1, g1] + span(s(g1)) != g0"}
+{"even_core":"psl_4(F_2)_d14","odd_module":"periplectic_16","d0":14,"d1":16,"veq_mask":1,"reason":"Even basis e_0 generates proper graded ideal"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16","d0":15,"d1":16,"veq_mask":1,"reason":"Even basis e_0 generates proper graded ideal"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16","d0":15,"d1":16,"veq_mask":2,"reason":"Proper purely odd ideal of dim 0|1"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16","d0":15,"d1":16,"veq_mask":3,"reason":"Even basis e_0 generates proper graded ideal"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16_dual","d0":15,"d1":16,"veq_mask":1,"reason":"Proper purely odd ideal of dim 0|1"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16_dual","d0":15,"d1":16,"veq_mask":2,"reason":"Even basis e_0 generates proper graded ideal"}
+{"even_core":"Kap2(4)_AltH4(1^4)","odd_module":"O(4;1^4)_d16_dual","d0":15,"d1":16,"veq_mask":3,"reason":"Even basis e_0 generates proper graded ideal"}
+{"even_core":"H2_Phi1(2,2)","odd_module":"O(2;2,2)_d16","d0":15,"d1":16,"veq_mask":1,"reason":"Even basis e_0 generates proper graded ideal"}

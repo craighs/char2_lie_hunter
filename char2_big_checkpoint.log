@@ -1,0 +1,492 @@
+CohomDef_Full_W1_prime(3) | T00 | Base=W1_prime(3) | Slice=None | Vars=147 | Z2_adj=46 | B2_adj=39 | H2_adj=7 | Integrable=18 | SimpleDeforms=16
+CohomDef_Graded_W1_prime(5)_dw-8 | T00 | Base=W1_prime(5) | Slice=Some(-8) | Vars=335 | Z2_adj=25 | B2_adj=22 | H2_adj=3 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_Jurman_j(2,2)_dw-8 | T00 | Base=Jurman_j(2,2) | Slice=Some(-8) | Vars=649 | Z2_adj=46 | B2_adj=43 | H2_adj=3 | Integrable=3 | SimpleDeforms=3
+CohomDef_Graded_Jurman_j(3,1)_dw-8 | T00 | Base=Jurman_j(3,1) | Slice=Some(-8) | Vars=633 | Z2_adj=43 | B2_adj=42 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_W1_prime(5)_dw-6 | T00 | Base=W1_prime(5) | Slice=Some(-6) | Vars=321 | Z2_adj=26 | B2_adj=25 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw-6 | T00 | Base=Jurman_j(2,2) | Slice=Some(-6) | Vars=633 | Z2_adj=48 | B2_adj=48 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Full_W1_prime(4) | T02 | Base=W1_prime(4) | Slice=None | Vars=1575 | Z2_adj=223 | B2_adj=206 | H2_adj=17 | Integrable=25 | SimpleDeforms=23
+CohomDef_Graded_Jurman_j(3,1)_dw-6 | T00 | Base=Jurman_j(3,1) | Slice=Some(-6) | Vars=625 | Z2_adj=48 | B2_adj=47 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw-4 | T02 | Base=W1_prime(5) | Slice=Some(-4) | Vars=303 | Z2_adj=28 | B2_adj=26 | H2_adj=2 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw-4 | T00 | Base=Jurman_j(2,2) | Slice=Some(-4) | Vars=609 | Z2_adj=51 | B2_adj=50 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw-4 | T02 | Base=Jurman_j(3,1) | Slice=Some(-4) | Vars=609 | Z2_adj=49 | B2_adj=48 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw-2 | T00 | Base=W1_prime(5) | Slice=Some(-2) | Vars=281 | Z2_adj=29 | B2_adj=28 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw-2 | T02 | Base=Jurman_j(2,2) | Slice=Some(-2) | Vars=577 | Z2_adj=54 | B2_adj=54 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw-2 | T00 | Base=Jurman_j(3,1) | Slice=Some(-2) | Vars=585 | Z2_adj=51 | B2_adj=50 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Full_Jurman_j(2,1) | T03 | Base=Jurman_j(2,1) | Slice=None | Vars=1274 | Z2_adj=185 | B2_adj=176 | H2_adj=9 | Integrable=27 | SimpleDeforms=25
+CohomDef_Graded_Jurman_j(2,2)_dw0 | T00 | Base=Jurman_j(2,2) | Slice=Some(0) | Vars=537 | Z2_adj=56 | B2_adj=55 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_W1_prime(5)_dw0 | T02 | Base=W1_prime(5) | Slice=Some(0) | Vars=255 | Z2_adj=30 | B2_adj=30 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw0 | T03 | Base=Jurman_j(3,1) | Slice=Some(0) | Vars=555 | Z2_adj=52 | B2_adj=51 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_W1_prime(5)_dw2 | T00 | Base=W1_prime(5) | Slice=Some(2) | Vars=225 | Z2_adj=28 | B2_adj=28 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw2 | T02 | Base=Jurman_j(2,2) | Slice=Some(2) | Vars=489 | Z2_adj=53 | B2_adj=53 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw2 | T03 | Base=Jurman_j(3,1) | Slice=Some(2) | Vars=518 | Z2_adj=50 | B2_adj=50 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw4 | T00 | Base=W1_prime(5) | Slice=Some(4) | Vars=196 | Z2_adj=26 | B2_adj=26 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw4 | T02 | Base=Jurman_j(2,2) | Slice=Some(4) | Vars=435 | Z2_adj=51 | B2_adj=50 | H2_adj=1 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw4 | T03 | Base=Jurman_j(3,1) | Slice=Some(4) | Vars=475 | Z2_adj=48 | B2_adj=48 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw6 | T00 | Base=W1_prime(5) | Slice=Some(6) | Vars=169 | Z2_adj=24 | B2_adj=24 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw6 | T02 | Base=Jurman_j(2,2) | Slice=Some(6) | Vars=379 | Z2_adj=46 | B2_adj=46 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw6 | T03 | Base=Jurman_j(3,1) | Slice=Some(6) | Vars=430 | Z2_adj=45 | B2_adj=45 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw8 | T00 | Base=W1_prime(5) | Slice=Some(8) | Vars=144 | Z2_adj=22 | B2_adj=22 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw8 | T02 | Base=Jurman_j(2,2) | Slice=Some(8) | Vars=326 | Z2_adj=42 | B2_adj=42 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw10 | T00 | Base=W1_prime(5) | Slice=Some(10) | Vars=121 | Z2_adj=20 | B2_adj=20 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw8 | T03 | Base=Jurman_j(3,1) | Slice=Some(8) | Vars=383 | Z2_adj=43 | B2_adj=42 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_Jurman_j(2,2)_dw10 | T02 | Base=Jurman_j(2,2) | Slice=Some(10) | Vars=277 | Z2_adj=38 | B2_adj=38 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw10 | T00 | Base=Jurman_j(3,1) | Slice=Some(10) | Vars=334 | Z2_adj=38 | B2_adj=38 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw12 | T03 | Base=W1_prime(5) | Slice=Some(12) | Vars=100 | Z2_adj=18 | B2_adj=18 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw12 | T02 | Base=Jurman_j(2,2) | Slice=Some(12) | Vars=232 | Z2_adj=34 | B2_adj=34 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw12 | T00 | Base=Jurman_j(3,1) | Slice=Some(12) | Vars=288 | Z2_adj=35 | B2_adj=34 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_W1_prime(5)_dw14 | T03 | Base=W1_prime(5) | Slice=Some(14) | Vars=81 | Z2_adj=16 | B2_adj=16 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(2,2)_dw14 | T02 | Base=Jurman_j(2,2) | Slice=Some(14) | Vars=191 | Z2_adj=30 | B2_adj=30 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_Jurman_j(3,1)_dw14 | T00 | Base=Jurman_j(3,1) | Slice=Some(14) | Vars=244 | Z2_adj=30 | B2_adj=30 | H2_adj=0 | Integrable=0 | SimpleDeforms=0
+CohomDef_Graded_W1_prime(5)_dw16 | T03 | Base=W1_prime(5) | Slice=Some(16) | Vars=64 | Z2_adj=15 | B2_adj=14 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_Jurman_j(2,2)_dw16 | T02 | Base=Jurman_j(2,2) | Slice=Some(16) | Vars=154 | Z2_adj=27 | B2_adj=26 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+CohomDef_Graded_Jurman_j(3,1)_dw16 | T00 | Base=Jurman_j(3,1) | Slice=Some(16) | Vars=203 | Z2_adj=27 | B2_adj=26 | H2_adj=1 | Integrable=1 | SimpleDeforms=1
+ParamK1_Pi_(2,1)_exNone | T03 | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=5 | H2_CE=3
+ParamK1_Pi_(2,1)_exSome(0) | T02 | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=5 | H2_CE=3
+ParamK1_Pi_(2,1)_exSome(2) | T03 | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=5 | H2_CE=3
+ParamK1_Pi_(2,1)_exSome(1) | T00 | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=5 | H2_CE=3
+ParamK1_I_(2,1)_exSome(0) | T03 | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(2,1)_exNone | T02 | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(2,1)_exSome(1) | T00 | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(2,1)_exSome(2) | T03 | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(3,1)_exNone | T02 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(3,1)_exSome(0) | T00 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(3,1)_exSome(1) | T03 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_I_(3,1)_exNone | T00 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,1)_exSome(0) | T03 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,1)_exSome(1) | T00 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,1)_exSome(2) | T03 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(2,2)_exNone | T00 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(3,1)_exSome(2) | T02 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(2,2)_exSome(0) | T03 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(2,2)_exSome(2) | T02 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_Pi_(2,2)_exSome(1) | T00 | dim=30 | [L,L]=30 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=6 | H2_CE=4
+ParamK1_I_(2,2)_exSome(0) | T02 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(2,2)_exNone | T03 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(2,2)_exSome(1) | T00 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(3,2)_exNone | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_I_(2,2)_exSome(2) | T02 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(3,2)_exSome(0) | T00 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_Pi_(3,2)_exSome(1) | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_Pi_(3,2)_exSome(2) | T02 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_I_(3,2)_exNone | T00 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,2)_exSome(0) | T03 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,2)_exSome(1) | T02 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(3,2)_exSome(2) | T00 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(4,1)_exNone | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_Pi_(4,1)_exSome(0) | T02 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_Pi_(4,1)_exSome(1) | T00 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK1_I_(4,1)_exNone | T02 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+CohomDef_Full_GenJurman_I1_(2,1) | T01 | Base=GenI_k1_[(2, 1)]_a1_b0_cs0_exNone | Slice=None | Vars=1575 | Z2_adj=219 | B2_adj=206 | H2_adj=13 | Integrable=67 | SimpleDeforms=45
+ParamK1_I_(4,1)_exSome(0) | T00 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(4,1)_exSome(1) | T02 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_I_(4,1)_exSome(2) | T01 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=2 | H2_CE=0
+ParamK1_Pi_(4,1)_exSome(2) | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=7 | H2_CE=5
+ParamK2_Pi_[(1, 1), (1, 1)]_a3_b0_cs0 | T00 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a3_b1_cs0 | T02 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a3_b3_cs0 | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a3_b1_cs1 | T01 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 1), (1, 1)]_a3_b3_cs1 | T00 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 1), (1, 1)]_a1_b0_cs0 | T02 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a1_b1_cs1 | T01 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 1), (1, 1)]_a1_b3_cs0 | T00 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a1_b1_cs0 | T03 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=9 | H2_CE=9
+ParamK2_Pi_[(1, 1), (1, 1)]_a1_b3_cs1 | T02 | dim=62 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a3_b0_cs0 | T01 | dim=63 | [L,L]=62 | Z(L)=0 | Jacobi=true | Simple=false | H2_comm=7 | H2_CE=5
+ParamK2_I_[(1, 1), (1, 1)]_a3_b1_cs0 | T00 | dim=63 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a3_b1_cs1 | T03 | dim=63 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a3_b3_cs0 | T02 | dim=63 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a3_b3_cs1 | T01 | dim=63 | [L,L]=62 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a1_b0_cs0 | T00 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=1 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a1_b1_cs1 | T02 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a1_b3_cs0 | T01 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a1_b1_cs0 | T03 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 1), (1, 1)]_a1_b3_cs1 | T00 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a3_b1_cs1 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a3_b0_cs0 | T02 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a3_b3_cs1 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a3_b1_cs0 | T01 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a3_b3_cs0 | T00 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a1_b1_cs1 | T01 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a1_b3_cs1 | T01 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a1_b0_cs0 | T02 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a1_b1_cs0 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a3_b1_cs0 | T02 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 1)]_a1_b3_cs0 | T00 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a3_b1_cs1 | T03 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a3_b3_cs0 | T02 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a3_b0_cs0 | T01 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a1_b1_cs0 | T02 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a3_b3_cs1 | T00 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a1_b1_cs1 | T01 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a1_b0_cs0 | T03 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a1_b3_cs1 | T00 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 1)]_a1_b3_cs0 | T02 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a3_b1_cs1 | T00 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a3_b0_cs0 | T01 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a3_b3_cs1 | T00 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a3_b1_cs0 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a3_b3_cs0 | T02 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a1_b1_cs1 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a1_b3_cs1 | T03 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a3_b0_cs0 | T03 | dim=127 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a1_b0_cs0 | T01 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a1_b1_cs0 | T00 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a3_b1_cs0 | T03 | dim=127 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(1, 2), (1, 1)]_a1_b3_cs0 | T02 | dim=126 | [L,L]=126 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a3_b3_cs0 | T00 | dim=127 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a3_b1_cs1 | T01 | dim=127 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a3_b3_cs1 | T03 | dim=127 | [L,L]=126 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a1_b1_cs0 | T00 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a1_b1_cs1 | T01 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a1_b3_cs0 | T03 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a1_b3_cs1 | T00 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(1, 2), (1, 1)]_a1_b0_cs0 | T02 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a3_b1_cs1 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a3_b3_cs1 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a3_b1_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a3_b0_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a1_b1_cs1 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a3_b3_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a1_b3_cs1 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a1_b0_cs0 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a3_b1_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a3_b1_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a3_b3_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a3_b3_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a1_b1_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a1_b1_cs0 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a3_b0_cs0 | T02 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a1_b1_cs1 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a1_b3_cs0 | T02 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (2, 1)]_a1_b3_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a1_b3_cs1 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a3_b1_cs1 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (2, 1)]_a1_b0_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a3_b3_cs1 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a3_b1_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a3_b3_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a3_b0_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a1_b1_cs1 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a1_b3_cs1 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a1_b0_cs0 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a3_b1_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a3_b1_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a3_b3_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a3_b3_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a1_b1_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a1_b1_cs0 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a1_b1_cs1 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a1_b3_cs0 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a3_b0_cs0 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a1_b3_cs1 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 1), (1, 2)]_a1_b3_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a3_b1_cs1 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 1), (1, 2)]_a1_b0_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a3_b3_cs1 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a3_b1_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a3_b0_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a1_b1_cs1 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a3_b3_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a1_b3_cs1 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a1_b0_cs0 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a3_b1_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a3_b1_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a3_b3_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a3_b3_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a1_b1_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a1_b1_cs0 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a1_b1_cs1 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a1_b3_cs0 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(3, 1), (1, 1)]_a1_b3_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a1_b3_cs1 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a3_b0_cs0 | T02 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a3_b1_cs1 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(3, 1), (1, 1)]_a1_b0_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a3_b3_cs1 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a3_b0_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a3_b3_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a1_b1_cs1 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a3_b1_cs0 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a1_b3_cs1 | T01 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a1_b0_cs0 | T00 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a3_b1_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a3_b1_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a3_b3_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a3_b3_cs1 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a1_b1_cs0 | T03 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a1_b1_cs0 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a1_b1_cs1 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a1_b3_cs0 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a1_b3_cs1 | T03 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_Pi_[(2, 2), (1, 1)]_a1_b3_cs0 | T02 | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK3_Pi_(1,1)x3_b1 | T02 | dim=510 | [L,L]=510 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK2_I_[(2, 2), (1, 1)]_a3_b0_cs0 | T01 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+ParamK3_Pi_(1,1)x3_b7 | T02 | dim=510 | [L,L]=510 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK3_I_(1,1)x3_b1 | T02 | dim=511 | [L,L]=510 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+ParamK3_I_(1,1)x3_b7 | T02 | dim=511 | [L,L]=510 | Z(L)=0 | Jacobi=false | Simple=false | H2_comm=0 | H2_CE=0
+GradedProbe_W1(3)_dw-3_s1 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s2 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s3 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s4 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s5 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s6 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s7 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s8 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s9 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s10 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s11 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s12 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s13 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s14 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s15 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-3_s16 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s1 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s2 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+ParamK2_I_[(2, 2), (1, 1)]_a1_b0_cs0 | T00 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+GradedProbe_W1(3)_dw-2_s3 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s4 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s5 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s7 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s6 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s9 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s8 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s11 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s10 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s13 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s14 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s12 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s15 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s1 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-2_s16 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s2 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s3 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s4 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s5 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s6 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s7 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s8 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s9 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s11 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s10 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s12 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s13 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s14 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s15 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw-1_s16 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s1 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s2 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s4 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s3 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s6 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s5 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s7 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s8 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s10 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s9 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s11 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=5 | Z(L)=0
+GradedProbe_W1(3)_dw0_s13 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw0_s12 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s15 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s14 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=6 | Z(L)=0
+GradedProbe_W1(3)_dw0_s16 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s1 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s2 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s4 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s3 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s6 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s5 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s7 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s9 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s8 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s10 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s12 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s11 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s13 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s14 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s15 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw1_s16 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s2 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s1 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s3 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s5 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s4 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s6 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s7 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s8 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s9 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s10 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s12 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s11 | T02 | dim=7 | Jacobi=true | Simple=true | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s14 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s15 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s13 | T00 | dim=7 | Jacobi=true | Simple=true | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw2_s16 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s2 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s3 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s1 | T00 | dim=7 | Jacobi=true | Simple=true | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s4 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s5 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s6 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s8 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s7 | T00 | dim=7 | Jacobi=true | Simple=true | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s9 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s10 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s12 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s11 | T02 | dim=7 | Jacobi=true | Simple=true | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s13 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s15 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s14 | T02 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(3)_dw3_s16 | T00 | dim=7 | Jacobi=false | Simple=false | [L,L]=7 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s1 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s2 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s3 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s4 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s5 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s6 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s7 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s8 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s9 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s10 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s12 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s11 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s13 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s14 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s15 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s1 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-3_s16 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s2 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s3 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s4 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s6 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s5 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s7 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s8 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s10 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s9 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s11 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s13 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s12 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s14 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s16 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-2_s15 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s1 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s3 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s2 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s4 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s6 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s5 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s7 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s9 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s8 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s10 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s12 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s11 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s13 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s15 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s14 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw-1_s16 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s2 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s1 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+ParamK3_I_(1,1)x3_b0 | T01 | dim=511 | [L,L]=510 | Z(L)=0 | Jacobi=true | Simple=false | H2_comm=0 | H2_CE=0
+GradedProbe_W1(4)_dw0_s3 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s4 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s5 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s6 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s7 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s8 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=14 | Z(L)=0
+GradedProbe_W1(4)_dw0_s9 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s10 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s11 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s12 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s13 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s14 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw0_s15 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=14 | Z(L)=0
+GradedProbe_W1(4)_dw0_s16 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s1 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s2 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s3 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s4 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s5 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s6 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s7 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s8 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s9 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s10 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s11 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s12 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s13 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s14 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s15 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s2 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s1 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw1_s16 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s3 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s4 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s7 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s6 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s5 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s8 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s9 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s10 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s11 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s12 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s13 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s14 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s15 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw2_s16 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s1 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s2 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s3 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s4 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s5 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s6 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s7 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s8 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s9 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s10 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s11 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s12 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s13 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s14 | T00 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s15 | T01 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+GradedProbe_W1(4)_dw3_s16 | T02 | dim=15 | Jacobi=false | Simple=false | [L,L]=15 | Z(L)=0
+ParamK3_Pi_(1,1)x3_b0 | T03 | dim=510 | [L,L]=510 | Z(L)=0 | Jacobi=true | Simple=true | H2_comm=0 | H2_CE=0
+W(2)_3D
+ScalarExt(W(2)_3D, F_{2^2})
+ScalarExt(W(2)_3D, F_{2^3})
+ScalarExt(W(2)_3D, F_{2^4})
+ScalarExt(W(2)_3D, F_{2^5})
+Kap_3(5)
+Kap_3(6)
+Kap_3(7)
+Kap_3(8)
+Kap_2(4)
+Kap_2(6)
+Kap_4_Plus(6)
+Kap_4_Plus(8)
+Kap_4_Minus(4)
+Kap_4_Minus(6)
+BFS_Adjoint_15
+BFS_FullRank_15
+W(2)
+W(3)
+W(4)
+V_7
+psl_3(F_2)
+ScalarExt(W(2), F_{2^2})
+ScalarExt(W(2), F_{2^3})
+ScalarExt(W(2), F_{2^4})
+ScalarExt(W(2), F_{2^5})
+ScalarExt(W(3), F_{2^2})
+ScalarExt(V_7, F_{2^2})
+P_Hamiltonian(4)
+V_8
+S(2,2)
+Kap_1(4)_P(1,1,1,1)
+psl_4(F_2)_G2
+P(3,1)
+P(2,2)
+P(2,1,1)
+Eick_15_#7
+Eick_15_#8
+CAND_15

@@ -1,0 +1,8 @@
+/target/
+target/
+*.tmp_*
+*.swp
+/char2_lie_hunter
+/char2_lie_hunter_big
+/char2_engel_dedup
+/char2_engine

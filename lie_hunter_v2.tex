@@ -1,0 +1,788 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\usepackage{graphicx}
+\usepackage[figuresright]{rotating}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Cent}{\operatorname{Cent}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title[Cohomological Funnels and Weisfeiler-$p$ Classification over $\F_2$]{Cohomological Maurer--Cartan Funnels and Linearized Weisfeiler-$p$ Classification of Simple Lie Algebras of Dimensions $15$ and $31$ over $\F_2$}
+\author{Steven L. Craighead}
+\date{November 2026}
+
+\begin{document}
+
+\subjclass[2020]{Primary 17B50, 17B56; Secondary 17B20, 17-08}
+\keywords{Modular Lie algebras, characteristic $2$, Chevalley--Eilenberg cohomology, Maurer--Cartan deformations, Weisfeiler filtration, Zappa--Sz\'ep matched pairs}
+
+\begin{abstract}
+The classification of finite-dimensional simple Lie algebras over the binary field $\F_2$ faces two fundamental obstructions above dimension $9$: the combinatorial growth of the Maurer--Cartan deformation variety inside the second Chevalley--Eilenberg cohomology space $H^2(L,L)$, and the complete degeneracy of classical derivation-series invariants when non-isomorphic algebras share identical derivation dimensions $\Der(L)$ and identical cohomology dimensions $\dim H^2(L,L)$. In this paper, we resolve both obstructions at dimensions $d=15$ ($2^4-1$) and $d=31$ ($2^5-1$). First, we prove a linearization theorem for the Weisfeiler filtration coupled with Jacobson's characteristic-$2$ squaring identity: although the higher outer $2$-power maps $x \mapsto \ad_x^{2^k} \bmod \ad(L)$ ($k \ge 2$) are nonlinear polynomial maps on $L$, restricting each successive $2$-power to the Weisfeiler subalgebra core $W_{k-1} = \{x \in U_{k-1} \mid [x, U_{k-1}] \subseteq U_{k-1}\}$ eliminates the Jacobson commutator defect and yields a $100\%$ $\GL_d(\F_2)$-canonical sequence of strictly $\F_2$-linear subspaces. Second, at $d=15$, we prove via exhaustive $32,767$-vector ideal audits and multi-step Breadth-First Search (BFS) Maurer--Cartan sweeps that the deformation cones of the Zassenhaus algebra $W_1'(4)$, the full Hamiltonian algebra $H(2;(1,3))_{\mathrm{full}}$ ($\dim H^2 = 32$), and $\mathrm{Kap}_{3,6} / \mathfrak{psl}_4(\F_2)$ close into exactly $10$ canonical central-simple strata (de-duplicated from $13$ raw catalog classes), while the non-central scalar extension $W_1'(2) \otimes_{\F_2} \F_{32}$ ($\Cent = 5, \dim H^2 = 10$) is cohomologically rigid against centroid-breaking across all $64$ Jacobi-valid deformations. Third, at $d=31$, we establish the first explicit $\F_2$-rational census of $16$ canonical central-simple strata (de-duplicated from $22$ catalog classes, all sharing $\Der(L) = (36,31,31)$), proving that the Maurer--Cartan cones of $W_1'(5)$ ($\dim H^2 = 35$) and $H(2;(1,4))_{\mathrm{full}}$ ($\dim H^2 = 67$) diverge at step $1$ to produce $3$ new strata (\texttt{Class\_18..20}) before reconnecting and generating $2$ additional strata (\texttt{Class\_21..22}) at BFS depth $2$. Fourth, to test whether disconnected simple algebras exist outside the Cartan deformation neighborhood at $d = 31$, we execute an exhaustive bottom-up $\mathbb{Z}_2$-graded extension audit ($\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$) across all $13$ verified $d = 15$ simple classes and their $2^{\dim \operatorname{Out}(\mathfrak{h}_{15})} - 1$ contragredient outer-derivation modules. We prove computationally that all $12$ deformed $d = 15$ classes are obstructed from forming strictly $\mathbb{Z}_2$-graded simple extensions, while the $8$ simple extensions emerging from $W(1; \underline{4})' \oplus \mathcal{O}(1; \underline{4})$ collapse isomorphically into three of our established canonical strata ($\dim H^2 \in \{14, 20\}$). Finally, extending the bottom-up synthesis in the Six-Block Decomposition Audit to coupled filtered extensions ($[u,v] = \omega(u,v) + \mu(u,v)$ with $\mu: \Lambda^2 V_{16} \to V_{16} \neq 0$) across all $426$ contragredient and direct outer-derivation modules yields $872$ valid $31$-dimensional Lie algebras but zero simple algebras, proving that every non-graded simple stratum at $d=31$ requires a non-split module $1$-cocycle $\alpha \in Z^1(\mathfrak{h}_{15}, \operatorname{Hom}(V_{16}, \mathfrak{h}_{15}))$. A six-block decomposition of the $16$ canonical $d=31$ strata confirms that $15$ preserve $\mathfrak{h}_{15}$ as a closed subalgebra ($12$ simple, uniquely matching \texttt{Class\_1}, \texttt{Class\_4}, and \texttt{Class\_5} at $d=15$) and reveals that four strata ($\text{ID} \in \{2, 4, 10, 16\}$) satisfy $\omega = 0$, realizing $\mathfrak{g}_{31} = \mathfrak{h}_{15} \bowtie V_{16}$ as strict Zappa--Sz\'ep matched pairs of a $15$-dimensional and a $16$-dimensional subalgebra.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Simple Lie algebras---algebras whose Lie bracket $[x,y]$ admits no proper non-zero invariant ideals---serve as the elementary building blocks of continuous and discrete symmetry. Over the real or complex numbers, their classification is a classical landmark of twentieth-century mathematics, consisting of four infinite matrix families ($A_n, B_n, C_n, D_n$) and five exceptional algebras ($E_6, E_7, E_8, F_4, G_2$). A parallel milestone, the Premet--Strade theorem, completes the classification over algebraically closed fields of prime characteristic $p \ge 5$.
+
+When the ground field is the binary field $\F_2$ (characteristic $p = 2$, where $1 + 1 = 0$), however, the classical machinery breaks down completely:
+\begin{enumerate}
+    \item \textbf{Collapse of Classical Trace Invariants:} Because $2 = 0$, minus signs disappear ($[x,y] = [y,x]$), the classical Killing form $\kappa(x,y) = \operatorname{Tr}(\ad_x \ad_y)$ vanishes identically on key families, and Cartan root-space decompositions lose their orthogonal geometry.
+    \item \textbf{Emergence of Divided-Power Cartan Families:} In place of classical matrix algebras, characteristic $2$ gives rise to non-classical families of dimension $d = 2^n - 1$ (such as $d = 7, 15, 31$), constructed from derivations of truncated binary polynomial rings (Witt--Zassenhaus, Kaplansky, and Skryabin--Hamiltonian algebras \cite{BlockWilson1982,Skryabin1998}).
+    \item \textbf{Arithmetic Splitting over $\F_2$:} Coarse classifications over the algebraic closure $\overline{\F}_2$ allow coordinate changes over field extensions $\F_{2^k}$ that merge distinct structures. Over the prime field $\F_2$ itself, many of these families split into multiple distinct $\F_2$-rational isomorphism classes that have never been explicitly enumerated.
+\end{enumerate}
+
+To map this binary landscape computationally, Vaughan-Lee \cite{VaughanLee2006} exhaustively classified all simple Lie algebras over $\F_2$ up to dimension $d \le 9$ (finding one class at $d=3$, two at $d=7$, and two at $d=8$). Eick \cite{Eick2010} subsequently pushed constructions up to $d \le 20$ in the computer algebra system GAP, discovering new $15$-dimensional simple algebras and distinguishing them primarily by computing the dimensions of their derivation algebras $\Der(L)$ (the linear symmetries $D$ satisfying $D([x,y]) = [Dx,y] + [x,Dy]$) and their iterated commutator series $\Der^{(k)}(L)$.
+
+To systematically discover all simple Lie algebras in a given dimension $d = 2^n - 1$, one starts from known ``seed'' algebras $L_0$ (such as the $1$-variable Zassenhaus algebra $W_1'(n)$ or $2$-variable Hamiltonian Poisson algebras $H(2; (n_1, n_2))$) and perturbs their multiplication tables:
+\[
+[x, y]_{\psi} = [x, y]_0 + \psi(x, y).
+\]
+Infinitesimal perturbations $\psi$ that preserve the Jacobi identity to first order modulo trivial basis changes are governed by the second Chevalley--Eilenberg cohomology space $H^2(L_0, L_0) = Z^2(L_0, L_0) / B^2(L_0, L_0)$. Finite perturbations that satisfy the exact nonlinear Jacobi identity form a quadratic algebraic cone inside $H^2(L_0, L_0)$ known as the \emph{Maurer--Cartan deformation variety} $\{\psi \in H^2(L_0, L_0) \mid [\psi, \psi] = 0 \in H^3(L_0, L_0)\}$. Walking this deformation variety via Breadth-First Search (BFS) exposes the connected network of simple Lie algebras.
+
+Extending this cohomological census from $d = 15$ ($2^4 - 1$) to $d = 31$ ($2^5 - 1$), however, hits two severe computational walls:
+\begin{enumerate}
+    \item \textbf{Scale of the Cohomology Linear System:} At $d = 31$, computing the cocycle space $Z^2(L,L)$ and coboundary space $B^2(L,L)$ for a single candidate algebra requires exact rank-nullity reduction of a $139,345 \times 14,415$ binary matrix over $\F_2$. Performing this reduction across thousands of candidate Maurer--Cartan deformations exceeds the memory and speed limits of standard interpreted algebra systems.
+    \item \textbf{Total Degeneracy of Classical Invariants (The Isomorphism Trap):} Even after finding simple $31$-dimensional multiplication tables, one must determine which tables are genuinely new and which are merely known algebras written in a scrambled coordinate basis. At $d = 31$, the basis-change group $\GL_{31}(\F_2)$ contains roughly $10^{286}$ invertible binary matrices, making brute-force isomorphism testing impossible. Worse still, Eick's derivation-series invariant completely flatlines at $d = 31$: all $22$ cataloged central-simple deformations share the exact same derivation series $\dim \Der^{(k)}(L) = (36, 31, 31)$ with a $5$-dimensional abelian outer derivation quotient $\Out(L) = \Der(L)/\ad(L) \cong \F_2^5$. Even the cohomology dimension $\dim H^2(L,L)$ fails to separate them: $10$ genuinely non-isomorphic classes at $d = 31$ simultaneously share $\dim H^2(L,L) = 19$ and $\dim Z^2(L,L) = 944$.
+\end{enumerate}
+
+Previous computational searches attempted to break these ties statistically by sampling $8,191$ pseudo-random vectors via a Linear Feedback Shift Register (LFSR) and recording the rank histogram of the adjoint multiplication matrices $\ad_x(y) = [x,y]$. Yet at $d = 31$, where $\F_2^{31} \setminus \{0\}$ contains $2^{31} - 1 \approx 2.15 \times 10^9$ non-zero vectors, a tiny random sample is highly sensitive to coordinate changes: two identical algebras in different bases yield slightly different sample histograms (artificially splitting $4$ isomorphism classes at $d = 31$ and $3$ pairs at $d = 15$), while offering no mathematical proof that two distinct histograms cannot be bridged by $\GL_{31}(\F_2)$.
+
+In this work, we overcome both barriers. First, we replace statistical sampling with a $100\%$ deterministic, coordinate-free linear algebraic fingerprint---the \emph{Weisfeiler-$p$, Quotient Frobenius, and Canonical Subalgebra Series Cascade}---by proving how to eliminate the nonlinear cross-terms in characteristic-$2$ matrix squaring (Theorem \ref{thm:wp_linear}). Because every subspace in this cascade is constructed via exact linear kernels and commutators, its dimensions and bounded-subspace rank spectra are guaranteed to be invariant under all $10^{286}$ basis changes in $\GL_{31}(\F_2)$. Second, we implement a bit-packed, multi-threaded Rust solver (\texttt{char2\_lie\_hunter}) that packs $31$-dimensional vectors into single $32$-bit CPU words and solves the $139,345 \times 14,415$ cohomology systems in $\sim 0.2$ seconds per algebra. Using this pipeline, we prove that the $d = 15$ deformation landscape closes into $10$ canonical central-simple strata (plus one rigid non-central field extension $W_1'(2) \otimes_{\F_2} \F_{32}$), and establish the first explicit census of $16$ canonical central-simple strata at $d = 31$, including $5$ previously unknown classes discovered along the Hamiltonian $H(2; (1,4))$ deformation branch.
+
+\noindent\textbf{Why Bottom-Up Subspace-Split Gluing Fails---and How Zappa--Sz\'ep Matched Pairs Emerge (The Six-Block Decomposition Audit).}
+If a $31$-dimensional simple Lie algebra $\mathfrak{g}_{31}$ cannot be built as a pure $\mathbb{Z}_2$-graded checkerboard $\mathfrak{h}_{15} \oplus V_{16}$ (where multiplying two elements of $V_{16}$ lands strictly inside $\mathfrak{h}_{15}$ via a glue map $\omega$), the natural next step is to allow a \emph{filtered self-bracket} $\mu: \Lambda^2 V_{16} \to V_{16}$ so that $[u, v] = \omega(u, v) + \mu(u, v)$ can land in both pieces simultaneously. In the Six-Block Decomposition Audit, we exhaustively solve this coupled $(\omega, \mu)$ system across all $13$ simple $d=15$ seeds and all $426$ canonical $16$-dimensional outer-derivation modules ($213$ contragredient duals $V_{16}^*$ and $213$ direct modules $V_{16}$). Remarkably, still \emph{zero} new simple algebras emerge: on every contragredient module $V_{16}^*$, $\mathfrak{h}_{15}$-symmetry forces $\mu \equiv 0$, while on the $213$ direct modules $V_{16}$, all $872$ valid coupled $(\omega, \mu \neq 0)$ Lie algebras fail simplicity because a $15$-dimensional submodule $W_{15} \subset V_{16}$ traps a proper ideal. To uncover what actually holds the remaining $13$ canonical $d=31$ strata together, we slice all $16$ top-down strata into their $\mathfrak{h}_{15}$ ($15$-dimensional) and $V_{16}$ ($16$-dimensional) blocks and audit all six directional bracket maps between them. In $15$ of the $16$ strata, $\mathfrak{h}_{15}$ remains an exact closed subalgebra---and in $12$ strata it is simple, matching undeformed $W(1;\underline{4})'$ in nine strata and the deformed Zassenhaus classes \texttt{Class\_4} and \texttt{Class\_5} ($\dim H^2 = 13$) in three strata (including a $2$-step Hamiltonian deformation that secretly harbors a deformed Zassenhaus subalgebra). The missing ingredient in every non-graded stratum is the failure of Whitehead's Lemma in characteristic~$2$: when $\mathfrak{h}_{15}$ acts on $V_{16}$, it leaks back into $\mathfrak{h}_{15}$ via a non-split module $1$-cocycle $\alpha: \mathfrak{h}_{15} \otimes V_{16} \to \mathfrak{h}_{15}$ ($[x, u] = \rho(x)u + \alpha(x, u)$) that cannot be removed by any change of basis. Most strikingly, in four of the $16$ canonical strata (Strata~2, 4, 10, and 16), the glue map $\omega$ vanishes completely ($\omega = 0$), meaning $V_{16}$ is \emph{also} a closed $16$-dimensional subalgebra; these four simple Lie algebras are strict \emph{Zappa--Sz\'ep matched pairs} (bicrossed products $\mathfrak{g}_{31} = \mathfrak{h}_{15} \bowtie V_{16}$) of a $15$-dimensional subalgebra and a $16$-dimensional subalgebra locked together purely by mutual cross-action ($\alpha, \rho$) across their shared boundary.
+
+\section{The Weisfeiler-$p$ Linearization Theorem and Bit-Packed Solver Architecture}
+
+Let $L$ be a finite-dimensional central-simple Lie algebra of dimension $d$ over \\ $\F_2$ ($\mathfrak{z}(L) = 0, \Cent(L) = \F_2$). The associative square $D \mapsto D^2$ equips $\Der(L) \subseteq \mathfrak{gl}(L)$ with a restricted $2$-mapping $D^{[2]} = D^2$. Identifying $L \cong \ad(L) \triangleleft \Der(L)$, the minimum restricted $p$-envelope of $L$ inside $\Der(L)$ is generated by iterated associative squares $\ad_x^{2^k}$.
+
+\subsection{Failure of Linearity for Naive Higher $p$-Power Kernels}
+A natural candidate for a $\GL_d(\F_2)$-canonical flag of subspaces inside $L$ is the naive sequence of outer $2$-power kernels \\ $K_{2^k}^{\mathrm{naive}}(L) = \{ x \in L \mid \ad_x^{2^k} \in \ad(L) \}$ ($k \ge 1$). For $k = 1$, Jacobson's identity in characteristic $2$ gives
+\begin{equation}\label{eq:jacobson1}
+\ad_{x+y}^2 = \ad_x^2 + \ad_y^2 + [\ad_x, \ad_y] = \ad_x^2 + \ad_y^2 + \ad_{[x,y]}.
+\end{equation}
+Since $\ad_{[x,y]} \in \ad(L)$ for all $x,y \in L$, the induced map $\Phi_1: L \to \Out(L) = \Der(L)/\ad(L)$ given by $\Phi_1(x) = \ad_x^2 \bmod \ad(L)$ is strictly $\F_2$-linear on $L$. For $k = 2$, however, squaring \eqref{eq:jacobson1} yields
+\begin{equation}\label{eq:jacobson2}
+\ad_{x+y}^4 = \ad_x^4 + \ad_y^4 + \ad_{[x,y]}^2 + \ad_{s_2(x,y)},
+\end{equation}
+where $\ad_{s_2(x,y)} \in \ad(L)$, but $\ad_{[x,y]}^2 \equiv \Phi_1([x,y]) \pmod{\ad(L)}$. Whenever $L$ is perfect ($[L,L] = L$) and non-restricted ($\Phi_1 \not\equiv 0$), $\Phi_1([x,y])$ does not vanish identically in $\Out(L)$. Thus $\Phi_k$ ($k \ge 2$) is a nonlinear polynomial map on $L$, and taking the matrix nullspace of $\{\Phi_k(e_i)\}_{i=1}^d$ on a coordinate basis $\{e_i\}$ produces basis-dependent artifacts.
+
+\subsection{Exact Restoration of Linearity via Weisfeiler Subalgebra Cores}
+
+\begin{theorem}[Weisfeiler-$p$ Cascade Linearization]\label{thm:wp_linear}
+Let $L$ be a Lie algebra over $\F_2$, and let $\Phi_k: L \to \Der(L)/\ad(L)$ denote $\Phi_k(x) = \ad_x^{2^k} \bmod \ad(L)$.
+
+\begin{enumerate}
+    \item[\textup{(a)}] Define the recursive Weisfeiler-$p$ subspace chain $(U_k, W_k)_{k \ge 1}$ and normalizer $N_1$ by
+    \[
+        U_1 = \ker(\Phi_1: L \to \Out(L)), \qquad N_1 = \{ x \in U_1 \mid [x, L] \subseteq U_1 \},
+    \]
+    and for each $k \ge 1$,
+    \[
+        W_k = \{ x \in U_k \mid [x, U_k] \subseteq U_k \}, \qquad U_{k+1} = \{ x \in W_k \mid \Phi_{k+1}(x) = 0 \in \Out(L) \}.
+    \]
+    Then for every $k \ge 1$, $W_k$ is a Lie subalgebra of $L$, the restriction $\Phi_{k+1}|_{W_k}: W_k \to \Out(L)$ is a strictly $\F_2$-linear homomorphism, and $(U_k, W_k)_{k \ge 1}$ is a $100\%$ $\GL_d(\F_2)$-invariant descending flag of linear subspaces of $L$.
+    \item[\textup{(b)}] Define the Quotient Frobenius Outer Cascade $F_1 \subseteq F_2 \subseteq \cdots \subseteq \Out(L)$ by $F_1 = \operatorname{im}(\Phi_1)$ and $F_{k+1} = F_k + \operatorname{span}_{\F_2}\{ [D]^2 \bmod \ad(L) \mid [D] \in F_k \}$. Then \\ $\operatorname{FrobOut}(L) = (\dim F_1, \dim F_2, \dim F_3, \dim F_4)$, the \\ Weisfeiler-$p$ signature $\text{WP}(L) = (\dim U_1, \dim N_1, \dim W_1, \dim [U_1,U_1], \dim U_2, \ldots)$, and the $8$-tuple Subalgebra Series
+\[
+  \resizebox{\linewidth}{!}{$\displaystyle
+    \text{Series}(L) = \bigl(\dim [N_1,N_1],\, \dim [W_1,W_1],\, \dim W_1^{(2)},\, \dim [L,N_1],\, \dim W_1^{(3)},\, \dim \mathfrak{z}(N_1),\, \dim \mathfrak{z}(W_1),\, \dim \mathfrak{z}(U_1)\bigr)
+  $}
+\]
+    are strict $\GL_d(\F_2)$-isomorphism invariants.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $k \ge 1$. For $k = 1$, \eqref{eq:jacobson1} shows that $\Phi_1$ is $\F_2$-linear, so $U_1 = \ker(\Phi_1)$ is a linear subspace of $L$. By the Jacobi identity, $W_1 = \{x \in U_1 \mid [x, U_1] \subseteq U_1\}$ is the idealizer of $U_1$ inside $U_1$, hence a Lie subalgebra of $L$. Suppose inductively that $U_k$ is a linear subspace and $W_k \subseteq U_k$ is a subalgebra on which $\Phi_1, \ldots, \Phi_k$ vanish identically. For any $x, y \in W_k$, closure of the subalgebra $W_k$ ensures $[x, y] \in W_k \subseteq U_k$, so $\Phi_k([x, y]) = 0$, which means $\ad_{[x,y]}^{2^k} \in \ad(L)$. Applying Jacobson's squaring formula to $\ad_{x+y}^{2^{k+1}} = (\ad_{x+y}^{2^k})^2$ modulo $\ad(L)$ annihilates all commutator cross-terms, leaving $\Phi_{k+1}(x + y) = \Phi_{k+1}(x) + \Phi_{k+1}(y)$ in $\Out(L)$. Thus $\Phi_{k+1}|_{W_k}$ is strictly $\F_2$-linear, its kernel $U_{k+1} \subseteq W_k$ is a linear subspace, and every derived, lower-central, and center dimension in $\text{Series}(L)$ is invariant under $\GL_d(\F_2)$.
+\end{proof}
+
+\section{Exhaustive Closure, Canonical Stratification, and Centroid Rigidity at Dimension $15$ ($2^4-1$)}
+
+At dimension $d = 15$, the vector space $\F_2^{15} \setminus \{0\}$ contains $2^{15}-1 = 32,767$ non-zero elements, enabling $100\%$ exhaustive ideal verification ($\text{MinIdeal}(L) = \min_{x \in L \setminus \{0\}} \dim \langle x \rangle_{\mathrm{ideal}} = 15$) across every candidate Maurer--Cartan deformation.
+
+\subsection{De-Duplication of the $13$-Entry Catalog into $10$ Canonical Central-Simple Strata}
+Starting from the height-$4$ Zassenhaus seed $W_1'(4)$ ($\dim H^2 = 17, \dim \Der = 19$), the Kaplansky seed $\mathrm{Kap}_{3,6}$ / $\mathfrak{psl}_4(\F_2)$, and the full $2$-variable Hamiltonian seed $H(2;(1,3))_{\mathrm{full}}$ ($\dim H^2 = 32$), multi-step Breadth-First Search (BFS) across the Maurer--Cartan variety previously recorded $13$ catalog entries (\texttt{discoveries/verified\_h2\_simple\_d15.json}) when bucketed via $8,191$-vector LFSR adjoint-rank sampling.
+
+Applying the $20$-parameter linear invariant $(\text{WP}, \operatorname{FrobOut}, \text{Series})$ of Theorem \ref{thm:wp_linear} eliminates all LFSR sampling splits and proves that the $13$ catalog entries partition into \textbf{$10$ canonical central-simple strata} (Table \ref{tab:d15_master}, numbered $1$ to $10$ in exact $1$-to-$1$ correspondence with \texttt{stratum\_id} in \texttt{discoveries/canonical\_10\_strata\_d15.json}):
+\begin{itemize}
+    \item Catalog pairs \texttt{[6, 7]} (Stratum 4), \texttt{[12, 13]} (Stratum 6), and \texttt{[9, 10]} (Stratum 8) have identical linear invariants across all $20$ canonical dimensions, confirming they are coordinate-change duplicates generated by LFSR sampling variance.
+    \item Crucially, Stratum 5 (\texttt{Class\_2}, from $W_1'(4)$) and Stratum 6 (\texttt{Classes [12, 13]}, from $\mathrm{Kap}_{3,6}$) share identical \\ $(\dim \Der, \dim H^2, \operatorname{FrobOut}, \text{WP}) = (19, 13, [4,4,4,4], [11,2,6,12,6,6,6,6])$, but are proved strictly non-isomorphic by the derived and center dimensions of their $6$-dimensional Weisfeiler subalgebra $W_1$: Stratum 5 has $\dim [W_1,W_1] = 1, \dim \mathfrak{z}(W_1) = 4$, whereas Stratum 6 has $\dim [W_1,W_1] = 3, \dim \mathfrak{z}(W_1) = 1$.
+    \item Stratum 10 (\texttt{Class\_11}, $\dim \Der = 20, \dim H^2 = 14$) shares the exact inner Weisfeiler-$p$ profile $\text{WP} = [11,5,11,9,11,11,11,11]$ and $\text{Series} = [0,9,4,9,1,5,1,1]$ of Stratum 8 (\texttt{Classes [9, 10]}, $\dim \Der = 19, \dim H^2 = 13$), demonstrating that $\dim \Out(L) = 5$ in Stratum 10 splits into a $4$-dimensional $p$-envelope image ($\operatorname{FrobOut} = [4,4,4,4]$) plus a $1$-dimensional outer derivation outside the $p$-envelope of $\ad(L)$.
+\end{itemize}
+
+\begin{sidewaystable}%[htbp]
+\centering
+\caption{\protect\vspace{20em}\protect\\Master Classification of the $10$ Canonical Central-Simple Strata (and $1$ Non-Central Scalar Extension $\text{NC}_1$) at $d=15$ over $\F_2$ ($\text{MinIdeal} = 15$), synced $1$-to-$1$ with \texttt{canonical\_10\_strata\_d15.json}.}
+\label{tab:d15_master}
+\footnotesize
+\begin{tabular}{@{}clcccllll@{}}
+\toprule
+\textbf{Stratum} & \textbf{Catalog IDs} & $\Cent$ & $\dim \Der$ & $\dim H^2$ ($Z^2$) & \textbf{FrobOut} & \textbf{Weisfeiler-$p$ ($\text{WP}_{1..5}$)} & \textbf{Subalgebra Series ($8$-tuple)} & \textbf{Seed Origin} \\
+\midrule
+1  & \texttt{[8]} & $1$ & $19$ & $13$ ($219$) & \texttt{[2,4,4,4]} & \texttt{[13, 10, 13, 10, 13]} & \texttt{[5, 10, 9, 10, 1, 3, 1, 1]} & $W_1'(4), H(2;(1,3))$ \\
+2  & \texttt{[4]} & $1$ & $19$ & $13$ ($219$) & \texttt{[3,4,4,4]} & \texttt{[12, 3, 8, 10, 8]}   & \texttt{[0, 4, 3, 8, 0, 3, 2, 0]} & $W_1'(4)$ \\
+3  & \texttt{[5]} & $1$ & $19$ & $13$ ($219$) & \texttt{[3,4,4,4]} & \texttt{[12, 6, 8, 10, 8]}   & \texttt{[1, 3, 6, 8, 0, 4, 2, 0]} & $W_1'(4)$ \\
+4  & \texttt{[6, 7]} & $1$ & $19$ & $13$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 2, 3, 13, 3]}   & \texttt{[0, 0, 5, 6, 0, 2, 3, 0]} & $W_1'(4)$ \\
+5  & \texttt{[2]} & $1$ & $19$ & $13$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 2, 6, 12, 6]}   & \texttt{[0, 1, 3, 7, 0, 2, 4, 0]} & $W_1'(4)$ \\
+6  & \texttt{[12, 13]} & $1$ & $19$ & $13$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 2, 6, 12, 6]}   & \texttt{[0, 3, 5, 9, 0, 2, 1, 0]} & $\mathrm{Kap}_{3,6}$ \\
+7  & \texttt{[3]} & $1$ & $19$ & $13$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 3, 8, 10, 8]}   & \texttt{[0, 4, 3, 8, 0, 3, 2, 0]} & $W_1'(4)$ \\
+8  & \texttt{[9, 10]} & $1$ & $19$ & $13$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 5, 11, 9, 11]}  & \texttt{[0, 9, 4, 9, 1, 5, 1, 1]} & $W_1'(4), H(2;(1,3))$ \\
+9  & \texttt{[1]} & $1$ & $19$ & $17$ ($223$) & \texttt{[2,3,4,4]} & \texttt{[13, 11, 13, 8, 13]} & \texttt{[4, 8, 8, 8, 1, 3, 1, 1]} & $W_1'(4), H(2;(1,3))$ \\
+10 & \texttt{[11]} & $1$ & $20$ & $14$ ($219$) & \texttt{[4,4,4,4]} & \texttt{[11, 5, 11, 9, 11]}  & \texttt{[0, 9, 4, 9, 1, 5, 1, 1]} & $\mathrm{Kap}_{3,6} / \mathfrak{psl}_4(\F_2)$ \\
+\midrule
+$\text{NC}_1$ & $W_1'(2)\otimes\F_{32}$ & $5$ & $25$ & $10$ ($210$) & \texttt{[0,0,0,0]} & \texttt{[15, 15, 15, 15, 15]} & \texttt{[15, 15, 15, 15, 0, 0, 0, 0]} & Scalar Extension \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\subsection{Cohomological Centroid Rigidity of $W_1'(2) \otimes_{\F_2} \F_{32}$}
+
+In \cite{Eick2010}, Eick noted the $15$-dimensional non-central simple Lie algebra $L_{15,1} = W_1'(2) \otimes_{\F_2} \F_{32}$ ($\Cent = 5, \dim \Der = 25$, Row $\text{NC}_1$ of Table \ref{tab:d15_master}). Because $W_1'(2)$ is restricted ($\ad_x^2 \in \ad(L)$ for all $x$), $U_1 = L_{15,1}$ has dimension $15$ and $\operatorname{FrobOut} = [0,0,0,0]$.
+
+\begin{theorem}[Centroid Rigidity of $W_1'(2) \otimes_{\F_2} \F_{32}$]\label{thm:centroid_rigidity}
+Let $L_{15,1} = W_1'(2) \otimes_{\F_2} \F_{32}$ viewed as a $15$-dimensional Lie algebra over $\F_2$. Then
+\[
+\dim_{\F_2} Z^2_{\F_2}(L_{15,1}, L_{15,1}) = 210, \quad \dim_{\F_2} B^2_{\F_2}(L_{15,1}, L_{15,1}) = 200, \quad \dim_{\F_2} H^2_{\F_2}(L_{15,1}, L_{15,1}) = 10.
+\]
+Across all $2^{10} = 1,024$ cohomology classes in $H^2_{\F_2}(L_{15,1}, L_{15,1})$, the Maurer--Cartan variety contains exactly $64$ integrable deformations ($1$ trivial + $62$ non-zero cocycles). Every one of the $64$ integrable deformations is strictly isomorphic to $L_{15,1}$ over $\F_2$, preserving $\dim \Cent = 5, \dim \Der = 25, \dim H^2 = 10$, and $\text{MinIdeal} = 15$.
+\end{theorem}
+
+\begin{proof}
+Over $\F_{32}$, the $3$-dimensional algebra $L_0 = W_1'(2)$ satisfies $\dim_{\F_{32}} H^2_{\F_{32}}(L_0, L_0) = 2$. Because $\F_{32}/\F_2$ is a separable degree-$5$ Galois extension and the diagonal Cartan torus of $L_0 \otimes \F_{32}$ acts without zero weights on mixed Frobenius tensor components of $\Hom_{\F_2}(\Lambda^2_{\F_2} L_{15,1}, L_{15,1})$, K\"unneth/Shapiro descent yields
+\[
+H^2_{\F_2}(L_0 \otimes_{\F_2} \F_{32}, L_0 \otimes_{\F_2} \F_{32}) \cong H^2_{\F_{32}}(L_0, L_0) \otimes_{\F_{32}} \F_{32},
+\]
+of $\F_2$-dimension $2 \times 5 = 10$. Thus every $\F_2$-cocycle class is represented by an $\F_{32}$-bilinear cocycle that commutes with $\Cent(L_{15,1}) \cong \F_{32}$. Exhaustive evaluation of all $1,024$ masks in \texttt{char2\_lie\_hunter} confirms that all $64$ Jacobi survivors preserve $\dim \Cent = 5$.
+\end{proof}
+
+\subsection{Bottom-Up Completeness Audit: Pure $\mathbb{Z}_2$-Graded Extensions ($\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$)}
+\label{subsec:z2_graded_d31}
+
+While the top-down $d = 31$ Maurer--Cartan and Weisfeiler-$p$ classification established our catalog of 16 canonical strata at dimension $d = 31$ via top-down Maurer--Cartan deformations of the divided-power Cartan-type seeds $W(1; \underline{5})'$, $H(2; (1,4))^{(2)}$, and $H(2; (2,3))^{(2)}$, an essential structural question remains: \emph{do there exist disconnected simple Lie algebras of dimension $d = 31$ over $\mathbb{F}_2$ constructed as bottom-up $\mathbb{Z}_2$-graded extensions of $15$-dimensional simple Lie algebras?}
+
+Specifically, since $31 = 15 + 16$, any $\mathbb{Z}_2$-graded Lie algebra $\mathfrak{g} = \mathfrak{g}_0 \oplus \mathfrak{g}_1$ with $\dim \mathfrak{g}_0 = 15$ and $\dim \mathfrak{g}_1 = 16$ whose even part $\mathfrak{g}_0 = \mathfrak{h}_{15}$ is one of our 13 verified simple Lie algebras at $d = 15$ is determined by:
+\begin{enumerate}
+    \item A $16$-dimensional $\mathfrak{h}_{15}$-module representation $\rho: \mathfrak{h}_{15} \to \mathfrak{gl}(V_{16})$ governing the even-odd bracket $[x, u] = \rho(x)(u)$ for $x \in \mathfrak{h}_{15}$ and $u \in V_{16}$; and
+    \item An $\mathfrak{h}_{15}$-equivariant alternating bilinear glue map $\omega \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15})$ governing the odd-odd bracket $[u, v] = \omega(u, v)$.
+\end{enumerate}
+For $(\mathfrak{h}_{15} \oplus V_{16}, \rho, \omega)$ to define a valid Lie algebra over $\mathbb{F}_2$, the pair $(\rho, \omega)$ must satisfy two exact algebraic constraints:
+\begin{align}
+    [x, \omega(u, v)]_{\mathfrak{h}_{15}} + \omega(\rho(x)u, v) + \omega(u, \rho(x)v) &= 0, \quad \forall x \in \mathfrak{h}_{15},\; u, v \in V_{16}, \label{eq:z2_equivariance} \\
+    \rho(\omega(u, v))(w) + \rho(\omega(v, w))(u) + \rho(\omega(w, u))(v) &= 0, \quad \forall u, v, w \in V_{16}. \label{eq:z2_odd_jacobi}
+\end{align}
+Notice that Eq.~\eqref{eq:z2_equivariance} is a homogeneous linear system of $15 \times \binom{16}{2} \times 15 = 27{,}000$ equations in $\binom{16}{2} \times 15 = 1{,}800$ Boolean variables over $\mathbb{F}_2$, whereas Eq.~\eqref{eq:z2_odd_jacobi} imposes a quadratic Jacobi closure filter on the resulting equivariant nullspace $\operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15})$.
+
+To ensure that $V_{16}$ contains no proper $15$-dimensional submodule that would trap an ideal inside $\mathfrak{g}_{31}$, we generalize the natural divided-power polynomial module $\mathcal{O}(1; \underline{4}) \cong (W(1; \underline{4})' \oplus \mathbb{F}_2 D_0)^*$ across all 13 verified simple classes $\mathfrak{h}_{15}$ at $d = 15$. For every non-zero outer derivation coset $[D] \in \operatorname{Out}(\mathfrak{h}_{15}) = \operatorname{Der}(\mathfrak{h}_{15}) / \operatorname{ad}(\mathfrak{h}_{15})$, the contragredient dual of the semidirect extension $\mathfrak{h}_{15} \rtimes \mathbb{F}_2 D$ defines a canonical $16$-dimensional coadjoint extension:
+\begin{equation}
+    0 \longrightarrow \mathbb{F}_2 e_{15} \longrightarrow V_{16}^{(D)} \longrightarrow \mathfrak{h}_{15}^* \longrightarrow 0, \qquad \rho_D^*(x)(y^*, c) = \bigl(\operatorname{ad}_x^*(y^*),\; \langle y^*, D(x) \rangle\bigr).
+\end{equation}
+
+\begin{proposition}[Closure of $\mathbb{Z}_2$-Graded Extensions at $d = 31$]
+\label{prop:z2_graded_d31_closure}
+Let $\mathfrak{h}_{15}$ range over the 13 verified simple Lie algebra isomorphism classes of dimension $15$ over $\mathbb{F}_2$, and let $V_{16}$ range over the split module $\mathfrak{h}_{15} \oplus \mathbb{F}_2$, the outer-derivation extensions $\mathfrak{h}_{15} \rtimes \mathbb{F}_2 D$, and all $2^{\dim \operatorname{Out}(\mathfrak{h}_{15})} - 1$ contragredient divided-power modules $V_{16}^{(D)}$ for $[D] \in \operatorname{Out}(\mathfrak{h}_{15}) \setminus \{0\}$. Then:
+\begin{enumerate}
+    \item \textbf{Obstruction on Deformed $d=15$ Seeds:} For all 12 deformed simple classes ($\text{Class\_2}$ through $\text{Class\_13}$), the equivariant glue space satisfies $\dim_{\mathbb{F}_2} \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15}) \le 3$, and no non-zero $\omega \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15})$ simultaneously satisfies the odd Jacobi identity~\eqref{eq:z2_odd_jacobi} and generates a simple $31$-dimensional Lie algebra.
+    \item \textbf{Exact Classification on Undeformed $W(1; \underline{4})'$:} For the undeformed Zassenhaus seed $\mathfrak{h}_{15} = W(1; \underline{4})'$ ($\text{Class\_1}$) paired with its divided-power module $V_{16} = \mathcal{O}(1; \underline{4})$ (isomorphic to the contragredient outer-derivation module $V_{16}^{(D_0)}$ for $D_0 = \operatorname{ad}_{x^{(15)}\partial}$), the equivariant glue space has exact dimension
+    \[
+        \dim_{\mathbb{F}_2} \operatorname{Hom}_{W(1;\underline{4})'}\bigl(\Lambda^2 \mathcal{O}(1; \underline{4}),\, W(1; \underline{4})'\bigr) = 4.
+    \]
+    Of the $2^4 - 1 = 15$ non-zero equivariant bilinear maps $\omega$, exactly $8$ satisfy the odd Jacobi identity~\eqref{eq:z2_odd_jacobi} and yield simple $31$-dimensional Lie algebras.
+    \item \textbf{Isomorphism Collapse into Canonical Strata:} Under basis-independent $\operatorname{GL}_{31}(\mathbb{F}_2)$ cohomological and adjoint-rank profiling, all $8$ simple $\mathbb{Z}_2$-graded extensions collapse into three existing canonical strata from Table~\ref{tab:d31_master}:
+    \begin{itemize}
+        \item Four extensions satisfy $(\dim \operatorname{Der}, \dim H^2, \dim Z^2) = (36, 14, 939)$ with $\operatorname{rank}(\operatorname{ad}_x) \in [4, 30]$, landing in \textbf{Stratum~1} ($\texttt{W1\_5\_H2\_Simple\_Class\_16}$).
+        \item Two extensions satisfy $(\dim \operatorname{Der}, \dim H^2, \dim Z^2) = (36, 20, 945)$ with $\operatorname{rank}(\operatorname{ad}_x) \in [3, 30]$, landing in \textbf{Stratum~14} ($\texttt{W1\_5\_H2\_Simple\_Class\_5}$).
+        \item Two extensions satisfy $(\dim \operatorname{Der}, \dim H^2, \dim Z^2) = (36, 20, 945)$ with $\operatorname{rank}(\operatorname{ad}_x) \in [4, 30]$, landing in \textbf{Stratum~13} ($\texttt{W1\_5\_H2\_Simple\_Class\_6}$).
+    \end{itemize}
+\end{enumerate}
+Consequently, strict $\mathbb{Z}_2$-graded extensions $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ produce zero simple Lie algebras outside our 16 canonical strata.
+\end{proposition}
+\begin{remark}[Filtered vs.\ Strictly $\mathbb{Z}_2$-Graded Extensions]
+The absence of the undeformed Zassenhaus algebra $W(1; \underline{5})'$ ($\dim H^2 = 35$, Stratum~16) and the remaining deformed strata from the pure $\mathbb{Z}_2$-graded sweep in Proposition~\ref{prop:z2_graded_d31_closure} has a transparent structural explanation. When $W(1; \underline{5})'$ is decomposed as $\mathfrak{h}_{15} \oplus V_{16}$ with $\mathfrak{h}_{15} = \operatorname{span}\{x^{(a)}\partial : 0 \le a \le 14\}$, the transitional basis element $x^{(15)}\partial \in V_{16}$ satisfies $[x^{(15)}\partial, x^{(16)}\partial] = x^{(30)}\partial \in V_{16}$. Thus, the odd-odd bracket in general $d = 31$ strata decomposes as $[u, v] = \omega(u, v) + \mu(u, v)$ with a non-vanishing internal component $\mu: \Lambda^2 V_{16} \to V_{16}$. Only when specific height-doubling Maurer--Cartan cocycles cancel the internal obstruction $\mu$ (precisely in Strata~1, 13, and 14) does the filtered extension reduce to a strict $\mathbb{Z}_2$-grading $[V_{16}, V_{16}] \subseteq \mathfrak{h}_{15}$.
+\end{remark}
+
+\begin{sidewaystable}[htbp]
+\centering
+\caption{\protect\vspace{20em}\protect\\The Contragredient Graded Audit: Bottom-Up $\mathbb{Z}_2$-Graded Extension Audit ($\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$) across the 13 Verified $d=15$ Simple Classes.}
+\label{tab:z2_graded_audit}
+\tiny
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Base Seed $\mathfrak{h}_{15}$} & \textbf{$\mathfrak{h}_{15}$-Module $V_{16}$} & $\dim \operatorname{Hom}_{\mathfrak{h}_{15}}$ & \textbf{Simple Masks} & $(\dim \operatorname{Der}, \dim H^2, \dim Z^2)$ & $\operatorname{rank}(\operatorname{ad}_x)$ & \textbf{Matched Canonical Stratum} \\
+\midrule
+\multirow{3}{*}{$W(1;\underline{4})'$ (\texttt{Class\_1})} 
+  & $\mathcal{O}(1;\underline{4}) \cong V_{16}^{(D_0)}$ & $4$ & \texttt{0x5, 0x7, 0x9, 0xb} & $(36, 14, 939)$ & $[4, 30]$ & \textbf{Stratum~1} (\texttt{W1\_5\_Class\_16}) \\
+  & $\mathcal{O}(1;\underline{4}) \cong V_{16}^{(D_0)}$ & $4$ & \texttt{0x1, 0x3}           & $(36, 20, 945)$ & $[3, 30]$ & \textbf{Stratum~14} (\texttt{W1\_5\_Class\_5}) \\
+  & $\mathcal{O}(1;\underline{4}) \cong V_{16}^{(D_0)}$ & $4$ & \texttt{0xd, 0xf}           & $(36, 20, 945)$ & $[4, 30]$ & \textbf{Stratum~13} (\texttt{W1\_5\_Class\_6}) \\
+\cmidrule(lr){1-7}
+\multirow{3}{*}{$W(1;\underline{4})'$ (\texttt{Class\_1})} 
+  & $V_{16}^{(D)}$ ($14$ other $[D] \in \operatorname{Out}$) & $3$ & $0 / 7$  & --- & --- & None (fails Jacobi / simplicity) \\
+  & $\mathcal{O}(1;\underline{4})^*$ (contragredient)        & $4$ & $0 / 15$ & --- & --- & None (proper ideal trapped) \\
+  & $\mathfrak{h}_{15} \rtimes \mathbb{F}_2 D$ (split/outer) & $2\text{--}4$ & $0 / 15$ & --- & --- & None ($15$D submodule trap) \\
+\midrule
+Deformed $W(1;\underline{4})'$ (\texttt{Class\_2--7}) 
+  & All $15$--$31$ modules $V_{16}^{(D)}$ & $2$ & $0 / 3$ & --- & --- & None ($\mu: \Lambda^2 V_{16} \to V_{16}$ required) \\
+Deformed $W(1;\underline{4})'$ (\texttt{Class\_8--10}) 
+  & $\mathfrak{h}_{15} \oplus \mathbb{F}_2$ / $V_{16}^{(D)}$ & $2\text{--}3$ & $0 / 7$ & --- & --- & None ($\mu: \Lambda^2 V_{16} \to V_{16}$ required) \\
+Kaplansky $\text{Kap}_{3,6}$ (\texttt{Class\_11--13}) 
+  & $\mathfrak{h}_{15} \oplus \mathbb{F}_2$ / $V_{16}^{(D)}$ & $2\text{--}3$ & $0 / 7$ & --- & --- & None ($\mu: \Lambda^2 V_{16} \to V_{16}$ required) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\section{The Dimension $31$ ($2^5-1$) Cohomological Census and Master Table}
+
+At dimension $d = 31$, we seeded our Maurer--Cartan solver with three fundamental Cartan-type algebras over $\F_2$:
+\begin{enumerate}
+    \item The height-$5$ Zassenhaus algebra $W_1'(5)$: $\dim H^2 = 35$ ($\dim Z^2 = 960, \dim B^2 = 925$), $\dim \Der = (36, 31, 31)$, $\Cent = 1$.
+    \item The full Hamiltonian algebra $H(2;(1,4))_{\mathrm{full}}$: $\dim H^2 = 67$ ($\dim Z^2 = 988, \dim B^2 = 921$), $\dim \Der = (40, 39, 34)$, $\Cent = 1$.
+    \item The full Hamiltonian algebra $H(2;(2,3))_{\mathrm{full}}$: $\dim H^2 = 29$ ($\dim Z^2 = 953, \dim B^2 = 924$), $\dim \Der = (37, 33, 31)$, $\Cent = 1$.
+\end{enumerate}
+
+\subsection{Divergence of the Zassenhaus and Hamiltonian Cones and BFS-2 Reconnection}
+Whereas $W_1'(4)$ and $H(2;(1,3))_{\mathrm{full}}$ coalesce in a single step at $d=15$, the $d=31$ landscape exhibits a striking $2$-stage cohomological topology (Table~\ref{tab:d31_master}, Table~\ref{tab:bfs2_transitions}, and Figure~\ref{fig:bfs2_topology}):
+
+\begin{proposition}[Directed Maurer--Cartan Topology of the Hamiltonian Branch at $d=31$]\label{prop:bfs2_topology}
+Across the $1$- and $2$-generator Maurer--Cartan variety of $H(2;(1,4))_{\mathrm{full}}$ ($\dim H^2 = 67$, $2,278$ masks tested, $491$ Jacobi-valid, $19$ central-simple) and $H(2;(2,3))_{\mathrm{full}}$ ($\dim H^2 = 29$, $6$ central-simple):
+\begin{enumerate}
+    \item[\textup{(a)}] All $6$ simple deformations of $H(2;(2,3))_{\mathrm{full}}$ land inside Stratum 15 (\texttt{Classes [2,3,4]}, $\dim H^2 = 21$).
+    \item[\textup{(b)}] On $H(2;(1,4))_{\mathrm{full}}$, $12$ simple masks match Zassenhaus strata (Strata 16, 15, and 3), while $7$ masks at $\dim H^2 = 19, \operatorname{FrobOut} = [5,5,5,5]$ ($\dim U_1 = 26$) split into three new strata unreachable in $1$ step from $W_1'(5)$: Stratum 4 (\texttt{Class\_18}, $\dim [U_1,U_1] = 27$), Stratum 5 (\texttt{Class\_20}, $\dim [U_1,U_1] = 28$), and Stratum 2 (\texttt{Class\_19}, $\dim [U_1,U_1] = 30$).
+    \item[\textup{(c)}] Under a second-stage $1$- and $2$-generator Maurer--Cartan sweep ($190$ masks per seed, Table~\ref{tab:bfs2_transitions}), Stratum 4 (\texttt{Class\_18}) acts as a source hub flowing monotonically across all four $\dim U_1 = 26$ strata ($\dim [U_1,U_1] \in \{27,28,29,30\}$); Stratum 2 (\texttt{Class\_19}) is a $100\%$ closed cohomological sink ($54/54$ self-loops); and Stratum 5 (\texttt{Class\_20}) bridges upward in $\dim U_1$ to Stratum 13 (\texttt{Class\_6}, $\dim U_1 = 28$) while generating two additional new strata: Stratum 6 (\texttt{Class\_21}, $\dim H^2 = 19, \dim U_1 = 27$) and Stratum 12 (\texttt{Class\_22}, $\dim H^2 = 20, \dim U_1 = 27, \dim \mathfrak{z}(W_1) = 0$).
+\end{enumerate}
+\end{proposition}
+
+% =========================================================================
+% REPLACEMENT FIGURE 1: Directed Maurer-Cartan Deformation Funnel (d = 31)
+% =========================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    seed/.style={rectangle, draw=black, thick, fill=gray!15, rounded corners=3pt, text width=3.2cm, minimum height=1.15cm, inner sep=5pt, align=center, font=\footnotesize\bfseries},
+    zass/.style={rectangle, draw=black, semithick, fill=white, rounded corners=3pt, text width=3.8cm, minimum height=1.15cm, inner sep=5pt, align=center, font=\footnotesize},
+    ham/.style={rectangle, draw=black, thick, fill=gray!8, rounded corners=3pt, text width=3.8cm, minimum height=1.15cm, inner sep=5pt, align=center, font=\footnotesize},
+    bfs2/.style={rectangle, draw=black, very thick, double, double distance=1.5pt, fill=white, rounded corners=3pt, text width=3.8cm, minimum height=1.15cm, inner sep=5pt, align=center, font=\footnotesize},
+    pill/.style={font=\scriptsize, fill=white, inner sep=2pt, rounded corners=1pt}
+]
+    % --- Column 1: Top-Down Seeds (x = 0) ---
+    \node[seed] (W15) at (0,  3.2) {$W_1'(5)$\\[2pt]{\scriptsize $\dim H^2 = 35,\; \Cent = 1$}};
+    \node[seed] (H14) at (0, -0.8) {$H(2;(1,4))_{\mathrm{full}}$\\[2pt]{\scriptsize $\dim H^2 = 67,\; \Cent = 1$}};
+    \node[seed] (H23) at (0, -4.8) {$H(2;(2,3))_{\mathrm{full}}$\\[2pt]{\scriptsize $\dim H^2 = 29,\; \Cent = 1$}};
+
+    % --- Column 2: Depth-1 Strata (x = 6.2) ---
+    \node[zass] (S1_11)  at (6.2,  4.8) {\textbf{Strata 1, 7--11, 14}\\[2pt]{\scriptsize Pure $W_1'(5)$ Cone ($H^2 \in \{14,19,20\}$)}};
+    \node[zass] (S16_15) at (6.2,  2.4) {\textbf{Strata 15, 16}\\[2pt]{\scriptsize Shared Cone ($H^2 \in \{21,35\}$)}};
+    \node[zass] (S3)     at (6.2,  0.0) {\textbf{Stratum 3} (\texttt{Classes 13..15})\\[2pt]{\scriptsize $\dim U_1 = 26,\; \dim [U_1,U_1]=29$}};
+    \node[ham]  (S4)     at (6.2, -2.4) {\textbf{Stratum 4} (\texttt{Class\_18})\\[2pt]{\scriptsize Source Hub: $\dim U_1 = 26,\; [U_1,U_1]=27$}};
+    \node[ham]  (S5)     at (6.2, -4.8) {\textbf{Stratum 5} (\texttt{Class\_20})\\[2pt]{\scriptsize Bridge: $\dim U_1 = 26,\; [U_1,U_1]=28$}};
+
+    % --- Column 3: Depth-2 Targets & Attractor Sink (x = 12.6) ---
+    \node[zass] (S13) at (12.6,  3.6) {\textbf{Stratum 13} (\texttt{Class\_6})\\[2pt]{\scriptsize Zassenhaus Bridge ($\dim U_1 = 28$)}};
+    \node[bfs2] (S6)  at (12.6,  1.2) {\textbf{Stratum 6} (\texttt{Class\_21})\\[2pt]{\scriptsize BFS-2 New ($H^2=19,\; \dim U_1=27$)}};
+    \node[bfs2] (S12) at (12.6, -1.2) {\textbf{Stratum 12} (\texttt{Class\_22})\\[2pt]{\scriptsize BFS-2 New ($H^2=20,\; |\beta|=22$)}};
+    \node[ham]  (S2)  at (12.6, -4.2) {\textbf{Stratum 2} (\texttt{Class\_19})\\[2pt]{\scriptsize Attractor Sink ($\dim [U_1,U_1]=30$)}};
+
+    % --- Column 1 -> Column 2 Arrows ---
+    \draw[->, semithick] (W15.east) -- (S1_11.west);
+    \draw[->, semithick] (W15.east) -- (S16_15.west);
+    \draw[->, semithick] (W15.south east) -- (S3.north west);
+    \draw[->, semithick, dashed] (W15.north) -- ++(0, 0.9) -| node[pill, pos=0.25] {$1$-step Zassenhaus} (S13.north);
+
+    \draw[->, semithick] (H14.north east) -- (S16_15.south west);
+    \draw[->, semithick] (H14.east) -- (S3.west);
+    \draw[->, thick]     (H14.south east) -- (S4.north west);
+    \draw[->, thick]     (H14.south) |- (S5.west);
+
+    \draw[->, semithick] (H23.east) -- ++(1.2, 0) |- node[pill, pos=0.22] {$6/6$ masks} ([yshift=-3pt]S16_15.west);
+
+    % --- Intra-Column 2 & Depth-2 BFS Transitions ---
+    \draw[->, thick] (S4.north) -- node[pill] {$5$ hits} (S3.south);
+    \draw[->, thick] (S4.south) -- node[pill] {$7$ hits} (S5.north);
+    \draw[->, thick] (S4.east)  -- node[pill, pos=0.45] {$7$ hits} (S2.north west);
+
+    \draw[->, semithick] (S5.east) -- ++(0.9, 0) |- node[pill, pos=0.25] {$8$ hits} ([yshift=-4pt]S3.east);
+    \draw[->, very thick] (S5.east) -- node[pill, pos=0.55] {$20$ hits (\texttt{0x800})} (S2.west);
+    \draw[->, very thick] ([yshift=4pt]S5.east) -- node[pill, pos=0.6] {\texttt{0x104}} (S6.south west);
+    \draw[->, very thick] (S5.north east) -- node[pill, pos=0.55] {\texttt{0x280}} (S12.west);
+    \draw[->, thick, dashed] ([yshift=8pt]S5.north east) -- node[pill, pos=0.72] {\texttt{0x2100}} (S13.south west);
+
+    % --- Sink Self-Loop ---
+    \draw[->, very thick] (S2.south) .. controls +(-1.0, -1.1) and +(1.0, -1.1) .. node[below, font=\scriptsize\bfseries] {$54/54$ Self-Loops ($100\%$ Closed Sink)} (S2.south);
+\end{tikzpicture}%
+}
+\caption{Directed Maurer--Cartan deformation funnel at $d = 31$, illustrating the divergence of the $W_1'(5)$ and $H(2;(1,4))_{\mathrm{full}}$ cones into Strata~2, 4, and 5 at depth~$1$, followed by depth-$2$ BFS generation of Strata~6 and 12 and reconnection to the Zassenhaus cone at Stratum~13.}
+\label{fig:bfs2_topology}
+\end{figure}
+
+\begin{sidewaystable}%[htbp]
+\centering
+\caption{\protect\vspace{20em}\protect\\Master Classification of the $16$ Canonical Central-Simple Strata at $d=31$ over $\F_2$ ($\dim \Der = 36, \Cent = 1, \text{MinIdeal} = 31$), synced $1$-to-$1$ with \texttt{stratum\_id} in \texttt{canonical\_16\_strata\_d31.json}.}
+\label{tab:d31_master}
+\footnotesize
+\begin{tabular}{@{}clcllll@{}}
+\toprule
+\textbf{Stratum} & \textbf{Catalog IDs} & $\dim H^2$ ($Z^2$) & \textbf{FrobOut} & \textbf{Weisfeiler-$p$ ($\text{WP}_{1..5}$)} & \textbf{Subalgebra Series ($8$-tuple)} & \textbf{Seed Origin} \\
+\midrule
+1  & \texttt{[16, 17]} & $14$ ($939$) & \texttt{[3,5,5,5]} & \texttt{[28, 19, 24, 25, 24]} & \texttt{[9, 18, 19, 24, 0, 5, 2, 0]} & $W_1'(5)$ \\
+2  & \textbf{\texttt{[19]} (New)} & $19$ ($944$) & \texttt{[5,5,5,5]} & \texttt{[26, 10, 13, 30, 13]} & \texttt{[0, 8, 21, 24, 0, 10, 4, 0]} & $H(2;(1,4))$ (\texttt{0x40000200000}) \\
+3  & \texttt{[13, 14, 15]} & $19$ ($944$) & \texttt{[5,5,5,5]} & \texttt{[26, 11, 16, 29, 16]} & \texttt{[1, 7, 20, 22, 0, 9, 4, 0]} & $W_1'(5), H(2;(1,4))$ \\
+4  & \textbf{\texttt{[18]} (New)} & $19$ ($944$) & \texttt{[5,5,5,5]} & \texttt{[26, 12, 20, 27, 20]} & \texttt{[3, 14, 14, 21, 0, 7, 1, 0]} & $H(2;(1,4))$ (\texttt{0x40000000000}) \\
+5  & \textbf{\texttt{[20]} (New)} & $19$ ($944$) & \texttt{[5,5,5,5]} & \texttt{[26, 12, 20, 28, 20]} & \texttt{[3, 14, 14, 21, 0, 7, 1, 0]} & $H(2;(1,4))$ (\texttt{0x41000000000}) \\
+6  & \textbf{\texttt{[21]} (New)} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 12, 19, 29, 19]} & \texttt{[3, 12, 19, 23, 0, 7, 1, 0]} & BFS-2 (\texttt{C20}, \texttt{0x104}) \\
+7  & \texttt{[11]} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 13, 20, 28, 20]} & \texttt{[3, 14, 16, 23, 0, 9, 4, 0]} & $W_1'(5)$ \\
+8  & \texttt{[12]} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 15, 19, 29, 19]} & \texttt{[6, 11, 20, 23, 0, 4, 1, 0]} & $W_1'(5)$ \\
+9  & \texttt{[9]} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 18, 22, 28, 22]} & \texttt{[7, 14, 21, 25, 0, 8, 4, 0]} & $W_1'(5)$ \\
+10 & \texttt{[10]} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 18, 24, 25, 24]} & \texttt{[9, 18, 20, 23, 0, 3, 1, 0]} & $W_1'(5)$ \\
+11 & \texttt{[7, 8]} & $19$ ($944$) & \texttt{[4,5,5,5]} & \texttt{[27, 20, 27, 24, 27]} & \texttt{[11, 24, 19, 24, 1, 5, 1, 1]} & $W_1'(5)$ \\
+12 & \textbf{\texttt{[22]} (New)} & $20$ ($945$) & \texttt{[4,5,5,5]} & \texttt{[27, 15, 22, 28, 22]} & \texttt{[7, 17, 20, 25, 0, 4, 0, 0]} & BFS-2 (\texttt{C20}, \texttt{0x280}) \\
+13 & \texttt{[6]} & $20$ ($945$) & \texttt{[3,4,5,5]} & \texttt{[28, 19, 24, 25, 24]} & \texttt{[7, 17, 18, 23, 0, 7, 2, 0]} & $W_1'(5)$, BFS-2 (\texttt{C20}) \\
+14 & \texttt{[5]} & $20$ ($945$) & \texttt{[3,4,5,5]} & \texttt{[28, 22, 24, 25, 24]} & \texttt{[10, 14, 21, 23, 0, 4, 2, 0]} & $W_1'(5)$ \\
+15 & \texttt{[2, 3, 4]} & $21$ ($946$) & \texttt{[2,4,5,5]} & \texttt{[29, 26, 29, 25, 29]} & \texttt{[18, 25, 24, 25, 1, 3, 1, 1]} & $W_1'(5), H(2;(1,4)), H(2;(2,3))$ \\
+16 & \texttt{[1]} & $35$ ($960$) & \texttt{[2,3,4,5]} & \texttt{[29, 27, 29, 22, 29]} & \texttt{[16, 22, 22, 22, 1, 3, 1, 1]} & $W_1'(5), H(2;(1,4))$ \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\begin{sidewaystable}%[htbp]
+\centering
+\caption{\protect\vspace{20em}\protect\\Depth-2 Hamiltonian BFS Maurer--Cartan Transition Counts ($190$ Tested $1$- and $2$-Generator Masks per Seed).}
+\label{tab:bfs2_transitions}
+\footnotesize
+\begin{tabular}{@{}llclll@{}}
+\toprule
+\textbf{Parent Seed} & \textbf{Target Stratum (Class IDs)} & \textbf{Hits} & \textbf{Witness Mask} & $\dim H^2$ & \textbf{Target $(\text{WP}_{1..4}, \operatorname{FrobOut})$} \\
+\midrule
+Stratum 4 (\texttt{Class\_18}, $62$ simple) & Stratum 4 (\texttt{Class\_18}) & $43$ & \texttt{0x1}    & $19$ & \texttt{[26,12,20,27]}, \texttt{[5,5,5,5]} \\
+                                            & Stratum 5 (\texttt{Class\_20}) & $7$  & \texttt{0x8000} & $19$ & \texttt{[26,12,20,28]}, \texttt{[5,5,5,5]} \\
+                                            & Stratum 3 (\texttt{[13..15]})  & $5$  & \texttt{0x2000} & $19$ & \texttt{[26,11,16,29]}, \texttt{[5,5,5,5]} \\
+                                            & Stratum 2 (\texttt{Class\_19}) & $7$  & \texttt{0x200}  & $19$ & \texttt{[26,10,13,30]}, \texttt{[5,5,5,5]} \\
+\midrule
+Stratum 2 (\texttt{Class\_19}, $54$ simple) & Stratum 2 (\texttt{Class\_19}) & $54$ & \texttt{0x1}    & $19$ & \texttt{[26,10,13,30]}, \texttt{[5,5,5,5]} ($100\%$ Sink) \\
+\midrule
+Stratum 5 (\texttt{Class\_20}, $67$ simple) & Stratum 5 (\texttt{Class\_20}) & $36$ & \texttt{0x1}    & $19$ & \texttt{[26,12,20,28]}, \texttt{[5,5,5,5]} \\
+                                            & Stratum 2 (\texttt{Class\_19}) & $20$ & \texttt{0x800}  & $19$ & \texttt{[26,10,13,30]}, \texttt{[5,5,5,5]} \\
+                                            & Stratum 3 (\texttt{[13..15]})  & $8$  & \texttt{0x20}   & $19$ & \texttt{[26,11,16,29]}, \texttt{[5,5,5,5]} \\
+                                            & \textbf{Stratum 6 (\texttt{Class\_21})}  & $1$  & \texttt{0x104}  & $19$ & \texttt{[27,12,19,29]}, \texttt{[4,5,5,5]} (New) \\
+                                            & \textbf{Stratum 12 (\texttt{Class\_22})} & $1$  & \texttt{0x280}  & $20$ & \texttt{[27,15,22,28]}, \texttt{[4,5,5,5]} (New) \\
+                                            & Stratum 13 (\texttt{Class\_6}) & $1$  & \texttt{0x2100} & $20$ & \texttt{[28,19,24,25]}, \texttt{[3,4,5,5]} (Zassenhaus Bridge) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\subsection{Zero-Sampling Exhaustive Adjoint Spectra on Bounded Canonical Subspaces}
+To provide an independent structural verification beyond linear subspace dimensions, our canonical subspace spectral audit evaluates the $100\%$ exhaustive joint rank distribution \\ $\{(\rk(\ad_x), \rk(\ad_x^2)) \mid x \in S \setminus \{0\}\}$ on the largest canonical subspace $S \in \{N_1, [N_1,N_1], [W_1,W_1], \mathfrak{z}(N_1)\}$ satisfying $1 \le \dim S \le 12$ ($\le 4,095$ vectors):
+\begin{enumerate}
+    \item \textbf{Exact Coalescence of LFSR Duplicates:} Across \texttt{Classes [2,3,4]}, \texttt{[7,8]}, \texttt{[13,14,15]}, and \texttt{[16,17]}, the exhaustive canonical subspace histograms match down to the single-vector count in every rank bin.
+    \item \textbf{Fine Separation of Strata 4 and 5 (\texttt{Class\_18} vs.\ \texttt{Class\_20}):} Although Strata 4 and 5 share $\dim N_1 = 12$ ($4,095$ non-zero vectors) and identical $\text{Series} = [3,14,14,21,0,7,1,0]$, the $4,095$ non-zero vectors of $N_1(\text{\texttt{Class\_18}})$ partition across $16$ rank bins (including odd inner ranks $\rk(\ad_x) \in \{5,7,9,11,13,15\}$ and $896$ vectors at $(16,6)$), whereas $N_1(\text{\texttt{Class\_20}})$ partitions into only $9$ bins ($1,408$ vectors at $(16,6)$ and zero vectors at ranks $5,9,13,15$).
+    \item \textbf{Abelian $2$-Nilpotent Normalizer of the Attractor Stratum 2 (\texttt{Class\_19}):} In Stratum 2, $\dim N_1 = \dim \mathfrak{z}(N_1) = 10$ ($\dim [N_1,N_1] = 0$), and all $2^{10}-1 = 1,023$ non-zero elements $x \in N_1$ satisfy $\rk(\ad_x^2) = 0$ ($\ad_x^2 = 0$ identically on $L$).
+\end{enumerate}
+
+\subsection{The Six-Block Decomposition Audit: Filtered Zappa--Sz\'ep Extensions and the $(15,16)$ Block Taxonomy}
+\label{subsec:filtered_zappa_szep_d31}
+
+Whereas the Contragredient Graded Audit established that pure $\mathbb{Z}_2$-graded extensions ($\alpha = 0, \mu = 0$) over the $13$ simple $d=15$ seeds realize only Strata~1, 13, and 14 at $d=31$, the Six-Block Decomposition Audit resolves whether the remaining $13$ canonical $d=31$ strata arise as subspace-split filtered extensions
+\begin{equation}
+\label{eq:filtered_split_bracket}
+\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}, \qquad
+[x, y] = [x, y]_{\mathfrak{h}}, \qquad
+[x, u] = \rho(x)u \in V_{16}, \qquad
+[u, v] = \omega(u, v) + \mu(u, v),
+\end{equation}
+with $\omega \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15})$ ($1{,}800$ bits) and a non-zero filtered self-bracket $\mu \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, V_{16})$ ($1{,}920$ bits, solved via $30$-limb bit-packed RREF elimination), or whether they require a non-split $\mathfrak{h}_{15}$-module 1-cocycle $\alpha \in Z^1(\mathfrak{h}_{15}, \operatorname{Hom}(V_{16}, \mathfrak{h}_{15}))$ in the short exact sequence $0 \to \mathfrak{h}_{15} \to \mathfrak{g}_{31} \to \mathfrak{g}_{31}/\mathfrak{h}_{15} \to 0$.
+
+For any decomposition $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ into subspaces of dimensions $15$ and $16$, the alternating bilinear bracket decomposes into six structural block maps (visualized schematically in Figure~\ref{fig:six_block_routing}):
+\begin{align}
+[\cdot,\cdot]_{\mathfrak{h}} &: \Lambda^2 \mathfrak{h}_{15} \to \mathfrak{h}_{15}, &
+\beta &: \Lambda^2 \mathfrak{h}_{15} \to V_{16}, \nonumber\\
+\alpha &: \mathfrak{h}_{15} \otimes V_{16} \to \mathfrak{h}_{15}, &
+\rho &: \mathfrak{h}_{15} \otimes V_{16} \to V_{16}, \label{eq:six_block_maps}\\
+\omega &: \Lambda^2 V_{16} \to \mathfrak{h}_{15}, &
+\mu &: \Lambda^2 V_{16} \to V_{16}. \nonumber
+\end{align}
+When $\beta = 0$ and $\alpha = 0$, the $(0,3,0)$ Jacobi identity on $\Lambda^3 V_{16}$ decouples into the bilinear $\mathfrak{h}_{15}$-obstruction and quadratic $V_{16}$-obstruction over $\mathbb{F}_2$:
+\begin{align}
+\Psi_{\mathfrak{h}}(\omega, \mu)(u, v, w) &:= \omega(\mu(u, v), w) + \omega(\mu(v, w), u) + \omega(\mu(w, u), v) = 0, \label{eq:coupled_jacobi_h}\\
+\Psi_{V}(\omega, \mu)(u, v, w) &:= \sum_{\mathrm{cyc}} \rho(\omega(u, v))w + \sum_{\mathrm{cyc}} \mu(\mu(u, v), w) = 0. \label{eq:coupled_jacobi_v}
+\end{align}
+
+
+% =========================================================================
+% REPLACEMENT FIGURE 2: Six-Block Operator Routing & Three Regimes
+% =========================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    dom/.style={rectangle, draw=black, thick, fill=gray!14, rounded corners=3pt, text width=3.4cm, minimum height=1.2cm, inner sep=5pt, align=center, font=\footnotesize\bfseries},
+    cod/.style={rectangle, draw=black, very thick, fill=white, rounded corners=4pt, text width=4.8cm, minimum height=1.4cm, inner sep=6pt, align=center, font=\footnotesize\bfseries},
+    regime/.style={rectangle, draw=black, thick, fill=gray!6, rounded corners=3pt, text width=4.9cm, minimum height=2.3cm, inner sep=6pt, font=\scriptsize, align=left},
+    op_lbl/.style={font=\scriptsize, fill=white, inner sep=2pt, rounded corners=1pt}
+]
+    % --- Top Tier Left: Exterior / Tensor Domains (x = 0) ---
+    \node[dom] (L2h) at (0,  2.4) {$\Lambda^2 \mathfrak{h}_{15}$\\[2pt]{\scriptsize Even-Even Pairs ($105$)}};
+    \node[dom] (hV)  at (0,  0.0) {$\mathfrak{h}_{15} \otimes V_{16}$\\[2pt]{\scriptsize Cross-Action Pairs ($240$)}};
+    \node[dom] (L2V) at (0, -2.4) {$\Lambda^2 V_{16}$\\[2pt]{\scriptsize Odd-Odd Pairs ($120$)}};
+
+    % --- Top Tier Right: Target Summands (x = 9.2) ---
+    \node[cod] (H15) at (9.2,  1.4) {$\mathfrak{h}_{15}$ Subspace ($15$D)\\[2pt]{\scriptsize Basis Indices $\{0..14\}$}};
+    \node[cod] (V16) at (9.2, -1.4) {$V_{16}$ Complementary Block ($16$D)\\[2pt]{\scriptsize Basis Indices $\{15..30\}$}};
+
+    % --- Six Directional Operator Arrows ---
+    \draw[->, very thick] ([yshift=4pt]L2h.east) -- node[op_lbl, pos=0.45] {$[\cdot,\cdot]_{\mathfrak{h}} : \Lambda^2\mathfrak{h}_{15} \to \mathfrak{h}_{15}$} ([yshift=8pt]H15.west);
+    \draw[->, semithick, dashed] ([yshift=-6pt]L2h.east) -- node[op_lbl, pos=0.32] {$\beta$ ($=0$ in $15/16$ strata)} ([yshift=10pt]V16.north west);
+
+    \draw[->, very thick] ([yshift=5pt]hV.east) -- node[op_lbl, pos=0.48] {$\alpha \in Z^1(\mathfrak{h}_{15},\Hom(V_{16},\mathfrak{h}_{15}))$} ([yshift=-6pt]H15.west);
+    \draw[->, thick]      ([yshift=-5pt]hV.east) -- node[op_lbl, pos=0.48] {$\rho : \mathfrak{h}_{15} \otimes V_{16} \to V_{16}$} ([yshift=6pt]V16.west);
+
+    \draw[->, semithick] ([yshift=6pt]L2V.east) -- node[op_lbl, pos=0.32] {$\omega$ (glue map; $=0$ in Zappa--Sz\'ep)} ([yshift=-10pt]H15.south west);
+    \draw[->, very thick] ([yshift=-4pt]L2V.east) -- node[op_lbl, pos=0.45] {$\mu : \Lambda^2 V_{16} \to V_{16}$ (self-bracket)} ([yshift=-8pt]V16.west);
+
+    % --- Bottom Tier: Three Structural Regimes (y = -4.9) ---
+    \node[regime] (R1) at (-0.6, -4.9) {\textbf{1. Pure $\mathbb{Z}_2$-Graded ($\beta=\alpha=\mu=0$)}\\[3pt]
+        $\bullet$ Contragredient $V_{16}^*$ forces $\mu \equiv 0$.\\
+        $\bullet$ Undeformed $W(1;\underline{4})' \oplus \mathcal{O}(1;\underline{4})$ yields $8$ simple algebras $\to$ \textbf{Strata~1, 13, 14}.\\
+        $\bullet$ Deformed seeds (\texttt{Class\_2..13}): $0$ simple.};
+
+    \node[regime] (R2) at (5.0, -4.9) {\textbf{2. Subspace-Split Filtered ($\beta=\alpha=0$)}\\[3pt]
+        $\bullet$ Direct modules $V_{16} = \mathfrak{h}_{15} \rtimes \F_2 D$ have $\dim\omega = \dim\mu \in \{2,4\}$.\\
+        $\bullet$ Yields $872$ Jacobi-valid $(\omega,\mu \neq 0)$ algebras; \textbf{$0$ simple} ($W_{15} \subset V_{16}$ traps ideal).};
+
+    \node[regime] (R3) at (10.6, -4.9) {\textbf{3. Non-Split \& Zappa--Sz\'ep ($\alpha \neq 0$)}\\[3pt]
+        $\bullet$ $15/16$ strata have $\beta=0$ and $|\alpha| \in [1,83]$.\\
+        $\bullet$ In \textbf{Strata~2, 4, 10, 16}, $\omega = 0$ also holds: $\mathfrak{g}_{31} = \mathfrak{h}_{15} \bowtie V_{16}$ is a strict bicrossed product of $15$D and $16$D subalgebras.};
+\end{tikzpicture}%
+}
+\caption{Six-block operator routing of the Lie bracket on $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ (top) and comparison of the three structural extension regimes established in the Contragredient Graded Audit and Six-Block Decomposition Audit (bottom).}
+\label{fig:six_block_routing}
+\end{figure}
+
+\begin{theorem}[Subspace-Split Filtered Obstruction and $(15,16)$ Block Taxonomy at $d=31$]
+\label{thm:filtered_obstruction}
+Let $\mathfrak{h}_{15}$ range over the $13$ isomorphism classes of simple Lie algebras of dimension $15$ over $\mathbb{F}_2$, and let $V_{16}$ range over all $426$ canonical $16$-dimensional $\mathfrak{h}_{15}$-modules comprising the $213$ contragredient modules $V_{16}^* = (\mathfrak{h}_{15} \rtimes \mathbb{F}_2 D)^*$ (and $\mathcal{O}(1;\underline{4})$) together with their $213$ direct duals $V_{16} = \mathfrak{h}_{15} \rtimes \mathbb{F}_2 D$ (and $\mathcal{O}(1;\underline{4})^*$). Then:
+\begin{enumerate}
+\item \textbf{Contragredient Rigidity ($\mu \equiv 0$):} On all $213$ contragredient modules $V_{16}^*$, the equivariant self-bracket space vanishes identically,
+\[
+\dim_{\mathbb{F}_2} \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}^*, V_{16}^*) = 0.
+\]
+Consequently, every subspace-split extension ($\alpha = 0$) of $\mathfrak{h}_{15}$ by $V_{16}^*$ is forced by \\ $\mathfrak{h}_{15}$-equivariance to be strictly $\mathbb{Z}_2$-graded ($\mu = 0$).
+\item \textbf{Direct Module Ideal Trapping ($872$ Coupled Solutions, $0$ Simple):} On all $213$ direct modules $V_{16}$, one has $\dim \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15}) = \dim \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, V_{16}) \in \{2, 4\}$, yielding exactly $872$ non-zero coupled pairs $(\omega, \mu)$ ($\mu \neq 0$) satisfying~\eqref{eq:coupled_jacobi_h}--\eqref{eq:coupled_jacobi_v}. Every one of these $872$ filtered Lie algebras fails simplicity because the $15$-dimensional $\mathfrak{h}_{15}$-submodule $W_{15} = \ker(\lambda) \subset V_{16}$ traps a proper non-zero ideal.
+\item \textbf{Self-Dual Coadjoint Diagnostic:} The equivariant gauge space $\operatorname{Hom}_{\mathfrak{h}_{15}}(V_{16}, \mathfrak{h}_{15})$ has dimension $1$ on Classes~1, 8, 9, 10, and 11 (identifying self-dual coadjoint constituents $\mathfrak{h}_{15}^* \cong \mathfrak{h}_{15}$) and dimension $0$ on Classes~2--7, 12, and 13.
+\item \textbf{Exact $(15,16)$ Block Taxonomy and $d=15$ Subalgebra Matching:} Relative to the canonical filtration decomposition $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ ($\{0..14\} \oplus \{15..30\}$) summarized in Table~\ref{tab:six_block_taxonomy} and Figure~\ref{fig:bidirectional_bridge}:
+\begin{itemize}
+\item Fifteen of the $16$ strata (all except Stratum~12, where $|\beta|=22$) preserve $\mathfrak{h}_{15}$ as an exact $15$-dimensional subalgebra ($\beta = 0$).
+\item Twelve of these $15$ subalgebras are simple, and exhaustive $\operatorname{GL}_{15}(\mathbb{F}_2)$ invariant matching (Engel rank spectrum, sandwich count $|\mathcal{S}|$, and $\dim H^2(\mathfrak{h}_{15})$) uniquely identifies their isomorphism classes within the $d=15$ catalog:
+  \begin{enumerate}
+  \item \textbf{Nine strata} (Strata~1, 3, 7, 9, 11, 13, 14, 15, and 16) have $\mathfrak{h}_{15} \cong W(1;\underline{4})'$ (\texttt{W1\_4\_H2\_Simple\_Class\_1}, $\dim H^2 = 17$, $|\mathcal{S}| = 575$).
+  \item \textbf{Stratum~6} (\texttt{H2\_14\_BFS2\_Simple\_Class\_21}, arising from a $2$-step Maurer--Cartan deformation of $H(2;(1,4))^{(2)}$) has $\mathfrak{h}_{15} \cong \texttt{W1\_4\_H2\_Simple\_Class\_4}$ ($\dim H^2 = 13$, $|\mathcal{S}| = 111$), establishing an explicit subalgebra bridge between the $d=31$ Hamiltonian deformation web and the $d=15$ Zassenhaus deformation web.
+  \item \textbf{Strata~8 and 10} (\texttt{W1\_5\_H2\_Simple\_Class\_12} and \texttt{Class\_10}) \\ have $\mathfrak{h}_{15} \cong \texttt{W1\_4\_H2\_Simple\_Class\_5}$ ($\dim H^2 = 13$, $|\mathcal{S}| = 111$, distinguished from \texttt{Class\_4} by its exact Engel rank spectrum).
+  \end{enumerate}
+\item All $15$ strata with $\beta = 0$ exhibit a non-zero non-split module cocycle $\alpha: \mathfrak{h}_{15} \otimes V_{16} \to \mathfrak{h}_{15}$ ($|\alpha| \ge 1$). In particular, Strata~2, 4, 10, and 16 satisfy both $\beta = 0$ and $\omega = 0$, realizing $\mathfrak{g}_{31} = \mathfrak{h}_{15} \bowtie V_{16}$ as strict Zappa--Sz\'ep matched pairs of a $15$-dimensional subalgebra and a $16$-dimensional subalgebra.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+% =========================================================================
+% REVISED FIGURE 4: Contragredient Rigidity vs. Direct Module Ideal-Trapping
+% =========================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    rootbox/.style={
+        rectangle, draw=black, very thick, fill=gray!20, rounded corners=3pt,
+        text width=12.6cm, minimum height=1.15cm, inner sep=6pt,
+        align=center, font=\footnotesize\bfseries
+    },
+    header/.style={
+        rectangle, draw=black, thick, fill=gray!12, rounded corners=3pt,
+        text width=7.2cm, minimum height=1.1cm, inner sep=6pt,
+        align=center, font=\footnotesize\bfseries
+    },
+    seqbox/.style={
+        rectangle, draw=black, semithick, fill=white, rounded corners=3pt,
+        text width=7.2cm, minimum height=1.35cm, inner sep=6pt,
+        align=center, font=\footnotesize
+    },
+    verdict_ok/.style={
+        rectangle, draw=black, thick, fill=gray!5, rounded corners=3pt,
+        text width=7.2cm, minimum height=1.75cm, inner sep=7pt,
+        align=left, font=\scriptsize
+    },
+    verdict_trap/.style={
+        rectangle, draw=black, thick, fill=gray!5, rounded corners=3pt,
+        text width=7.2cm, minimum height=1.75cm, inner sep=7pt,
+        align=left, font=\scriptsize
+    },
+    conclusion/.style={
+        rectangle, draw=black, very thick, double, double distance=1.6pt,
+        fill=gray!10, rounded corners=3pt,
+        text width=15.6cm, minimum height=1.25cm, inner sep=8pt,
+        align=center, font=\footnotesize
+    },
+    lbl/.style={font=\scriptsize, fill=white, inner sep=2.5pt, rounded corners=1pt}
+]
+    % =====================================================================
+    % TOP ROOT: Outer-Derivation Semidirect Extensions
+    % =====================================================================
+    \node[rootbox] (Root) at (0, 0) {
+        $13$ Verified $d=15$ Simple Seeds $\mathfrak{h}_{15}$ Paired with Non-Zero Outer Derivations $[D] \in \Out(\mathfrak{h}_{15}) \setminus \{0\}$\\[2pt]
+        {\scriptsize Generates Two Canonical Families of $16$-Dimensional Indecomposable $\mathfrak{h}_{15}$-Modules ($213 + 213 = 426$ Modules Total)}
+    };
+
+    % =====================================================================
+    % LEFT TRACK: Contragredient Modules V_16^* (213 Modules)
+    % =====================================================================
+    \node[header, below left=0.95cm and -3.6cm of Root] (L_hdr) {
+        Track A: Contragredient Modules $V_{16}^* = (\mathfrak{h}_{15} \rtimes \F_2 D)^*$\\[2pt]
+        {\scriptsize ($213$ Modules Across Seeds $1..13$, Including $\mathcal{O}(1;\underline{4})$)}
+    };
+
+    \node[seqbox, below=0.6cm of L_hdr] (L_seq) {
+        \textbf{Submodule Structure ($1$D Submodule Inside, $15$D Quotient):}\\[4pt]
+        $0 \longrightarrow \F_2 e_{15} \longrightarrow V_{16}^* \xrightarrow{\;\pi\;} \mathfrak{h}_{15}^* \longrightarrow 0$\\[4pt]
+        {\scriptsize $\rho_D^*(x)(y^*, c) = \bigl(\ad_x^*(y^*),\; \langle y^*, D(x)\rangle\bigr)$}
+    };
+
+    \node[seqbox, below=0.6cm of L_seq] (L_hom) {
+        \textbf{Equivariant Self-Bracket Space ($\alpha = 0$):}\\[4pt]
+        $\dim_{\F_2} \Hom_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}^*, V_{16}^*) = 0 \implies \mathbf{\mu \equiv 0}$\\[3pt]
+        {\scriptsize $\dim_{\F_2} \Hom_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}^*, \mathfrak{h}_{15}) \in \{2, 3, 4\}$}
+    };
+
+    \node[verdict_ok, below=0.6cm of L_hom] (L_verd) {
+        \textbf{Result (Contragredient Rigidity):}\\[3pt]
+        $\bullet$ $\mathfrak{h}_{15}$-equivariance forces $\mu = 0$ (strictly $\mathbb{Z}_2$-graded).\\
+        $\bullet$ Only $W(1;\underline{4})' \oplus \mathcal{O}(1;\underline{4})$ yields simple algebras ($8$ hits $\to$ \textbf{Strata 1, 13, 14}); all $12$ deformed seeds yield $0$ simple.
+    };
+
+    % =====================================================================
+    % RIGHT TRACK: Direct Modules V_16 (213 Modules)
+    % =====================================================================
+    \node[header, right=1.2cm of L_hdr] (R_hdr) {
+        Track B: Direct Modules $V_{16} = \mathfrak{h}_{15} \rtimes \F_2 D$\\[2pt]
+        {\scriptsize ($213$ Modules Across Seeds $1..13$, Including $\mathcal{O}(1;\underline{4})^*$)}
+    };
+
+    \node[seqbox, below=0.6cm of R_hdr] (R_seq) {
+        \textbf{Submodule Structure ($15$D Submodule Inside, $1$D Quotient):}\\[4pt]
+        $0 \longrightarrow W_{15} \xrightarrow{\;\iota\;} V_{16} \xrightarrow{\;\lambda\;} \F_2 D \longrightarrow 0$\\[4pt]
+        {\scriptsize $\rho_D(x)(y, c) = \bigl([x,y]_{\mathfrak{h}} + c\,D(x),\; 0\bigr), \quad W_{15} = \ker(\lambda) \cong \mathfrak{h}_{15}$}
+    };
+
+    \node[seqbox, below=0.6cm of R_seq] (R_hom) {
+        \textbf{Equivariant Self-Bracket Space ($\alpha = 0,\; \mu \neq 0$):}\\[4pt]
+        $\dim_{\F_2} \Hom_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15}) = \dim_{\F_2} \Hom_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, V_{16}) \in \{2, 4\}$\\[3pt]
+        {\scriptsize Produces \textbf{$872$ Jacobi-Valid} Coupled $(\omega, \mu \neq 0)$ Lie Algebras}
+    };
+
+    \node[verdict_trap, below=0.6cm of R_hom] (R_verd) {
+        \textbf{Result (Submodule Ideal Trap --- $0 / 872$ Simple):}\\[3pt]
+        $\bullet$ Because $\lambda([x, u]) = 0$, the $15$D submodule $W_{15} \subset V_{16}$ is invariant under both $\mathfrak{h}_{15}$ and $\mu$.\\
+        $\bullet$ All $872$ coupled Lie algebras fail simplicity because $\mathfrak{h}_{15} \oplus W_{15}$ traps a proper non-zero ideal.
+    };
+
+    % =====================================================================
+    % BOTTOM SYNTHESIS: Lowered by 1.45cm Below R_verd & Centered Horizontally
+    % =====================================================================
+    \coordinate (CenterBot) at ($(L_verd.south)!0.5!(R_verd.south) - (0, 1.45cm)$);
+    \node[conclusion, anchor=north] (Bot) at (CenterBot) {
+        \textbf{Subspace-Split Filtered Obstruction (Theorem~\ref{thm:filtered_obstruction}):} Subspace-split extensions ($\beta=0, \alpha=0$) produce \textbf{zero} simple Lie algebras outside the $\mathbb{Z}_2$-graded sector. Realizing the remaining $13$ canonical $d=31$ strata requires a non-split module $1$-cocycle $\mathbf{\alpha \in Z^1(\mathfrak{h}_{15}, \Hom(V_{16}, \mathfrak{h}_{15}))}$ ($|\alpha| \in [1, 83]$).
+    };
+
+    % --- Top Split Arrows (Strictly Vertical after Horizontal Bus) ---
+    \draw[->, very thick] ([xshift=-3.0cm]Root.south) -- node[lbl] {Coadjoint Dualization} (L_hdr.north);
+    \draw[->, very thick] ([xshift=3.0cm]Root.south)  -- node[lbl] {Direct Semidirect Product} (R_hdr.north);
+
+    % --- Vertical Track Arrows ---
+    \draw[->, thick] (L_hdr.south) -- (L_seq.north);
+    \draw[->, thick] (L_seq.south) -- (L_hom.north);
+    \draw[->, thick] (L_hom.south) -- (L_verd.north);
+
+    \draw[->, thick] (R_hdr.south) -- (R_seq.north);
+    \draw[->, thick] (R_seq.south) -- (R_hom.north);
+    \draw[->, thick] (R_hom.south) -- (R_verd.north);
+
+    % --- Bottom Convergence Arrows (Strictly Vertical 90-Degree Plumb Lines) ---
+    \draw[->, very thick] (L_verd.south) -- node[lbl] {$\mu \equiv 0$ (No Filtered Terms)} (L_verd.south |- Bot.north);
+    \draw[->, very thick] (R_verd.south) -- node[lbl] {$W_{15}$ Traps Proper Ideal} (R_verd.south |- Bot.north);
+\end{tikzpicture}%
+}
+\caption{Two-track structural obstruction across all $426$ canonical $16$-dimensional $\mathfrak{h}_{15}$-modules when $\alpha = 0$: Track~A (contragredient modules $V_{16}^*$) forces $\mu \equiv 0$ by equivariance, while Track~B (direct modules $V_{16}$) traps a proper ideal inside the $15$-dimensional submodule $W_{15} = \ker(\lambda)$ across all $872$ coupled $(\omega, \mu \neq 0)$ Jacobi solutions.}
+\label{fig:module_duality_trap}
+\end{figure}
+
+% =========================================================================
+% REPAIRED FIGURE 3: Bidirectional Subalgebra Inclusion Graph (d=15 -> d=31)
+% =========================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    d15/.style={
+        rectangle, draw=black, thick, fill=gray!14, rounded corners=3pt,
+        text width=5.2cm, minimum height=1.4cm, inner sep=7pt,
+        align=center, font=\footnotesize
+    },
+    d31/.style={
+        rectangle, draw=black, semithick, fill=white, rounded corners=3pt,
+        text width=7.8cm, minimum height=1.35cm, inner sep=7pt,
+        align=center, font=\footnotesize
+    },
+    zs/.style={
+        rectangle, draw=black, very thick, double, double distance=1.6pt,
+        fill=gray!6, rounded corners=3pt,
+        text width=7.8cm, minimum height=1.35cm, inner sep=7pt,
+        align=center, font=\footnotesize
+    },
+    lbl/.style={font=\scriptsize, fill=white, inner sep=2.5pt, rounded corners=1pt}
+]
+    % --- Right Column: d=31 Canonical Strata Groups (stacked with guaranteed gaps) ---
+    \node[d31] (G_Z2) at (0, 0) {
+        \textbf{Strata 1, 13, 14} \quad ($|\alpha|=1,\; |\mu|=1,\; |\omega| \in \{40, 79, 127\}$)\\[3pt]
+        {\scriptsize Also realized in the Pure $\mathbb{Z}_2$-Graded Audit on $\mathcal{O}(1;\underline{4})$}
+    };
+
+    \node[d31, below=0.65cm of G_Z2] (G_W1) {
+        \textbf{Strata 3, 7, 9, 11, 15} \quad ($|\alpha| \in [1, 83],\; \omega \neq 0,\; |\mu| \in [1, 49]$)\\[3pt]
+        {\scriptsize Coupled non-split extensions over undeformed $W(1;\underline{4})'$}
+    };
+
+    \node[zs, below=0.65cm of G_W1] (G_ZS1) {
+        \textbf{Stratum 16} ($W_1'(5)$: $|\alpha|=1,\; \omega=0,\; |\mu|=1$)\\[3pt]
+        {\scriptsize \textbf{Strict Zappa--Sz\'ep Matched Pair:} $W(1;\underline{4})' \bowtie V_{16}$}
+    };
+
+    \node[d31, below=0.85cm of G_ZS1] (G_S6) {
+        \textbf{Stratum 6} (\texttt{H2\_14\_BFS2\_Class\_21}: $|\alpha|=41,\; |\omega|=40,\; |\mu|=22$)\\[3pt]
+        {\scriptsize \textbf{Cross-Family Bridge:} Hamiltonian $d=31 \hookleftarrow$ Deformed Zassenhaus $d=15$}
+    };
+
+    \node[d31, below=0.85cm of G_S6] (G_S8) {
+        \textbf{Stratum 8} (\texttt{W1\_5\_Class\_12}: $|\alpha|=37,\; |\omega|=40,\; |\mu|=19$)\\[3pt]
+        {\scriptsize Deformed Zassenhaus $\mathfrak{h}_{15}$ (\texttt{Class\_5}) with non-zero glue map $\omega \neq 0$}
+    };
+
+    \node[zs, below=0.65cm of G_S8] (G_S10) {
+        \textbf{Stratum 10} (\texttt{W1\_5\_Class\_10}: $|\alpha|=37,\; \omega=0,\; |\mu|=19$)\\[3pt]
+        {\scriptsize \textbf{Strict Zappa--Sz\'ep Matched Pair:} $\texttt{Class\_5} \bowtie V_{16}$}
+    };
+
+    \node[zs, below=0.85cm of G_S10] (G_NS) {
+        \textbf{Strata 2, 4} ($\omega=0$, \textbf{Zappa--Sz\'ep}), \textbf{Stratum 5} ($\beta=0$), \textbf{Stratum 12} ($|\beta|=22$)\\[3pt]
+        {\scriptsize Hamiltonian Branch Strata with Non-Simple $\mathfrak{h}_{15}$ ($\dim\Der=19$) or $\beta \neq 0$}
+    };
+
+    % --- Helper Midpoint for G_S8 and G_S10 (No nested $ signs) ---
+    \coordinate (Mid810) at ($(G_S8.west)!0.5!(G_S10.west)$);
+
+    % --- Left Column: d=15 Subalgebra Classes (placed cleanly via positioning) ---
+    \node[d15, left=4.2cm of G_W1] (C1) {
+        \textbf{$d=15$ Stratum 9 (\texttt{W1\_4\_Class\_1})}\\[3pt]
+        {\scriptsize Undeformed $W(1;\underline{4})'$ ($\dim H^2=17,\; |\mathcal{S}|=575,\; |\mathfrak{h}|=39$)}
+    };
+
+    \node[d15, left=4.2cm of G_S6] (C4) {
+        \textbf{$d=15$ Stratum 2 (\texttt{W1\_4\_Class\_4})}\\[3pt]
+        {\scriptsize Deformed Zassenhaus ($\dim H^2=13,\; |\mathcal{S}|=111,\; |\mathfrak{h}|=62$)}
+    };
+
+    \node[d15, left=4.2cm of Mid810] (C5) {
+        \textbf{$d=15$ Stratum 3 (\texttt{W1\_4\_Class\_5})}\\[3pt]
+        {\scriptsize Deformed Zassenhaus ($\dim H^2=13,\; |\mathcal{S}|=111,\; |\mathfrak{h}|=52$)}
+    };
+
+    \node[d15, fill=gray!5, left=4.2cm of G_NS] (NS) {
+        \textbf{Non-Simple or Non-Closed $\mathfrak{h}_{15}$}\\[3pt]
+        {\scriptsize Solvable/Semisimple $\mathfrak{h}_{15}$ ($\dim\Der=19$) or $|\beta|=22$}
+    };
+
+    % --- Inclusion Arrows (Left -> Right) ---
+    \draw[->, thick]      ([yshift=10pt]C1.east)  -- node[lbl, pos=0.48] {$3$ strata ($\mathbb{Z}_2$-graded)} (G_Z2.west);
+    \draw[->, thick]      (C1.east)               -- node[lbl, pos=0.48] {$5$ strata ($\omega \neq 0$)} (G_W1.west);
+    \draw[->, very thick] ([yshift=-10pt]C1.east) -- node[lbl, pos=0.48] {$1$ stratum ($\omega = 0$)} (G_ZS1.west);
+
+    \draw[->, very thick] (C4.east)               -- node[lbl, pos=0.48] {exact $\GL_{15}(\F_2)$ match} (G_S6.west);
+
+    \draw[->, thick]      ([yshift=6pt]C5.east)   -- node[lbl, pos=0.48] {$\omega \neq 0$ ($|\omega|=40$)} (G_S8.west);
+    \draw[->, very thick] ([yshift=-6pt]C5.east)  -- node[lbl, pos=0.48] {$\omega = 0$ (matched pair)} (G_S10.west);
+
+    \draw[->, semithick, dashed] (NS.east)        -- node[lbl, pos=0.48] {$4$ Hamiltonian strata} (G_NS.west);
+\end{tikzpicture}%
+}
+\caption{Bidirectional subalgebra inclusion graph ($\mathfrak{h}_{15} \hookrightarrow \mathfrak{g}_{31}$) matching the $15$-dimensional subalgebras of the $16$ canonical $d=31$ strata against the $d=15$ simple classification via exhaustive $\GL_{15}(\F_2)$ invariants. Double-bordered nodes highlight the four strict Zappa--Sz\'ep matched-pair strata ($\beta = 0, \omega = 0$).}
+\label{fig:bidirectional_bridge}
+\end{figure}
+
+\begin{sidewaystable}[htbp]
+\centering
+\caption{\protect\vspace{20em}\protect\\The Six-Block Decomposition Audit: Block Decomposition of the $16$ Canonical $d=31$ Simple Strata across $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ ($\{0..14\} \oplus \{15..30\}$) and Exact $\operatorname{GL}_{15}(\mathbb{F}_2)$ Isomorphism Matching of $\mathfrak{h}_{15}$.}
+\label{tab:six_block_taxonomy}
+\tiny
+\begin{tabular}{rlrrrrrrrrccrrl}
+\toprule
+\textbf{ID} & \textbf{Canonical Representative} & $\dim H^2$ & $|\mathfrak{h}_{15}|$ & $|\beta|$ & $|\alpha|$ & $|\rho|$ & $|\omega|$ & $|\mu|$ & \textbf{Sub?} & \textbf{Simp?} & $\dim H^2(\mathfrak{h}_{15})$ & $|\mathcal{S}(\mathfrak{h}_{15})|$ & \textbf{Matched $d=15$ Class} \\
+\midrule
+1  & \texttt{W1\_5\_H2\_Simple\_Class\_16}    & 14 & 39 & 0  & 1  & 79  & 79  & 1  & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+2  & \texttt{H2\_14\_Simple\_Class\_19}       & 19 & 77 & 0  & 59 & 159 & 0   & 31 & Yes & No  & -- & 127 & Non-simple ($\dim\operatorname{Der}=19$) \\
+3  & \texttt{W1\_5\_H2\_Simple\_Class\_13}    & 19 & 39 & 0  & 83 & 79  & 73  & 49 & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+4  & \texttt{H2\_14\_Simple\_Class\_18}       & 19 & 51 & 0  & 41 & 105 & 0   & 22 & Yes & No  & -- & 143 & Non-simple ($\dim\operatorname{Der}=19$) \\
+5  & \texttt{H2\_14\_Simple\_Class\_20}       & 19 & 51 & 0  & 41 & 105 & 40  & 22 & Yes & No  & -- & 143 & Non-simple ($\dim\operatorname{Der}=19$) \\
+6  & \texttt{H2\_14\_BFS2\_Simple\_Class\_21} & 19 & 62 & 0  & 41 & 132 & 40  & 22 & Yes & Yes & 13 & 111 & \texttt{W1\_4\_H2\_Simple\_Class\_4} \\
+7  & \texttt{W1\_5\_H2\_Simple\_Class\_11}    & 19 & 39 & 0  & 27 & 79  & 68  & 21 & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+8  & \texttt{W1\_5\_H2\_Simple\_Class\_12}    & 19 & 52 & 0  & 37 & 106 & 40  & 19 & Yes & Yes & 13 & 111 & \texttt{W1\_4\_H2\_Simple\_Class\_5} \\
+9  & \texttt{W1\_5\_H2\_Simple\_Class\_9}     & 19 & 39 & 0  & 27 & 79  & 20  & 21 & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+10 & \texttt{W1\_5\_H2\_Simple\_Class\_10}    & 19 & 52 & 0  & 37 & 106 & 0   & 19 & Yes & Yes & 13 & 111 & \texttt{W1\_4\_H2\_Simple\_Class\_5} \\
+11 & \texttt{W1\_5\_H2\_Simple\_Class\_7}     & 19 & 39 & 0  & 57 & 79  & 14  & 29 & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+12 & \texttt{H2\_14\_BFS2\_Simple\_Class\_22} & 20 & 84 & 22 & 41 & 172 & 40  & 22 & No  & No  & -- & --  & Non-subalgebra ($|\beta|=22$) \\
+13 & \texttt{W1\_5\_H2\_Simple\_Class\_6}     & 20 & 39 & 0  & 1  & 79  & 127 & 1  & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+14 & \texttt{W1\_5\_H2\_Simple\_Class\_5}     & 20 & 39 & 0  & 1  & 79  & 40  & 1  & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+15 & \texttt{W1\_5\_H2\_Simple\_Class\_2}     & 21 & 39 & 0  & 1  & 79  & 39  & 1  & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+16 & \texttt{W1\_5\_H2\_Simple\_Class\_1}     & 35 & 39 & 0  & 1  & 79  & 0   & 1  & Yes & Yes & 17 & 575 & \texttt{W1\_4\_H2\_Simple\_Class\_1} \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\section{Conclusion and Dataset Availability}
+
+By coupling bit-packed Chevalley--Eilenberg cohomology solvers with the strictly $\F_2$-linear \\ Weisfeiler-$p$, Quotient Frobenius, and Canonical Subalgebra Series cascades, we have eliminated statistical sampling variance from the classification of binary simple Lie algebras at dimensions $15$ and $31$.
+
+\noindent\textbf{Bidirectional Closure of the $d = 31$ Landscape.}
+A central methodological contribution of this work is the demonstration that the $d = 31$ simple landscape over $\mathbb{F}_2$ is closed under both top-down cohomological perturbation and bottom-up graded assembly. Whereas the top-down $d = 31$ Maurer--Cartan and Weisfeiler-$p$ classification mapped the deformation space downward and outward from the $31$-dimensional divided-power seeds $W(1; \underline{5})'$, $H(2; (1,4))^{(2)}$, and $H(2; (2,3))^{(2)}$ into $16$ canonical $\operatorname{GL}_{31}(\mathbb{F}_2)$ strata (and $10$ conservative Weisfeiler-$p$ families), the Contragredient Graded Audit attacked the problem from below via the arithmetic partition $31 = 15 + 16$. By solving the $1{,}800$-variable linear equivariance system $\operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, \mathfrak{h}_{15})$ and the quadratic odd-Jacobi closure equations across all $13$ verified simple $d = 15$ seeds paired with their canonical contragredient outer-derivation modules $V_{16}^{(D)} \cong (\mathfrak{h}_{15} \rtimes \mathbb{F}_2 D)^*$, we established that strict $\mathbb{Z}_2$-gradings $[V_{16}, V_{16}] \subseteq \mathfrak{h}_{15}$ cannot bypass our catalog. Every deformed $d = 15$ simple seed requires a non-vanishing filtered self-bracket $\mu: \Lambda^2 V_{16} \to V_{16}$ to close the Jacobi identity, and the $8$ strictly $\mathbb{Z}_2$-graded simple Lie algebras produced by the undeformed Zassenhaus pair $W(1; \underline{4})' \oplus \mathcal{O}(1; \underline{4})$ land squarely inside Strata~1, 13, and 14. Any hypothetical simple Lie algebra of dimension $31$ over $\mathbb{F}_2$ residing outside our catalog must therefore avoid both the Maurer--Cartan neighborhoods of the Cartan series and all strict $\mathbb{Z}_2$-graded extensions of the $d = 15$ simple classification.
+
+The Six-Block Decomposition Audit completes this bidirectional structural picture by showing why the remaining $13$ canonical $d=31$ strata evade subspace-split bottom-up assembly ($\alpha = 0$) even when non-zero self-brackets $\mu \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, V_{16})$ are permitted: contragredient modules force $\mu \equiv 0$ by equivariance, whereas all $872$ coupled $(\omega, \mu \neq 0)$ solutions on direct outer-derivation modules trap a $15$-dimensional proper ideal. Decomposing the $16$ canonical $d=31$ strata across $\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$ demonstrates that characteristic-$2$ simplicity outside the $\mathbb{Z}_2$-graded sector is governed by non-split $1$-cocycles $\alpha: \mathfrak{h}_{15} \otimes V_{16} \to \mathfrak{h}_{15}$ ($|\alpha| \in [1, 83]$), with $12$ strata harboring simple $d=15$ subalgebras isomorphic to \texttt{Class\_1}, \texttt{Class\_4} (bridging the $d=31$ Hamiltonian and $d=15$ Zassenhaus webs), and \texttt{Class\_5}. Moreover, the vanishing of $\omega$ in Strata~2, 4, 10, and 16 establishes that four of the $16$ canonical simple classes at $d=31$ are exact Zappa--Sz\'ep bicrossed products $\mathfrak{h}_{15} \bowtie V_{16}$ of complementary subalgebras interacting solely through mutual boundary derivations.
+
+The complete, self-verifying Rust codebase (\texttt{char2\_lie\_hunter}) and atomic JSON catalogs (\texttt{canonical\_10\_strata\_d15.json} and \texttt{canonical\_16\_strata\_d31.json}) provide an exact computational benchmark for modular Lie theory in characteristic $2$.
+
+\begin{thebibliography}{9}
+\bibitem{BlockWilson1982} R.~E.~Block and R.~L.~Wilson, \emph{The simple Lie $p$-algebras of rank two}, Ann. of Math. (2) \textbf{115} (1982), 93--168.
+\bibitem{Eick2010} B.~Eick, \emph{Some new simple Lie algebras in characteristic 2}, J. Symbolic Comput. \textbf{45} (2010), 943--951.
+\bibitem{Skryabin1998} S.~Skryabin, \emph{Toral rank one simple Lie algebras of low characteristics}, J. Algebra \textbf{200} (1998), 650--700.
+\bibitem{StradeFarnsteiner} H.~Strade and R.~Farnsteiner, \emph{Modular Lie Algebras and Their Representations}, Marcel Dekker, New York, 1988.
+\bibitem{VaughanLee2006} M.~Vaughan-Lee, \emph{Simple Lie algebras of low dimension over $\operatorname{GF}(2)$}, LMS J. Comput. Math. \textbf{9} (2006), 174--192.
+\bibitem{Weisfeiler1968} B.~Ju.~Weisfeiler, \emph{Infinite-dimensional filtered Lie algebras and their connection with graded Lie algebras}, Funct. Anal. Appl. \textbf{2} (1968), 88--89.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,232 @@
+{
+  "schema_version": "char2_lie_hunter.stage15bcd.global_dedup_audit.v1",
+  "certified_date": "2026-11-28",
+  "characteristic": 2,
+  "base_field": "GF(2)",
+  "mechanism_coverage_status": "12_of_12_complete",
+  "global_census_waterfall": {
+    "prior_stages_1_to_14a_ordinary_simple_classes": 258,
+    "stage15c_certified_simple_classes": 88,
+    "stage15c_overlap_with_prior_258": 0,
+    "stage15c_net_new_classes": 88,
+    "subtotal_after_stage15c": 346,
+    "stage15d_simple_desuperizations_audited": 30,
+    "stage15d_distinct_desuperization_classes": 18,
+    "stage15d_overlap_with_prior_258": 6,
+    "stage15d_overlap_with_stage15c": 6,
+    "stage15d_net_new_classes": 6,
+    "subtotal_after_stage15d": 352,
+    "stage15b_certified_simple_classes": 28,
+    "stage15b_cross_verified_indigenous_overlap_with_258_and_15c": 9,
+    "stage15b_net_new_classes": 19,
+    "global_deduplicated_ordinary_simple_gf2_lie_classes": 371,
+    "global_certified_simple_char2_lie_superalgebras": 44,
+    "global_combined_simple_char2_structures": 415
+  },
+  "cross_stage_isomorphism_bridges_verified": [
+    {
+      "dimension": 10,
+      "stage15b_name": "o_I_prime(5)_d10",
+      "matched_canonical_name": "Kap_3(5)_oI_prime_d10",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        14,
+        14
+      ]
+    },
+    {
+      "dimension": 15,
+      "stage15b_name": "o_I_prime(6)_d15",
+      "matched_canonical_name": "Kap_2(4)_AltH4_d15",
+      "matched_stage": "Prior258_and_Stage15C_Quarantine",
+      "der_two_closure": [
+        20,
+        19
+      ]
+    },
+    {
+      "dimension": 21,
+      "stage15b_name": "o_I_prime(7)_d21",
+      "matched_canonical_name": "Kap_3(7)_oI_prime_d21",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        27,
+        27
+      ]
+    },
+    {
+      "dimension": 24,
+      "stage15d_name": "Classical_sl_5(F_2)_d24 <= sl(4|1)^u",
+      "matched_canonical_name": "Chev_A4_prime_psl5_d24",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        24,
+        24
+      ]
+    },
+    {
+      "dimension": 26,
+      "stage15d_name": "Classical_pso_8(F_2)_d26 <= ppe'(4)^u",
+      "matched_canonical_name": "Chev_F4_prime_short_d26 (~= D4_prime)",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        52,
+        26
+      ]
+    },
+    {
+      "dimension": 28,
+      "stage15b_name": "o_I_prime(8)_d28",
+      "matched_canonical_name": "Kap_4_0(6)_d28",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        35,
+        34
+      ]
+    },
+    {
+      "dimension": 30,
+      "stage15d_name": "Kap_1(5)_d30 <= KapLS_2(4)^u",
+      "matched_canonical_name": "Kap_1(5)_d30",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        36,
+        34
+      ]
+    },
+    {
+      "dimension": 36,
+      "stage15b_name": "o_I_prime(9)_d36",
+      "matched_canonical_name": "Kap_3(9)_oI_prime_d36",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        44,
+        44
+      ]
+    },
+    {
+      "dimension": 36,
+      "stage15b_name": "Kap_4_1(6)_d36",
+      "matched_canonical_name": "Kap_4_1(6)_d36",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        42,
+        42
+      ]
+    },
+    {
+      "dimension": 45,
+      "stage15b_name": "o_I_prime(10)_d45",
+      "matched_canonical_name": "Kap_3(10)_oI_prime_d45",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        54,
+        53
+      ]
+    },
+    {
+      "dimension": 80,
+      "stage15d_name": "Classical_sl_9(F_2)_d80 <= sl(8|1)^u",
+      "matched_canonical_name": "Chev_A8_prime_psl9_d80",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        80,
+        80
+      ]
+    },
+    {
+      "dimension": 118,
+      "stage15d_name": "Classical_pso_16(F_2)_d118 <= ppe'(8)^u",
+      "matched_canonical_name": "Chev_D8_prime_d118",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        136,
+        118
+      ]
+    },
+    {
+      "dimension": 120,
+      "stage15b_name": "Kap_4_0(8)_d120",
+      "matched_canonical_name": "Kap_4_0(8)_d120",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        128,
+        128
+      ]
+    },
+    {
+      "dimension": 136,
+      "stage15b_name": "Kap_4_1(8)_d136",
+      "matched_canonical_name": "Kap_4_1(8)_d136",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        144,
+        144
+      ]
+    },
+    {
+      "dimension": 494,
+      "stage15d_name": "Classical_pso_32(F_2)_d494 <= ppe'(16)^u",
+      "matched_canonical_name": "Chev_D16_prime_d494",
+      "matched_stage": "Stage15C",
+      "der_two_closure": [
+        528,
+        494
+      ]
+    }
+  ],
+  "stage15d_six_net_new_ordinary_classes": [
+    "H''_Pi(4;1,1,1,2)_d30",
+    "H''_Pi(6;1^6)_d62",
+    "Contact_K(7;1^7)_d128",
+    "Contact_K(7;1^6,2)_d256",
+    "Classical_sl_17(F_2)_d288",
+    "H''_Pi(6;1^5,4)_d510"
+  ],
+  "stage15b_nineteen_net_new_ordinary_classes": [
+    "Res_GF4_wk3_omega_d32",
+    "Res_GF8_wk3_alpha_d48",
+    "Res_GF16_wk3_beta_d64",
+    "Res_GF4_wk3_prolong_N12111_d64",
+    "Res_GF8_wk3_prolong_N12111_d96",
+    "Res_GF4_wk4_omega_d68",
+    "Res_GF8_wk4_alpha_d102",
+    "Res_GF16_wk4_prim_d136",
+    "Res_GF16_wk4_cyc5_d136",
+    "psu_3_GF2_d8",
+    "psu_5_GF2_d24",
+    "psu_6_GF2_d34",
+    "psu_7_GF2_d48",
+    "psu_8_GF2_d62",
+    "psu_9_GF2_d80",
+    "psu_10_GF2_d98",
+    "psu_12_GF2_d142",
+    "psu_16_GF2_d254",
+    "2E6_GF2_d78"
+  ],
+  "non_trivial_base_change_separations_beyond_linear_27_tuple": [
+    {
+      "dimension_set": [
+        8,
+        24,
+        34,
+        48,
+        62,
+        78,
+        80,
+        98,
+        142,
+        254
+      ],
+      "pairs": "psu_m(GF(2)) vs psl_m(GF(2)) (m in {3,5,6,7,8,9,10,12,16}) and 2E6(GF(2)) vs E6(GF(2))",
+      "separator": "Borel-Tits ToralCert [tor_rank, chev_split, split_comm_rk] (chev_split = 0 vs 1) + Arf(Q_4)"
+    },
+    {
+      "dimension_set": [
+        136
+      ],
+      "pairs": "Res_GF16_wk4_prim_d136 vs Res_GF16_wk4_cyc5_d136",
+      "separator": "Exhaustive 80,640 Frob^k-semilinear GL_4(GF(2)) Cartan-torus audit (0 matches; parameter Frobenius orbit size 8 vs 4)"
+    }
+  ]
+}

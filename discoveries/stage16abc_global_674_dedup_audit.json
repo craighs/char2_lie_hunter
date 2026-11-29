@@ -1,0 +1,18 @@
+{
+  "schema_version": "char2_lie_hunter.stage16abc.global_674_dedup_audit.v1",
+  "certified_date": "2026-11-28",
+  "characteristic": 2,
+  "base_field": "GF(2)",
+  "mechanism_coverage_status": "12_of_12_complete_plus_kondrateva_hw1_and_bglls_mb38_deforms",
+  "global_census_waterfall_through_stage16abc": {
+    "stages_1_to_15d_w5_pruned_ordinary_classes": 362,
+    "stage16a_net_new_ordinary_classes": 295,
+    "subtotal_through_stage16ab": 657,
+    "stage16c_f_mb38_and_svect5_certified_classes": 17,
+    "stage16c_overlap_with_prior_657": 0,
+    "stage16c_net_new_ordinary_classes": 17,
+    "global_strictly_deduplicated_ordinary_simple_gf2_lie_classes": 674,
+    "global_certified_simple_char2_lie_superalgebras": 44,
+    "global_combined_simple_char2_structures": 718
+  }
+}

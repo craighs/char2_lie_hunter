@@ -1,0 +1,158 @@
+// === BEGIN STAGE 14A MODULE ===
+pub mod procedural_d511_invariants;
+// === END STAGE 14A MODULE ===
+// === BEGIN STAGE 13 KAWASUMI & GALOIS MODULES ===
+pub mod cochain_graded_h2;
+pub mod gauge_orbit_dedup;
+pub mod leavitt_procedural_lie;
+pub mod carry_cocycle_stacking;
+pub mod char2_lie_super_hunter;
+pub mod galois_scalar_centroid;
+// === END STAGE 13 KAWASUMI & GALOIS MODULES ===
+pub mod dgrid_arbitrary_dim;
+pub mod hasse_rational_sieve;
+pub mod triality_fano_d63_d127;
+pub mod char2_sieve_driver;
+// File: src/main.rs
+
+pub mod bit_matrix_dyn;
+pub mod char2_engel_dedup;
+pub mod cohomology_h2;
+pub mod deform_driver;
+pub mod deform_scale_d31;
+pub mod filtered_ext_d31;
+pub mod lie_invariants_dyn;
+pub mod z2_graded_d31;
+
+use filtered_ext_d31::run_filtered_extension_audit;
+
+fn main() {
+    // === BEGIN STAGE 14A CLI DISPATCH ===
+    if std::env::args().any(|a| a == "--audit-procedural-d511") {
+        if let Err(e) = crate::procedural_d511_invariants::run_audit_procedural_d511() {
+            eprintln!("[Stage 14A --audit-procedural-d511] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    // === END STAGE 14A CLI DISPATCH ===
+
+    // === BEGIN STAGE 14B CLI DISPATCH ===
+    {
+        let stage14b_args: Vec<String> = std::env::args().collect();
+        if stage14b_args.iter().any(|a| a == "--audit-super-d63") {
+            match crate::char2_lie_super_hunter::run_audit_super_d63() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-super-d63] {}", e); std::process::exit(1); }
+            }
+        }
+        if stage14b_args.iter().any(|a| a == "--audit-super") {
+            match crate::char2_lie_super_hunter::run_audit_super() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-super] {}", e); std::process::exit(1); }
+            }
+        }
+    }
+    // === END STAGE 14B CLI DISPATCH ===
+    // === BEGIN STAGE 13 CLI DISPATCH ===
+    {
+        let stage13_args: Vec<String> = std::env::args().collect();
+        if stage13_args.iter().any(|a| a == "--audit-cochain-h2") {
+            match crate::cochain_graded_h2::run_audit_cochain_h2() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-cochain-h2] {}", e); std::process::exit(1); }
+            }
+        }
+        if stage13_args.iter().any(|a| a == "--audit-carry-stacking") {
+            match crate::carry_cocycle_stacking::run_audit_carry_stacking() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-carry-stacking] {}", e); std::process::exit(1); }
+            }
+        }
+        if stage13_args.iter().any(|a| a == "--audit-super") {
+            match crate::char2_lie_super_hunter::run_audit_super() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-super] {}", e); std::process::exit(1); }
+            }
+        }
+        if stage13_args.iter().any(|a| a == "--audit-galois-centroid") {
+            match crate::galois_scalar_centroid::run_audit_galois_centroid() {
+                Ok(_) => std::process::exit(0),
+                Err(e) => { eprintln!("[ERROR --audit-galois-centroid] {}", e); std::process::exit(1); }
+            }
+        }
+    }
+    // === END STAGE 13 CLI DISPATCH ===
+    if std::env::args().any(|a| a == "--audit-hasse-sieve") {
+        hasse_rational_sieve::run_phase1_hasse_sieve_audit();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-stage13f") {
+        dgrid_arbitrary_dim::run_stage13f_full_89_and_6d_7d_8d_audit();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-stage13e-bridge") {
+        dgrid_arbitrary_dim::run_stage13e_native_bitlie128_bridge();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-stage13e") {
+        dgrid_arbitrary_dim::run_stage13e_alternating_and_bridge();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-4d-5d") {
+        dgrid_arbitrary_dim::run_stage13d_4d_5d_census();
+        return;
+    }
+
+    if std::env::args().any(|a| a == "--audit-dgrid") {
+        dgrid_arbitrary_dim::run_dgrid_stage13_audit();
+        return;
+    }
+
+    if std::env::args().any(|a| a == "--audit-triality-fano") {
+        triality_fano_d63_d127::run_triality_fano_audit();
+        return;
+    }
+
+    let args: Vec<String> = std::env::args().collect();
+
+    if args.len() > 1 && args[1] == "--audit-filtered" {
+        let results = run_filtered_extension_audit();
+        filtered_ext_d31::audit_canonical_16_strata_blocks();
+        println!("=== Stage 11 Audit Complete ===");
+        println!("Total simple filtered extensions (mu != 0) discovered: {}", results.len());
+        for (i, res) in results.iter().enumerate() {
+            println!(
+                "  [{i}] {} + {} | dim(om,mu,gauge)=({},{},{}) | om=0x{:x}, mu=0x{:x} | Der={}, H2={}, Z2={}, ad=[{}..{}], brackets={}",
+                res.seed_name,
+                res.module_label,
+                res.dim_omega,
+                res.dim_mu,
+                res.dim_gauge,
+                res.omega_mask,
+                res.mu_mask,
+                res.dim_der,
+                res.dim_h2,
+                res.dim_z2,
+                res.ad_rank_min,
+                res.ad_rank_max,
+                res.brackets.len()
+            );
+        }
+    } else {
+        println!("Usage: cargo run --release -- --audit-filtered");
+        println!("Or run tests via: cargo test --release");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_stage11_filtered_extensions() {
+        let results = run_filtered_extension_audit();
+        filtered_ext_d31::audit_canonical_16_strata_blocks();
+        println!("Verified {} simple filtered extensions (mu != 0).", results.len());
+    }
+}

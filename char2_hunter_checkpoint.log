@@ -1,0 +1,16 @@
+GG_L1 | GF(2^1) | dim(S_1) = 14 | dim(L_1) = 28 | ToralRank = 3 | Jacobi = true
+GG_L2 | GF(2^2) | dim(S_2) = 126 | dim(L_2) = 252 | ToralRank = 6 | Jacobi = true
+Zassenhaus_W1_prime_2 | dim=3 | [L,L]=3 | Z(L)=0 | Jacobi=true | Z2_comm=5 | H2_comm=2 (Expected 2) | H2_CE=0
+Zassenhaus_W1_prime_3 | dim=7 | [L,L]=7 | Z(L)=0 | Jacobi=true | Z2_comm=10 | H2_comm=3 (Expected 3) | H2_CE=0
+Zassenhaus_W1_prime_4 | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | Z2_comm=19 | H2_comm=4 (Expected 4) | H2_CE=0
+GenJurman_a_Pi_k1_(2,1) | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | H2_comm=5 | H2_CE=3
+GenJurman_a_Pi_k2_(2,1)_(2,1) | dim=254 | [L,L]=254 | Z(L)=0 | Jacobi=true | H2_comm=0 | H2_CE=0
+Jurman_j(2,1) | dim=14 | [L,L]=14 | Z(L)=0 | Jacobi=true | H2_comm=5 | H2_CE=3
+GenJurman_a_I_k1_(2,1) | dim=15 | [L,L]=15 | Z(L)=0 | Jacobi=true | H2_comm=2 | H2_CE=0
+GenJurman_a_I_k2_(2,1)_(2,1) | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | H2_comm=0 | H2_CE=0
+GG_L3 | GF(2^3) | dim(S_3) = 1022 | dim(L_3) = 2044 | ToralRank = 9 | Jacobi = true
+GG_L4 | GF(2^4) | dim(S_4) = 8190 | dim(L_4) = 16380 | ToralRank = 12 | Jacobi = true
+Zassenhaus_W1_prime_5 | dim=31 | [L,L]=31 | Z(L)=0 | Jacobi=true | Z2_comm=36 | H2_comm=5 (Expected 5) | H2_CE=0
+Zassenhaus_W1_prime_6 | dim=63 | [L,L]=63 | Z(L)=0 | Jacobi=true | Z2_comm=69 | H2_comm=6 (Expected 6) | H2_CE=0
+Zassenhaus_W1_prime_7 | dim=127 | [L,L]=127 | Z(L)=0 | Jacobi=true | Z2_comm=134 | H2_comm=7 (Expected 7) | H2_CE=0
+Zassenhaus_W1_prime_8 | dim=255 | [L,L]=255 | Z(L)=0 | Jacobi=true | Z2_comm=263 | H2_comm=8 (Expected 8) | H2_CE=0

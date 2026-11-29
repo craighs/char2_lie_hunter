@@ -1,0 +1,61 @@
+pub mod bit_matrix_dyn;
+pub mod lie_invariants_dyn;
+pub mod char2_engel_dedup;
+pub mod char2_sieve_driver;
+pub mod cohomology_h2;
+pub mod deform_driver;
+pub mod deform_scale_d31;
+pub mod z2_graded_d31;
+pub mod filtered_ext_d31;
+use std::time::Instant;
+use crate::char2_sieve_driver::{default_d31_d63_sieve_specs, run_parallel_sieve_batch};
+
+fn main() {
+    let specs = default_d31_d63_sieve_specs();
+    let num_threads = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4);
+
+    println!(
+        "=== char2_lie_hunter: Launching d=30,31,62,63 Sieve ({} specs across {} threads) ===",
+        specs.len(),
+        num_threads
+    );
+
+    let start = Instant::now();
+    let records = run_parallel_sieve_batch(&specs, num_threads);
+    let elapsed = start.elapsed();
+
+    println!(
+        "\n{:<32} | {:>4} | {:>4} | {:>6} | {:>6} | {:>6} | {:<12}",
+        "Family / Constructor", "Dim", "Z(L)", "[L,L]", "Der(L)", "KillRk", "Status"
+    );
+    println!("{}", "-".repeat(88));
+
+    for rec in &records {
+        let status = if rec.is_new_class {
+            "NEW_CLASS".to_string()
+        } else {
+            format!("ISO_DUP(#{})", rec.bucket_size)
+        };
+
+        println!(
+            "{:<32} | {:>4} | {:>4} | {:>6} | {:>6} | {:>6} | {:<12}",
+            rec.label,
+            rec.invariants.dim,
+            rec.invariants.center_dim,
+            rec.invariants.derived_dim,
+            rec.invariants.total_der_dim,
+            rec.signature.killing_form_rank,
+            status
+        );
+    }
+
+    let unique_classes = records.iter().filter(|r| r.is_new_class).count();
+    println!(
+        "\nCompleted in {:.2?}: {} unique isomorphism signatures out of {} candidates.",
+        elapsed,
+        unique_classes,
+        records.len()
+    );
+}
