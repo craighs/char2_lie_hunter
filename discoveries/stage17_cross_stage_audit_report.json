@@ -1,0 +1,2615 @@
+{
+  "schema_version": "stage17_cross_stage_audit_report_v1",
+  "audit_passed": true,
+  "elapsed_ms": 923,
+  "ordinary_simple_lie_total": 674,
+  "simple_lie_superalgebra_total": 44,
+  "grand_total_718": 718,
+  "waterfall_reconciliation": [
+    {
+      "stage": "Stages_1_to_13",
+      "raw_entries_read": 206,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 162,
+      "w5_kummer_pruned": 3,
+      "post_w5_net_new": 159,
+      "cumulative_post_w5": 159
+    },
+    {
+      "stage": "Stage_14A",
+      "raw_entries_read": 108,
+      "prior_overlaps_merged": 12,
+      "pre_w5_net_new": 96,
+      "w5_kummer_pruned": 6,
+      "post_w5_net_new": 90,
+      "cumulative_post_w5": 249
+    },
+    {
+      "stage": "Stage_15C",
+      "raw_entries_read": 88,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 88,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 88,
+      "cumulative_post_w5": 337
+    },
+    {
+      "stage": "Stage_15D",
+      "raw_entries_read": 18,
+      "prior_overlaps_merged": 12,
+      "pre_w5_net_new": 6,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 6,
+      "cumulative_post_w5": 343
+    },
+    {
+      "stage": "Stage_15B",
+      "raw_entries_read": 28,
+      "prior_overlaps_merged": 9,
+      "pre_w5_net_new": 19,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 19,
+      "cumulative_post_w5": 362
+    },
+    {
+      "stage": "Stage_16A_16B",
+      "raw_entries_read": 295,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 295,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 295,
+      "cumulative_post_w5": 657
+    },
+    {
+      "stage": "Stage_16C",
+      "raw_entries_read": 17,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 17,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 17,
+      "cumulative_post_w5": 674
+    },
+    {
+      "stage": "Superalgebras_13_14B_14C_15A",
+      "raw_entries_read": 44,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 44,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 44,
+      "cumulative_post_w5": 718
+    },
+    {
+      "stage": "Stage_17B_BGLLS_Base_188",
+      "raw_entries_read": 188,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 188,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 188,
+      "cumulative_post_w5": 906
+    },
+    {
+      "stage": "Stage_17B_BGLLS_Galois_464",
+      "raw_entries_read": 464,
+      "prior_overlaps_merged": 0,
+      "pre_w5_net_new": 464,
+      "w5_kummer_pruned": 0,
+      "post_w5_net_new": 464,
+      "cumulative_post_w5": 1370
+    }
+  ],
+  "stage15c_subfamily_breakdown": {
+    "Chevalley_Classical_A": 13,
+    "Chevalley_Classical_D": 12,
+    "Chevalley_Exceptional": 4,
+    "Jurman_BiZassenhaus_GF2": 12,
+    "Jurman_BiZassenhaus_WeilRes": 13,
+    "Kaplansky_Kap1": 2,
+    "Kaplansky_Kap3": 27,
+    "Kaplansky_Kap4_Arf0": 3,
+    "Kaplansky_Kap4_Arf1": 2
+  },
+  "stage15d_desuperization_split": {
+    "matches_prior_249": 6,
+    "matches_stage_15c": 6,
+    "net_new": 6
+  },
+  "stage15b_non_split_base_change_tags": 12,
+  "stage16ab_summary": {
+    "track_a_new_prolong_classes": 18,
+    "track_b_pure_type2_type3_classes": 213,
+    "track_b_type1_and_even_hprime_classes": 64,
+    "stage16b_kummer_witnesses": 12,
+    "stage16b_bracket_errors": 0
+  },
+  "discovered_json_files_inventory": [
+    {
+      "file_name": "Base_W1_4_trial_1036_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1043_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1141_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_123_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1367_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_140_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1515_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1519_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1558_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1639_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_17056_dim_15.json",
+      "byte_len": 1571,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_174_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1921_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_1926_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2059_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2304_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2309_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2315_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_24007_dim_15.json",
+      "byte_len": 1571,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2653_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2826_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_2886_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_292_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3011_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3178_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3479_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_348_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3596_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3605_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_3_dim_15.json",
+      "byte_len": 1567,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_4035_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_4232_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_46_dim_15.json",
+      "byte_len": 1568,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_4938_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_5007_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_517_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_5247_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_5794_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_6019_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_6141_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_6460_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_7058_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_7878_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_849_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_8979_dim_15.json",
+      "byte_len": 1570,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Base_W1_4_trial_961_dim_15.json",
+      "byte_len": 1569,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1018_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_103_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1048_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1112_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1303_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_133_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1375_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_138_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_13_dim_15.json",
+      "byte_len": 1520,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1894_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_1899_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_194_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_2453_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_334_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_358_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_4455_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_485_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_489_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_497_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_513_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_51_dim_15.json",
+      "byte_len": 1573,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_546_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_575_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_601_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_627_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_62_dim_15.json",
+      "byte_len": 1573,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_685_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_6_dim_15.json",
+      "byte_len": 1572,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_737_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_775_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_805_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_812_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_843_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_1_trial_98_dim_15.json",
+      "byte_len": 1573,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1006_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1044_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1054_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1153_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1197_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1241_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1600_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1841_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1870_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_1895_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2133_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2265_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2349_dim_15.json",
+      "byte_len": 1606,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2512_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2566_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2685_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_272_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2743_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2794_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_2886_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_3289_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_4056_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_405_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_4661_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_508_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_572_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_611_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_629_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_675_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_721_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_746_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_772_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_844_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_880_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_892_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_902_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_2_trial_908_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1047_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1052_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1110_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1116_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1368_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1580_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1686_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_1909_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2164_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2301_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2318_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2333_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2461_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2524_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2587_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2731_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2766_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2801_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_2967_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3109_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3231_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3329_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3337_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3416_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3705_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3865_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_3870_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_4939_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_5071_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_509_dim_15.json",
+      "byte_len": 1521,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_6467_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_781_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_8778_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_3_trial_970_dim_15.json",
+      "byte_len": 1574,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_13135_dim_15.json",
+      "byte_len": 1523,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_1451_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_1554_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_1681_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_1954_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2038_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2204_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2401_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2450_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2488_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2578_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2660_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2749_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_2934_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3042_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3099_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3129_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3256_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3308_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3382_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3676_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_3691_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4202_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4314_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4454_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4476_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4511_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4885_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_4961_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5056_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5202_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5327_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5337_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5599_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5628_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_5659_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_6503_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_7083_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_7147_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_7436_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_7507_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_4_trial_9348_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_105659_dim_15.json",
+      "byte_len": 1555,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_10781_dim_15.json",
+      "byte_len": 1523,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_13442_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_13801_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_178138_dim_15.json",
+      "byte_len": 1555,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_2401_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_2894_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_2963_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_3181_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_3199_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_3321_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_3822_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_4340_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_4725_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_4754_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_4820_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_4998_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5002_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5528_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5599_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5797_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5854_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_5972_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_6479_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_7163_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_7297_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_7375_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_7395_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_7527_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_8068_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_8098_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_8471_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_8595_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_5_trial_8687_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_10679_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_10807_dim_15.json",
+      "byte_len": 1523,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_11324_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_11375_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_12424_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_13514_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_13789_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_13889_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_16012_dim_15.json",
+      "byte_len": 1523,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_16031_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_16470_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_17242_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_34299_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_3532_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_3588_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_4496_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_5094_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_5498_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_5752_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_5813_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_5945_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_6149_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_6183_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_6219_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_6312_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_7399_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8055_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8134_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8232_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8322_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8833_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_8968_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_9154_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_9310_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_9324_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_9343_dim_15.json",
+      "byte_len": 1575,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_6_trial_9857_dim_15.json",
+      "byte_len": 1522,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_105659_dim_15.json",
+      "byte_len": 1555,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_107156_dim_15.json",
+      "byte_len": 1485,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_125028_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_12689_dim_15.json",
+      "byte_len": 1576,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_168996_dim_15.json",
+      "byte_len": 1555,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_190029_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_190120_dim_15.json",
+      "byte_len": 1607,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_248602_dim_15.json",
+      "byte_len": 1485,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_255585_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_25907_dim_15.json",
+      "byte_len": 1607,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_278368_dim_15.json",
+      "byte_len": 1607,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_375840_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_42488_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_443694_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_496760_dim_15.json",
+      "byte_len": 1485,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_50742_dim_15.json",
+      "byte_len": 1484,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_59154_dim_15.json",
+      "byte_len": 1606,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_75454_dim_15.json",
+      "byte_len": 1554,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_7_trial_98501_dim_15.json",
+      "byte_len": 1607,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_8_trial_233194_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_8_trial_280702_dim_15.json",
+      "byte_len": 1607,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_8_trial_319193_dim_15.json",
+      "byte_len": 1485,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_8_trial_324709_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_8_trial_414236_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "Deform_Class_9_trial_326684_dim_15.json",
+      "byte_len": 1608,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_Deform_Class_1_trial_46_dim_15.json",
+      "byte_len": 1577,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_Deform_Class_2_trial_240_dim_15.json",
+      "byte_len": 1578,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_Deform_Class_3_trial_206718_dim_15.json",
+      "byte_len": 1612,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d15_NonLinShear_Class_1_trial_46_dim_15.json",
+      "byte_len": 1586,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d15_NonLinShear_Class_2_trial_108_dim_15.json",
+      "byte_len": 1587,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d15_NonLinShear_Class_2_trial_46_dim_15.json",
+      "byte_len": 1586,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d15_NonLinShear_Class_3_trial_108_dim_15.json",
+      "byte_len": 1587,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d15_TrueCohomology_Class_4_trial_165972_dim_15.json",
+      "byte_len": 1571,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_Deform_Class_1_trial_126_dim_31.json",
+      "byte_len": 4190,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_Deform_Class_1_trial_46_dim_15.json",
+      "byte_len": 1581,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_Deform_Class_2_trial_240_dim_15.json",
+      "byte_len": 1582,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_Deform_Class_2_trial_282_dim_31.json",
+      "byte_len": 4190,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_Deform_Class_3_trial_206718_dim_15.json",
+      "byte_len": 1616,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_NonLinShear_Class_1_trial_126_dim_31.json",
+      "byte_len": 4195,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "LDS_d31_NonLinShear_Class_2_trial_282_dim_31.json",
+      "byte_len": 4195,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "SecondOrder_Class_1_trial_304_dim_15.json",
+      "byte_len": 1557,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "SecondOrder_Class_3_trial_2069_dim_15.json",
+      "byte_len": 1549,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "SecondOrder_Class_4_trial_2403_dim_15.json",
+      "byte_len": 1558,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "SecondOrder_Class_5_trial_5315_dim_15.json",
+      "byte_len": 1527,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "SecondOrder_Class_6_trial_5433_dim_15.json",
+      "byte_len": 1589,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "canonical_10_strata_d15.json",
+      "byte_len": 9235,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "canonical_16_strata_d31.json",
+      "byte_len": 82832,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "phase1_hasse_rational_sieve_audit.json",
+      "byte_len": 2083,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage10_z2_graded_d31_audit.json",
+      "byte_len": 24558,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage11_filtered_ext_d31_audit.json",
+      "byte_len": 9121,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage12_triality_fano_d63_d127_audit.json",
+      "byte_len": 12679,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage12b_fano_cocycle_discoveries.json",
+      "byte_len": 8703,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage12c_global_isomorphism_certificates.json",
+      "byte_len": 35515,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13_carry_cocycle_simple_d63_d127_d255.json",
+      "byte_len": 37304,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage13_char2_simple_superalgebras.json",
+      "byte_len": 10321,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage13_cochain_h2_gauge_audit.json",
+      "byte_len": 2799,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage13StructuralAuditReport"
+    },
+    {
+      "file_name": "stage13_dgrid_arbitrary_dim_audit.json",
+      "byte_len": 2924,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13_galois_scalar_centroid_audit.json",
+      "byte_len": 7354,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage13StructuralAuditReport"
+    },
+    {
+      "file_name": "stage13d_4d_5d_classification.json",
+      "byte_len": 3643,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13e_alternating_and_bridge.json",
+      "byte_len": 17027,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13e_cross_registry_master.json",
+      "byte_len": 74453,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13e_native_bitlie128_bridge.json",
+      "byte_len": 24588,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13f_full_89_and_6d_7d_8d.json",
+      "byte_len": 48133,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "stage13f_master_catalog.json",
+      "byte_len": 208603,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage14a_procedural_d510_d511_census.json",
+      "byte_len": 115615,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage14b_char2_simple_superalgebras_d63.json",
+      "byte_len": 13114,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage14c_super_galois_centroid_audit.json",
+      "byte_len": 70824,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage15a_char2_simple_superalgebras_d127_d255.json",
+      "byte_len": 21217,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage15b_contragredient_outer_descent_census.json",
+      "byte_len": 66776,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage15bcd_global_371_dedup_audit.json",
+      "byte_len": 6153,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "PriorGlobalDedupSummary"
+    },
+    {
+      "file_name": "stage15c_bizass_kap34_chevalley_census.json",
+      "byte_len": 105037,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage15d_desuperized_simple_lie_census.json",
+      "byte_len": 158259,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage16a_prolong_skryabin_type23_census.json",
+      "byte_len": 353954,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage16abc_global_674_dedup_audit.json",
+      "byte_len": 778,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "PriorGlobalDedupSummary"
+    },
+    {
+      "file_name": "stage16b_carrydiag_normal_form_audit.json",
+      "byte_len": 54212,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage16c_mb38_svect5_census.json",
+      "byte_len": 11214,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage17_cross_stage_audit_report.json",
+      "byte_len": 81069,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage17SelfOutputSkipped"
+    },
+    {
+      "file_name": "stage17_master_1370_registry.json",
+      "byte_len": 986667,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage17SelfOutputSkipped"
+    },
+    {
+      "file_name": "stage17_master_718_registry.json",
+      "byte_len": 505525,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage17SelfOutputSkipped"
+    },
+    {
+      "file_name": "stage17b_bglls_indigenous_desup_census.json",
+      "byte_len": 1110985,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "AuthoritativeStageCatalog"
+    },
+    {
+      "file_name": "stage17b_bglls_spot_audit.json",
+      "byte_len": 470,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "Stage17SelfOutputSkipped"
+    },
+    {
+      "file_name": "subtask_cloudflare_wasm_db.json",
+      "byte_len": 1655,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "CloudflareWasmDbStateSummary"
+    },
+    {
+      "file_name": "verified_h2_simple_d15.json",
+      "byte_len": 10383,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    },
+    {
+      "file_name": "verified_h2_simple_d31.json",
+      "byte_len": 175287,
+      "pure_7bit_ascii": true,
+      "json_valid": true,
+      "catalog_role": "SupersededIntermediateOrLegacy"
+    }
+  ],
+  "prior_dedup_summary_cross_checks": [
+    "stage15bcd_global_371_dedup_audit.json: verified reported ordinary total = 371 (post-W5 target = 362)",
+    "stage16abc_global_674_dedup_audit.json: verified reported ordinary total = 674 (post-W5 target = 674)",
+    "stage17b_bglls_indigenous_desup_census.json: verified +188 base/intrinsic + 464 Galois = +652 BGLLS classes (-> 1370 grand total; 33 m=3<->H4/K7 27-inv bridges logged)"
+  ],
+  "w5_kummer_merge_log": [
+    "[W5 Kummer Prune] CarryDiag_Alt_H6_Kap2_Diag02(1,1;1,1;1,2)_d127 <-> CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;1,2)_d127 (d=127)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H6_Kap2_Diag02(1,1;1,1;2,2)_d255 <-> CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;2,2)_d255 (d=255)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H6_Kap2_Diag02(1,1;1,1;1,3)_d255 <-> CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;1,3)_d255 (d=255)",
+    "[W5 Kummer Prune] Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;2,2)_d510 <-> Res_GF4_CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;2,2)_d510 (d=510)",
+    "[W5 Kummer Prune] Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;1,3)_d510 <-> Res_GF4_CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;1,3)_d510 (d=510)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H8_Kap2_Diag02(1,1;1,1;1,1;1,2)_d511 <-> CarryDiag_Alt_H8_Kap2_Diag0(1,1;1,1;1,1;1,2)_d511 (d=511)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H8_Kap2_Diag024(1,1;1,1;1,1;1,2)_d511 <-> CarryDiag_Alt_H8_Kap2_Diag0(1,1;1,1;1,1;1,2)_d511 (d=511)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H6_Kap2_Diag02(1,1;1,1;1,4)_d511 <-> CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;1,4)_d511 (d=511)",
+    "[W5 Kummer Prune] CarryDiag_Alt_H6_Kap2_Diag02(1,1;1,1;2,3)_d511 <-> CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;2,3)_d511 (d=511)"
+  ],
+  "cross_stage_overlap_merges": [
+    "[Cross-Stage Match] Kap_1(9)_d510 (Stage_14A) == Kap_1(9)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Leavitt_F4_Double_Kap2(8)_d510 (Stage_14A) == Leavitt_F4_Double_Kap2(8)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;2,2)_d510 (Stage_14A) == Res_GF4_CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;2,2)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Res_GF4_CarryDiag_H6_Diag0(1,1;1,2;1,2)_d510 (Stage_14A) == Res_GF4_CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,2;1,2)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Res_GF4_CarryDiag_H6_Diag2(1,1;1,2;1,2)_d510 (Stage_14A) == Res_GF4_CarryDiag_Alt_H6_Kap2_Diag2(1,1;1,2;1,2)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;1,3)_d510 (Stage_14A) == Res_GF4_CarryDiag_Alt_H6_Kap2_Diag0(1,1;1,1;1,3)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] Zassenhaus_W1_prime(9)_d511 (Stage_14A) == Zassenhaus_W1_prime(9)_d511 (Stages_1_to_13, d=511)",
+    "[Cross-Stage Match] PG62_H8_I8(1^7,2)_d511 (Stage_14A) == PG62_H8_I8(1^7,2)_d511 (Stages_1_to_13, d=511)",
+    "[Cross-Stage Match] Skryabin_H6_TypeI(1^5,4)_v0_d511 (Stage_14A) == Skryabin_H6_TypeI(1^5,4)_v0_d511 (Stages_1_to_13, d=511)",
+    "[Cross-Stage Match] Alt_H8_Kap2(1,1;1,1;1,1;1,2)_d511 (Stage_14A) == Alt_H8_Kap2(1^7,2)_d511 (Stages_1_to_13, d=511)",
+    "[Cross-Stage Match] Classical_sl_5(F_2)_d24 (Stage_15D) == Chev_A4_prime_psl5_d24 (Stage_15C, d=24)",
+    "[Cross-Stage Match] Classical_pso_8(F_2)_d26 (Stage_15D) == Chev_F4_prime_short_d26 (Stage_15C, d=26)",
+    "[Cross-Stage Match] Kap_1(5)_d30 (Stage_15D) == Kap_1(5)_d30 (Stage_15C, d=30)",
+    "[Cross-Stage Match] Classical_sl_9(F_2)_d80 (Stage_15D) == Chev_A8_prime_psl9_d80 (Stage_15C, d=80)",
+    "[Cross-Stage Match] Classical_pso_16(F_2)_d118 (Stage_15D) == Chev_D8_prime_d118 (Stage_15C, d=118)",
+    "[Cross-Stage Match] Kap_1(7)_d126 (Stage_15D) == Kap_1(7)_d126 (Stages_1_to_13, d=126)",
+    "[Cross-Stage Match] H''_Pi(6;1^5,2)_d126 (Stage_15D) == H''_Pi(6;1^5,2)_d126 (Stages_1_to_13, d=126)",
+    "[Cross-Stage Match] H''_Pi(6;1^4,2,2)_d254 (Stage_15D) == H''_Pi(6;1^4,2,2)_d254 (Stages_1_to_13, d=254)",
+    "[Cross-Stage Match] H''_Pi(8;1^8)_d254 (Stage_15D) == H''_Pi(8;1^8)_d254 (Stages_1_to_13, d=254)",
+    "[Cross-Stage Match] H''_Pi(6;1^5,3)_d254 (Stage_15D) == H''_Pi(6;1^5,3)_d254 (Stages_1_to_13, d=254)",
+    "[Cross-Stage Match] Classical_pso_32(F_2)_d494 (Stage_15D) == Chev_D16_prime_d494 (Stage_15C, d=494)",
+    "[Cross-Stage Match] Kap_1(9)_d510 (Stage_15D) == Kap_1(9)_d510 (Stages_1_to_13, d=510)",
+    "[Cross-Stage Match] o_I_prime(5)_d10 (Stage_15B) == Kap_3(5)_oI_prime_d10 (Stage_15C, d=10)",
+    "[Cross-Stage Match] o_I_prime(6)_d15 (Stage_15B) == Kaplansky_Kap2(4)_AltH4(1^4)_d15 (Stages_1_to_13, d=15)",
+    "[Cross-Stage Match] o_I_prime(7)_d21 (Stage_15B) == Kap_3(7)_oI_prime_d21 (Stage_15C, d=21)",
+    "[Cross-Stage Match] o_I_prime(8)_d28 (Stage_15B) == Kap_4_0(6)_d28 (Stage_15C, d=28)",
+    "[Cross-Stage Match] o_I_prime(9)_d36 (Stage_15B) == Kap_3(9)_oI_prime_d36 (Stage_15C, d=36)",
+    "[Cross-Stage Match] o_I_prime(10)_d45 (Stage_15B) == Kap_3(10)_oI_prime_d45 (Stage_15C, d=45)",
+    "[Cross-Stage Match] Kap_4_1(6)_d36 (Stage_15B) == Kap_4_1(6)_d36 (Stage_15C, d=36)",
+    "[Cross-Stage Match] Kap_4_0(8)_d120 (Stage_15B) == Kap_4_0(8)_d120 (Stage_15C, d=120)",
+    "[Cross-Stage Match] Kap_4_1(8)_d136 (Stage_15B) == Kap_4_1(8)_d136 (Stage_15C, d=136)"
+  ],
+  "quarantined_or_warnings": {
+    "quarantined_entries": [],
+    "diagnostic_warnings": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "subtask_id": "CF-WASM-DB-STAGE17",
+  "parent_project": "char2_lie_hunter",
+  "title": "Cloudflare Pages 100% Static Two-Tier Rust Wasm Database (Stages 1-17, 1300+ Algebras)",
+  "created_utc": "2026-11-30T04:07:12Z",
+  "status": "READY_FOR_CLOUDFLARE_DEPLOY",
+  "architecture": {
+    "hosting": "Cloudflare Pages (100% Static, Zero D1/R2 dependencies)",
+    "tier1_index": "assets/catalog_index.bin (embedded via include_bytes!, ~300KB raw / ~85KB Brotli)",
+    "tier2_tensors": "assets/tensors/stage_01.bin .. stage_17.bin (Dense bit-packed for d<=31, Sparse (u16,u16,u16) triples for d>=32)",
+    "ui_framework": "eframe/egui (RGB(18,20,28) dark theme, 6-target build including wasm32-unknown-unknown via Trunk)",
+    "exporters": [
+      "SageMath (.sage)",
+      "GAP4 (.g)",
+      "Lean 4 (.lean)",
+      "LaTeX (.tex)",
+      "Zenodo JSON (.json)"
+    ]
+  },
+  "dataset_scope": {
+    "max_stage": 17,
+    "approx_algebra_count": 1300,
+    "dimension_range": [
+      3,
+      511
+    ],
+    "includes_superalgebras": true
+  },
+  "phases": [
+    {
+      "phase": "A",
+      "name": "pack_catalog",
+      "target": "src/catalog_schema.rs + src/bin/pack_catalog.rs",
+      "status": "installed"
+    },
+    {
+      "phase": "B",
+      "name": "wasm_verifier_core",
+      "target": "src/wasm_verifier.rs + src/cas_exporter.rs",
+      "status": "installed"
+    },
+    {
+      "phase": "C",
+      "name": "egui_db_studio",
+      "target": "src/bin/char2_lie_db_studio.rs",
+      "status": "installed"
+    },
+    {
+      "phase": "D",
+      "name": "deploy_cf_pages",
+      "target": "Trunk.toml + wrangler.toml",
+      "status": "installed"
+    }
+  ]
+}

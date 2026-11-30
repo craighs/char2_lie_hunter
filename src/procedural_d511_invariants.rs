@@ -75,9 +75,11 @@ use std::time::Instant;
 
 use crate::leavitt_procedural_lie::{
     BitVec512, LeavittGradedBasisElem, ProceduralBitLie, ProceduralCarryPoissonGrid,
-    ProceduralKaplansky1, ProceduralKawasumiKap2, ProceduralLeavittF4Doubled,
+    ProceduralKaplansky1, ProceduralLeavittF4Doubled,
     ProceduralSkryabinTypeI, ProceduralZassenhaus,
 };
+#[cfg(test)]
+use crate::leavitt_procedural_lie::ProceduralKawasumiKap2;
 
 // ============================================================================
 // SECTION 1: Stage 14A Additional Zero-Table `ProceduralBitLie` Realizations

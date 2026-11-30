@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED",
+  "spot_checked_constructors": 9,
+  "certified_base_and_intrinsic_classes": 188,
+  "central_simple_gf2_classes": 173,
+  "noncentral_weil_classes": 15,
+  "q2_rad0_true_classes": 188,
+  "max_der_dim": 539,
+  "first_entry": {"id": 1, "name": "vle7_prime(1,1,1)_d94", "checked_dim": 94, "wp8": [94,94,94,94,94,94,94,94]},
+  "last_entry": {"id": 188, "name": "Classical_F_psl22_d482", "checked_dim": 482, "wp8": [482,482,482,482,482,482,482,482]}
+}

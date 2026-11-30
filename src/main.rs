@@ -40,10 +40,29 @@ pub mod deform_scale_d31;
 pub mod filtered_ext_d31;
 pub mod lie_invariants_dyn;
 pub mod z2_graded_d31;
+pub mod global_718_master_audit;
+pub mod bglls_indigenous_desup;
 
 use filtered_ext_d31::run_filtered_extension_audit;
 
 fn main() {
+    if std::env::args().any(|a| a == "--audit-global-718") {
+        global_718_master_audit::run_global_718_master_audit_cli();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-bglls-indigenous") {
+        bglls_indigenous_desup::run_bglls_indigenous_spot_audit_cli();
+        return;
+    }
+    if std::env::args().any(|a| a == "--audit-stage17-all") {
+        let ok_a = global_718_master_audit::run_global_718_master_audit_nonfatal();
+        let ok_b = bglls_indigenous_desup::run_bglls_indigenous_spot_audit_nonfatal();
+        if !ok_a || !ok_b {
+            std::process::exit(1);
+        }
+        return;
+    }
+
     // === BEGIN STAGE 16C CLI DISPATCH ===
     {
         let stage16c_args: Vec<String> = std::env::args().collect();
