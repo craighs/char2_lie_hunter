@@ -1,7 +1,7 @@
 {
   "schema_version": "stage17_cross_stage_audit_report_v1",
   "audit_passed": true,
-  "elapsed_ms": 923,
+  "elapsed_ms": 699,
   "ordinary_simple_lie_total": 674,
   "simple_lie_superalgebra_total": 44,
   "grand_total_718": 718,
@@ -2504,21 +2504,21 @@
     },
     {
       "file_name": "stage17_cross_stage_audit_report.json",
-      "byte_len": 81069,
+      "byte_len": 81195,
       "pure_7bit_ascii": true,
       "json_valid": true,
       "catalog_role": "Stage17SelfOutputSkipped"
     },
     {
       "file_name": "stage17_master_1370_registry.json",
-      "byte_len": 986667,
+      "byte_len": 983395,
       "pure_7bit_ascii": true,
       "json_valid": true,
       "catalog_role": "Stage17SelfOutputSkipped"
     },
     {
       "file_name": "stage17_master_718_registry.json",
-      "byte_len": 505525,
+      "byte_len": 502258,
       "pure_7bit_ascii": true,
       "json_valid": true,
       "catalog_role": "Stage17SelfOutputSkipped"

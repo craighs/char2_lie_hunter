@@ -3,6 +3,13 @@
 //! recursive-descent JSON parser and FIPS 180-4 SHA-256 engine, emitting
 //! `assets/catalog_index.bin` + `assets/tensors/stage_01.bin..stage_17.bin`.
 
+
+// --- Workstreams 5 & 6: Extensible Catalog v2 & Lie DNA Marker ---
+#[allow(dead_code)]
+#[path = "../extensible_catalog_v2.rs"]
+pub mod extensible_catalog_v2;
+#[allow(unused_imports)]
+pub use extensible_catalog_v2::lie_dna_marker;
 #[path = "../catalog_schema.rs"]
 mod catalog_schema;
 #[path = "../wasm_verifier.rs"]
@@ -354,6 +361,51 @@ fn sha256_digest(data: &[u8]) -> [u8; 32] {
 }
 
 fn main() {
+    {
+        let raw_args: Vec<String> = std::env::args().collect();
+        let add_pos = raw_args.iter().position(|a| a == "--add");
+        let ingest_inbox = raw_args.iter().any(|a| a == "--ingest-inbox");
+        if add_pos.is_some() || ingest_inbox {
+            let allow_ns = raw_args.iter().any(|a| a == "--allow-nonsimple");
+            let verify_after = raw_args.iter().any(|a| a == "--verify-packs");
+            let root = std::path::Path::new(".");
+            let idx_path = root.join("assets").join("catalog_index.bin");
+            let mut cat = if idx_path.exists() {
+                extensible_catalog_v2::ExtensibleCatalogV2::load_from_path(&idx_path)
+                    .unwrap_or_else(|_| extensible_catalog_v2::ExtensibleCatalogV2::new_empty())
+            } else {
+                extensible_catalog_v2::ExtensibleCatalogV2::new_empty()
+            };
+            let mut opts = extensible_catalog_v2::IngestionOptions::default();
+            opts.allow_nonsimple = allow_ns;
+            if let Some(pos) = add_pos {
+                let p_str = raw_args.get(pos + 1).expect("missing JSON path after --add");
+                let text = std::fs::read_to_string(p_str).expect("failed to read --add JSON");
+                let out = extensible_catalog_v2::certify_and_ingest_candidate_json(
+                    &mut cat,
+                    root,
+                    p_str,
+                    &text,
+                    opts,
+                ).expect("C2LIEDB2 --add pipeline error");
+                print!("{}", extensible_catalog_v2::format_certification_outcome(&out));
+            }
+            if ingest_inbox {
+                let batch = extensible_catalog_v2::ingest_inbox_directory(&mut cat, root, opts)
+                    .expect("C2LIEDB2 inbox ingestion error");
+                for (_path, out) in &batch {
+                    print!("{}", extensible_catalog_v2::format_certification_outcome(out));
+                }
+            }
+            if verify_after {
+                let n = extensible_catalog_v2::verify_all_pack_shards(&cat, root)
+                    .expect("C2LIEDB2 --verify-packs error");
+                println!("[C2LIEDB2] Verified {} tensor pack shards (all <= 25.00 MiB).", n);
+            }
+            return;
+        }
+    }
+
     println!("==================================================================");
     println!(" char2_lie_hunter :: Phase A Catalog Packer (Stages 1..17 -> Wasm)");
     println!("==================================================================");

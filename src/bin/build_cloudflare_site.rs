@@ -19,7 +19,7 @@ use std::io::Write;
 use std::path::Path;
 use wasm_verifier::{run_live_audit, LiveAuditReport};
 
-fn main() {
+fn orig_build_cloudflare_site_main() {
     println!("==================================================================");
     println!(" char2_lie_hunter :: Phase C/D Cloudflare Pages Studio Generator");
     println!("==================================================================");
@@ -930,7 +930,139 @@ function escapeHtml(s) {
 
 window.addEventListener('DOMContentLoaded', initStudio);
 </script>
+
+<!-- CHAR2_LIE_FOLD_BRIDGE_START -->
+<style>
+  .liefold-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #162436 0%, #1e3a5f 100%);
+    color: #58a6ff;
+    border: 1px solid #388bfd;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .liefold-nav-btn:hover {
+    background: #1f6feb;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(56, 139, 253, 0.5);
+  }
+  .liefold-top-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(22, 27, 38, 0.95);
+    border: 1px solid #30363d;
+    border-left: 4px solid #58a6ff;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin: 10px 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #c9d1d9;
+  }
+</style>
+<script>
+(function() {
+  function buildFoldUrl(rec) {
+    const id = encodeURIComponent(rec.id || rec.record_id || rec.name || rec.label || "");
+    const dim = encodeURIComponent(rec.dim || rec.dimension || rec.d || "");
+    const fam = encodeURIComponent(rec.family || rec.stage || rec.category || "");
+    const pack = encodeURIComponent(rec.pack_id !== undefined ? rec.pack_id : (rec.pack || ""));
+    return `lie_fold_studio.html?id=${id}&dim=${dim}&family=${fam}&pack=${pack}`;
+  }
+
+  window.openInLieFold = function(id, dim, family, pack) {
+    const url = `lie_fold_studio.html?id=${encodeURIComponent(id||"")}&dim=${encodeURIComponent(dim||"")}&family=${encodeURIComponent(family||"")}&pack=${encodeURIComponent(pack||"")}`;
+    window.open(url, "_blank", "noopener");
+  };
+
+  function decorateTables() {
+    // Add top banner link if not present
+    if (!document.getElementById("liefold-top-launcher") && document.body) {
+      const banner = document.createElement("div");
+      banner.id = "liefold-top-launcher";
+      banner.className = "liefold-top-banner";
+      banner.innerHTML = `
+        <div>
+          <strong style="color:#58a6ff;">5-View Molecular Lie Fold Studio</strong>
+          <span style="font-size:12px; margin-left:8px; color:#8b949e;">
+            3D Canonical Backbone &bull; 2D Contact Map &bull; Weisfeiler Filtration &bull; LieGenome256 DNA
+          </span>
+        </div>
+        <a class="liefold-nav-btn" href="lie_fold_studio.html" target="_blank" rel="noopener">
+          Launch 5-View Studio &#8599;
+        </a>
+      `;
+      const target = document.querySelector("header, .header, main, .container") || document.body;
+      target.insertBefore(banner, target.firstChild);
+    }
+
+    // Decorate any catalog table rows
+    const tables = document.querySelectorAll("table");
+    tables.forEach(tbl => {
+      const theadRow = tbl.querySelector("thead tr");
+      if (theadRow && !theadRow.querySelector(".th-liefold")) {
+        const th = document.createElement("th");
+        th.className = "th-liefold";
+        th.textContent = "5-View Fold";
+        theadRow.appendChild(th);
+      }
+      const rows = tbl.querySelectorAll("tbody tr");
+      rows.forEach((tr, idx) => {
+        if (tr.querySelector(".td-liefold")) return;
+        const cells = tr.querySelectorAll("td");
+        if (cells.length < 2) return;
+        const recId = (tr.getAttribute("data-id") || tr.getAttribute("data-record-id") || cells[0].textContent || ("rec_" + idx)).trim();
+        const dimText = (tr.getAttribute("data-dim") || (cells[1] ? cells[1].textContent : "")).trim();
+        const famText = (tr.getAttribute("data-family") || (cells[2] ? cells[2].textContent : "")).trim();
+
+        const td = document.createElement("td");
+        td.className = "td-liefold";
+        const a = document.createElement("a");
+        a.className = "liefold-nav-btn";
+        a.href = `lie_fold_studio.html?id=${encodeURIComponent(recId)}&dim=${encodeURIComponent(dimText)}&family=${encodeURIComponent(famText)}`;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.title = `Open ${recId} in 5-View Molecular Lie Fold Visualizer`;
+        a.innerHTML = `&#9883; 5-View Fold`;
+        a.addEventListener("click", function(e) { e.stopPropagation(); });
+        td.appendChild(a);
+        tr.appendChild(td);
+      });
+    });
+  }
+
+  // Run on load and observe dynamic pagination/filtering table mutations
+  window.addEventListener("DOMContentLoaded", function() {
+    decorateTables();
+    const obs = new MutationObserver(function() { decorateTables(); });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+<!-- CHAR2_LIE_FOLD_BRIDGE_END -->
+
 </body>
 </html>
 "##
+}
+
+#[deny(warnings)]
+#[allow(dead_code)]
+#[path = "../lie_fold_site_bridge.rs"]
+mod lie_fold_site_bridge;
+
+fn main() {
+    orig_build_cloudflare_site_main();
+    if let Err(err) = lie_fold_site_bridge::wire_lie_fold_into_dist(std::path::Path::new(".")) {
+        eprintln!("[build_cloudflare_site LieFold ERROR] {}", err);
+        std::process::exit(1);
+    }
 }

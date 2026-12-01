@@ -4,6 +4,13 @@
 //!   cargo run --release --bin char2_lie_db_cli -- --stage 16
 //!   cargo run --release --bin char2_lie_db_cli -- --export Base_W1_4
 
+
+// --- Workstreams 5 & 6: Extensible Catalog v2 & Lie DNA Marker ---
+#[allow(dead_code)]
+#[path = "../extensible_catalog_v2.rs"]
+pub mod extensible_catalog_v2;
+#[allow(unused_imports)]
+pub use extensible_catalog_v2::lie_dna_marker;
 #[path = "../catalog_schema.rs"]
 mod catalog_schema;
 #[path = "../wasm_verifier.rs"]
@@ -17,6 +24,37 @@ use std::fs;
 use wasm_verifier::run_live_audit;
 
 fn main() {
+    {
+        let raw_args: Vec<String> = std::env::args().collect();
+        if let Some(pos) = raw_args.iter().position(|a| a == "--inspect-candidate") {
+            let allow_ns = raw_args.iter().any(|a| a == "--allow-nonsimple");
+            let cand_arg = raw_args.get(pos + 1).expect("missing path after --inspect-candidate");
+            let root = std::path::Path::new(".");
+            let idx_path = root.join("assets").join("catalog_index.bin");
+            let mut cat = if idx_path.exists() {
+                extensible_catalog_v2::ExtensibleCatalogV2::load_from_path(&idx_path)
+                    .unwrap_or_else(|_| extensible_catalog_v2::ExtensibleCatalogV2::new_empty())
+            } else {
+                extensible_catalog_v2::ExtensibleCatalogV2::new_empty()
+            };
+            match extensible_catalog_v2::cli_inspect_candidate_file(
+                &mut cat,
+                root,
+                std::path::Path::new(cand_arg),
+                allow_ns,
+            ) {
+                Ok(report) => {
+                    print!("{}", report);
+                    return;
+                }
+                Err(e) => {
+                    eprintln!("[C2LIEDB2 Inspect Error] {}", e);
+                    std::process::exit(1);
+                }
+            }
+        }
+    }
+
     let args: Vec<String> = std::env::args().collect();
     let index_bytes = fs::read("assets/catalog_index.bin")
         .expect("Missing assets/catalog_index.bin - run pack_catalog first");

@@ -1,0 +1,8 @@
+{
+  "family": "chevalley_psl",
+  "title": "Projective Special Linear Quotients psl_n(F_2)",
+  "dimension_formula": "d = n^2 - 1 (n odd), d = n^2 - 2 (n >= 4 even)",
+  "summary": "Quotient of trace-zero n x n matrices over GF(2) by scalar matrices. When n is even, I_n has trace 0 mod 2 and spans a 1-dimensional center; when n >= 3 is odd, sl_n(F_2) = psl_n(F_2) is already central-simple with kill_rk = 0 and q2_rad0 = true via B(X,Y) = Tr(XY).",
+  "theorem_reference": "Chevalley (1955); Hogeweij (1982), Almost-classical Lie algebras I-II, Indag. Math.",
+  "pdf_url": "/assets/proofs/chevalley_psl.pdf"
+}

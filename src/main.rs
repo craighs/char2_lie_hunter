@@ -1,4 +1,10 @@
 
+
+// --- Workstreams 5 & 6: Extensible Catalog v2 & Lie DNA Marker ---
+#[allow(dead_code)]
+pub mod extensible_catalog_v2;
+#[allow(unused_imports)]
+pub use extensible_catalog_v2::lie_dna_marker;
 // === BEGIN STAGE 16C MODULE ===
 pub mod mb38_svect5_deform;
 // === END STAGE 16C MODULE ===
