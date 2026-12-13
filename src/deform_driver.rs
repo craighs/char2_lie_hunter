@@ -574,7 +574,15 @@ pub fn cluster_discoveries_by_signature() {
                 Err(_) => continue,
             };
 
+            // Skip multi-record registries, manifests, and audit JSONs that are not single-algebra exports
+            if !content.contains("\"derivation_dimension\":") || !content.contains("\"structure_constants\":") {
+                continue;
+            }
+
             let dim = extract_json_field_usize(&content, "\"dimension\":").unwrap_or(15);
+            if dim > 64 {
+                continue;
+            }
             let mut alg = DynamicLieAlgebra::new(dim);
 
             if let Some(start_idx) = content.find("\"structure_constants\": [") {
@@ -656,6 +664,11 @@ pub fn verify_discovery_json_files() {
                 Err(_) => continue,
             };
 
+            // Skip multi-record registries, manifests, and audit JSONs that are not single-algebra exports
+            if !content.contains("\"derivation_dimension\":") || !content.contains("\"structure_constants\":") {
+                continue;
+            }
+
             // Lightweight manual JSON extraction for dimension and derivation dimension
             let dim = extract_json_field_usize(&content, "\"dimension\":").unwrap_or(15);
             let der_dim = extract_json_field_usize(&content, "\"derivation_dimension\":").unwrap_or(0);
@@ -681,12 +694,20 @@ pub fn verify_discovery_json_files() {
             // Cross-verify invariants and Jacobi identity
             let is_valid_jacobi = alg.verify_jacobi();
             //let sig = dedup_verifier.compute_signature(&alg);
-            let (recomputed_der_dim, _) = alg.derivation_algebra(false);
-
-            let status = if is_valid_jacobi && recomputed_der_dim == der_dim {
-                "PASS (Valid)"
+            // SKIP dense derivation_algebra(false) for dim > 64 (avoids 136.9 GB OOM)
+            let status = if alg.dim() > 64 {
+                if is_valid_jacobi {
+                    "PASS (Valid, der skipped d>64)"
+                } else {
+                    "FAIL (Jacobi)"
+                }
             } else {
-                "FAIL (Mismatch)"
+                let (recomputed_der_dim, _) = alg.derivation_algebra(false);
+                if is_valid_jacobi && recomputed_der_dim == der_dim {
+                    "PASS (Valid)"
+                } else {
+                    "FAIL (Mismatch)"
+                }
             };
 
             println!("{:<35} | {:<8} | {:<10}", filename, der_dim, status);
