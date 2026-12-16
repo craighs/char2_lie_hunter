@@ -33,8 +33,106 @@ struct W3SidecarEntry {
     form_type_js: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct W4SidecarEntry {
+    lift_js: String,
+    h3_js: String,
+    regime_js: String,
+    branch_behavior_js: String,
+    mod4_lift_js: String,
+    mod4_tested_js: String,
+    lift_branches_js: String,
+    tested_branches_js: String,
+    witness_mod16_js: String,
+    witness_sha256_js: String,
+    tangent_rank_js: String,
+    tangent_kernel_js: String,
+    w5_w6_stab_js: String,
+    exact_char0_js: String,
+    char0_readiness_js: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct W5SidecarEntry {
+    lift_js: String,
+    h3_js: String,
+    regime_js: String,
+    branch_behavior_js: String,
+    lift_branches_js: String,
+    tested_branches_js: String,
+    witness_mod32_js: String,
+    witness_sha256_js: String,
+    tangent_rank_js: String,
+    tangent_kernel_js: String,
+    tangent_matches_w4_js: String,
+    hensel_max_m_js: String,
+    exact_z_js: String,
+    exact_z_scale_js: String,
+    exact_z_mech_js: String,
+    exact_z_max_abs_js: String,
+    exact_z_kill_rank_js: String,
+    exact_z_semisimple_js: String,
+    exact_z_sha256_js: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct W6SidecarEntry {
+    lift_js: String,
+    h3_js: String,
+    regime_js: String,
+    branch_behavior_js: String,
+    lift_branches_js: String,
+    tested_branches_js: String,
+    witness_mod64_js: String,
+    witness_mod16_compat_js: String,
+    witness_sha256_js: String,
+    tangent_rank_js: String,
+    tangent_kernel_js: String,
+    tangent_matches_w5_js: String,
+    hensel_max_m_js: String,
+    exact_z_js: String,
+    exact_z_scale_js: String,
+    exact_z_hensel_pinned_js: String,
+    exact_z_mech_js: String,
+    exact_z_max_abs_js: String,
+    exact_z_kill_rank_js: String,
+    exact_z_semisimple_js: String,
+    exact_z_ident_w5_js: String,
+    exact_z_sha256_js: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct W7SidecarEntry {
+    lift_js: String,
+    h3_js: String,
+    regime_js: String,
+    branch_behavior_js: String,
+    lift_branches_js: String,
+    tested_branches_js: String,
+    witness_mod128_js: String,
+    witness_mod32_compat_js: String,
+    witness_sha256_js: String,
+    tangent_rank_js: String,
+    tangent_kernel_js: String,
+    tangent_matches_w6_js: String,
+    hensel_max_m_js: String,
+    exact_z_js: String,
+    exact_z_scale_js: String,
+    exact_z_hensel_pinned_js: String,
+    exact_z_mech_js: String,
+    exact_z_max_abs_js: String,
+    exact_z_kill_rank_js: String,
+    exact_z_semisimple_js: String,
+    exact_z_ident_w6_js: String,
+    exact_z_sha256_js: String,
+}
+
 fn is_upper_ident(s: &str) -> bool {
     !s.is_empty() && s.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+}
+
+fn is_hex64(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
 fn parse_w3_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W3SidecarEntry> {
@@ -121,6 +219,520 @@ fn parse_w3_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W3Si
                 failure_dim_js,
                 mechanism_js,
                 form_type_js,
+            },
+        );
+    }
+    out
+}
+
+fn parse_w4_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W4SidecarEntry> {
+    let mut out = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 16 {
+            eprintln!("  [WARN] Skipping malformed w4_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let rid = cols[0].trim();
+        if rid.is_empty() {
+            eprintln!("  [WARN] Empty record ID on w4_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let parse_bool_opt = |tok: &str| -> Option<String> {
+            match tok.trim() {
+                "true" => Some("true".to_string()),
+                "false" => Some("false".to_string()),
+                "null" => Some("null".to_string()),
+                _ => None,
+            }
+        };
+        let parse_u64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" || t.parse::<u64>().is_ok() {
+                Some(t.to_string())
+            } else {
+                None
+            }
+        };
+        let parse_ident_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_upper_ident(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+        let parse_hex64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_hex64(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+
+        let (
+            Some(lift_js),
+            Some(h3_js),
+            Some(regime_js),
+            Some(branch_behavior_js),
+            Some(mod4_lift_js),
+            Some(mod4_tested_js),
+            Some(lift_branches_js),
+            Some(tested_branches_js),
+            Some(witness_mod16_js),
+            Some(witness_sha256_js),
+            Some(tangent_rank_js),
+            Some(tangent_kernel_js),
+            Some(w5_w6_stab_js),
+            Some(exact_char0_js),
+            Some(char0_readiness_js),
+        ) = (
+            parse_bool_opt(cols[1]),
+            parse_u64_opt(cols[2]),
+            parse_ident_opt(cols[3]),
+            parse_ident_opt(cols[4]),
+            parse_u64_opt(cols[5]),
+            parse_u64_opt(cols[6]),
+            parse_u64_opt(cols[7]),
+            parse_u64_opt(cols[8]),
+            parse_bool_opt(cols[9]),
+            parse_hex64_opt(cols[10]),
+            parse_u64_opt(cols[11]),
+            parse_u64_opt(cols[12]),
+            parse_bool_opt(cols[13]),
+            parse_bool_opt(cols[14]),
+            parse_ident_opt(cols[15]),
+        )
+        else {
+            eprintln!("  [WARN] Invalid token on w4_sidecar TSV line {}", line_idx + 1);
+            continue;
+        };
+
+        out.insert(
+            rid.to_string(),
+            W4SidecarEntry {
+                lift_js,
+                h3_js,
+                regime_js,
+                branch_behavior_js,
+                mod4_lift_js,
+                mod4_tested_js,
+                lift_branches_js,
+                tested_branches_js,
+                witness_mod16_js,
+                witness_sha256_js,
+                tangent_rank_js,
+                tangent_kernel_js,
+                w5_w6_stab_js,
+                exact_char0_js,
+                char0_readiness_js,
+            },
+        );
+    }
+    out
+}
+
+fn parse_w5_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W5SidecarEntry> {
+    let mut out = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 20 {
+            eprintln!("  [WARN] Skipping malformed w5_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let rid = cols[0].trim();
+        if rid.is_empty() {
+            eprintln!("  [WARN] Empty record ID on w5_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let parse_bool_opt = |tok: &str| -> Option<String> {
+            match tok.trim() {
+                "true" => Some("true".to_string()),
+                "false" => Some("false".to_string()),
+                "null" => Some("null".to_string()),
+                _ => None,
+            }
+        };
+        let parse_u64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" || t.parse::<u64>().is_ok() {
+                Some(t.to_string())
+            } else {
+                None
+            }
+        };
+        let parse_ident_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_upper_ident(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+        let parse_hex64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_hex64(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+
+        let (
+            Some(lift_js),
+            Some(h3_js),
+            Some(regime_js),
+            Some(branch_behavior_js),
+            Some(lift_branches_js),
+            Some(tested_branches_js),
+            Some(witness_mod32_js),
+            Some(witness_sha256_js),
+            Some(tangent_rank_js),
+            Some(tangent_kernel_js),
+            Some(tangent_matches_w4_js),
+            Some(hensel_max_m_js),
+            Some(exact_z_js),
+            Some(exact_z_scale_js),
+            Some(exact_z_mech_js),
+            Some(exact_z_max_abs_js),
+            Some(exact_z_kill_rank_js),
+            Some(exact_z_semisimple_js),
+            Some(exact_z_sha256_js),
+        ) = (
+            parse_bool_opt(cols[1]),
+            parse_u64_opt(cols[2]),
+            parse_ident_opt(cols[3]),
+            parse_ident_opt(cols[4]),
+            parse_u64_opt(cols[5]),
+            parse_u64_opt(cols[6]),
+            parse_bool_opt(cols[7]),
+            parse_hex64_opt(cols[8]),
+            parse_u64_opt(cols[9]),
+            parse_u64_opt(cols[10]),
+            parse_bool_opt(cols[11]),
+            parse_u64_opt(cols[12]),
+            parse_bool_opt(cols[13]),
+            parse_u64_opt(cols[14]),
+            parse_ident_opt(cols[15]),
+            parse_u64_opt(cols[16]),
+            parse_u64_opt(cols[17]),
+            parse_bool_opt(cols[18]),
+            parse_hex64_opt(cols[19]),
+        )
+        else {
+            eprintln!("  [WARN] Invalid token on w5_sidecar TSV line {}", line_idx + 1);
+            continue;
+        };
+
+        out.insert(
+            rid.to_string(),
+            W5SidecarEntry {
+                lift_js,
+                h3_js,
+                regime_js,
+                branch_behavior_js,
+                lift_branches_js,
+                tested_branches_js,
+                witness_mod32_js,
+                witness_sha256_js,
+                tangent_rank_js,
+                tangent_kernel_js,
+                tangent_matches_w4_js,
+                hensel_max_m_js,
+                exact_z_js,
+                exact_z_scale_js,
+                exact_z_mech_js,
+                exact_z_max_abs_js,
+                exact_z_kill_rank_js,
+                exact_z_semisimple_js,
+                exact_z_sha256_js,
+            },
+        );
+    }
+    out
+}
+
+fn parse_w6_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W6SidecarEntry> {
+    let mut out = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 23 {
+            eprintln!("  [WARN] Skipping malformed w6_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let rid = cols[0].trim();
+        if rid.is_empty() {
+            eprintln!("  [WARN] Empty record ID on w6_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let parse_bool_opt = |tok: &str| -> Option<String> {
+            match tok.trim() {
+                "true" => Some("true".to_string()),
+                "false" => Some("false".to_string()),
+                "null" => Some("null".to_string()),
+                _ => None,
+            }
+        };
+        let parse_u64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" || t.parse::<u64>().is_ok() {
+                Some(t.to_string())
+            } else {
+                None
+            }
+        };
+        let parse_ident_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_upper_ident(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+        let parse_hex64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_hex64(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+
+        let (
+            Some(lift_js),
+            Some(h3_js),
+            Some(regime_js),
+            Some(branch_behavior_js),
+            Some(lift_branches_js),
+            Some(tested_branches_js),
+            Some(witness_mod64_js),
+            Some(witness_mod16_compat_js),
+            Some(witness_sha256_js),
+            Some(tangent_rank_js),
+            Some(tangent_kernel_js),
+            Some(tangent_matches_w5_js),
+            Some(hensel_max_m_js),
+            Some(exact_z_js),
+            Some(exact_z_scale_js),
+            Some(exact_z_hensel_pinned_js),
+            Some(exact_z_mech_js),
+            Some(exact_z_max_abs_js),
+            Some(exact_z_kill_rank_js),
+            Some(exact_z_semisimple_js),
+            Some(exact_z_ident_w5_js),
+            Some(exact_z_sha256_js),
+        ) = (
+            parse_bool_opt(cols[1]),
+            parse_u64_opt(cols[2]),
+            parse_ident_opt(cols[3]),
+            parse_ident_opt(cols[4]),
+            parse_u64_opt(cols[5]),
+            parse_u64_opt(cols[6]),
+            parse_bool_opt(cols[7]),
+            parse_bool_opt(cols[8]),
+            parse_hex64_opt(cols[9]),
+            parse_u64_opt(cols[10]),
+            parse_u64_opt(cols[11]),
+            parse_bool_opt(cols[12]),
+            parse_u64_opt(cols[13]),
+            parse_bool_opt(cols[14]),
+            parse_u64_opt(cols[15]),
+            parse_bool_opt(cols[16]),
+            parse_ident_opt(cols[17]),
+            parse_u64_opt(cols[18]),
+            parse_u64_opt(cols[19]),
+            parse_bool_opt(cols[20]),
+            parse_bool_opt(cols[21]),
+            parse_hex64_opt(cols[22]),
+        )
+        else {
+            eprintln!("  [WARN] Invalid token on w6_sidecar TSV line {}", line_idx + 1);
+            continue;
+        };
+
+        out.insert(
+            rid.to_string(),
+            W6SidecarEntry {
+                lift_js,
+                h3_js,
+                regime_js,
+                branch_behavior_js,
+                lift_branches_js,
+                tested_branches_js,
+                witness_mod64_js,
+                witness_mod16_compat_js,
+                witness_sha256_js,
+                tangent_rank_js,
+                tangent_kernel_js,
+                tangent_matches_w5_js,
+                hensel_max_m_js,
+                exact_z_js,
+                exact_z_scale_js,
+                exact_z_hensel_pinned_js,
+                exact_z_mech_js,
+                exact_z_max_abs_js,
+                exact_z_kill_rank_js,
+                exact_z_semisimple_js,
+                exact_z_ident_w5_js,
+                exact_z_sha256_js,
+            },
+        );
+    }
+    out
+}
+
+fn parse_w7_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W7SidecarEntry> {
+    let mut out = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 23 {
+            eprintln!("  [WARN] Skipping malformed w7_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let rid = cols[0].trim();
+        if rid.is_empty() {
+            eprintln!("  [WARN] Empty record ID on w7_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let parse_bool_opt = |tok: &str| -> Option<String> {
+            match tok.trim() {
+                "true" => Some("true".to_string()),
+                "false" => Some("false".to_string()),
+                "null" => Some("null".to_string()),
+                _ => None,
+            }
+        };
+        let parse_u64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" || t.parse::<u64>().is_ok() {
+                Some(t.to_string())
+            } else {
+                None
+            }
+        };
+        let parse_ident_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_upper_ident(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+        let parse_hex64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_hex64(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+
+        let (
+            Some(lift_js),
+            Some(h3_js),
+            Some(regime_js),
+            Some(branch_behavior_js),
+            Some(lift_branches_js),
+            Some(tested_branches_js),
+            Some(witness_mod128_js),
+            Some(witness_mod32_compat_js),
+            Some(witness_sha256_js),
+            Some(tangent_rank_js),
+            Some(tangent_kernel_js),
+            Some(tangent_matches_w6_js),
+            Some(hensel_max_m_js),
+            Some(exact_z_js),
+            Some(exact_z_scale_js),
+            Some(exact_z_hensel_pinned_js),
+            Some(exact_z_mech_js),
+            Some(exact_z_max_abs_js),
+            Some(exact_z_kill_rank_js),
+            Some(exact_z_semisimple_js),
+            Some(exact_z_ident_w6_js),
+            Some(exact_z_sha256_js),
+        ) = (
+            parse_bool_opt(cols[1]),
+            parse_u64_opt(cols[2]),
+            parse_ident_opt(cols[3]),
+            parse_ident_opt(cols[4]),
+            parse_u64_opt(cols[5]),
+            parse_u64_opt(cols[6]),
+            parse_bool_opt(cols[7]),
+            parse_bool_opt(cols[8]),
+            parse_hex64_opt(cols[9]),
+            parse_u64_opt(cols[10]),
+            parse_u64_opt(cols[11]),
+            parse_bool_opt(cols[12]),
+            parse_u64_opt(cols[13]),
+            parse_bool_opt(cols[14]),
+            parse_u64_opt(cols[15]),
+            parse_bool_opt(cols[16]),
+            parse_ident_opt(cols[17]),
+            parse_u64_opt(cols[18]),
+            parse_u64_opt(cols[19]),
+            parse_bool_opt(cols[20]),
+            parse_bool_opt(cols[21]),
+            parse_hex64_opt(cols[22]),
+        )
+        else {
+            eprintln!("  [WARN] Invalid token on w7_sidecar TSV line {}", line_idx + 1);
+            continue;
+        };
+
+        out.insert(
+            rid.to_string(),
+            W7SidecarEntry {
+                lift_js,
+                h3_js,
+                regime_js,
+                branch_behavior_js,
+                lift_branches_js,
+                tested_branches_js,
+                witness_mod128_js,
+                witness_mod32_compat_js,
+                witness_sha256_js,
+                tangent_rank_js,
+                tangent_kernel_js,
+                tangent_matches_w6_js,
+                hensel_max_m_js,
+                exact_z_js,
+                exact_z_scale_js,
+                exact_z_hensel_pinned_js,
+                exact_z_mech_js,
+                exact_z_max_abs_js,
+                exact_z_kill_rank_js,
+                exact_z_semisimple_js,
+                exact_z_ident_w6_js,
+                exact_z_sha256_js,
             },
         );
     }
@@ -243,6 +855,92 @@ fn orig_build_cloudflare_site_main() {
         std::collections::HashMap::new()
     };
 
+    // 1d. Optional W_4 (Z/16Z) liftability & W_5/W_6 char-0 stabilization sidecar left-join
+    //     1-to-1 alongside w2_lift_wave and w3_mod8_lift_wave (pure-std Rust, read-only on catalog)
+    let w4_tsv_path = std::path::Path::new("w4_mod16_lift_wave/w4_lift_sidecar_clean.tsv");
+    let w4_sidecar: std::collections::HashMap<String, W4SidecarEntry> = if w4_tsv_path.exists() {
+        match fs::read_to_string(w4_tsv_path) {
+            Ok(raw_tsv) => {
+                let parsed = parse_w4_sidecar_tsv(&raw_tsv);
+                println!("  [OK] Loaded {} W_4 (Z/16Z) liftability & char-0 sidecar records", parsed.len());
+                parsed
+            }
+            Err(e) => {
+                eprintln!("  [WARN] Failed to read w4_lift_sidecar_clean.tsv: {}", e);
+                std::collections::HashMap::new()
+            }
+        }
+    } else {
+        println!("  [INFO] No w4_lift_sidecar_clean.tsv found; emitting null W_4 lift fields");
+        std::collections::HashMap::new()
+    };
+
+    // 1e. Optional W_5 (Z/32Z) liftability & exact char-0 Z-Jacobi upgrade sidecar left-join
+    //     1-to-1 alongside w2..w4 sidecars (pure-std Rust, read-only on catalog)
+    let w5_tsv_path = std::path::Path::new("w5_mod32_lift_wave/w5_lift_sidecar_clean.tsv");
+    let w5_sidecar: std::collections::HashMap<String, W5SidecarEntry> = if w5_tsv_path.exists() {
+        match fs::read_to_string(w5_tsv_path) {
+            Ok(raw_tsv) => {
+                let parsed = parse_w5_sidecar_tsv(&raw_tsv);
+                println!("  [OK] Loaded {} W_5 (Z/32Z) liftability & exact Z-Jacobi sidecar records", parsed.len());
+                parsed
+            }
+            Err(e) => {
+                eprintln!("  [WARN] Failed to read w5_lift_sidecar_clean.tsv: {}", e);
+                std::collections::HashMap::new()
+            }
+        }
+    } else {
+        println!("  [INFO] No w5_lift_sidecar_clean.tsv found; emitting null W_5 lift fields");
+        std::collections::HashMap::new()
+    };
+
+    // 1f. Optional W_6 (Z/64Z) liftability, W_24 Hensel refinement & exact char-0 Z-Jacobi sidecar
+    //     1-to-1 alongside w2..w5 sidecars (pure-std Rust, read-only on catalog)
+    let w6_tsv_path = std::path::Path::new("w6_mod64_lift_wave/w6_lift_sidecar_clean.tsv");
+    let w6_sidecar: std::collections::HashMap<String, W6SidecarEntry> = if w6_tsv_path.exists() {
+        match fs::read_to_string(w6_tsv_path) {
+            Ok(raw_tsv) => {
+                let parsed = parse_w6_sidecar_tsv(&raw_tsv);
+                println!(
+                    "  [OK] Loaded {} W_6 (Z/64Z) liftability & W_24 Hensel exact Z-Jacobi sidecar records",
+                    parsed.len()
+                );
+                parsed
+            }
+            Err(e) => {
+                eprintln!("  [WARN] Failed to read w6_lift_sidecar_clean.tsv: {}", e);
+                std::collections::HashMap::new()
+            }
+        }
+    } else {
+        println!("  [INFO] No w6_lift_sidecar_clean.tsv found; emitting null W_6 lift fields");
+        std::collections::HashMap::new()
+    };
+
+    // 1g. Optional W_7 (Z/128Z) liftability, W_24 Hensel refinement & exact char-0 Z-Jacobi sidecar
+    //     1-to-1 alongside w2..w6 sidecars (pure-std Rust, read-only on catalog)
+    let w7_tsv_path = std::path::Path::new("w7_mod128_lift_wave/w7_lift_sidecar_clean.tsv");
+    let w7_sidecar: std::collections::HashMap<String, W7SidecarEntry> = if w7_tsv_path.exists() {
+        match fs::read_to_string(w7_tsv_path) {
+            Ok(raw_tsv) => {
+                let parsed = parse_w7_sidecar_tsv(&raw_tsv);
+                println!(
+                    "  [OK] Loaded {} W_7 (Z/128Z) liftability & W_24 Hensel exact Z-Jacobi sidecar records",
+                    parsed.len()
+                );
+                parsed
+            }
+            Err(e) => {
+                eprintln!("  [WARN] Failed to read w7_lift_sidecar_clean.tsv: {}", e);
+                std::collections::HashMap::new()
+            }
+        }
+    } else {
+        println!("  [INFO] No w7_lift_sidecar_clean.tsv found; emitting null W_7 lift fields");
+        std::collections::HashMap::new()
+    };
+
     // 2. Build dist/assets/catalog_payload.js containing metadata + compact bit-packed tensors
     //    for 0ms local filtering and live in-browser F_2 bitboard Jacobi verification
     let mut js = String::with_capacity(1024 * 1024);
@@ -324,6 +1022,211 @@ fn orig_build_cloudflare_site_main() {
         } else {
             ("null", "null", "null", "null", "null", "null", "null", "null", "null", "null")
         };
+        let (
+            w4_lift_js,
+            w4_h3_js,
+            w4_regime_js,
+            w4_behavior_js,
+            w4_mod4_lift_js,
+            w4_mod4_tested_js,
+            w4_lift_br_js,
+            w4_tested_br_js,
+            w4_wit_js,
+            w4_wit_sha_js,
+            w4_tan_rk_js,
+            w4_tan_ker_js,
+            w5_w6_stab_js,
+            w4_exact_c0_js,
+            w4_c0_ready_js,
+        ) = if let Some(w4) = w4_sidecar.get(&rec.id) {
+            (
+                w4.lift_js.as_str(),
+                w4.h3_js.as_str(),
+                w4.regime_js.as_str(),
+                w4.branch_behavior_js.as_str(),
+                w4.mod4_lift_js.as_str(),
+                w4.mod4_tested_js.as_str(),
+                w4.lift_branches_js.as_str(),
+                w4.tested_branches_js.as_str(),
+                w4.witness_mod16_js.as_str(),
+                w4.witness_sha256_js.as_str(),
+                w4.tangent_rank_js.as_str(),
+                w4.tangent_kernel_js.as_str(),
+                w4.w5_w6_stab_js.as_str(),
+                w4.exact_char0_js.as_str(),
+                w4.char0_readiness_js.as_str(),
+            )
+        } else {
+            (
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+            )
+        };
+        let (
+            w5_lift_js,
+            w5_h3_js,
+            w5_regime_js,
+            w5_behavior_js,
+            w5_lift_br_js,
+            w5_tested_br_js,
+            w5_wit_js,
+            w5_wit_sha_js,
+            w5_tan_rk_js,
+            w5_tan_ker_js,
+            w5_tan_match_js,
+            w5_hensel_m_js,
+            w5_exact_z_js,
+            w5_exact_z_scale_js,
+            w5_exact_z_mech_js,
+            w5_exact_z_max_abs_js,
+            w5_exact_z_kill_rk_js,
+            w5_exact_z_ss_js,
+            w5_exact_z_sha_js,
+        ) = if let Some(w5) = w5_sidecar.get(&rec.id) {
+            (
+                w5.lift_js.as_str(),
+                w5.h3_js.as_str(),
+                w5.regime_js.as_str(),
+                w5.branch_behavior_js.as_str(),
+                w5.lift_branches_js.as_str(),
+                w5.tested_branches_js.as_str(),
+                w5.witness_mod32_js.as_str(),
+                w5.witness_sha256_js.as_str(),
+                w5.tangent_rank_js.as_str(),
+                w5.tangent_kernel_js.as_str(),
+                w5.tangent_matches_w4_js.as_str(),
+                w5.hensel_max_m_js.as_str(),
+                w5.exact_z_js.as_str(),
+                w5.exact_z_scale_js.as_str(),
+                w5.exact_z_mech_js.as_str(),
+                w5.exact_z_max_abs_js.as_str(),
+                w5.exact_z_kill_rank_js.as_str(),
+                w5.exact_z_semisimple_js.as_str(),
+                w5.exact_z_sha256_js.as_str(),
+            )
+        } else {
+            (
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null",
+            )
+        };
+        let (
+            w6_lift_js,
+            w6_h3_js,
+            w6_regime_js,
+            w6_behavior_js,
+            w6_lift_br_js,
+            w6_tested_br_js,
+            w6_wit_js,
+            w6_wit_mod16_js,
+            w6_wit_sha_js,
+            w6_tan_rk_js,
+            w6_tan_ker_js,
+            w6_tan_match_js,
+            w6_hensel_m_js,
+            w6_exact_z_js,
+            w6_exact_z_scale_js,
+            w6_exact_z_pinned_js,
+            w6_exact_z_mech_js,
+            w6_exact_z_max_abs_js,
+            w6_exact_z_kill_rk_js,
+            w6_exact_z_ss_js,
+            w6_exact_z_ident_w5_js,
+            w6_exact_z_sha_js,
+        ) = if let Some(w6) = w6_sidecar.get(&rec.id) {
+            (
+                w6.lift_js.as_str(),
+                w6.h3_js.as_str(),
+                w6.regime_js.as_str(),
+                w6.branch_behavior_js.as_str(),
+                w6.lift_branches_js.as_str(),
+                w6.tested_branches_js.as_str(),
+                w6.witness_mod64_js.as_str(),
+                w6.witness_mod16_compat_js.as_str(),
+                w6.witness_sha256_js.as_str(),
+                w6.tangent_rank_js.as_str(),
+                w6.tangent_kernel_js.as_str(),
+                w6.tangent_matches_w5_js.as_str(),
+                w6.hensel_max_m_js.as_str(),
+                w6.exact_z_js.as_str(),
+                w6.exact_z_scale_js.as_str(),
+                w6.exact_z_hensel_pinned_js.as_str(),
+                w6.exact_z_mech_js.as_str(),
+                w6.exact_z_max_abs_js.as_str(),
+                w6.exact_z_kill_rank_js.as_str(),
+                w6.exact_z_semisimple_js.as_str(),
+                w6.exact_z_ident_w5_js.as_str(),
+                w6.exact_z_sha256_js.as_str(),
+            )
+        } else {
+            (
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null",
+            )
+        };
+        let (
+            w7_lift_js,
+            w7_h3_js,
+            w7_regime_js,
+            w7_behavior_js,
+            w7_lift_br_js,
+            w7_tested_br_js,
+            w7_wit_js,
+            w7_wit_mod32_js,
+            w7_wit_sha_js,
+            w7_tan_rk_js,
+            w7_tan_ker_js,
+            w7_tan_match_js,
+            w7_hensel_m_js,
+            w7_exact_z_js,
+            w7_exact_z_scale_js,
+            w7_exact_z_pinned_js,
+            w7_exact_z_mech_js,
+            w7_exact_z_max_abs_js,
+            w7_exact_z_kill_rk_js,
+            w7_exact_z_ss_js,
+            w7_exact_z_ident_w6_js,
+            w7_exact_z_sha_js,
+        ) = if let Some(w7) = w7_sidecar.get(&rec.id) {
+            (
+                w7.lift_js.as_str(),
+                w7.h3_js.as_str(),
+                w7.regime_js.as_str(),
+                w7.branch_behavior_js.as_str(),
+                w7.lift_branches_js.as_str(),
+                w7.tested_branches_js.as_str(),
+                w7.witness_mod128_js.as_str(),
+                w7.witness_mod32_compat_js.as_str(),
+                w7.witness_sha256_js.as_str(),
+                w7.tangent_rank_js.as_str(),
+                w7.tangent_kernel_js.as_str(),
+                w7.tangent_matches_w6_js.as_str(),
+                w7.hensel_max_m_js.as_str(),
+                w7.exact_z_js.as_str(),
+                w7.exact_z_scale_js.as_str(),
+                w7.exact_z_hensel_pinned_js.as_str(),
+                w7.exact_z_mech_js.as_str(),
+                w7.exact_z_max_abs_js.as_str(),
+                w7.exact_z_kill_rank_js.as_str(),
+                w7.exact_z_semisimple_js.as_str(),
+                w7.exact_z_ident_w6_js.as_str(),
+                w7.exact_z_sha256_js.as_str(),
+            )
+        } else {
+            (
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null", "null", "null", "null",
+                "null", "null",
+            )
+        };
         let comma = if idx + 1 < catalog.records.len() { "," } else { "" };
         let _ = writeln!(
             js,
@@ -338,7 +1241,28 @@ fn orig_build_cloudflare_site_main() {
                 "w2Lift:{},w2H3Rank:{},w2Restr:{},w2Regime:{},",
                 "w3Lift:{},w3H3Rank:{},w3Regime:{},w3BranchBehavior:{},",
                 "w3LiftBranches:{},w3TestedBranches:{},w3WitnessMod8:{},",
-                "w3FailureDim:{},w3Mechanism:{},w3FormType:{}}}{}"
+                "w3FailureDim:{},w3Mechanism:{},w3FormType:{},",
+                "w4Lift:{},w4H3Rank:{},w4Regime:{},w4BranchBehavior:{},",
+                "w4Mod4Lift:{},w4Mod4Tested:{},w4LiftBranches:{},w4TestedBranches:{},",
+                "w4WitnessMod16:{},w4WitnessSha256:{},w4TangentRank:{},w4TangentKernel:{},",
+                "w5W6Stab:{},w4ExactChar0:{},w4Char0Readiness:{},",
+                "w5Lift:{},w5H3Rank:{},w5Regime:{},w5BranchBehavior:{},",
+                "w5LiftBranches:{},w5TestedBranches:{},w5WitnessMod32:{},w5WitnessSha256:{},",
+                "w5TangentRank:{},w5TangentKernel:{},w5TangentMatchW4:{},w5HenselMaxM:{},",
+                "w5ExactZ:{},w5ExactZScale:{},w5ExactZMech:{},w5ExactZMaxAbs:{},",
+                "w5ExactZKillRank:{},w5ExactZSemisimple:{},w5ExactZSha256:{},",
+                "w6Lift:{},w6H3Rank:{},w6Regime:{},w6BranchBehavior:{},",
+                "w6LiftBranches:{},w6TestedBranches:{},w6WitnessMod64:{},w6WitnessMod16Compat:{},",
+                "w6WitnessSha256:{},w6TangentRank:{},w6TangentKernel:{},w6TangentMatchW5:{},",
+                "w6HenselMaxM:{},w6ExactZ:{},w6ExactZScale:{},w6ExactZHenselPinned:{},",
+                "w6ExactZMech:{},w6ExactZMaxAbs:{},w6ExactZKillRank:{},w6ExactZSemisimple:{},",
+                "w6ExactZIdentW5:{},w6ExactZSha256:{},",
+                "w7Lift:{},w7H3Rank:{},w7Regime:{},w7BranchBehavior:{},",
+                "w7LiftBranches:{},w7TestedBranches:{},w7WitnessMod128:{},w7WitnessMod32Compat:{},",
+                "w7WitnessSha256:{},w7TangentRank:{},w7TangentKernel:{},w7TangentMatchW6:{},",
+                "w7HenselMaxM:{},w7ExactZ:{},w7ExactZScale:{},w7ExactZHenselPinned:{},",
+                "w7ExactZMech:{},w7ExactZMaxAbs:{},w7ExactZKillRank:{},w7ExactZSemisimple:{},",
+                "w7ExactZIdentW6:{},w7ExactZSha256:{}}}{}"
             ),
             idx,
             rec.id,
@@ -391,6 +1315,84 @@ fn orig_build_cloudflare_site_main() {
             w3_fail_dim_js,
             w3_mech_js,
             w3_form_js,
+            w4_lift_js,
+            w4_h3_js,
+            w4_regime_js,
+            w4_behavior_js,
+            w4_mod4_lift_js,
+            w4_mod4_tested_js,
+            w4_lift_br_js,
+            w4_tested_br_js,
+            w4_wit_js,
+            w4_wit_sha_js,
+            w4_tan_rk_js,
+            w4_tan_ker_js,
+            w5_w6_stab_js,
+            w4_exact_c0_js,
+            w4_c0_ready_js,
+            w5_lift_js,
+            w5_h3_js,
+            w5_regime_js,
+            w5_behavior_js,
+            w5_lift_br_js,
+            w5_tested_br_js,
+            w5_wit_js,
+            w5_wit_sha_js,
+            w5_tan_rk_js,
+            w5_tan_ker_js,
+            w5_tan_match_js,
+            w5_hensel_m_js,
+            w5_exact_z_js,
+            w5_exact_z_scale_js,
+            w5_exact_z_mech_js,
+            w5_exact_z_max_abs_js,
+            w5_exact_z_kill_rk_js,
+            w5_exact_z_ss_js,
+            w5_exact_z_sha_js,
+            w6_lift_js,
+            w6_h3_js,
+            w6_regime_js,
+            w6_behavior_js,
+            w6_lift_br_js,
+            w6_tested_br_js,
+            w6_wit_js,
+            w6_wit_mod16_js,
+            w6_wit_sha_js,
+            w6_tan_rk_js,
+            w6_tan_ker_js,
+            w6_tan_match_js,
+            w6_hensel_m_js,
+            w6_exact_z_js,
+            w6_exact_z_scale_js,
+            w6_exact_z_pinned_js,
+            w6_exact_z_mech_js,
+            w6_exact_z_max_abs_js,
+            w6_exact_z_kill_rk_js,
+            w6_exact_z_ss_js,
+            w6_exact_z_ident_w5_js,
+            w6_exact_z_sha_js,
+            w7_lift_js,
+            w7_h3_js,
+            w7_regime_js,
+            w7_behavior_js,
+            w7_lift_br_js,
+            w7_tested_br_js,
+            w7_wit_js,
+            w7_wit_mod32_js,
+            w7_wit_sha_js,
+            w7_tan_rk_js,
+            w7_tan_ker_js,
+            w7_tan_match_js,
+            w7_hensel_m_js,
+            w7_exact_z_js,
+            w7_exact_z_scale_js,
+            w7_exact_z_pinned_js,
+            w7_exact_z_mech_js,
+            w7_exact_z_max_abs_js,
+            w7_exact_z_kill_rk_js,
+            w7_exact_z_ss_js,
+            w7_exact_z_ident_w6_js,
+            w7_exact_z_sha_js,
             comma
         );
     }
@@ -446,6 +1448,74 @@ pages_build_output_dir = "dist"
         }
     }
     println!("  [OK] Copied {} W_3 (Z/8Z) sidecar/Croissant artifacts to dist/w3_mod8_lift_wave/", w3_copied);
+    let dist_w4 = std::path::Path::new("dist/w4_mod16_lift_wave");
+    let _ = fs::create_dir_all(dist_w4);
+    let mut w4_copied = 0usize;
+    for fname in &[
+        "results_05_w4_lift_sweep.json",
+        "w4_summary.md",
+        "w4_lift_sidecar_clean.json",
+        "w4_lift_sidecar_clean.tsv",
+        "w4_lift_croissant.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("w4_mod16_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w4.join(fname)).is_ok() { w4_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_4 (Z/16Z) sidecar/Croissant artifacts to dist/w4_mod16_lift_wave/", w4_copied);
+    let dist_w5 = std::path::Path::new("dist/w5_mod32_lift_wave");
+    let _ = fs::create_dir_all(dist_w5);
+    let mut w5_copied = 0usize;
+    for fname in &[
+        "results_06_w5_lift_sweep.json",
+        "w5_summary.md",
+        "w5_lift_sidecar_clean.json",
+        "w5_lift_sidecar_clean.tsv",
+        "w5_lift_croissant.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("w5_mod32_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w5.join(fname)).is_ok() { w5_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_5 (Z/32Z) sidecar/Croissant artifacts to dist/w5_mod32_lift_wave/", w5_copied);
+    let dist_w6 = std::path::Path::new("dist/w6_mod64_lift_wave");
+    let _ = fs::create_dir_all(dist_w6);
+    let mut w6_copied = 0usize;
+    for fname in &[
+        "results_07_w6_lift_sweep.json",
+        "w6_summary.md",
+        "w6_lift_sidecar_clean.json",
+        "w6_lift_sidecar_clean.tsv",
+        "w6_lift_croissant.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("w6_mod64_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w6.join(fname)).is_ok() { w6_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_6 (Z/64Z) sidecar/Croissant artifacts to dist/w6_mod64_lift_wave/", w6_copied);
+    let dist_w7 = std::path::Path::new("dist/w7_mod128_lift_wave");
+    let _ = fs::create_dir_all(dist_w7);
+    let mut w7_copied = 0usize;
+    for fname in &[
+        "results_08_w7_lift_sweep.json",
+        "w7_summary.md",
+        "w7_lift_sidecar_clean.json",
+        "w7_lift_sidecar_clean.tsv",
+        "w7_lift_croissant.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("w7_mod128_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w7.join(fname)).is_ok() { w7_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_7 (Z/128Z) sidecar/Croissant artifacts to dist/w7_mod128_lift_wave/", w7_copied);
     println!(
         "  [OK] Generated dist/assets/catalog_payload.js ({:.1} KB)",
         js.len() as f64 / 1024.0
@@ -734,6 +1804,10 @@ fn generate_studio_html() -> &'static str {
 </style>
 <link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json" />
 <link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w6_mod64_lift_wave/w6_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_croissant.json" />
 <link rel="alternate" type="text/html" href="https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html" title="W_2 Liftability Scholar Metadata" />
 </head>
 <body>
@@ -835,6 +1909,62 @@ fn generate_studio_html() -> &'static str {
       <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (1)</option>
       <option value="ORTHOGONAL_FORM_INTEGRAL_LATTICE">Non-Restr: Orthogonal Form (11)</option>
       <option value="ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE">Non-Restr: Alternating/Octonion (4)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w4">W_4 (Z/16Z):</label>
+    <select id="f-w4" onchange="applyFilters()">
+      <option value="all">All W_4 / Char-0 Regimes</option>
+      <option value="evaluated">Evaluated (23 W_3 Survivors)</option>
+      <option value="CHEVALLEY_W4_LIFTABLE">Chevalley W_4 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W4_LIFTABLE">Non-Restricted W_4 Liftable (15)</option>
+      <option value="CHEVALLEY_W4_OBSTRUCTED">Chevalley W_4 Obstructed (2)</option>
+      <option value="W5_W6_STABILIZED">W_5/W_6 Tangent Stabilized (21)</option>
+      <option value="EXACT_CHAR0_MOD16">Exact Char-0 Z-Jacobi @ mod 16 (15)</option>
+      <option value="RIGID_UNOBSTRUCTED_HENSEL_READY">Char-0: Rigid Hensel-Ready (5)</option>
+      <option value="SMOOTH_UNOBSTRUCTED_HENSEL_READY">Char-0: Smooth Hensel-Ready (10)</option>
+      <option value="CONSTRAINED_SLICE_STABILIZED_ARTIN_READY">Char-0: Constrained Artin-Ready (6)</option>
+      <option value="OBSTRUCTED_AT_W4">Char-0: Obstructed at W_4 (2)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w5">W_5 (Z/32Z):</label>
+    <select id="f-w5" onchange="applyFilters()">
+      <option value="all">All W_5 / Exact Z Regimes</option>
+      <option value="evaluated">Evaluated (21 W_4 Survivors)</option>
+      <option value="CHEVALLEY_W5_LIFTABLE">Chevalley W_5 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W5_LIFTABLE">Non-Restricted W_5 Liftable (15)</option>
+      <option value="EXACT_Z_JACOBI">Exact Char-0 Z-Jacobi Verified (21)</option>
+      <option value="DIRECT_CENTERED_MOD16_AND_MOD32">Exact Z: Direct Centered s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Odd-Unit Scale s=3 / W_20 (6)</option>
+      <option value="EXACT_Z_SEMISIMPLE_Q">Exact Z: Semisimple over Q (21)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w6">W_6 (Z/64Z):</label>
+    <select id="f-w6" onchange="applyFilters()">
+      <option value="all">All W_6 / W_24 Hensel Regimes</option>
+      <option value="evaluated">Evaluated (21 W_5 Survivors)</option>
+      <option value="CHEVALLEY_W6_LIFTABLE">Chevalley W_6 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W6_LIFTABLE">Non-Restricted W_6 Liftable (15)</option>
+      <option value="W24_HENSEL_REFINED">Hensel W_24 (Z/2^24Z) Refined (6)</option>
+      <option value="DIRECT_CENTERED_MOD32_AND_MOD64">Exact Z: Direct Centered mod 64 s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Odd-Unit Scale s=3 @ mod 64 (5)</option>
+      <option value="HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Hensel W_24 Top-Bit Pinned s=3 (1)</option>
+      <option value="EXACT_Z_IDENTICAL_W5">Exact Z: Identical to W_5 (21)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w7">W_7 (Z/128Z):</label>
+    <select id="f-w7" onchange="applyFilters()">
+      <option value="all">All W_7 / Mod-128 Exact Z Regimes</option>
+      <option value="evaluated">Evaluated (21 W_6 Survivors)</option>
+      <option value="CHEVALLEY_W7_LIFTABLE">Chevalley W_7 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W7_LIFTABLE">Non-Restricted W_7 Liftable (15)</option>
+      <option value="W24_HENSEL_REFINED">Hensel W_24 (Z/2^24Z) Refined (6)</option>
+      <option value="DIRECT_CENTERED_MOD64_AND_MOD128">Exact Z: Direct Centered mod 128 s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Raw Mod-128 Scale s=3 (6, 0 Pinned)</option>
+      <option value="EXACT_Z_IDENTICAL_W6">Exact Z: Identical to W_6 (21)</option>
     </select>
   </div>
   <button class="btn" onclick="resetFilters()">Reset Filters</button>
@@ -1009,6 +2139,77 @@ function applyFilters() {
         return false;
       }
     }
+    const w4Val = document.getElementById('f-w4').value;
+    if (w4Val !== 'all') {
+      if (w4Val === 'evaluated') {
+        if (!r.w4Regime) return false;
+      } else if (w4Val === 'W5_W6_STABILIZED') {
+        if (r.w5W6Stab !== true) return false;
+      } else if (w4Val === 'EXACT_CHAR0_MOD16') {
+        if (r.w4ExactChar0 !== true) return false;
+      } else if (
+        w4Val === 'RIGID_UNOBSTRUCTED_HENSEL_READY' ||
+        w4Val === 'SMOOTH_UNOBSTRUCTED_HENSEL_READY' ||
+        w4Val === 'CONSTRAINED_SLICE_STABILIZED_ARTIN_READY' ||
+        w4Val === 'OBSTRUCTED_AT_W4'
+      ) {
+        if (r.w4Char0Readiness !== w4Val) return false;
+      } else if (r.w4Regime !== w4Val) {
+        return false;
+      }
+    }
+    const w5Val = document.getElementById('f-w5').value;
+    if (w5Val !== 'all') {
+      if (w5Val === 'evaluated') {
+        if (!r.w5Regime) return false;
+      } else if (w5Val === 'EXACT_Z_JACOBI') {
+        if (r.w5ExactZ !== true) return false;
+      } else if (w5Val === 'EXACT_Z_SEMISIMPLE_Q') {
+        if (r.w5ExactZSemisimple !== true) return false;
+      } else if (
+        w5Val === 'DIRECT_CENTERED_MOD16_AND_MOD32' ||
+        w5Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w5ExactZMech !== w5Val) return false;
+      } else if (r.w5Regime !== w5Val) {
+        return false;
+      }
+    }
+    const w6Val = document.getElementById('f-w6').value;
+    if (w6Val !== 'all') {
+      if (w6Val === 'evaluated') {
+        if (!r.w6Regime) return false;
+      } else if (w6Val === 'W24_HENSEL_REFINED') {
+        if (r.w6HenselMaxM !== 24) return false;
+      } else if (w6Val === 'EXACT_Z_IDENTICAL_W5') {
+        if (r.w6ExactZIdentW5 !== true) return false;
+      } else if (
+        w6Val === 'DIRECT_CENTERED_MOD32_AND_MOD64' ||
+        w6Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR' ||
+        w6Val === 'HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w6ExactZMech !== w6Val) return false;
+      } else if (r.w6Regime !== w6Val) {
+        return false;
+      }
+    }
+    const w7Val = document.getElementById('f-w7').value;
+    if (w7Val !== 'all') {
+      if (w7Val === 'evaluated') {
+        if (!r.w7Regime) return false;
+      } else if (w7Val === 'W24_HENSEL_REFINED') {
+        if (r.w7HenselMaxM !== 24) return false;
+      } else if (w7Val === 'EXACT_Z_IDENTICAL_W6') {
+        if (r.w7ExactZIdentW6 !== true) return false;
+      } else if (
+        w7Val === 'DIRECT_CENTERED_MOD64_AND_MOD128' ||
+        w7Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w7ExactZMech !== w7Val) return false;
+      } else if (r.w7Regime !== w7Val) {
+        return false;
+      }
+    }
     if (q) {
       const hay = (r.id + ' ' + r.family + ' ' + r.src + ' ' + r.sha256).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -1045,6 +2246,10 @@ function resetFilters() {
   document.getElementById('f-super').value = 'all';
   document.getElementById('f-w2').value = 'all';
   document.getElementById('f-w3').value = 'all';
+  document.getElementById('f-w4').value = 'all';
+  document.getElementById('f-w5').value = 'all';
+  document.getElementById('f-w6').value = 'all';
+  document.getElementById('f-w7').value = 'all';
   applyFilters();
 }
 
@@ -1071,7 +2276,7 @@ function renderTable() {
       <td>${r.stratum}</td>
       <td>${r.der}</td>
       <td>${r.h2}</td>
-      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}</td>
+      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}${r.w4Regime === 'CHEVALLEY_W4_LIFTABLE' ? ` <span class="tag tag-dense" title="W_4(F_2)=Z/16Z Chevalley Liftable (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, W_5/W_6 stabilized=${r.w5W6Stab}, ${r.w4Char0Readiness})">W4:Chev</span>` : (r.w4Regime === 'NON_RESTRICTED_W4_LIFTABLE' ? ` <span class="tag tag-ord" title="W_4(F_2)=Z/16Z Non-Restricted Liftable (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, T_rk=${r.w4TangentRank}, ${r.w4Char0Readiness})">W4:Lift</span>` : (r.w4Regime === 'CHEVALLEY_W4_OBSTRUCTED' || r.w4Regime === 'NON_RESTRICTED_W4_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_4(F_2)=Z/16Z Mod-16 Obstructed (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, H3=${r.w4H3Rank}, ${r.w4Char0Readiness})">W4:Obs</span>` : ''))}${r.w4ExactChar0 === true ? ` <span class="tag tag-dense" title="Centered mod-16 witness already satisfies exact char-0 Z-Jacobi (${r.w4Char0Readiness})">Z:Exact</span>` : (r.w5W6Stab === true ? ` <span class="tag tag-sup" title="W_4 -> W_5 -> W_6 canonical tangent stabilized (T_rk=${r.w4TangentRank}, ker=${r.w4TangentKernel}, ${r.w4Char0Readiness})">W6:Stab</span>` : '')}${r.w5Regime === 'CHEVALLEY_W5_LIFTABLE' ? ` <span class="tag tag-dense" title="W_5(F_2)=Z/32Z Chevalley Liftable (${r.w5LiftBranches}/${r.w5TestedBranches}, mod-32 verified, exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, rank(K)=${r.w5ExactZKillRank}/${r.d})">W5:Chev</span>` : (r.w5Regime === 'NON_RESTRICTED_W5_LIFTABLE' ? ` <span class="tag tag-ord" title="W_5(F_2)=Z/32Z Non-Restricted Liftable (${r.w5LiftBranches}/${r.w5TestedBranches}, T_rk=${r.w5TangentRank}, exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, rank(K)=${r.w5ExactZKillRank}/${r.d})">W5:Lift</span>` : (r.w5Regime === 'CHEVALLEY_W5_OBSTRUCTED' || r.w5Regime === 'NON_RESTRICTED_W5_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_5(F_2)=Z/32Z Mod-32 Obstructed (H3=${r.w5H3Rank})">W5:Obs</span>` : ''))}${r.w5ExactZ === true && r.w5ExactZScale === 3 ? ` <span class="tag tag-dense" title="Exact char-0 Z-Jacobi upgraded via odd-unit e_i'=3*e_i (Hensel W_${r.w5HenselMaxM}, max|C|=${r.w5ExactZMaxAbs}, rank(K)=${r.w5ExactZKillRank}/${r.d}, semisimple/Q=${r.w5ExactZSemisimple})">Z:s3</span>` : ''}${r.w6Regime === 'CHEVALLEY_W6_LIFTABLE' ? ` <span class="tag tag-dense" title="W_6(F_2)=Z/64Z Chevalley Liftable (${r.w6LiftBranches}/${r.w6TestedBranches}, mod-64 verified, mod16=${r.w6WitnessMod16Compat}, Hensel W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale}, pinned=${r.w6ExactZHenselPinned})">W6:Chev</span>` : (r.w6Regime === 'NON_RESTRICTED_W6_LIFTABLE' ? ` <span class="tag tag-ord" title="W_6(F_2)=Z/64Z Non-Restricted Liftable (${r.w6LiftBranches}/${r.w6TestedBranches}, T_rk=${r.w6TangentRank}, mod-64 verified, Hensel W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale})">W6:Lift</span>` : (r.w6Regime === 'CHEVALLEY_W6_OBSTRUCTED' || r.w6Regime === 'NON_RESTRICTED_W6_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_6(F_2)=Z/64Z Mod-64 Obstructed (H3=${r.w6H3Rank})">W6:Obs</span>` : ''))}${r.w6ExactZHenselPinned === true ? ` <span class="tag tag-sup" title="Hensel W_24 (Z/2^24Z) top-bit pinned odd-unit s=3 exact Z-Jacobi witness (max|C|=${r.w6ExactZMaxAbs}, rank(K)=${r.w6ExactZKillRank}/${r.d})">W24:Pin</span>` : (r.w6HenselMaxM === 24 ? ` <span class="tag tag-dense" title="Hensel W_24 (Z/2^24Z) verified odd-unit s=3 exact Z-Jacobi witness (max|C|=${r.w6ExactZMaxAbs}, rank(K)=${r.w6ExactZKillRank}/${r.d})">W24:Z</span>` : '')}${r.w7Regime === 'CHEVALLEY_W7_LIFTABLE' ? ` <span class="tag tag-dense" title="W_7(F_2)=Z/128Z Chevalley Liftable (${r.w7LiftBranches}/${r.w7TestedBranches}, mod-128 verified, mod32=${r.w7WitnessMod32Compat}, Hensel W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale}, pinned=${r.w7ExactZHenselPinned})">W7:Chev</span>` : (r.w7Regime === 'NON_RESTRICTED_W7_LIFTABLE' ? ` <span class="tag tag-ord" title="W_7(F_2)=Z/128Z Non-Restricted Liftable (${r.w7LiftBranches}/${r.w7TestedBranches}, T_rk=${r.w7TangentRank}, mod-128 verified, mod32=${r.w7WitnessMod32Compat}, Hensel W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale})">W7:Lift</span>` : (r.w7Regime === 'CHEVALLEY_W7_OBSTRUCTED' || r.w7Regime === 'NON_RESTRICTED_W7_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_7(F_2)=Z/128Z Mod-128 Obstructed (H3=${r.w7H3Rank})">W7:Obs</span>` : ''))}${r.w7ExactZ === true && r.w7ExactZScale === 3 && r.w7ExactZHenselPinned === false ? ` <span class="tag tag-dense" title="Raw mod-128 (W_7) odd-unit s=3 exact Z-Jacobi closure (0 top-bit pinned, Hensel W_${r.w7HenselMaxM} verified, max|C|=${r.w7ExactZMaxAbs}, rank(K)=${r.w7ExactZKillRank}/${r.d})">W7:s3</span>` : ''}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -1112,6 +2317,26 @@ function selectAlgebra(r) {
   }
   if (r.w3Mechanism) {
     kv.push(['Non-Restr Diagnostic', `Delta_restr=${r.w3FailureDim} | ${r.w3Mechanism}`]);
+  }
+  if (r.w4Regime) {
+    kv.push(['W_4 (Z/16Z) Regime', `${r.w4Regime} (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, tot=${r.w4LiftBranches}/${r.w4TestedBranches}, ver16=${r.w4WitnessMod16})`]);
+    kv.push(['W_4->W_6 Stabilization', `T_rk=${r.w4TangentRank}, ker=${r.w4TangentKernel}, stab=${r.w5W6Stab}, exactZ=${r.w4ExactChar0}`]);
+    kv.push(['Char-0 Readiness', r.w4WitnessSha256 ? `${r.w4Char0Readiness} (wit16=${r.w4WitnessSha256.slice(0, 12)}...)` : `${r.w4Char0Readiness}`]);
+  }
+  if (r.w5Regime) {
+    kv.push(['W_5 (Z/32Z) Regime', `${r.w5Regime} (${r.w5LiftBranches}/${r.w5TestedBranches} branches, T_rk=${r.w5TangentRank}, T5==T4=${r.w5TangentMatchW4}, ver32=${r.w5WitnessMod32})`]);
+    kv.push(['Exact Char-0 Z-Jacobi', `exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, max|C|=${r.w5ExactZMaxAbs}, Hensel=W_${r.w5HenselMaxM}, ${r.w5ExactZMech}`]);
+    kv.push(['Char-0 Semisimplicity', `rank(K)=${r.w5ExactZKillRank}/${r.d}, semisimple/Q=${r.w5ExactZSemisimple}` + (r.w5WitnessSha256 && r.w5ExactZSha256 ? ` (wit32=${r.w5WitnessSha256.slice(0, 12)}..., witZ=${r.w5ExactZSha256.slice(0, 12)}...)` : '')]);
+  }
+  if (r.w6Regime) {
+    kv.push(['W_6 (Z/64Z) Regime', `${r.w6Regime} (${r.w6LiftBranches}/${r.w6TestedBranches} branches, T_rk=${r.w6TangentRank}, T6==T5=${r.w6TangentMatchW5}, ver64=${r.w6WitnessMod64}, mod16=${r.w6WitnessMod16Compat})`]);
+    kv.push(['W_6 / W_24 Hensel Audit', `Hensel=W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale}, pinned=${r.w6ExactZHenselPinned}, max|C|=${r.w6ExactZMaxAbs}, ${r.w6ExactZMech}`]);
+    kv.push(['W_6 Exact-Z Stability', `identW5=${r.w6ExactZIdentW5}, rank(K)=${r.w6ExactZKillRank}/${r.d}, semisimple/Q=${r.w6ExactZSemisimple}` + (r.w6WitnessSha256 && r.w6ExactZSha256 ? ` (wit64=${r.w6WitnessSha256.slice(0, 12)}..., witZ=${r.w6ExactZSha256.slice(0, 12)}...)` : '')]);
+  }
+  if (r.w7Regime) {
+    kv.push(['W_7 (Z/128Z) Regime', `${r.w7Regime} (${r.w7LiftBranches}/${r.w7TestedBranches} branches, T_rk=${r.w7TangentRank}, T7==T6=${r.w7TangentMatchW6}, ver128=${r.w7WitnessMod128}, mod32=${r.w7WitnessMod32Compat})`]);
+    kv.push(['W_7 / W_24 Hensel Audit', `Hensel=W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale}, pinned=${r.w7ExactZHenselPinned}, max|C|=${r.w7ExactZMaxAbs}, ${r.w7ExactZMech}`]);
+    kv.push(['W_7 Exact-Z Stability', `identW6=${r.w7ExactZIdentW6}, rank(K)=${r.w7ExactZKillRank}/${r.d}, semisimple/Q=${r.w7ExactZSemisimple}` + (r.w7WitnessSha256 && r.w7ExactZSha256 ? ` (wit128=${r.w7WitnessSha256.slice(0, 12)}..., witZ=${r.w7ExactZSha256.slice(0, 12)}...)` : '')]);
   }
 
   document.getElementById('insp-kv-grid').innerHTML = kv.map(([k,v]) =>
@@ -1476,5 +2701,214 @@ mod tests {
         let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W3_OBSTRUCTED\"").count();
         let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W3_LIFTABLE\"").count();
         assert_eq!((chev_lift, chev_obs, nonr_lift), (8, 1, 15));
+    }
+
+    #[test]
+    fn test_parse_w4_sidecar_tsv_valid_and_u64_branches() {
+        let sample = concat!(
+            "id\tw4_lift\tw4_h3_rank\tw4_regime\tw4_branch_behavior\tw4_mod4_liftable\tw4_mod4_tested\tw4_liftable_branches\tw4_tested_branches\tw4_witness_verified_mod16\tw4_witness_sha256\tw4_tangent_rank\tw4_tangent_kernel_dim\tw5_w6_stabilized\texact_char0_mod16\tchar0_readiness\n",
+            "psl_8_GF2_d62\tfalse\t1\tCHEVALLEY_W4_OBSTRUCTED\tALL_BRANCHES_OBSTRUCTED\t0\t1\t0\t1\tfalse\tnull\t0\t0\tfalse\tfalse\tOBSTRUCTED_AT_W4\n",
+            "BGLLS-GAL-047\ttrue\t0\tNON_RESTRICTED_W4_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t4\t16\t274877906944\t4503599627370496\ttrue\t9d7859337595512989cdfb7a81722ba240a38e44a60f9a8034508122abc142c2\t12\t36\ttrue\tfalse\tCONSTRAINED_SLICE_STABILIZED_ARTIN_READY\n",
+            "BAD_ROW\tinvalid\n"
+        );
+        let map = parse_w4_sidecar_tsv(sample);
+        assert_eq!(map.len(), 2);
+        let psl8 = map.get("psl_8_GF2_d62").expect("missing psl_8_GF2_d62");
+        assert_eq!(psl8.lift_js, "false");
+        assert_eq!(psl8.h3_js, "1");
+        assert_eq!(psl8.regime_js, "\"CHEVALLEY_W4_OBSTRUCTED\"");
+        assert_eq!(psl8.witness_sha256_js, "null");
+        assert_eq!(psl8.char0_readiness_js, "\"OBSTRUCTED_AT_W4\"");
+
+        let gal47 = map.get("BGLLS-GAL-047").expect("missing BGLLS-GAL-047");
+        assert_eq!(gal47.tested_branches_js, "4503599627370496");
+        assert_eq!(gal47.lift_branches_js, "274877906944");
+        assert_eq!(gal47.tangent_rank_js, "12");
+        assert_eq!(gal47.tangent_kernel_js, "36");
+        assert_eq!(gal47.w5_w6_stab_js, "true");
+        assert_eq!(gal47.exact_char0_js, "false");
+        assert_eq!(gal47.char0_readiness_js, "\"CONSTRAINED_SLICE_STABILIZED_ARTIN_READY\"");
+    }
+
+    #[test]
+    fn test_load_repo_w4_sidecar_tsv_23_rows() {
+        let p = Path::new("w4_mod16_lift_wave/w4_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w4_lift_sidecar_clean.tsv must exist");
+        let map = parse_w4_sidecar_tsv(&raw);
+        assert_eq!(map.len(), 23, "Expected all 23 W_3 survivors in W_4 sidecar");
+        let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W4_LIFTABLE\"").count();
+        let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W4_OBSTRUCTED\"").count();
+        let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W4_LIFTABLE\"").count();
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (6, 2, 15));
+        let stab = map.values().filter(|v| v.w5_w6_stab_js == "true").count();
+        let exact_c0 = map.values().filter(|v| v.exact_char0_js == "true").count();
+        assert_eq!((stab, exact_c0), (21, 15));
+        let rigid = map.values().filter(|v| v.char0_readiness_js == "\"RIGID_UNOBSTRUCTED_HENSEL_READY\"").count();
+        let smooth = map.values().filter(|v| v.char0_readiness_js == "\"SMOOTH_UNOBSTRUCTED_HENSEL_READY\"").count();
+        let artin = map.values().filter(|v| v.char0_readiness_js == "\"CONSTRAINED_SLICE_STABILIZED_ARTIN_READY\"").count();
+        let obs = map.values().filter(|v| v.char0_readiness_js == "\"OBSTRUCTED_AT_W4\"").count();
+        assert_eq!((rigid, smooth, artin, obs), (5, 10, 6, 2));
+    }
+
+    #[test]
+    fn test_parse_w5_sidecar_tsv_valid_and_u64_branches() {
+        let sample = concat!(
+            "id\tw5_lift\tw5_h3_rank\tw5_regime\tw5_branch_behavior\tw5_liftable_branches\tw5_tested_branches\tw5_witness_verified_mod32\tw5_witness_sha256\tw5_tangent_rank\tw5_tangent_kernel_dim\tw5_tangent_matches_w4\thensel_max_m\texact_char0_z_jacobi\texact_z_scale_factor\texact_z_upgrade_mechanism\texact_z_max_abs\texact_z_killing_rank\texact_z_semisimple_q\texact_z_witness_sha256\n",
+            "Classical::psl_3_GF2\ttrue\t0\tCHEVALLEY_W5_LIFTABLE\tALL_BRANCHES_LIFT\t1\t1\ttrue\td89dc0d1b099cb59461aa455cf8f1cc9e0be65d4734b5a470cc47b21f2cea037\t0\t0\ttrue\t5\ttrue\t1\tDIRECT_CENTERED_MOD16_AND_MOD32\t3\t8\ttrue\t77fa1d7494cd7c4099f3e6bc6dd9217ac3da882c48a93be1df5fcc17e3e3813c\n",
+            "BGLLS-GAL-047\ttrue\t0\tNON_RESTRICTED_W5_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t68719476736\t281474976710656\ttrue\t5aa148eb8ebd0123456789abcdef0123456789abcdef0123456789abcdef0123\t12\t36\ttrue\t20\ttrue\t3\tODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\t6\t56\ttrue\t3ca95dd449e50123456789abcdef0123456789abcdef0123456789abcdef0123\n",
+            "BAD_ROW\tinvalid\n"
+        );
+        let map = parse_w5_sidecar_tsv(sample);
+        assert_eq!(map.len(), 2);
+        let psl3 = map.get("Classical::psl_3_GF2").expect("missing Classical::psl_3_GF2");
+        assert_eq!(psl3.lift_js, "true");
+        assert_eq!(psl3.regime_js, "\"CHEVALLEY_W5_LIFTABLE\"");
+        assert_eq!(psl3.exact_z_scale_js, "1");
+        assert_eq!(psl3.exact_z_mech_js, "\"DIRECT_CENTERED_MOD16_AND_MOD32\"");
+        assert_eq!(psl3.exact_z_kill_rank_js, "8");
+        assert_eq!(psl3.exact_z_semisimple_js, "true");
+
+        let gal47 = map.get("BGLLS-GAL-047").expect("missing BGLLS-GAL-047");
+        assert_eq!(gal47.tested_branches_js, "281474976710656");
+        assert_eq!(gal47.lift_branches_js, "68719476736");
+        assert_eq!(gal47.tangent_rank_js, "12");
+        assert_eq!(gal47.tangent_kernel_js, "36");
+        assert_eq!(gal47.hensel_max_m_js, "20");
+        assert_eq!(gal47.exact_z_scale_js, "3");
+        assert_eq!(gal47.exact_z_mech_js, "\"ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"");
+        assert_eq!(gal47.exact_z_max_abs_js, "6");
+    }
+
+    #[test]
+    fn test_load_repo_w5_sidecar_tsv_21_rows() {
+        let p = Path::new("w5_mod32_lift_wave/w5_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w5_lift_sidecar_clean.tsv must exist");
+        let map = parse_w5_sidecar_tsv(&raw);
+        assert_eq!(map.len(), 21, "Expected all 21 W_4 survivors in W_5 sidecar");
+        let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W5_LIFTABLE\"").count();
+        let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W5_OBSTRUCTED\"").count();
+        let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W5_LIFTABLE\"").count();
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (6, 0, 15));
+        let exact_z = map.values().filter(|v| v.exact_z_js == "true").count();
+        let ss_q = map.values().filter(|v| v.exact_z_semisimple_js == "true").count();
+        assert_eq!((exact_z, ss_q), (21, 21));
+        let direct = map.values().filter(|v| v.exact_z_mech_js == "\"DIRECT_CENTERED_MOD16_AND_MOD32\"").count();
+        let scale3 = map.values().filter(|v| v.exact_z_mech_js == "\"ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"").count();
+        let w20 = map.values().filter(|v| v.hensel_max_m_js == "20").count();
+        assert_eq!((direct, scale3, w20), (15, 6, 6));
+    }
+
+    #[test]
+    fn test_parse_w6_sidecar_tsv_valid_and_u64_branches() {
+        let sample = concat!(
+            "id\tw6_lift\tw6_h3_rank\tw6_regime\tw6_branch_behavior\tw6_liftable_branches\tw6_tested_branches\tw6_witness_verified_mod64\tw6_witness_mod16_compat\tw6_witness_sha256\tw6_tangent_rank\tw6_tangent_kernel_dim\tw6_tangent_matches_w5\thensel_max_m\texact_char0_z_jacobi\texact_z_scale_factor\texact_z_from_hensel_pinned\texact_z_upgrade_mechanism\texact_z_max_abs\texact_z_killing_rank\texact_z_semisimple_q\texact_z_identical_to_w5\texact_z_witness_sha256\n",
+            "Classical::psl_3_GF2\ttrue\t0\tCHEVALLEY_W6_LIFTABLE\tALL_BRANCHES_LIFT\t1\t1\ttrue\ttrue\t82caef575743fcecbe420242ca8f283dd74b2e3791c51e545e18a3acd7477a8f\t0\t0\ttrue\t6\ttrue\t1\tfalse\tDIRECT_CENTERED_MOD32_AND_MOD64\t3\t8\ttrue\ttrue\ta59ba20d2e27e5e78db3f02eae1bfe1bdaff49985b38a5f7a4780dac11da2533\n",
+            "Classical::psl_4_GF2\ttrue\t0\tCHEVALLEY_W6_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t128\t1048576\ttrue\ttrue\t315c39bb51bf12a65f541a39e89596555478ba2ca8cc0112d73f6b76cb8fd98a\t13\t7\ttrue\t24\ttrue\t3\ttrue\tHENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\t9\t14\ttrue\ttrue\t252eebe8b7e1cdc81c3a61a2c7a04b68b25ddc5b8d4d51ae95fb059798157cad\n",
+            "BGLLS-GAL-047\ttrue\t0\tNON_RESTRICTED_W6_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t68719476736\t281474976710656\ttrue\ttrue\t3ab827e387cbbb25299251fbcf27f67714e014cd2cd8bca10a77a88fc813db6e\t12\t36\ttrue\t24\ttrue\t3\tfalse\tODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\t6\t56\ttrue\ttrue\tea12bcfcdf059df7fab87308e395d8e0bff82f56861857bff1b664b89a67b522\n",
+            "BAD_ROW\tinvalid\n"
+        );
+        let map = parse_w6_sidecar_tsv(sample);
+        assert_eq!(map.len(), 3);
+        let psl3 = map.get("Classical::psl_3_GF2").expect("missing Classical::psl_3_GF2");
+        assert_eq!(psl3.lift_js, "true");
+        assert_eq!(psl3.regime_js, "\"CHEVALLEY_W6_LIFTABLE\"");
+        assert_eq!(psl3.witness_mod16_compat_js, "true");
+        assert_eq!(psl3.exact_z_scale_js, "1");
+        assert_eq!(psl3.exact_z_hensel_pinned_js, "false");
+        assert_eq!(psl3.exact_z_mech_js, "\"DIRECT_CENTERED_MOD32_AND_MOD64\"");
+
+        let psl4 = map.get("Classical::psl_4_GF2").expect("missing Classical::psl_4_GF2");
+        assert_eq!(psl4.hensel_max_m_js, "24");
+        assert_eq!(psl4.exact_z_hensel_pinned_js, "true");
+        assert_eq!(psl4.exact_z_mech_js, "\"HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"");
+        assert_eq!(psl4.exact_z_max_abs_js, "9");
+
+        let gal47 = map.get("BGLLS-GAL-047").expect("missing BGLLS-GAL-047");
+        assert_eq!(gal47.tested_branches_js, "281474976710656");
+        assert_eq!(gal47.lift_branches_js, "68719476736");
+        assert_eq!(gal47.tangent_rank_js, "12");
+        assert_eq!(gal47.tangent_kernel_js, "36");
+        assert_eq!(gal47.hensel_max_m_js, "24");
+        assert_eq!(gal47.exact_z_ident_w5_js, "true");
+    }
+
+    #[test]
+    fn test_load_repo_w6_sidecar_tsv_21_rows() {
+        let p = Path::new("w6_mod64_lift_wave/w6_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w6_lift_sidecar_clean.tsv must exist");
+        let map = parse_w6_sidecar_tsv(&raw);
+        assert_eq!(map.len(), 21, "Expected all 21 W_5 survivors in W_6 sidecar");
+        let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W6_LIFTABLE\"").count();
+        let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W6_OBSTRUCTED\"").count();
+        let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W6_LIFTABLE\"").count();
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (6, 0, 15));
+        let exact_z = map.values().filter(|v| v.exact_z_js == "true").count();
+        let ss_q = map.values().filter(|v| v.exact_z_semisimple_js == "true").count();
+        let ident_w5 = map.values().filter(|v| v.exact_z_ident_w5_js == "true").count();
+        let mod16_ok = map.values().filter(|v| v.witness_mod16_compat_js == "true").count();
+        let tan_ok = map.values().filter(|v| v.tangent_matches_w5_js == "true").count();
+        assert_eq!((exact_z, ss_q, ident_w5, mod16_ok, tan_ok), (21, 21, 21, 21, 21));
+        let direct = map.values().filter(|v| v.exact_z_mech_js == "\"DIRECT_CENTERED_MOD32_AND_MOD64\"").count();
+        let scale3 = map.values().filter(|v| v.exact_z_mech_js == "\"ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"").count();
+        let pinned = map.values().filter(|v| v.exact_z_mech_js == "\"HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"").count();
+        let w24 = map.values().filter(|v| v.hensel_max_m_js == "24").count();
+        assert_eq!((direct, scale3, pinned, w24), (15, 5, 1, 6));
+    }
+
+    #[test]
+    fn test_parse_w7_sidecar_tsv_valid_and_u64_branches() {
+        let sample = concat!(
+            "id\tw7_lift\tw7_h3_rank\tw7_regime\tw7_branch_behavior\tw7_liftable_branches\tw7_tested_branches\tw7_witness_verified_mod128\tw7_witness_mod32_compat\tw7_witness_sha256\tw7_tangent_rank\tw7_tangent_kernel_dim\tw7_tangent_matches_w6\thensel_max_m\texact_char0_z_jacobi\texact_z_scale_factor\texact_z_from_hensel_pinned\texact_z_upgrade_mechanism\texact_z_max_abs\texact_z_killing_rank\texact_z_semisimple_q\texact_z_identical_to_w6\texact_z_witness_sha256\n",
+            "Classical::psl_3_GF2\ttrue\t0\tCHEVALLEY_W7_LIFTABLE\tALL_BRANCHES_LIFT\t1\t1\ttrue\ttrue\ta19c1bc125efba38d167c0a01646d9f35087c65d1548a3541f600fe0723d5cee\t0\t0\ttrue\t7\ttrue\t1\tfalse\tDIRECT_CENTERED_MOD64_AND_MOD128\t3\t8\ttrue\ttrue\t072c8bb9e43525ed7f4625775bd939f9f36f89f6323473f6263afecc78292abf\n",
+            "Classical::psl_4_GF2\ttrue\t0\tCHEVALLEY_W7_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t128\t1048576\ttrue\ttrue\tf6e2fbd8933b79fd1815ac17f82d1d3a135a3537a5b167812fcac95dc9184878\t13\t7\ttrue\t24\ttrue\t3\tfalse\tODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\t9\t14\ttrue\ttrue\ta22a201b0666ccc9482eaccc953704146918e95efaa3bfd5f7651ebeec981787\n",
+            "BGLLS-GAL-047\ttrue\t0\tNON_RESTRICTED_W7_LIFTABLE\tBRANCH_DEPENDENT_LIFTS\t68719476736\t281474976710656\ttrue\ttrue\t1a6a0c31a55fff674fa95e6ff194ba8372c3ddd35cd2f40b2f5f68b97e735374\t12\t36\ttrue\t24\ttrue\t3\tfalse\tODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\t6\t56\ttrue\ttrue\tffd29cf65413bddf544ba5995e226fee5158e690434ee545c340af50f3f9e686\n",
+            "BAD_ROW\tinvalid\n"
+        );
+        let map = parse_w7_sidecar_tsv(sample);
+        assert_eq!(map.len(), 3);
+        let psl3 = map.get("Classical::psl_3_GF2").expect("missing Classical::psl_3_GF2");
+        assert_eq!(psl3.lift_js, "true");
+        assert_eq!(psl3.regime_js, "\"CHEVALLEY_W7_LIFTABLE\"");
+        assert_eq!(psl3.witness_mod32_compat_js, "true");
+        assert_eq!(psl3.exact_z_scale_js, "1");
+        assert_eq!(psl3.exact_z_hensel_pinned_js, "false");
+        assert_eq!(psl3.exact_z_mech_js, "\"DIRECT_CENTERED_MOD64_AND_MOD128\"");
+
+        let psl4 = map.get("Classical::psl_4_GF2").expect("missing Classical::psl_4_GF2");
+        assert_eq!(psl4.hensel_max_m_js, "24");
+        assert_eq!(psl4.exact_z_hensel_pinned_js, "false");
+        assert_eq!(psl4.exact_z_mech_js, "\"ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"");
+        assert_eq!(psl4.exact_z_max_abs_js, "9");
+
+        let gal47 = map.get("BGLLS-GAL-047").expect("missing BGLLS-GAL-047");
+        assert_eq!(gal47.tested_branches_js, "281474976710656");
+        assert_eq!(gal47.lift_branches_js, "68719476736");
+        assert_eq!(gal47.tangent_rank_js, "12");
+        assert_eq!(gal47.tangent_kernel_js, "36");
+        assert_eq!(gal47.hensel_max_m_js, "24");
+        assert_eq!(gal47.exact_z_ident_w6_js, "true");
+    }
+
+    #[test]
+    fn test_load_repo_w7_sidecar_tsv_21_rows() {
+        let p = Path::new("w7_mod128_lift_wave/w7_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w7_lift_sidecar_clean.tsv must exist");
+        let map = parse_w7_sidecar_tsv(&raw);
+        assert_eq!(map.len(), 21, "Expected all 21 W_6 survivors in W_7 sidecar");
+        let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W7_LIFTABLE\"").count();
+        let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W7_OBSTRUCTED\"").count();
+        let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W7_LIFTABLE\"").count();
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (6, 0, 15));
+        let exact_z = map.values().filter(|v| v.exact_z_js == "true").count();
+        let ss_q = map.values().filter(|v| v.exact_z_semisimple_js == "true").count();
+        let ident_w6 = map.values().filter(|v| v.exact_z_ident_w6_js == "true").count();
+        let mod32_ok = map.values().filter(|v| v.witness_mod32_compat_js == "true").count();
+        let tan_ok = map.values().filter(|v| v.tangent_matches_w6_js == "true").count();
+        assert_eq!((exact_z, ss_q, ident_w6, mod32_ok, tan_ok), (21, 21, 21, 21, 21));
+        let direct = map.values().filter(|v| v.exact_z_mech_js == "\"DIRECT_CENTERED_MOD64_AND_MOD128\"").count();
+        let scale3 = map.values().filter(|v| v.exact_z_mech_js == "\"ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR\"").count();
+        let pinned = map.values().filter(|v| v.exact_z_hensel_pinned_js == "true").count();
+        let w24 = map.values().filter(|v| v.hensel_max_m_js == "24").count();
+        assert_eq!((direct, scale3, pinned, w24), (15, 6, 0, 6));
     }
 }

@@ -1,0 +1,108 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "alternateName": "char2_lie_hunter_w5_mod32_lift_wave_v1",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "url": "https://char2-lie-db.pages.dev"
+  },
+  "dateCreated": "2026-12-16",
+  "datePublished": "2026-12-16",
+  "description": "Exact fourth-order Witt-5 (W_5(F_2) = Z/32Z) skew-symmetric Jacobi liftability sweep, Hensel refinement through W_20 = Z/2^20 Z, and exact characteristic-0 Z-Jacobi upgrade across all 21 W_4(F_2) survivors (6 CHEVALLEY_W5_LIFTABLE + 15 NON_RESTRICTED_W5_LIFTABLE, 0 obstructed; 21/21 explicit mod-32 witnesses dual-verified in Rust and Python; 21/21 primitive gcd=1 exact char-0 Z-Jacobi witnesses without denominators: 15 direct centered mod-16/mod-32 witnesses with s=1 plus 6 Z[1/3] Hensel-verified survivors upgraded via odd-unit basis rescaling e_i'=3*e_i with max|C|<=12; 21/21 semisimple over Q with full Killing form rank d/d).",
+  "distribution": [
+    {
+      "@id": "results_06_w5_lift_sweep.json",
+      "@type": "cr:FileObject",
+      "contentSize": "48084",
+      "contentUrl": "https://char2-lie-db.pages.dev/w5_mod32_lift_wave/results_06_w5_lift_sweep.json",
+      "description": "Full W_5(F_2) = Z/32Z mod-32 skew-symmetric Jacobi lift sweep, W_20 Hensel refinement, and exact char-0 Z-Jacobi upgrade across all 21 W_4 survivors",
+      "encodingFormat": "application/json",
+      "name": "results_06_w5_lift_sweep.json",
+      "sha256": "0ab175a8452d838d209d7a57c282c70903b6270832a67740007a03941647f9c2"
+    },
+    {
+      "@id": "w5_lift_sidecar_clean.json",
+      "@type": "cr:FileObject",
+      "contentSize": "27464",
+      "contentUrl": "https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_sidecar_clean.json",
+      "description": "Validated 1-to-1 W_5 liftability and exact characteristic-0 Z-Jacobi JSON sidecar keyed by canonical record ID",
+      "encodingFormat": "application/json",
+      "name": "w5_lift_sidecar_clean.json",
+      "sha256": "3e5bb6f3a0c0ce7bd4097a72b128758e1a82d777b739b8394ee211b32628047a"
+    },
+    {
+      "@id": "w5_lift_sidecar_clean.tsv",
+      "@type": "cr:FileObject",
+      "contentSize": "6224",
+      "contentUrl": "https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_sidecar_clean.tsv",
+      "description": "Pure-ASCII 20-column TSV sidecar left-joined by build_cloudflare_site.rs",
+      "encodingFormat": "text/tab-separated-values",
+      "name": "w5_lift_sidecar_clean.tsv",
+      "sha256": "df562521f75e7565cef0703aab7285c5b6480ddcba27d6af097e53e09c5ba1b1"
+    },
+    {
+      "@id": "w5_summary.md",
+      "@type": "cr:FileObject",
+      "contentSize": "15900",
+      "contentUrl": "https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_summary.md",
+      "description": "Technical summary of Part A (W_5 mod-32 lift sweep) and Part B (21/21 exact char-0 Z-Jacobi witnesses via direct centered & odd-unit s=3 Z[1/3] upgrade)",
+      "encodingFormat": "text/markdown",
+      "name": "w5_summary.md",
+      "sha256": "a126a9e045f99922f1adce8e2675aae1ae9d009ae0c040b2224d32661f3a5b83"
+    }
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "W_5(F_2) = Z/32Z Mod-32 Skew-Symmetric Jacobi Lift Sweep & Exact Char-0 Z-Jacobi Dataset",
+  "summary": {
+    "exact_char0_z_jacobi_count": 21,
+    "exact_z_semisimple_q_count": 21,
+    "exact_z_upgrade_mechanism_counts": {
+      "DIRECT_CENTERED_MOD16_AND_MOD32": 15,
+      "ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR": 6
+    },
+    "hensel_w20_refined_count": 6,
+    "matched_canonical_ids": 21,
+    "total_rejected": 0,
+    "total_valid": 21,
+    "unmatched_ids": 0,
+    "w5_regime_counts": {
+      "CHEVALLEY_W5_LIFTABLE": 6,
+      "NON_RESTRICTED_W5_LIFTABLE": 15
+    }
+  },
+  "url": "https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_croissant.json",
+  "variableMeasured": [
+    "w5_lift",
+    "w5_h3_rank",
+    "w5_regime",
+    "w5_branch_behavior",
+    "w5_liftable_branches",
+    "w5_tested_branches",
+    "w5_witness_verified_mod32",
+    "w5_witness_sha256",
+    "w5_tangent_rank",
+    "w5_tangent_kernel_dim",
+    "w5_tangent_matches_w4",
+    "hensel_max_m",
+    "exact_char0_z_jacobi",
+    "exact_z_scale_factor",
+    "exact_z_upgrade_mechanism",
+    "exact_z_max_abs",
+    "exact_z_killing_rank",
+    "exact_z_semisimple_q",
+    "exact_z_witness_sha256"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,106 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "alternateName": "char2_lie_hunter_w4_mod16_lift_wave_v1",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "url": "https://char2-lie-db.pages.dev"
+  },
+  "dateCreated": "2026-12-16",
+  "datePublished": "2026-12-16",
+  "description": "Exact third-order Witt-4 (W_4(F_2) = Z/16Z) skew-symmetric Jacobi liftability sweep and W_4 -> W_5 (Z/32Z) -> W_6 (Z/64Z) tangent stabilization / characteristic-0 readiness diagnostic across all 23 W_3(F_2) survivors (6 CHEVALLEY_W4_LIFTABLE, 2 CHEVALLEY_W4_OBSTRUCTED [psl_8_GF2_d62, psu_8_GF2_d62, 0/1 exhaustive at v_2(8)=3], 15 NON_RESTRICTED_W4_LIFTABLE with 21/21 explicit mod-16 witnesses dual-verified in Rust and Python; 21/21 clear W_5 and W_6 with canonical tangent stabilization T^(6) == T^(5) == T^(4); 15/21 centered mod-16 witnesses already satisfy exact characteristic-0 Z-Jacobi).",
+  "distribution": [
+    {
+      "@id": "results_05_w4_lift_sweep.json",
+      "@type": "cr:FileObject",
+      "contentSize": "49563",
+      "contentUrl": "https://char2-lie-db.pages.dev/w4_mod16_lift_wave/results_05_w4_lift_sweep.json",
+      "description": "Full W_4(F_2) = Z/16Z mod-16 skew-symmetric Jacobi lift sweep and W_5/W_6 tangent stabilization diagnostic across all 23 W_3 survivors",
+      "encodingFormat": "application/json",
+      "name": "results_05_w4_lift_sweep.json",
+      "sha256": "4cfab4930aa477967370b426a81f927a4e3859f86e40113506e7e530eb825599"
+    },
+    {
+      "@id": "w4_lift_sidecar_clean.json",
+      "@type": "cr:FileObject",
+      "contentSize": "23752",
+      "contentUrl": "https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_sidecar_clean.json",
+      "description": "Validated 1-to-1 W_4 liftability, W_5/W_6 stabilization, and char-0 readiness JSON sidecar keyed by canonical record ID",
+      "encodingFormat": "application/json",
+      "name": "w4_lift_sidecar_clean.json",
+      "sha256": "796d89b88139e1d53fb7646b4f7a650ab06ca2c1b722b420f94fe4c0c8d81e06"
+    },
+    {
+      "@id": "w4_lift_sidecar_clean.tsv",
+      "@type": "cr:FileObject",
+      "contentSize": "4905",
+      "contentUrl": "https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_sidecar_clean.tsv",
+      "description": "Pure-ASCII 16-column TSV sidecar left-joined by build_cloudflare_site.rs",
+      "encodingFormat": "text/tab-separated-values",
+      "name": "w4_lift_sidecar_clean.tsv",
+      "sha256": "0fe385195400f041d97adc60a3d3a6143f1416d1621d3e64ca443bd584597c71"
+    },
+    {
+      "@id": "w4_summary.md",
+      "@type": "cr:FileObject",
+      "contentSize": "17052",
+      "contentUrl": "https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_summary.md",
+      "description": "Technical summary of Part A (W_4 mod-16 lift sweep) and Part B (W_4 -> W_5 -> W_6 stabilization and char-0 readiness)",
+      "encodingFormat": "text/markdown",
+      "name": "w4_summary.md",
+      "sha256": "d2c3abbbe6bfb1e3c0a8f4183384d8f30418a08146f34a4661dcb2a3b8131dcd"
+    }
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "W_4(F_2) = Z/16Z Mod-16 Skew-Symmetric Jacobi Lift Sweep & Char-0 Stabilization Dataset",
+  "summary": {
+    "char0_readiness_counts": {
+      "CONSTRAINED_SLICE_STABILIZED_ARTIN_READY": 6,
+      "OBSTRUCTED_AT_W4": 2,
+      "RIGID_UNOBSTRUCTED_HENSEL_READY": 5,
+      "SMOOTH_UNOBSTRUCTED_HENSEL_READY": 10
+    },
+    "exact_char0_mod16_count": 15,
+    "matched_canonical_ids": 23,
+    "total_rejected": 0,
+    "total_valid": 23,
+    "unmatched_ids": 0,
+    "w4_regime_counts": {
+      "CHEVALLEY_W4_LIFTABLE": 6,
+      "CHEVALLEY_W4_OBSTRUCTED": 2,
+      "NON_RESTRICTED_W4_LIFTABLE": 15
+    },
+    "w5_w6_stabilized_count": 21
+  },
+  "url": "https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_croissant.json",
+  "variableMeasured": [
+    "w4_lift",
+    "w4_h3_rank",
+    "w4_regime",
+    "w4_branch_behavior",
+    "w4_mod4_liftable",
+    "w4_mod4_tested",
+    "w4_liftable_branches",
+    "w4_tested_branches",
+    "w4_witness_verified_mod16",
+    "w4_witness_sha256",
+    "w4_tangent_rank",
+    "w4_tangent_kernel_dim",
+    "w5_w6_stabilized",
+    "exact_char0_mod16",
+    "char0_readiness"
+  ],
+  "version": "1.0.0"
+}

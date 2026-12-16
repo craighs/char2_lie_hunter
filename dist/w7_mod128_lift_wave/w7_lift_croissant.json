@@ -1,0 +1,113 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "alternateName": "char2_lie_hunter_w7_mod128_lift_wave_v1",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "url": "https://char2-lie-db.pages.dev"
+  },
+  "dateCreated": "2026-12-16",
+  "datePublished": "2026-12-16",
+  "description": "Exact sixth-order Witt-7 (W_7(F_2) = Z/128Z) skew-symmetric Jacobi liftability sweep, Hensel refinement through W_24 = Z/2^24 Z, and exact characteristic-0 Z-Jacobi audit across all 21 W_6(F_2) survivors (6 CHEVALLEY_W7_LIFTABLE + 15 NON_RESTRICTED_W7_LIFTABLE, 0 obstructed; 21/21 explicit mod-128 witnesses dual-verified in Rust and Python with mod-32 compatibility and T^(7) == T^(6); 21/21 primitive gcd=1 exact char-0 Z-Jacobi witnesses without denominators identical to W_6: 15 direct centered mod-64/mod-128 witnesses with s=1 plus 6 Z[1/3] Hensel W_24-verified survivors upgraded directly at raw mod 128 via odd-unit basis rescaling e_i'=3*e_i -- now ALL 6/6 including Classical::psl_4_GF2 with 0 top-bit pinning ambiguities remaining -- with max|C|<=12; 21/21 semisimple over Q with full Killing form rank d/d).",
+  "distribution": [
+    {
+      "@id": "results_08_w7_lift_sweep.json",
+      "@type": "cr:FileObject",
+      "contentSize": "54062",
+      "contentUrl": "https://char2-lie-db.pages.dev/w7_mod128_lift_wave/results_08_w7_lift_sweep.json",
+      "description": "Full W_7(F_2) = Z/128Z mod-128 skew-symmetric Jacobi lift sweep, W_24 Hensel refinement, and exact char-0 Z-Jacobi audit across all 21 W_6 survivors",
+      "encodingFormat": "application/json",
+      "name": "results_08_w7_lift_sweep.json",
+      "sha256": "24463c13c5f4d5ace2d3a03ce65cfbedbcc9525771a950a66dc0a27a28f8676d"
+    },
+    {
+      "@id": "w7_lift_sidecar_clean.json",
+      "@type": "cr:FileObject",
+      "contentSize": "32126",
+      "contentUrl": "https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_sidecar_clean.json",
+      "description": "Validated 1-to-1 W_7 liftability, W_24 Hensel refinement, and exact characteristic-0 Z-Jacobi JSON sidecar keyed by canonical record ID",
+      "encodingFormat": "application/json",
+      "name": "w7_lift_sidecar_clean.json",
+      "sha256": "2cf17712445b3579e20da510f66a76a021d4d5eb8c63fcfba3815b0e61226979"
+    },
+    {
+      "@id": "w7_lift_sidecar_clean.tsv",
+      "@type": "cr:FileObject",
+      "contentSize": "6651",
+      "contentUrl": "https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_sidecar_clean.tsv",
+      "description": "Pure-ASCII 23-column TSV sidecar left-joined by build_cloudflare_site.rs",
+      "encodingFormat": "text/tab-separated-values",
+      "name": "w7_lift_sidecar_clean.tsv",
+      "sha256": "6086990c0fd7ff5f3dbb9745ff3c8c326edfe05c5c61d3a4bc517487f9d857bb"
+    },
+    {
+      "@id": "w7_summary.md",
+      "@type": "cr:FileObject",
+      "contentSize": "13907",
+      "contentUrl": "https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_summary.md",
+      "description": "Technical summary of Part A (W_7 mod-128 lift sweep) and Part B (21/21 exact char-0 Z-Jacobi witnesses via direct centered and raw mod-128 odd-unit s=3 denominator clearing, 0 Hensel-pinned)",
+      "encodingFormat": "text/markdown",
+      "name": "w7_summary.md",
+      "sha256": "ce692c0c302c230bf6c3c479523dd5a6570c1cf7b80562108c346dc3b4a34694"
+    }
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "W_7(F_2) = Z/128Z Mod-128 Skew-Symmetric Jacobi Lift Sweep & Exact Char-0 Z-Jacobi Dataset",
+  "summary": {
+    "exact_char0_z_jacobi_count": 21,
+    "exact_z_identical_to_w6_count": 21,
+    "exact_z_semisimple_q_count": 21,
+    "exact_z_upgrade_mechanism_counts": {
+      "DIRECT_CENTERED_MOD64_AND_MOD128": 15,
+      "ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR": 6
+    },
+    "hensel_w24_pinned_count": 0,
+    "hensel_w24_refined_count": 6,
+    "matched_canonical_ids": 21,
+    "total_rejected": 0,
+    "total_valid": 21,
+    "unmatched_ids": 0,
+    "w7_regime_counts": {
+      "CHEVALLEY_W7_LIFTABLE": 6,
+      "NON_RESTRICTED_W7_LIFTABLE": 15
+    }
+  },
+  "url": "https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_croissant.json",
+  "variableMeasured": [
+    "w7_lift",
+    "w7_h3_rank",
+    "w7_regime",
+    "w7_branch_behavior",
+    "w7_liftable_branches",
+    "w7_tested_branches",
+    "w7_witness_verified_mod128",
+    "w7_witness_mod32_compat",
+    "w7_witness_sha256",
+    "w7_tangent_rank",
+    "w7_tangent_kernel_dim",
+    "w7_tangent_matches_w6",
+    "hensel_max_m",
+    "exact_char0_z_jacobi",
+    "exact_z_scale_factor",
+    "exact_z_from_hensel_pinned",
+    "exact_z_upgrade_mechanism",
+    "exact_z_max_abs",
+    "exact_z_killing_rank",
+    "exact_z_semisimple_q",
+    "exact_z_identical_to_w6",
+    "exact_z_witness_sha256"
+  ],
+  "version": "1.0.0"
+}

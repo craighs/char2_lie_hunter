@@ -273,6 +273,10 @@
 </style>
 <link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json" />
 <link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w6_mod64_lift_wave/w6_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_croissant.json" />
 <link rel="alternate" type="text/html" href="https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html" title="W_2 Liftability Scholar Metadata" />
 </head>
 <body>
@@ -374,6 +378,62 @@
       <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (1)</option>
       <option value="ORTHOGONAL_FORM_INTEGRAL_LATTICE">Non-Restr: Orthogonal Form (11)</option>
       <option value="ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE">Non-Restr: Alternating/Octonion (4)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w4">W_4 (Z/16Z):</label>
+    <select id="f-w4" onchange="applyFilters()">
+      <option value="all">All W_4 / Char-0 Regimes</option>
+      <option value="evaluated">Evaluated (23 W_3 Survivors)</option>
+      <option value="CHEVALLEY_W4_LIFTABLE">Chevalley W_4 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W4_LIFTABLE">Non-Restricted W_4 Liftable (15)</option>
+      <option value="CHEVALLEY_W4_OBSTRUCTED">Chevalley W_4 Obstructed (2)</option>
+      <option value="W5_W6_STABILIZED">W_5/W_6 Tangent Stabilized (21)</option>
+      <option value="EXACT_CHAR0_MOD16">Exact Char-0 Z-Jacobi @ mod 16 (15)</option>
+      <option value="RIGID_UNOBSTRUCTED_HENSEL_READY">Char-0: Rigid Hensel-Ready (5)</option>
+      <option value="SMOOTH_UNOBSTRUCTED_HENSEL_READY">Char-0: Smooth Hensel-Ready (10)</option>
+      <option value="CONSTRAINED_SLICE_STABILIZED_ARTIN_READY">Char-0: Constrained Artin-Ready (6)</option>
+      <option value="OBSTRUCTED_AT_W4">Char-0: Obstructed at W_4 (2)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w5">W_5 (Z/32Z):</label>
+    <select id="f-w5" onchange="applyFilters()">
+      <option value="all">All W_5 / Exact Z Regimes</option>
+      <option value="evaluated">Evaluated (21 W_4 Survivors)</option>
+      <option value="CHEVALLEY_W5_LIFTABLE">Chevalley W_5 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W5_LIFTABLE">Non-Restricted W_5 Liftable (15)</option>
+      <option value="EXACT_Z_JACOBI">Exact Char-0 Z-Jacobi Verified (21)</option>
+      <option value="DIRECT_CENTERED_MOD16_AND_MOD32">Exact Z: Direct Centered s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Odd-Unit Scale s=3 / W_20 (6)</option>
+      <option value="EXACT_Z_SEMISIMPLE_Q">Exact Z: Semisimple over Q (21)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w6">W_6 (Z/64Z):</label>
+    <select id="f-w6" onchange="applyFilters()">
+      <option value="all">All W_6 / W_24 Hensel Regimes</option>
+      <option value="evaluated">Evaluated (21 W_5 Survivors)</option>
+      <option value="CHEVALLEY_W6_LIFTABLE">Chevalley W_6 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W6_LIFTABLE">Non-Restricted W_6 Liftable (15)</option>
+      <option value="W24_HENSEL_REFINED">Hensel W_24 (Z/2^24Z) Refined (6)</option>
+      <option value="DIRECT_CENTERED_MOD32_AND_MOD64">Exact Z: Direct Centered mod 64 s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Odd-Unit Scale s=3 @ mod 64 (5)</option>
+      <option value="HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Hensel W_24 Top-Bit Pinned s=3 (1)</option>
+      <option value="EXACT_Z_IDENTICAL_W5">Exact Z: Identical to W_5 (21)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w7">W_7 (Z/128Z):</label>
+    <select id="f-w7" onchange="applyFilters()">
+      <option value="all">All W_7 / Mod-128 Exact Z Regimes</option>
+      <option value="evaluated">Evaluated (21 W_6 Survivors)</option>
+      <option value="CHEVALLEY_W7_LIFTABLE">Chevalley W_7 Liftable (6)</option>
+      <option value="NON_RESTRICTED_W7_LIFTABLE">Non-Restricted W_7 Liftable (15)</option>
+      <option value="W24_HENSEL_REFINED">Hensel W_24 (Z/2^24Z) Refined (6)</option>
+      <option value="DIRECT_CENTERED_MOD64_AND_MOD128">Exact Z: Direct Centered mod 128 s=1 (15)</option>
+      <option value="ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR">Exact Z: Raw Mod-128 Scale s=3 (6, 0 Pinned)</option>
+      <option value="EXACT_Z_IDENTICAL_W6">Exact Z: Identical to W_6 (21)</option>
     </select>
   </div>
   <button class="btn" onclick="resetFilters()">Reset Filters</button>
@@ -553,6 +613,77 @@ function applyFilters() {
         return false;
       }
     }
+    const w4Val = document.getElementById('f-w4').value;
+    if (w4Val !== 'all') {
+      if (w4Val === 'evaluated') {
+        if (!r.w4Regime) return false;
+      } else if (w4Val === 'W5_W6_STABILIZED') {
+        if (r.w5W6Stab !== true) return false;
+      } else if (w4Val === 'EXACT_CHAR0_MOD16') {
+        if (r.w4ExactChar0 !== true) return false;
+      } else if (
+        w4Val === 'RIGID_UNOBSTRUCTED_HENSEL_READY' ||
+        w4Val === 'SMOOTH_UNOBSTRUCTED_HENSEL_READY' ||
+        w4Val === 'CONSTRAINED_SLICE_STABILIZED_ARTIN_READY' ||
+        w4Val === 'OBSTRUCTED_AT_W4'
+      ) {
+        if (r.w4Char0Readiness !== w4Val) return false;
+      } else if (r.w4Regime !== w4Val) {
+        return false;
+      }
+    }
+    const w5Val = document.getElementById('f-w5').value;
+    if (w5Val !== 'all') {
+      if (w5Val === 'evaluated') {
+        if (!r.w5Regime) return false;
+      } else if (w5Val === 'EXACT_Z_JACOBI') {
+        if (r.w5ExactZ !== true) return false;
+      } else if (w5Val === 'EXACT_Z_SEMISIMPLE_Q') {
+        if (r.w5ExactZSemisimple !== true) return false;
+      } else if (
+        w5Val === 'DIRECT_CENTERED_MOD16_AND_MOD32' ||
+        w5Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w5ExactZMech !== w5Val) return false;
+      } else if (r.w5Regime !== w5Val) {
+        return false;
+      }
+    }
+    const w6Val = document.getElementById('f-w6').value;
+    if (w6Val !== 'all') {
+      if (w6Val === 'evaluated') {
+        if (!r.w6Regime) return false;
+      } else if (w6Val === 'W24_HENSEL_REFINED') {
+        if (r.w6HenselMaxM !== 24) return false;
+      } else if (w6Val === 'EXACT_Z_IDENTICAL_W5') {
+        if (r.w6ExactZIdentW5 !== true) return false;
+      } else if (
+        w6Val === 'DIRECT_CENTERED_MOD32_AND_MOD64' ||
+        w6Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR' ||
+        w6Val === 'HENSEL_W24_PINNED_ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w6ExactZMech !== w6Val) return false;
+      } else if (r.w6Regime !== w6Val) {
+        return false;
+      }
+    }
+    const w7Val = document.getElementById('f-w7').value;
+    if (w7Val !== 'all') {
+      if (w7Val === 'evaluated') {
+        if (!r.w7Regime) return false;
+      } else if (w7Val === 'W24_HENSEL_REFINED') {
+        if (r.w7HenselMaxM !== 24) return false;
+      } else if (w7Val === 'EXACT_Z_IDENTICAL_W6') {
+        if (r.w7ExactZIdentW6 !== true) return false;
+      } else if (
+        w7Val === 'DIRECT_CENTERED_MOD64_AND_MOD128' ||
+        w7Val === 'ODD_UNIT_SCALE_3_Z1_3_DENOM_CLEAR'
+      ) {
+        if (r.w7ExactZMech !== w7Val) return false;
+      } else if (r.w7Regime !== w7Val) {
+        return false;
+      }
+    }
     if (q) {
       const hay = (r.id + ' ' + r.family + ' ' + r.src + ' ' + r.sha256).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -589,6 +720,10 @@ function resetFilters() {
   document.getElementById('f-super').value = 'all';
   document.getElementById('f-w2').value = 'all';
   document.getElementById('f-w3').value = 'all';
+  document.getElementById('f-w4').value = 'all';
+  document.getElementById('f-w5').value = 'all';
+  document.getElementById('f-w6').value = 'all';
+  document.getElementById('f-w7').value = 'all';
   applyFilters();
 }
 
@@ -615,7 +750,7 @@ function renderTable() {
       <td>${r.stratum}</td>
       <td>${r.der}</td>
       <td>${r.h2}</td>
-      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}</td>
+      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}${r.w4Regime === 'CHEVALLEY_W4_LIFTABLE' ? ` <span class="tag tag-dense" title="W_4(F_2)=Z/16Z Chevalley Liftable (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, W_5/W_6 stabilized=${r.w5W6Stab}, ${r.w4Char0Readiness})">W4:Chev</span>` : (r.w4Regime === 'NON_RESTRICTED_W4_LIFTABLE' ? ` <span class="tag tag-ord" title="W_4(F_2)=Z/16Z Non-Restricted Liftable (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, T_rk=${r.w4TangentRank}, ${r.w4Char0Readiness})">W4:Lift</span>` : (r.w4Regime === 'CHEVALLEY_W4_OBSTRUCTED' || r.w4Regime === 'NON_RESTRICTED_W4_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_4(F_2)=Z/16Z Mod-16 Obstructed (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, H3=${r.w4H3Rank}, ${r.w4Char0Readiness})">W4:Obs</span>` : ''))}${r.w4ExactChar0 === true ? ` <span class="tag tag-dense" title="Centered mod-16 witness already satisfies exact char-0 Z-Jacobi (${r.w4Char0Readiness})">Z:Exact</span>` : (r.w5W6Stab === true ? ` <span class="tag tag-sup" title="W_4 -> W_5 -> W_6 canonical tangent stabilized (T_rk=${r.w4TangentRank}, ker=${r.w4TangentKernel}, ${r.w4Char0Readiness})">W6:Stab</span>` : '')}${r.w5Regime === 'CHEVALLEY_W5_LIFTABLE' ? ` <span class="tag tag-dense" title="W_5(F_2)=Z/32Z Chevalley Liftable (${r.w5LiftBranches}/${r.w5TestedBranches}, mod-32 verified, exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, rank(K)=${r.w5ExactZKillRank}/${r.d})">W5:Chev</span>` : (r.w5Regime === 'NON_RESTRICTED_W5_LIFTABLE' ? ` <span class="tag tag-ord" title="W_5(F_2)=Z/32Z Non-Restricted Liftable (${r.w5LiftBranches}/${r.w5TestedBranches}, T_rk=${r.w5TangentRank}, exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, rank(K)=${r.w5ExactZKillRank}/${r.d})">W5:Lift</span>` : (r.w5Regime === 'CHEVALLEY_W5_OBSTRUCTED' || r.w5Regime === 'NON_RESTRICTED_W5_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_5(F_2)=Z/32Z Mod-32 Obstructed (H3=${r.w5H3Rank})">W5:Obs</span>` : ''))}${r.w5ExactZ === true && r.w5ExactZScale === 3 ? ` <span class="tag tag-dense" title="Exact char-0 Z-Jacobi upgraded via odd-unit e_i'=3*e_i (Hensel W_${r.w5HenselMaxM}, max|C|=${r.w5ExactZMaxAbs}, rank(K)=${r.w5ExactZKillRank}/${r.d}, semisimple/Q=${r.w5ExactZSemisimple})">Z:s3</span>` : ''}${r.w6Regime === 'CHEVALLEY_W6_LIFTABLE' ? ` <span class="tag tag-dense" title="W_6(F_2)=Z/64Z Chevalley Liftable (${r.w6LiftBranches}/${r.w6TestedBranches}, mod-64 verified, mod16=${r.w6WitnessMod16Compat}, Hensel W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale}, pinned=${r.w6ExactZHenselPinned})">W6:Chev</span>` : (r.w6Regime === 'NON_RESTRICTED_W6_LIFTABLE' ? ` <span class="tag tag-ord" title="W_6(F_2)=Z/64Z Non-Restricted Liftable (${r.w6LiftBranches}/${r.w6TestedBranches}, T_rk=${r.w6TangentRank}, mod-64 verified, Hensel W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale})">W6:Lift</span>` : (r.w6Regime === 'CHEVALLEY_W6_OBSTRUCTED' || r.w6Regime === 'NON_RESTRICTED_W6_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_6(F_2)=Z/64Z Mod-64 Obstructed (H3=${r.w6H3Rank})">W6:Obs</span>` : ''))}${r.w6ExactZHenselPinned === true ? ` <span class="tag tag-sup" title="Hensel W_24 (Z/2^24Z) top-bit pinned odd-unit s=3 exact Z-Jacobi witness (max|C|=${r.w6ExactZMaxAbs}, rank(K)=${r.w6ExactZKillRank}/${r.d})">W24:Pin</span>` : (r.w6HenselMaxM === 24 ? ` <span class="tag tag-dense" title="Hensel W_24 (Z/2^24Z) verified odd-unit s=3 exact Z-Jacobi witness (max|C|=${r.w6ExactZMaxAbs}, rank(K)=${r.w6ExactZKillRank}/${r.d})">W24:Z</span>` : '')}${r.w7Regime === 'CHEVALLEY_W7_LIFTABLE' ? ` <span class="tag tag-dense" title="W_7(F_2)=Z/128Z Chevalley Liftable (${r.w7LiftBranches}/${r.w7TestedBranches}, mod-128 verified, mod32=${r.w7WitnessMod32Compat}, Hensel W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale}, pinned=${r.w7ExactZHenselPinned})">W7:Chev</span>` : (r.w7Regime === 'NON_RESTRICTED_W7_LIFTABLE' ? ` <span class="tag tag-ord" title="W_7(F_2)=Z/128Z Non-Restricted Liftable (${r.w7LiftBranches}/${r.w7TestedBranches}, T_rk=${r.w7TangentRank}, mod-128 verified, mod32=${r.w7WitnessMod32Compat}, Hensel W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale})">W7:Lift</span>` : (r.w7Regime === 'CHEVALLEY_W7_OBSTRUCTED' || r.w7Regime === 'NON_RESTRICTED_W7_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_7(F_2)=Z/128Z Mod-128 Obstructed (H3=${r.w7H3Rank})">W7:Obs</span>` : ''))}${r.w7ExactZ === true && r.w7ExactZScale === 3 && r.w7ExactZHenselPinned === false ? ` <span class="tag tag-dense" title="Raw mod-128 (W_7) odd-unit s=3 exact Z-Jacobi closure (0 top-bit pinned, Hensel W_${r.w7HenselMaxM} verified, max|C|=${r.w7ExactZMaxAbs}, rank(K)=${r.w7ExactZKillRank}/${r.d})">W7:s3</span>` : ''}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -656,6 +791,26 @@ function selectAlgebra(r) {
   }
   if (r.w3Mechanism) {
     kv.push(['Non-Restr Diagnostic', `Delta_restr=${r.w3FailureDim} | ${r.w3Mechanism}`]);
+  }
+  if (r.w4Regime) {
+    kv.push(['W_4 (Z/16Z) Regime', `${r.w4Regime} (mod4=${r.w4Mod4Lift}/${r.w4Mod4Tested}, tot=${r.w4LiftBranches}/${r.w4TestedBranches}, ver16=${r.w4WitnessMod16})`]);
+    kv.push(['W_4->W_6 Stabilization', `T_rk=${r.w4TangentRank}, ker=${r.w4TangentKernel}, stab=${r.w5W6Stab}, exactZ=${r.w4ExactChar0}`]);
+    kv.push(['Char-0 Readiness', r.w4WitnessSha256 ? `${r.w4Char0Readiness} (wit16=${r.w4WitnessSha256.slice(0, 12)}...)` : `${r.w4Char0Readiness}`]);
+  }
+  if (r.w5Regime) {
+    kv.push(['W_5 (Z/32Z) Regime', `${r.w5Regime} (${r.w5LiftBranches}/${r.w5TestedBranches} branches, T_rk=${r.w5TangentRank}, T5==T4=${r.w5TangentMatchW4}, ver32=${r.w5WitnessMod32})`]);
+    kv.push(['Exact Char-0 Z-Jacobi', `exactZ=${r.w5ExactZ}, s=${r.w5ExactZScale}, max|C|=${r.w5ExactZMaxAbs}, Hensel=W_${r.w5HenselMaxM}, ${r.w5ExactZMech}`]);
+    kv.push(['Char-0 Semisimplicity', `rank(K)=${r.w5ExactZKillRank}/${r.d}, semisimple/Q=${r.w5ExactZSemisimple}` + (r.w5WitnessSha256 && r.w5ExactZSha256 ? ` (wit32=${r.w5WitnessSha256.slice(0, 12)}..., witZ=${r.w5ExactZSha256.slice(0, 12)}...)` : '')]);
+  }
+  if (r.w6Regime) {
+    kv.push(['W_6 (Z/64Z) Regime', `${r.w6Regime} (${r.w6LiftBranches}/${r.w6TestedBranches} branches, T_rk=${r.w6TangentRank}, T6==T5=${r.w6TangentMatchW5}, ver64=${r.w6WitnessMod64}, mod16=${r.w6WitnessMod16Compat})`]);
+    kv.push(['W_6 / W_24 Hensel Audit', `Hensel=W_${r.w6HenselMaxM}, exactZ=${r.w6ExactZ}, s=${r.w6ExactZScale}, pinned=${r.w6ExactZHenselPinned}, max|C|=${r.w6ExactZMaxAbs}, ${r.w6ExactZMech}`]);
+    kv.push(['W_6 Exact-Z Stability', `identW5=${r.w6ExactZIdentW5}, rank(K)=${r.w6ExactZKillRank}/${r.d}, semisimple/Q=${r.w6ExactZSemisimple}` + (r.w6WitnessSha256 && r.w6ExactZSha256 ? ` (wit64=${r.w6WitnessSha256.slice(0, 12)}..., witZ=${r.w6ExactZSha256.slice(0, 12)}...)` : '')]);
+  }
+  if (r.w7Regime) {
+    kv.push(['W_7 (Z/128Z) Regime', `${r.w7Regime} (${r.w7LiftBranches}/${r.w7TestedBranches} branches, T_rk=${r.w7TangentRank}, T7==T6=${r.w7TangentMatchW6}, ver128=${r.w7WitnessMod128}, mod32=${r.w7WitnessMod32Compat})`]);
+    kv.push(['W_7 / W_24 Hensel Audit', `Hensel=W_${r.w7HenselMaxM}, exactZ=${r.w7ExactZ}, s=${r.w7ExactZScale}, pinned=${r.w7ExactZHenselPinned}, max|C|=${r.w7ExactZMaxAbs}, ${r.w7ExactZMech}`]);
+    kv.push(['W_7 Exact-Z Stability', `identW6=${r.w7ExactZIdentW6}, rank(K)=${r.w7ExactZKillRank}/${r.d}, semisimple/Q=${r.w7ExactZSemisimple}` + (r.w7WitnessSha256 && r.w7ExactZSha256 ? ` (wit128=${r.w7WitnessSha256.slice(0, 12)}..., witZ=${r.w7ExactZSha256.slice(0, 12)}...)` : '')]);
   }
 
   document.getElementById('insp-kv-grid').innerHTML = kv.map(([k,v]) =>
