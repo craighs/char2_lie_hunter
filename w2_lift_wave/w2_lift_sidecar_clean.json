@@ -1,4 +1,5 @@
 {
+  "base_total_valid": 3922,
   "by_id": {
     "14": {
       "elapsed_ms": 3,
@@ -13,7 +14,7 @@
       "h3_bockstein_rank": null,
       "id": "2E6_GF2_d78",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "6": {
@@ -285,7 +286,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-001",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-002": {
@@ -333,7 +334,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-007",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-008": {
@@ -373,7 +374,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-012",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-013": {
@@ -381,7 +382,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-013",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-014": {
@@ -493,7 +494,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-027",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-028": {
@@ -573,7 +574,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-037",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-038": {
@@ -581,7 +582,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-038",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-039": {
@@ -685,7 +686,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-051",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-052": {
@@ -693,7 +694,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-052",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-053": {
@@ -773,7 +774,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-062",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-063": {
@@ -781,7 +782,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-063",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-064": {
@@ -885,7 +886,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-076",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-077": {
@@ -893,7 +894,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-077",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-078": {
@@ -957,7 +958,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-085",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-086": {
@@ -1045,7 +1046,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-096",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-097": {
@@ -1141,7 +1142,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-108",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-109": {
@@ -1149,7 +1150,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-109",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-110": {
@@ -1157,7 +1158,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-110",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-111": {
@@ -1245,7 +1246,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-121",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-122": {
@@ -1293,7 +1294,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-127",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-128": {
@@ -1357,7 +1358,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-135",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-136": {
@@ -1365,7 +1366,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-136",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-137": {
@@ -1373,7 +1374,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-137",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-138": {
@@ -1533,7 +1534,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-157",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-158": {
@@ -1541,7 +1542,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-BASE-158",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-BASE-159": {
@@ -1869,7 +1870,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-011",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-012": {
@@ -2013,7 +2014,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-029",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-030": {
@@ -2165,7 +2166,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-048",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-049": {
@@ -2173,7 +2174,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-049",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-050": {
@@ -2181,7 +2182,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-050",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-051": {
@@ -2189,7 +2190,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-051",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-052": {
@@ -2197,7 +2198,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-052",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-053": {
@@ -2429,7 +2430,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-081",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-082": {
@@ -2437,7 +2438,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-082",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-083": {
@@ -2549,7 +2550,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-096",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-097": {
@@ -2605,7 +2606,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-103",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-104": {
@@ -2749,7 +2750,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-121",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-122": {
@@ -2757,7 +2758,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-122",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-123": {
@@ -2765,7 +2766,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-123",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-124": {
@@ -2773,7 +2774,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-125": {
@@ -2981,7 +2982,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-150",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-151": {
@@ -2989,7 +2990,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-151",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-152": {
@@ -3101,7 +3102,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-165",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-166": {
@@ -3109,7 +3110,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-166",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-167": {
@@ -3437,7 +3438,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-207",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-208": {
@@ -3445,7 +3446,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-208",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-209": {
@@ -3453,7 +3454,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-209",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-210": {
@@ -3589,7 +3590,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-226",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-227": {
@@ -3861,7 +3862,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-260",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-261": {
@@ -3997,7 +3998,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-277",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-278": {
@@ -4005,7 +4006,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-278",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-279": {
@@ -4117,7 +4118,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-292",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-293": {
@@ -4173,7 +4174,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-299",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-300": {
@@ -4333,7 +4334,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-319",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-320": {
@@ -4509,7 +4510,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-341",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-342": {
@@ -4517,7 +4518,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-342",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-343": {
@@ -4525,7 +4526,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-343",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-344": {
@@ -4533,7 +4534,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-344",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-345": {
@@ -4741,7 +4742,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-370",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-371": {
@@ -4749,7 +4750,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-371",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-372": {
@@ -4861,7 +4862,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-385",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-386": {
@@ -4869,7 +4870,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-386",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-387": {
@@ -5293,7 +5294,7 @@
       "h3_bockstein_rank": null,
       "id": "BGLLS-GAL-439",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "BGLLS-GAL-440": {
@@ -5989,7 +5990,7 @@
       "h3_bockstein_rank": null,
       "id": "CITF_H2_Symp_1_6_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "CITF_H2_Symp_2_5_d126": {
@@ -5997,7 +5998,7 @@
       "h3_bockstein_rank": null,
       "id": "CITF_H2_Symp_2_5_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "CITF_H2_Symp_2_6_d254": {
@@ -6013,7 +6014,7 @@
       "h3_bockstein_rank": null,
       "id": "CITF_H2_Symp_3_4_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "CITF_H2_Symp_3_6_d510": {
@@ -6693,7 +6694,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_A10_prime_psl11_d120",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_A11_prime_psl12_d142": {
@@ -6757,7 +6758,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_A8_prime_psl9_d80",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_A9_prime_psl10_d98": {
@@ -6765,7 +6766,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_A9_prime_psl10_d98",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_D10_prime_d188": {
@@ -6941,7 +6942,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_D6_prime_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_D7_prime_d90": {
@@ -6949,7 +6950,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_D7_prime_d90",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_D8_prime_d118": {
@@ -6957,7 +6958,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_D8_prime_d118",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_D9_prime_d152": {
@@ -6973,7 +6974,7 @@
       "h3_bockstein_rank": null,
       "id": "Chev_E6_d78",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Chev_E7_prime_d132": {
@@ -7125,7 +7126,7 @@
       "h3_bockstein_rank": null,
       "id": "Classical_pso_16(F_2)_d118",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Classical_pso_32(F_2)_d494": {
@@ -7149,7 +7150,7 @@
       "h3_bockstein_rank": null,
       "id": "Classical_sl_9(F_2)_d80",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Contact_K(11;1^11)_d2048": {
@@ -7246,6 +7247,70 @@
       "id": "DESUP_NEW_ORD_d56_CSUP-044",
       "is_restricted_p2": false,
       "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d64_NEW_CSUP-047": {
+      "elapsed_ms": 663,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d64_NEW_CSUP-047",
+      "is_restricted_p2": true,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d84_NEW_CSUP-051": {
+      "elapsed_ms": 6262,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d84_NEW_CSUP-051",
+      "is_restricted_p2": false,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d90_NEW_CSUP-054": {
+      "elapsed_ms": 7637,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-054",
+      "is_restricted_p2": false,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d90_NEW_CSUP-055": {
+      "elapsed_ms": 9059,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-055",
+      "is_restricted_p2": true,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d90_NEW_CSUP-057": {
+      "elapsed_ms": 19829,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-057",
+      "is_restricted_p2": false,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
+      "w2_jacobi_liftable": false
+    },
+    "DESUP_NEW_ORD_d90_NEW_CSUP-058": {
+      "elapsed_ms": 2161,
+      "h3_bockstein_rank": 0,
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-058",
+      "is_restricted_p2": true,
+      "lift_regime": "CHEVALLEY_LIFTABLE",
+      "w2_branch_count": 16384,
+      "w2_jacobi_liftable": true,
+      "w2_witness_sha256": "ee56a1bce049f0ebaf703b72fdb67cab9f7528b4c3613550d05e825e68d936b0"
+    },
+    "DESUP_NEW_ORD_d93_NEW_CSUP-060": {
+      "elapsed_ms": 2727,
+      "h3_bockstein_rank": 1,
+      "id": "DESUP_NEW_ORD_d93_NEW_CSUP-060",
+      "is_restricted_p2": false,
+      "lift_regime": "OBSTRUCTED_W2_JACOBI",
+      "w2_branch_count": 0,
       "w2_jacobi_liftable": false
     },
     "Deform_Class_1_trial_103_dim_15::Deform_Class_1": {
@@ -9133,7 +9198,7 @@
       "h3_bockstein_rank": null,
       "id": "E6_GF2_d78",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "F_mb38_core(1,1,1;1,1)_d124": {
@@ -9141,7 +9206,7 @@
       "h3_bockstein_rank": null,
       "id": "F_mb38_core(1,1,1;1,1)_d124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "F_mb38_core(1,1,1;2,1)_d252": {
@@ -9213,7 +9278,7 @@
       "h3_bockstein_rank": null,
       "id": "F_sle_prime(3;2,2,1|3)_d122",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "F_sle_prime(3;2,2,2|3)_d250": {
@@ -9229,7 +9294,7 @@
       "h3_bockstein_rank": null,
       "id": "F_sle_prime(3;3,1,1|3)_d122",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "F_sle_prime(3;3,2,1|3)_d250": {
@@ -9389,7 +9454,7 @@
       "h3_bockstein_rank": null,
       "id": "H''_Pi(2|4;(1,2|1,1,1,1))^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "H''_Pi(2|4;(1,3|1,1,1,1))^u": {
@@ -9429,7 +9494,7 @@
       "h3_bockstein_rank": null,
       "id": "H''_Pi(4|2;(1,1,1,2|1,1))^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "H''_Pi(4|2;(1,1,1,3|1,1))^u": {
@@ -9461,7 +9526,7 @@
       "h3_bockstein_rank": null,
       "id": "H''_Pi(6;1^5,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "H''_Pi(6;1^5,4)_d510": {
@@ -10045,7 +10110,7 @@
       "h3_bockstein_rank": null,
       "id": "H6_Pi6_Derived(1,1;1,1;1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "H6_Pi6_Derived(1,1;1,1;1,3)_d254": {
@@ -10197,7 +10262,7 @@
       "h3_bockstein_rank": null,
       "id": "Jurman_B(2,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Jurman_B(2,5)_d254": {
@@ -10229,7 +10294,7 @@
       "h3_bockstein_rank": null,
       "id": "Jurman_B(3,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Jurman_B(3,4)_d254": {
@@ -10277,7 +10342,7 @@
       "h3_bockstein_rank": null,
       "id": "K'(5|1;(1,1,1,1,2|1))^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "K'(5|1;(1,1,1,1,3|1))^u": {
@@ -10661,7 +10726,7 @@
       "h3_bockstein_rank": null,
       "id": "KapLS_2(6)^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "KapLS_2(8)^u": {
@@ -10701,7 +10766,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_1(7)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_1(9)_d510": {
@@ -10741,7 +10806,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_3(12)_oI_prime_d66",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_3(13)_oI_prime_d78": {
@@ -10749,7 +10814,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_3(13)_oI_prime_d78",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_3(14)_oI_prime_d91": {
@@ -10757,7 +10822,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_3(14)_oI_prime_d91",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_3(15)_oI_prime_d105": {
@@ -10765,7 +10830,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_3(15)_oI_prime_d105",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_3(16)_oI_prime_d120": {
@@ -10773,7 +10838,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_3(16)_oI_prime_d120",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_3(17)_oI_prime_d136": {
@@ -10957,7 +11022,7 @@
       "h3_bockstein_rank": null,
       "id": "Kap_4_0(8)_d120",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kap_4_1(12)_d2080": {
@@ -10997,7 +11062,7 @@
       "h3_bockstein_rank": null,
       "id": "Kaplansky_Kap1(7)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Kaplansky_Kap1(8)_d254": {
@@ -15709,7 +15774,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF16_Jurman_B(2,2)_d120",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF16_po_orb0_prime(6;1;1,1,1)_d252": {
@@ -15733,7 +15798,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF16_wk3_beta_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF16_wk3_prolong_N12111_d128": {
@@ -16813,7 +16878,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_F_sle_prime(3;2,1,1|3)_d58",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_F_sle_prime(3;2,2,1|3)_d122": {
@@ -16869,7 +16934,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_W(2;2,2)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_W(2;3,1)_d32": {
@@ -16877,7 +16942,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_W(2;3,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_W(2;3,2)_d64": {
@@ -16957,7 +17022,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_W(3;2,1,1)_d48",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_W(3;2,2,1)_d96": {
@@ -17045,7 +17110,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_kas7_po1_prime(1;1,1,1)_d59",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_kas7_po1_prime(1;2,1,1)_d123": {
@@ -17125,7 +17190,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_me_prime(5;1^3,2,2)_d62",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_me_prime(5;1^3,3,1)_d62": {
@@ -17133,7 +17198,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_me_prime(5;1^3,3,1)_d62",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_me_prime(5;1^3,3,2)_d126": {
@@ -17197,7 +17262,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_1plusu_prime(3;2,2,1)_d62",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_1plusu_prime(3;2,2,2)_d126": {
@@ -17213,7 +17278,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_1plusu_prime(3;3,1,1)_d62",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_1plusu_prime(3;3,2,1)_d126": {
@@ -17269,7 +17334,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_1plusu_prime(4;1,1,1,1)_d45",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_1plusu_prime(4;2,1,1,1)_d93": {
@@ -17325,7 +17390,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_exp0(3;2,1,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_exp0(3;3,1,1)_d64": {
@@ -17357,7 +17422,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_exp0(4;1,1,1,1)_d48",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_exp0(4;2,1,1,1)_d96": {
@@ -17397,7 +17462,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_exp1(3;2,1,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_exp1(3;3,1,1)_d64": {
@@ -17517,7 +17582,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow2_svect_prime(4;1,1,1,1)_d45",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow2_svect_prime(4;2,1,1,1)_d93": {
@@ -17725,7 +17790,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_W(2;2,2)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_W(2;3,1)_d32": {
@@ -17733,7 +17798,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_W(2;3,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_W(2;3,2)_d64": {
@@ -17781,7 +17846,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_W(3;1,1,1)_d24",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_W(3;2,1,1)_d48": {
@@ -17869,7 +17934,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_me_prime(5;1^3,2,1)_d30",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_me_prime(5;1^3,2,2)_d62": {
@@ -17909,7 +17974,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_svect_1plusu_prime(3;2,1,1)_d30",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_svect_1plusu_prime(3;2,2,1)_d62": {
@@ -17989,7 +18054,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_svect_exp0(3;2,1,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_svect_exp0(3;3,1,1)_d64": {
@@ -18037,7 +18102,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow3_svect_exp1(3;2,1,1)_d32",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow3_svect_exp1(3;3,1,1)_d64": {
@@ -18165,7 +18230,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow4_W(2;2,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow4_W(2;2,2)_d32": {
@@ -18229,7 +18294,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow4_W(3;1,1,1)_d24",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow4_W(3;2,1,1)_d48": {
@@ -18309,7 +18374,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow4_me_prime(5;1^3,2,1)_d30",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow4_me_prime(5;1^3,2,2)_d62": {
@@ -18349,7 +18414,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow4_svect_1plusu_prime(3;2,1,1)_d30",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow4_svect_1plusu_prime(3;2,2,1)_d62": {
@@ -18421,7 +18486,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow4_svect_exp0(3;1,1,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow4_svect_exp0(3;2,1,1)_d32": {
@@ -18581,7 +18646,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow5_W(2;2,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow5_W(2;2,2)_d32": {
@@ -18621,7 +18686,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow5_W(3;1,1,1)_d24",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow5_W(3;2,1,1)_d48": {
@@ -18669,7 +18734,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow5_me_prime(5;1^3,1,1)_d14",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow5_me_prime(5;1^3,2,1)_d30": {
@@ -18741,7 +18806,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow5_svect_exp0(3;1,1,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow5_svect_exp0(3;2,1,1)_d32": {
@@ -18845,7 +18910,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow6_W(2;2,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow6_W(2;2,2)_d32": {
@@ -18917,7 +18982,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow6_me_prime(5;1^3,1,1)_d14",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow6_me_prime(5;1^3,2,1)_d30": {
@@ -18981,7 +19046,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow6_svect_exp0(3;1,1,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow6_svect_exp0(3;2,1,1)_d32": {
@@ -19053,7 +19118,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow7_W(2;2,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow7_W(2;2,2)_d32": {
@@ -19125,7 +19190,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow7_me_prime(5;1^3,1,1)_d14",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow7_me_prime(5;1^3,2,1)_d30": {
@@ -19189,7 +19254,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow7_svect_exp0(3;1,1,1)_d16",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow7_svect_exp0(3;2,1,1)_d32": {
@@ -19333,7 +19398,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow8_me_prime(5;1^3,1,1)_d14",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow8_me_prime(5;1^3,2,1)_d30": {
@@ -19501,7 +19566,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF2pow9_me_prime(5;1^3,1,1)_d14",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF2pow9_me_prime(5;1^3,2,1)_d30": {
@@ -19709,7 +19774,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF4_Jurman_B(2,3)_d124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF4_Jurman_B(2,4)_d252": {
@@ -19733,7 +19798,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF4_Jurman_B(3,2)_d124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF4_Jurman_B(3,3)_d252": {
@@ -19781,7 +19846,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF4_po_omega_prime(6;1;1,1,1)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF4_po_omega_prime(6;1;2,1,1)_d254": {
@@ -19845,7 +19910,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF4_wk3_prolong_N12111_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF4_wk3_prolong_N12211_d128": {
@@ -19909,7 +19974,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF4_wk4_omega_d68",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF8_Jurman_B(2,1)_d42": {
@@ -19949,7 +20014,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF8_wk3_prolong_N12111_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Res_GF8_wk3_prolong_N12211_d192": {
@@ -19989,7 +20054,7 @@
       "h3_bockstein_rank": null,
       "id": "Res_GF8_wk4_alpha_d102",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Rescued_H4_Pi12I2(2,2,1,1)_W+4_KK_d63": {
@@ -20133,7 +20198,7 @@
       "h3_bockstein_rank": null,
       "id": "S18_0007",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "S18_0007::d1022": {
@@ -20581,7 +20646,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_Baseline_Undeformed_H_prime(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_Baseline_Undeformed_H_prime(1,1,1,5)_d254": {
@@ -20605,7 +20670,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_Baseline_Undeformed_H_prime(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_Baseline_Undeformed_H_prime(1,1,2,4)_d254": {
@@ -20653,7 +20718,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_Baseline_Undeformed_H_prime(1,2,1,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_Baseline_Undeformed_H_prime(1,2,1,4)_d254": {
@@ -20677,7 +20742,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_Baseline_Undeformed_H_prime(1,2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_Baseline_Undeformed_H_prime(1,2,2,3)_d254": {
@@ -20741,7 +20806,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1,1,3)_v0_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,1,1,3)_v2_d64": {
@@ -20749,7 +20814,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1,1,3)_v2_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,1,1,3)_v3_d64": {
@@ -20757,7 +20822,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1,1,3)_v3_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,1,1,4)_v0_d128": {
@@ -20853,7 +20918,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1,2,2)_v0_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,1,2,3)_v0_d128": {
@@ -20933,7 +20998,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1;2,2)_v0_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,1;2,2)_v2_d64": {
@@ -20941,7 +21006,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeI(1,1;2,2)_v2_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeI(1,2,1,3)_v1_d128": {
@@ -21021,7 +21086,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,1,5)_d254": {
@@ -21045,7 +21110,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,2,4)_d254": {
@@ -21085,7 +21150,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c02(1,1,1,5)_d254": {
@@ -21117,7 +21182,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c02(1,1,2,4)_d254": {
@@ -21149,7 +21214,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,2,1,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c02(1,2,1,4)_d254": {
@@ -21173,7 +21238,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c02(1,2,2,3)_d254": {
@@ -21221,7 +21286,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c03(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c03(1,1,1,5)_d254": {
@@ -21245,7 +21310,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c03(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c03(1,1,2,4)_d254": {
@@ -21293,7 +21358,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c12(1,2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c12(1,2,2,3)_d254": {
@@ -21325,7 +21390,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeIII_NilpA2_c13(1,2,1,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeIII_NilpA2_c13(1,2,1,4)_d254": {
@@ -21573,7 +21638,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,1,1,5)_d254": {
@@ -21605,7 +21670,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,1,2,4)_d254": {
@@ -21653,7 +21718,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,2,1,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,2,1,4)_d254": {
@@ -21677,7 +21742,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,2,2,3)_d254": {
@@ -21757,7 +21822,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,1,4)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,1,5)_d254": {
@@ -21789,7 +21854,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,2,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,2,4)_d254": {
@@ -21829,7 +21894,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,2,1,3)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,2,1,4)_d254": {
@@ -21853,7 +21918,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,2,2,3)_d254": {
@@ -21901,7 +21966,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_Baseline_Undeformed_H_prime(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_Baseline_Undeformed_H_prime(1,1,1,1,1,3)_d254": {
@@ -22213,7 +22278,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_DegFrobRk4_c02_c14_c35_c05_c23(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_DegFrobRk4_c02_c14_c35_c05_c23(1,1,1,1,1,3)_d254": {
@@ -22261,7 +22326,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA2_c02(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA2_c02(1,1,1,1,1,3)_d254": {
@@ -22333,7 +22398,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA2_c04(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA2_c04(1,1,1,1,1,3)_d254": {
@@ -22381,7 +22446,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA2_c05(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA2_c05(1,1,1,1,1,3)_d254": {
@@ -22453,7 +22518,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA3_c02_c35(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA3_c02_c35(1,1,1,1,1,3)_d254": {
@@ -22517,7 +22582,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA3_c04_c12(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA3_c04_c12(1,1,1,1,1,3)_d254": {
@@ -22589,7 +22654,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_NilpA3_c24_c50(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_NilpA3_c24_c50(1,1,1,1,1,3)_d254": {
@@ -22669,7 +22734,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeIII_UnipPlusZero_c03_c12(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeIII_UnipPlusZero_c03_c12(1,1,1,1,1,3)_d254": {
@@ -22781,7 +22846,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeII_PartialRk2_Pair0_c01(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeII_PartialRk2_Pair0_c01(1,1,1,1,1,3)_d254": {
@@ -22869,7 +22934,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeII_PartialRk2_Pair2_c45(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeII_PartialRk2_Pair2_c45(1,1,1,1,1,3)_d254": {
@@ -22917,7 +22982,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeII_PartialRk4_Pairs01(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeII_PartialRk4_Pairs01(1,1,1,1,1,3)_d254": {
@@ -22989,7 +23054,7 @@
       "h3_bockstein_rank": null,
       "id": "Skryabin_H6_TypeII_PartialRk4_Pairs02(1,1,1,1,1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "Skryabin_H6_TypeII_PartialRk4_Pairs02(1,1,1,1,1,3)_d254": {
@@ -23997,7 +24062,7 @@
       "h3_bockstein_rank": null,
       "id": "W(2;3,2)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "W(2;3,3)_d128": {
@@ -24013,7 +24078,7 @@
       "h3_bockstein_rank": null,
       "id": "W(2;4,1)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "W(2;4,2)_d128": {
@@ -24117,7 +24182,7 @@
       "h3_bockstein_rank": null,
       "id": "W(3;2,2,1)_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "W(3;2,2,2)_d192": {
@@ -24133,7 +24198,7 @@
       "h3_bockstein_rank": null,
       "id": "W(3;3,1,1)_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "W(3;3,2,1)_d192": {
@@ -24205,7 +24270,7 @@
       "h3_bockstein_rank": null,
       "id": "W(4;1,1,1,1)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "W(4;2,1,1,1)_d128": {
@@ -24437,7 +24502,7 @@
       "h3_bockstein_rank": null,
       "id": "WeilRes_GF4_W1_6_prime_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "WeilRes_GF4_W1_7_prime_d254": {
@@ -24925,7 +24990,7 @@
       "h3_bockstein_rank": null,
       "id": "d64_CITF_Skryabin_1_2_cyclic",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "d64_CITF_Skryabin_1_4_cyclic": {
@@ -24933,7 +24998,7 @@
       "h3_bockstein_rank": null,
       "id": "d64_CITF_Skryabin_1_4_cyclic",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "d64_Zassenhaus_q1_cyclic": {
@@ -24941,7 +25006,7 @@
       "h3_bockstein_rank": null,
       "id": "d64_Zassenhaus_q1_cyclic",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "d64_Zassenhaus_q1_trunc": {
@@ -24949,7 +25014,7 @@
       "h3_bockstein_rank": null,
       "id": "d64_Zassenhaus_q1_trunc",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "d=126": {
@@ -24957,7 +25022,7 @@
       "h3_bockstein_rank": null,
       "id": "d=126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "d=127": {
@@ -25013,7 +25078,7 @@
       "h3_bockstein_rank": null,
       "id": "kas7_po1_prime(1;2,1,1)_d123",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "kas7_po1_prime(1;2,2,1)_d251": {
@@ -25061,7 +25126,7 @@
       "h3_bockstein_rank": null,
       "id": "kas7_po1_prime(2;1,1,1)_d123",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "kas7_po1_prime(2;2,1,1)_d251": {
@@ -25157,7 +25222,7 @@
       "h3_bockstein_rank": null,
       "id": "me_prime(5;1^3,3,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "me_prime(5;1^3,3,3)_d254": {
@@ -25173,7 +25238,7 @@
       "h3_bockstein_rank": null,
       "id": "me_prime(5;1^3,4,1)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "me_prime(5;1^3,4,2)_d254": {
@@ -25525,7 +25590,7 @@
       "h3_bockstein_rank": null,
       "id": "ppe'(8)^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "psl_10_GF2_d98": {
@@ -25533,7 +25598,7 @@
       "h3_bockstein_rank": null,
       "id": "psl_10_GF2_d98",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "psl_12_GF2_d142": {
@@ -25757,7 +25822,7 @@
       "h3_bockstein_rank": null,
       "id": "psl_9_GF2_d80",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "pso_plus_8_GF2_d26": {
@@ -25773,7 +25838,7 @@
       "h3_bockstein_rank": null,
       "id": "psu_10_GF2_d98",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "psu_12_GF2_d142": {
@@ -25837,7 +25902,7 @@
       "h3_bockstein_rank": null,
       "id": "psu_9_GF2_d80",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s06_d15_canonical_10_strata_d15_000": {
@@ -26093,7 +26158,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d118_stage15d_desuperized_simple_lie_census_036",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d118_stage15d_desuperized_simple_lie_census_068": {
@@ -26101,7 +26166,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d118_stage15d_desuperized_simple_lie_census_068",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_037": {
@@ -26109,7 +26174,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_037",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_038": {
@@ -26117,7 +26182,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_038",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_069": {
@@ -26125,7 +26190,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_069",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_070": {
@@ -26133,7 +26198,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_070",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_071": {
@@ -26141,7 +26206,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_071",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_072": {
@@ -26149,7 +26214,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_072",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_073": {
@@ -26157,7 +26222,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_073",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_074": {
@@ -26165,7 +26230,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_074",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_075": {
@@ -26173,7 +26238,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_075",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d126_stage15d_desuperized_simple_lie_census_076": {
@@ -26181,7 +26246,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d126_stage15d_desuperized_simple_lie_census_076",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d128_stage15d_desuperized_simple_lie_census_039": {
@@ -26877,7 +26942,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_060",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_061": {
@@ -26885,7 +26950,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_061",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_062": {
@@ -26893,7 +26958,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_062",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_063": {
@@ -26901,7 +26966,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_063",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_064": {
@@ -26909,7 +26974,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_064",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_065": {
@@ -26917,7 +26982,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_065",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d64_stage15d_desuperized_simple_lie_census_066": {
@@ -26925,7 +26990,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d64_stage15d_desuperized_simple_lie_census_066",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d80_stage15d_desuperized_simple_lie_census_035": {
@@ -26933,7 +26998,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d80_stage15d_desuperized_simple_lie_census_035",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "s15_d80_stage15d_desuperized_simple_lie_census_067": {
@@ -26941,7 +27006,7 @@
       "h3_bockstein_rank": null,
       "id": "s15_d80_stage15d_desuperized_simple_lie_census_067",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "sl(16|1)^u": {
@@ -26965,7 +27030,7 @@
       "h3_bockstein_rank": null,
       "id": "sl(8|1)^u",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage01_psl3_f2_d8": {
@@ -29829,7 +29894,7 @@
       "h3_bockstein_rank": null,
       "id": "stage13f_master_catalog::H6_Pi6_Derived(1,1;1,1;1,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage13f_master_catalog::H6_Pi6_Derived(1,1;1,1;1,3)_d254": {
@@ -29997,7 +30062,7 @@
       "h3_bockstein_rank": null,
       "id": "stage13f_master_catalog::Kaplansky_Kap1(7)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage13f_master_catalog::Kaplansky_Kap1(8)_d254": {
@@ -30293,7 +30358,7 @@
       "h3_bockstein_rank": null,
       "id": "stage15c_bizass_kap34_chevalley_census::Kap_4_0(8)_d120",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage15c_bizass_kap34_chevalley_census::Kap_4_1(6)_d36": {
@@ -30317,7 +30382,7 @@
       "h3_bockstein_rank": null,
       "id": "stage16a_prolong_skryabin_type23_census::Res_GF16_wk3_beta_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage16a_prolong_skryabin_type23_census::Res_GF4_wk3_omega_d32": {
@@ -30333,7 +30398,7 @@
       "h3_bockstein_rank": null,
       "id": "stage16a_prolong_skryabin_type23_census::Res_GF4_wk3_prolong_N12111_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage16a_prolong_skryabin_type23_census::Res_GF8_wk3_alpha_d48": {
@@ -30349,7 +30414,7 @@
       "h3_bockstein_rank": null,
       "id": "stage16a_prolong_skryabin_type23_census::Res_GF8_wk3_prolong_N12111_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "stage16a_prolong_skryabin_type23_census::Skryabin_H6_TypeI(1,1,1,1,1,2)_v0_d127": {
@@ -30493,7 +30558,7 @@
       "h3_bockstein_rank": null,
       "id": "svect5_prime(1,1,1,1,1)_d124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect5_prime(2,1,1,1,1)_d252": {
@@ -30541,7 +30606,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_1plusu_prime(3;2,2,2)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_1plusu_prime(3;3,1,1)_d62": {
@@ -30557,7 +30622,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_1plusu_prime(3;3,2,1)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_1plusu_prime(3;3,2,2)_d254": {
@@ -30589,7 +30654,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_1plusu_prime(3;4,1,1)_d126",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_1plusu_prime(3;4,2,1)_d254": {
@@ -30653,7 +30718,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_1plusu_prime(4;2,1,1,1)_d93",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_1plusu_prime(4;2,2,1,1)_d189": {
@@ -30701,7 +30766,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_1plusu_prime(5;1,1,1,1,1)_d124",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_1plusu_prime(5;2,1,1,1,1)_d252": {
@@ -30829,7 +30894,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_exp0(3;3,1,1)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_exp0(3;4,1,1)_d128": {
@@ -30869,7 +30934,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_exp0(4;2,1,1,1)_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_exp0(4;3,1,1,1)_d192": {
@@ -30933,7 +30998,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_exp1(3;3,1,1)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_exp1(3;3,2,1)_d128": {
@@ -31013,7 +31078,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_exp1(4;2,1,1,1)_d96",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_exp1(4;3,1,1,1)_d192": {
@@ -31061,7 +31126,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_exp2(3;2,2,1)_d64",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_exp2(3;3,2,1)_d128": {
@@ -31173,7 +31238,7 @@
       "h3_bockstein_rank": null,
       "id": "svect_prime(4;2,1,1,1)_d93",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "svect_prime(4;2,2,1,1)_d189": {
@@ -31317,7 +31382,7 @@
       "h3_bockstein_rank": null,
       "id": "vas8_sle4_prime(1,1,1,1)_d118",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "vas8_sle4_prime(2,1,1,1)_d246": {
@@ -31349,7 +31414,7 @@
       "h3_bockstein_rank": null,
       "id": "vle7_prime(1,1,1)_d94",
       "is_restricted_p2": null,
-      "lift_regime": "SKIPPED_DIM_CAP",
+      "lift_regime": "SKIPPED_NO_TENSOR",
       "w2_jacobi_liftable": null
     },
     "vle7_prime(2,1,1)_d190": {
@@ -31377,17 +31442,23 @@
       "w2_jacobi_liftable": null
     }
   },
-  "matched_canonical_ids": 3904,
+  "d64_126_appended": 7,
+  "d64_126_upgraded_from_dim_cap": 247,
+  "extension_source_files": [
+    "results_d64_126_w2_lift_sweep.json"
+  ],
+  "matched_canonical_ids": 3911,
+  "preserved_d_le_63_rows": 913,
   "regime_counts": {
-    "CHEVALLEY_LIFTABLE": 9,
+    "CHEVALLEY_LIFTABLE": 10,
     "NON_RESTRICTED_LIFTABLE": 15,
-    "OBSTRUCTED_W2_JACOBI": 108,
-    "SKIPPED_DIM_CAP": 3009,
-    "SKIPPED_NO_TENSOR": 781
+    "OBSTRUCTED_W2_JACOBI": 114,
+    "SKIPPED_DIM_CAP": 2762,
+    "SKIPPED_NO_TENSOR": 1028
   },
   "schema_version": "w2_lift_sidecar_v1",
   "source_file": "results_03_lift_sweep.json",
   "total_rejected": 0,
-  "total_valid": 3922,
+  "total_valid": 3929,
   "unmatched_ids": 18
 }

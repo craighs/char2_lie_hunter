@@ -9,7 +9,7 @@
     "sc": "https://schema.org/"
   },
   "@type": "sc:Dataset",
-  "alternateName": "char2_lie_hunter_w3_mod8_lift_wave_v1",
+  "alternateName": "char2_lie_hunter_w3_mod8_lift_wave_v1_1",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "creator": {
     "@type": "sc:Person",
@@ -18,17 +18,47 @@
   },
   "dateCreated": "2026-12-15",
   "datePublished": "2026-12-16",
-  "description": "Exact second-order Witt-3 (W_3(F_2) = Z/8Z) skew-symmetric Jacobi liftability sweep and quadratic Bockstein-Nijenhuis-Richardson obstruction analysis across all 24 W_2(F_2) survivors (8 CHEVALLEY_W3_LIFTABLE, 1 CHEVALLEY_W3_OBSTRUCTED [Chev_D5_prime_d44, 0/1024 exhaustive], 15 NON_RESTRICTED_W3_LIFTABLE with 23/23 explicit mod-8 witnesses verified), paired 1-to-1 with exact restrictedness-failure and invariant bilinear-form diagnostics (11 orthogonal non-alternating integral lattices + 4 alternating octonion-derivation lattices; 0 genuine Cartan/divided-power).",
+  "description": "Exact second-order Witt-3 (W_3(F_2) = Z/8Z) skew-symmetric Jacobi liftability sweep and quadratic Bockstein-Nijenhuis-Richardson obstruction analysis across all 25 W_2(F_2) survivors for 3 <= d <= 126 (8 CHEVALLEY_W3_LIFTABLE, 2 CHEVALLEY_W3_OBSTRUCTED [Chev_D5_prime_d44 (0/1024 exhaustive) and DESUP_NEW_ORD_d90_NEW_CSUP-058 (0/16384 exhaustive)], 15 NON_RESTRICTED_W3_LIFTABLE with 23/23 explicit mod-8 witnesses verified), paired 1-to-1 with exact restrictedness-failure and invariant bilinear-form diagnostics (11 orthogonal non-alternating integral lattices + 4 alternating octonion-derivation lattices; 0 genuine Cartan/divided-power).",
   "distribution": [
     {
       "@id": "results_04_w3_lift_sweep.json",
       "@type": "cr:FileObject",
       "contentSize": "23790",
       "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/results_04_w3_lift_sweep.json",
-      "description": "Full W_3(F_2) = Z/8Z mod-8 skew-symmetric Jacobi lift sweep across all 24 W_2 survivors",
+      "description": "Full W_3(F_2) = Z/8Z mod-8 skew-symmetric Jacobi lift sweep across all 24 d <= 63 W_2 survivors",
       "encodingFormat": "application/json",
       "name": "results_04_w3_lift_sweep.json",
       "sha256": "51db9df7e99d140b513afa73a415e4b05bbec31e7583b6831b9584b11dcb42c7"
+    },
+    {
+      "@id": "results_d64_126_w3_lift_sweep.json",
+      "@type": "cr:FileObject",
+      "contentSize": "6975",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/results_d64_126_w3_lift_sweep.json",
+      "description": "Extension W_3(F_2) = Z/8Z mod-8 lift sweep across 64 <= d <= 126 W_2 survivors (DESUP_NEW_ORD_d90_NEW_CSUP-058: CHEVALLEY_W3_OBSTRUCTED, 0/16384 branches)",
+      "encodingFormat": "application/json",
+      "name": "results_d64_126_w3_lift_sweep.json",
+      "sha256": "275f0a0c5a43875b0860d5521923752571ebddbab4c7a48c06d6396d2b24bd48"
+    },
+    {
+      "@id": "w3_d64_126_witnesses_mod8.json",
+      "@type": "cr:FileObject",
+      "contentSize": "69",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_d64_126_witnesses_mod8.json",
+      "description": "Explicit mod-8 witness archive for 64 <= d <= 126 W_3 survivors (0 survivors; tower terminates at W_3)",
+      "encodingFormat": "application/json",
+      "name": "w3_d64_126_witnesses_mod8.json",
+      "sha256": "86e66856a517bb20816d6ac672a65a5df6889f5140da0cd34e140eee253a3529"
+    },
+    {
+      "@id": "w3_d64_126_summary.md",
+      "@type": "cr:FileObject",
+      "contentSize": "9289",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_d64_126_summary.md",
+      "description": "Technical summary of the 64 <= d <= 126 W_3(F_2) = Z/8Z lift sweep and dual-verified obstruction proof",
+      "encodingFormat": "text/markdown",
+      "name": "w3_d64_126_summary.md",
+      "sha256": "c06c4d6aa880e0ea831312a9fb27b19796de27382249a92404d95a677235f246"
     },
     {
       "@id": "nonrestr_mod4_diagnostic.json",
@@ -43,29 +73,29 @@
     {
       "@id": "w3_lift_sidecar_clean.json",
       "@type": "cr:FileObject",
-      "contentSize": "16970",
+      "contentSize": "17770",
       "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_sidecar_clean.json",
-      "description": "Validated 1-to-1 merged W_3 liftability and non-restricted diagnostic JSON sidecar keyed by canonical record ID",
+      "description": "Validated 1-to-1 merged W_3 liftability and non-restricted diagnostic JSON sidecar keyed by canonical record ID (25 rows across 3 <= d <= 126)",
       "encodingFormat": "application/json",
       "name": "w3_lift_sidecar_clean.json",
-      "sha256": "89731b634cea7851a5aa3f49ffdaf7c98dbf51e20b24486c995d60903ebfb6ee"
+      "sha256": "b281b262a999c67b96fa03487b494f410ea22c1f074cb55956529e8ca45ea2ca"
     },
     {
       "@id": "w3_lift_sidecar_clean.tsv",
       "@type": "cr:FileObject",
-      "contentSize": "3741",
+      "contentSize": "3857",
       "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv",
-      "description": "Pure-ASCII 11-column TSV sidecar left-joined by build_cloudflare_site.rs",
+      "description": "Pure-ASCII 11-column TSV sidecar left-joined by build_cloudflare_site.rs (25 rows across 3 <= d <= 126)",
       "encodingFormat": "text/tab-separated-values",
       "name": "w3_lift_sidecar_clean.tsv",
-      "sha256": "8dce1d94356abdb966a19d5ea2169efd90b7aef1f0730b63e7329f0311def428"
+      "sha256": "d9bb7442b6fad56d3003d94e7b0e88cb147217d9fd1443b6a01cdddbdf391d77"
     },
     {
       "@id": "w3_summary.md",
       "@type": "cr:FileObject",
       "contentSize": "13971",
       "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_summary.md",
-      "description": "Technical summary of Part A (W_3 mod-8 lift sweep) and Part B (15 non-restricted diagnostic)",
+      "description": "Technical summary of Part A (W_3 mod-8 lift sweep, d <= 63) and Part B (15 non-restricted diagnostic)",
       "encodingFormat": "text/markdown",
       "name": "w3_summary.md",
       "sha256": "796edacb37abd83a54ec4d67d50d67653871356827e260c71efc65a30b30b74b"
@@ -76,17 +106,20 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "name": "W_3(F_2) = Z/8Z Mod-8 Skew-Symmetric Jacobi Lift Sweep & Non-Restricted Diagnostic Dataset",
   "summary": {
-    "matched_canonical_ids": 24,
+    "base_total_valid": 24,
+    "d64_126_appended": 1,
+    "matched_canonical_ids": 25,
     "nonrestr_mechanism_counts": {
       "ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE": 4,
       "ORTHOGONAL_FORM_INTEGRAL_LATTICE": 11
     },
+    "preserved_d_le_63_rows": 24,
     "total_rejected": 0,
-    "total_valid": 24,
+    "total_valid": 25,
     "unmatched_ids": 0,
     "w3_regime_counts": {
       "CHEVALLEY_W3_LIFTABLE": 8,
-      "CHEVALLEY_W3_OBSTRUCTED": 1,
+      "CHEVALLEY_W3_OBSTRUCTED": 2,
       "NON_RESTRICTED_W3_LIFTABLE": 15
     }
   },
@@ -103,5 +136,5 @@
     "nonrestr_mechanism",
     "nonrestr_form_type"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

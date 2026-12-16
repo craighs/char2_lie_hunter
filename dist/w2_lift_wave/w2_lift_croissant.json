@@ -47,11 +47,11 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "W_2(F_2) = Z/4Z Mod-4 Skew-Symmetric Jacobi Liftability Sweep Dataset for Characteristic-Two Lie Algebras",
   "alternateName": "char2_lie_hunter_w2_lift_sweep_v1",
-  "description": "Exact mod-4 skew-symmetric Jacobi liftability and H^3(L, L) Witt-2 Bockstein obstruction sweep across 3,922 deduplicated ordinary characteristic-2 Lie algebra catalog records (spanning dimensions d = 3..4096) from the Canonical Orbit Catalog of Characteristic-Two Lie Algebras (char2-lie-db.pages.dev). Covers 100% of unique primary IDs in canonical_master_catalog.json, 100% of the 1,501 PRIMARY_ORBIT_REP classes, and both promoted desuperized ordinary simple records (DESUP_NEW_ORD_d28_CSUP-020 and DESUP_NEW_ORD_d56_CSUP-044). All 132 real-tensor algebras with d <= 63 were decoded from binary payloads (52 DenseBitPackedU32, 80 SparseTriplesU16) with 0 bit-for-bit mismatches against JSON brackets and solved via exact sparse F_2 Gaussian elimination over the carry-bit system A * x = b paired with exact Jacobson [2]-restrictedness testing, classifying 9 CHEVALLEY_LIFTABLE, 15 NON_RESTRICTED_LIFTABLE, 108 OBSTRUCTED_W2_JACOBI (10 restricted and 98 non-restricted), 0 CORRUPTED_JACOBI, 781 SKIPPED_NO_TENSOR, 3,009 SKIPPED_DIM_CAP, and 0 TIMEOUT_EXCEEDED records. Licensed under CC BY 4.0: explicit attribution and citation to Steven Lane Craighead (https://char2-lie-db.pages.dev) are mandatory.",
-  "version": "1.0.0",
+  "description": "Exact mod-4 skew-symmetric Jacobi liftability and H^3(L, L) Witt-2 Bockstein obstruction sweep across 3,929 deduplicated ordinary characteristic-2 Lie algebra catalog records (spanning dimensions d = 3..4096) from the Canonical Orbit Catalog of Characteristic-Two Lie Algebras (char2-lie-db.pages.dev). Combines the d <= 63 baseline sweep (132 evaluated real-tensor algebras: 9 CHEVALLEY_LIFTABLE, 15 NON_RESTRICTED_LIFTABLE, 108 OBSTRUCTED_W2_JACOBI) and the 64 <= d <= 126 extension wave (7 newly evaluated DESUP_NEW_ORD_* explicit-tensor algebras: 1 CHEVALLEY_LIFTABLE at d = 90 [DESUP_NEW_ORD_d90_NEW_CSUP-058, dimH2 = 14, 16,384 mod-4 branches, dual-verified in Rust and Python] and 6 OBSTRUCTED_W2_JACOBI across d = 64, 84, 90, 93; plus 247 procedural 64 <= d <= 126 records classified as SKIPPED_NO_TENSOR). Merged totals across all 3,929 records (0 rejects): 10 CHEVALLEY_LIFTABLE, 15 NON_RESTRICTED_LIFTABLE, 114 OBSTRUCTED_W2_JACOBI, 0 CORRUPTED_JACOBI, 1,028 SKIPPED_NO_TENSOR, 2,762 SKIPPED_DIM_CAP (d >= 127), and 0 TIMEOUT_EXCEEDED. Licensed under CC BY 4.0: explicit attribution and citation to Steven Lane Craighead (https://char2-lie-db.pages.dev) are mandatory.",
+  "version": "1.1.0",
   "dateCreated": "2026-12-15",
   "datePublished": "2026-12-15",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "isLiveDataset": false,
@@ -117,21 +117,21 @@
       "@type": "cr:FileObject",
       "@id": "w2_lift_sidecar_clean_tsv",
       "name": "w2_lift_sidecar_clean.tsv",
-      "description": "Validated strict 7-bit ASCII tab-separated sidecar table (3,922 records, 0 rejects) mapping canonical catalog id to w2_jacobi_liftable, h3_bockstein_rank, is_restricted_p2, and lift_regime.",
+      "description": "Validated strict 7-bit ASCII tab-separated sidecar table (3,929 records: 913 preserved d <= 63 + 254 merged 64 <= d <= 126 + 2,762 d >= 127, 0 rejects) mapping canonical catalog id to w2_jacobi_liftable, h3_bockstein_rank, is_restricted_p2, and lift_regime.",
       "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_sidecar_clean.tsv",
       "encodingFormat": "text/tab-separated-values",
-      "sha256": "cf9d88d229656244e45ffd1932ae1e64d5eff4dbaa7a21b91c85a447c34524c7",
-      "contentSize": "261976 B"
+      "sha256": "2dfccf6f89028644f3a5d64b2cda475cf8c3c508c8af8d396fe9242464fd16b0",
+      "contentSize": "262926 B"
     },
     {
       "@type": "cr:FileObject",
       "@id": "w2_lift_sidecar_clean_json",
       "name": "w2_lift_sidecar_clean.json",
-      "description": "Validated clean JSON lookup index (by_id) of all 3,922 liftability records prepared for Cloudflare Pages site ingestion.",
+      "description": "Validated clean JSON lookup index (by_id) of all 3,929 liftability records (d <= 63 baseline + 64 <= d <= 126 extension, 0 rejects) prepared for Cloudflare Pages site ingestion.",
       "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_sidecar_clean.json",
       "encodingFormat": "application/json",
-      "sha256": "ccc09092fbe28fd4e2aad66ce72dc511e8ddcdd518c75807e7df3f64e3f18ffa",
-      "contentSize": "1032243 B"
+      "sha256": "bf7810bb486599f3796af65d1c7c696de28055e883f7e5ce5df8b907ee34e5ef",
+      "contentSize": "1035057 B"
     },
     {
       "@type": "cr:FileObject",
@@ -182,6 +182,36 @@
       "encodingFormat": "text/markdown",
       "sha256": "ae279ded7951bde555d06c0eb41d63886b260c9feaa110912314d3ad39d1c35d",
       "contentSize": "13178 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_d64_126_w2_lift_sweep_json",
+      "name": "results_d64_126_w2_lift_sweep.json",
+      "description": "Extension W_2(F_2) = Z/4Z mod-4 liftability sweep JSON across all 254 ordinary records in 64 <= d <= 126 (7 explicit tensors evaluated: 1 CHEVALLEY_LIFTABLE at d=90, 6 OBSTRUCTED_W2_JACOBI; 247 procedural SKIPPED_NO_TENSOR).",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_d64_126_w2_lift_sweep.json",
+      "encodingFormat": "application/json",
+      "sha256": "31ad679f3db666d42b05e241adf48e97072ebab5cea9f3117bb36592d27f193c",
+      "contentSize": "166687 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "w2_d64_126_witnesses_mod4_json",
+      "name": "w2_d64_126_witnesses_mod4.json",
+      "description": "Dual-verified (Rust + Python exhaustive C(90,3)=117,480 triples) explicit mod-4 skew-symmetric Jacobi witness bracket for DESUP_NEW_ORD_d90_NEW_CSUP-058 (d=90).",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_d64_126_witnesses_mod4.json",
+      "encodingFormat": "application/json",
+      "sha256": "9f0ac81b9bc6be70f02e94b49b0d7fb98e71abeac2de53b75c90c74f93de09e6",
+      "contentSize": "16287 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "w2_d64_126_summary_md",
+      "name": "w2_d64_126_summary.md",
+      "description": "Summary report of the 64 <= d <= 126 W_2(F_2) = Z/4Z mod-4 liftability sweep and witness verification.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_d64_126_summary.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "672318233bc999665bb82a0d2c041a064b30b60a7f4f80fc4ad22fca3ff77f76",
+      "contentSize": "6647 B"
     }
   ],
   "recordSet": [
@@ -478,7 +508,7 @@
       "@type": "cr:RecordSet",
       "@id": "w2_lift_sidecar_tsv_records",
       "name": "w2_lift_sidecar_tsv_records",
-      "description": "Flat 5-column tab-separated sidecar view of the 3,922 W_2 liftability classifications from w2_lift_sidecar_clean.tsv for lightweight tabular ingestion.",
+      "description": "Flat 5-column tab-separated sidecar view of the 3,929 W_2 liftability classifications (d <= 63 baseline + 64 <= d <= 126 extension) from w2_lift_sidecar_clean.tsv for lightweight tabular ingestion.",
       "key": {
         "@id": "w2_lift_sidecar_tsv_records/id"
       },

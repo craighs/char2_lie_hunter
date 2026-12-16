@@ -1,0 +1,186 @@
+{
+  "schema_version": "d64_126_w3_mod8_lift_sweep_v1",
+  "wave": "d64_126_w3_mod8_lift_wave",
+  "target_ring": "W_3(F_2) = Z/8Z",
+  "dimension_range": [
+    64,
+    126
+  ],
+  "source_w2_sweep": "/home/stevec/tasks/d64_126_w2_mod4_lift_wave/outputs/results_d64_126_w2_lift_sweep.json",
+  "source_w2_sweep_sha256": "31ad679f3db666d42b05e241adf48e97072ebab5cea9f3117bb36592d27f193c",
+  "source_w2_witness_json": "/home/stevec/tasks/d64_126_w2_mod4_lift_wave/outputs/w2_d64_126_witnesses_mod4.json",
+  "source_w2_witness_sha256": "9f0ac81b9bc6be70f02e94b49b0d7fb98e71abeac2de53b75c90c74f93de09e6",
+  "source_catalog_json": "/home/stevec/rust_projects/char2_lie_hunter/canonical_catalog/canonical_master_catalog.json",
+  "source_catalog_json_sha256": "23a7fbc831356ef07b5df5696258203c31ce086a0c1c5b24c33a6c6ff0fd144c",
+  "source_index_bin_sha256": "2e9fdf838a8750e1850bc2a736ff30e9a04979c028785803b2721dea169b84df",
+  "witnesses_file": "outputs/w3_d64_126_witnesses_mod8.json",
+  "witnesses_file_sha256": "86e66856a517bb20816d6ac672a65a5df6889f5140da0cd34e140eee253a3529",
+  "total_w2_survivors_d64_126": 1,
+  "chevalley_w2_input_count": 1,
+  "non_restricted_w2_input_count": 0,
+  "w3_liftable_count": 0,
+  "w3_obstructed_count": 1,
+  "w3_witnesses_verified_mod8_rust": 0,
+  "w3_witnesses_verified_mod8_python": 0,
+  "w3_obstructions_dual_verified_python": 1,
+  "reference_mod8_witnesses_dual_verified": 4,
+  "w3_regime_counts": {
+    "CHEVALLEY_W3_OBSTRUCTED": 1
+  },
+  "w3_branch_behavior_counts": {
+    "ALL_BRANCHES_OBSTRUCTED": 1
+  },
+  "rust_wall_ms": 3918,
+  "python_verify_wall_ms": 7696,
+  "total_wall_ms": 11614,
+  "rust_peak_rss_kib": 17120,
+  "rust_peak_rss_mib": 16.719,
+  "python_peak_rss_kib": 108640,
+  "python_peak_rss_mib": 106.094,
+  "peak_rss_kib": 108640,
+  "peak_rss_mib": 106.094,
+  "hard_rss_guardrail_mib": 256.0,
+  "rss_guardrail_passed": true,
+  "quarantined_rejects": 0,
+  "unit_tests": [
+    {
+      "name": "SHA256_NIST_Vectors",
+      "passed": true,
+      "detail": "empty_ok=true abc_ok=true"
+    },
+    {
+      "name": "Classical_sl2_F2_Mod8_Witness",
+      "passed": true,
+      "detail": "lift=Some(true) regime=CHEVALLEY_W3_LIFTABLE dimH2=Some(5) verified=Some(true)"
+    },
+    {
+      "name": "Kaplansky3_NonRestricted_Mod8_Witness",
+      "passed": true,
+      "detail": "lift=Some(true) regime=NON_RESTRICTED_W3_LIFTABLE dimH2=Some(2) branches=Some(4)/Some(4)"
+    },
+    {
+      "name": "Corrupted_Jacobi_Guard",
+      "passed": true,
+      "detail": "regime=CORRUPTED_JACOBI"
+    },
+    {
+      "name": "Timeout_ZeroBudget_Guard",
+      "passed": true,
+      "detail": "regime=TIMEOUT_EXCEEDED"
+    },
+    {
+      "name": "GradedVsUngraded_CITF::S_exp(3;1,1,1)_derived",
+      "passed": true,
+      "detail": "d=14 lift=Some(true) dimH2=Some(12) liftable=Some(64)/Some(4096) baseH3Rk=Some(0) imgDim=Some(14) mode=EXHAUSTIVE_QUADRATIC blocks=85 activeW3=19 eq_gu=true eq_hist=true"
+    },
+    {
+      "name": "GradedVsHistorical_Chev_D5_prime_d44",
+      "passed": true,
+      "detail": "d=44 lift=Some(false) regime=CHEVALLEY_W3_OBSTRUCTED dimH2=Some(10) liftable=Some(0)/Some(1024) baseH3Rk=Some(1) imgDim=Some(55) mode=EXHAUSTIVE_QUADRATIC blocks=2011 activeW3=61 directChecks=32 eq_hist=true"
+    },
+    {
+      "name": "GradedVsUngraded_Classical::psl_3_GF2",
+      "passed": true,
+      "detail": "d=8 lift=Some(true) dimH2=Some(0) liftable=Some(1)/Some(1) baseH3Rk=Some(0) imgDim=Some(0) mode=EXACT_IDENTICALLY_ZERO blocks=31 activeW3=1 eq_gu=true eq_hist=true"
+    },
+    {
+      "name": "GradedVsUngraded_Classical::psl_4_GF2",
+      "passed": true,
+      "detail": "d=14 lift=Some(true) dimH2=Some(20) liftable=Some(120)/Some(1048576) baseH3Rk=Some(1) imgDim=Some(27) mode=EXHAUSTIVE_QUADRATIC blocks=135 activeW3=29 eq_gu=true eq_hist=true"
+    },
+    {
+      "name": "GradedVsUngraded_Kap3_6_H2_Simple_Class_11",
+      "passed": true,
+      "detail": "d=15 lift=Some(true) dimH2=Some(14) liftable=Some(32)/Some(16384) baseH3Rk=Some(0) imgDim=Some(9) mode=EXACT_AFFINE_SOLVER blocks=32 activeW3=2 eq_gu=true eq_hist=true"
+    }
+  ],
+  "reference_mod8_witness_dual_verifications": [
+    {
+      "id": "CITF::S_exp(3;1,1,1)_derived",
+      "d": 14,
+      "nnz": 60,
+      "triples_checked": 364,
+      "sha256": "48e4c9f5535ee8b097a4f9ae25c0d3dca23487bb6817c76f569ef534731950f9",
+      "verified": true
+    },
+    {
+      "id": "Classical::psl_3_GF2",
+      "d": 8,
+      "nnz": 21,
+      "triples_checked": 56,
+      "sha256": "799dccb933ed11c1711dad985733fcbb482390ce1ab53fb975f3fb6e7421ae73",
+      "verified": true
+    },
+    {
+      "id": "Classical::psl_4_GF2",
+      "d": 14,
+      "nnz": 60,
+      "triples_checked": 364,
+      "sha256": "7d973d4165cda68ef1eca2c7a5743f630ed45cd2fc69dcc035fedc44ea2db81f",
+      "verified": true
+    },
+    {
+      "id": "Kap3_6_H2_Simple_Class_11",
+      "d": 15,
+      "nnz": 60,
+      "triples_checked": 455,
+      "sha256": "bdedfa57effb4811b4cdcbc5f06d301d9dbc30c8a62a337ea72e3539e8176677",
+      "verified": true
+    }
+  ],
+  "records": [
+    {
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-058",
+      "d": 90,
+      "family": "Desuperized_Ordinary",
+      "w2Regime": "CHEVALLEY_LIFTABLE",
+      "isRestrictedP2": true,
+      "w3Lift": false,
+      "w3H3Rank": 1,
+      "w3BranchCount": 16384,
+      "w3Regime": "CHEVALLEY_W3_OBSTRUCTED",
+      "w3WitnessSha256": null,
+      "runtime_ms": 3507,
+      "w3LiftableBranchCount": 0,
+      "w3ObstructedBranchCount": 16384,
+      "w3TotalH2Branches": "16384",
+      "w3EnumerationMode": "EXHAUSTIVE_QUADRATIC",
+      "w3BranchBehavior": "ALL_BRANCHES_OBSTRUCTED",
+      "w3BaseH3Rank": 1,
+      "w3H3ImageDim": 105,
+      "w3QuadraticNonzero": true,
+      "w3WitnessVerifiedMod8": false,
+      "w3WitnessPythonCrossVerified": false,
+      "w3ObstructionPythonDualVerified": true,
+      "w3WitnessNnzMod8": 0,
+      "quadraticCrosscheckPassed": true,
+      "directObstructionChecksRust": 32,
+      "directObstructionChecksPython": 4,
+      "weight0AloneVanishingBranches": 0,
+      "linearObstructionNonzeroInWa": 14,
+      "linearObstructionNonzeroIn2Wa": 14,
+      "dimDer": 105,
+      "dimB2": 7995,
+      "dimB3": 352441,
+      "dimZ2": 8009,
+      "dimH2": 14,
+      "frob0": 0,
+      "omega2RawNnz": 6360,
+      "omega3BaseNnz": 7276,
+      "w2WitnessSha256": "ee56a1bce049f0ebaf703b72fdb67cab9f7528b4c3613550d05e825e68d936b0",
+      "rawTensorSha256": "14ecf6c3321b6aade5ecc6f66ff1b2a3b8a0fa96b85786fe0a8e0bcdf4151b0f",
+      "triplesCount": 1152,
+      "tensorSource": "canonical_master_catalog_triples_upper",
+      "binaryVsJsonVerified": true,
+      "gradingZDim": 7,
+      "gradingF2Dim": 7,
+      "gradingNumBlocks": 13119,
+      "gradingMaxBlockVars": 1686,
+      "gradingH2NonzeroBlocks": 14,
+      "gradingActiveW3Blocks": 113,
+      "peakRssKiB": 17120,
+      "certificationTier": "PROVEN_REAL_TENSOR_ISOMORPHISM_CLASS",
+      "canonicalSourceFile": "canonical_catalog/desuperized_new_ordinary_candidates.json"
+    }
+  ]
+}

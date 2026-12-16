@@ -1,4 +1,5 @@
 {
+  "base_total_valid": 24,
   "by_id": {
     "14": {
       "d": 15,
@@ -179,6 +180,24 @@
       "w3_tested_branches": 1,
       "w3_total_h2_branches": "1",
       "w3_witness_verified_mod8": true
+    },
+    "DESUP_NEW_ORD_d90_NEW_CSUP-058": {
+      "d": 90,
+      "id": "DESUP_NEW_ORD_d90_NEW_CSUP-058",
+      "nonrestr_failure_dim": null,
+      "nonrestr_form_type": null,
+      "nonrestr_mechanism": null,
+      "nonrestr_survival_status": null,
+      "w2_regime": "CHEVALLEY_LIFTABLE",
+      "w3_branch_behavior": "ALL_BRANCHES_OBSTRUCTED",
+      "w3_enumeration_mode": "EXHAUSTIVE_QUADRATIC",
+      "w3_h3_rank": 1,
+      "w3_lift": false,
+      "w3_liftable_branches": 0,
+      "w3_regime": "CHEVALLEY_W3_OBSTRUCTED",
+      "w3_tested_branches": 16384,
+      "w3_total_h2_branches": "16384",
+      "w3_witness_verified_mod8": false
     },
     "Galois::psu_5_GF2": {
       "d": 24,
@@ -433,22 +452,27 @@
       "w3_witness_verified_mod8": true
     }
   },
-  "matched_canonical_ids": 24,
+  "d64_126_appended": 1,
+  "extension_source_files": [
+    "results_d64_126_w3_lift_sweep.json"
+  ],
+  "matched_canonical_ids": 25,
   "nonrestr_mechanism_counts": {
     "ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE": 4,
     "ORTHOGONAL_FORM_INTEGRAL_LATTICE": 11
   },
+  "preserved_d_le_63_rows": 24,
   "schema_version": "w3_lift_sidecar_v1",
   "source_files": [
     "results_04_w3_lift_sweep.json",
     "nonrestr_mod4_diagnostic.json"
   ],
   "total_rejected": 0,
-  "total_valid": 24,
+  "total_valid": 25,
   "unmatched_ids": 0,
   "w3_regime_counts": {
     "CHEVALLEY_W3_LIFTABLE": 8,
-    "CHEVALLEY_W3_OBSTRUCTED": 1,
+    "CHEVALLEY_W3_OBSTRUCTED": 2,
     "NON_RESTRICTED_W3_LIFTABLE": 15
   }
 }

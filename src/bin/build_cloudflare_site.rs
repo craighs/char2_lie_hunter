@@ -1423,7 +1423,16 @@ pages_build_output_dir = "dist"
     let dist_w2 = std::path::Path::new("dist/w2_lift_wave");
     let _ = fs::create_dir_all(dist_w2);
     let mut w2_copied = 0usize;
-    for fname in &["w2_lift_croissant.json", "scholar_meta_tags.html", "w2_lift_sidecar_clean.json", "w2_lift_sidecar_clean.tsv"] {
+    for fname in &[
+        "w2_lift_croissant.json",
+        "scholar_meta_tags.html",
+        "w2_lift_sidecar_clean.json",
+        "w2_lift_sidecar_clean.tsv",
+        "results_d64_126_w2_lift_sweep.json",
+        "w2_d64_126_witnesses_mod4.json",
+        "w2_d64_126_summary.md",
+        "SHA256SUMS.txt",
+    ] {
         let src_p = std::path::Path::new("w2_lift_wave").join(fname);
         if src_p.exists() {
             if fs::copy(&src_p, dist_w2.join(fname)).is_ok() { w2_copied += 1; }
@@ -1435,6 +1444,9 @@ pages_build_output_dir = "dist"
     let mut w3_copied = 0usize;
     for fname in &[
         "results_04_w3_lift_sweep.json",
+        "results_d64_126_w3_lift_sweep.json",
+        "w3_d64_126_witnesses_mod8.json",
+        "w3_d64_126_summary.md",
         "nonrestr_mod4_diagnostic.json",
         "w3_summary.md",
         "w3_lift_sidecar_clean.json",
@@ -1895,7 +1907,7 @@ fn generate_studio_html() -> &'static str {
       <option value="CHEVALLEY_LIFTABLE">Chevalley Liftable</option>
       <option value="NON_RESTRICTED_LIFTABLE">Non-Restricted Liftable</option>
       <option value="OBSTRUCTED_W2_JACOBI">Obstructed W_2 Jacobi</option>
-      <option value="SKIPPED_DIM_CAP">Skipped (d &gt; 63 Cap)</option>
+      <option value="SKIPPED_DIM_CAP">Skipped (d &gt; 126 Cap)</option>
       <option value="SKIPPED_NO_TENSOR">Skipped (No Tensor)</option>
     </select>
   </div>
@@ -1903,10 +1915,10 @@ fn generate_studio_html() -> &'static str {
     <label for="f-w3">W_3 (Z/8Z):</label>
     <select id="f-w3" onchange="applyFilters()">
       <option value="all">All W_3 Regimes</option>
-      <option value="evaluated">Evaluated (24 W_2 Survivors)</option>
+      <option value="evaluated">Evaluated (25 W_2 Survivors)</option>
       <option value="CHEVALLEY_W3_LIFTABLE">Chevalley W_3 Liftable (8)</option>
       <option value="NON_RESTRICTED_W3_LIFTABLE">Non-Restricted W_3 Liftable (15)</option>
-      <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (1)</option>
+      <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (2)</option>
       <option value="ORTHOGONAL_FORM_INTEGRAL_LATTICE">Non-Restr: Orthogonal Form (11)</option>
       <option value="ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE">Non-Restr: Alternating/Octonion (4)</option>
     </select>
@@ -2668,6 +2680,62 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_load_repo_w2_sidecar_tsv_merged_d64_126() {
+        let p = Path::new("w2_lift_wave/w2_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w2_lift_sidecar_clean.tsv must exist");
+        let mut map: std::collections::HashMap<&str, (&str, &str, &str, &str)> =
+            std::collections::HashMap::new();
+        for (idx, line) in raw.lines().enumerate() {
+            if idx == 0 || line.trim().is_empty() {
+                continue;
+            }
+            let cols: Vec<&str> = line.split('\t').collect();
+            assert_eq!(cols.len(), 5, "Malformed W_2 TSV row at line {}", idx + 1);
+            let prev = map.insert(cols[0], (cols[1], cols[2], cols[3], cols[4]));
+            assert!(prev.is_none(), "Duplicate W_2 TSV id: {}", cols[0]);
+        }
+        assert_eq!(map.len(), 3929, "Expected 3922 base + 7 d64_126 rows in W_2 sidecar");
+        let chev = map.values().filter(|v| v.3 == "CHEVALLEY_LIFTABLE").count();
+        let nonr = map.values().filter(|v| v.3 == "NON_RESTRICTED_LIFTABLE").count();
+        let obs = map.values().filter(|v| v.3 == "OBSTRUCTED_W2_JACOBI").count();
+        let no_t = map.values().filter(|v| v.3 == "SKIPPED_NO_TENSOR").count();
+        let cap = map.values().filter(|v| v.3 == "SKIPPED_DIM_CAP").count();
+        assert_eq!((chev, nonr, obs, no_t, cap), (10, 15, 114, 1028, 2762));
+
+        // Preserved d <= 63 spot checks
+        assert_eq!(map.get("Classical::psl_3_GF2"), Some(&("true", "0", "true", "CHEVALLEY_LIFTABLE")));
+        assert_eq!(
+            map.get("CITF::S_exp(3;1,1,1)_derived"),
+            Some(&("true", "0", "false", "NON_RESTRICTED_LIFTABLE"))
+        );
+        assert_eq!(
+            map.get("DESUP_NEW_ORD_d28_CSUP-020"),
+            Some(&("false", "1", "false", "OBSTRUCTED_W2_JACOBI"))
+        );
+
+        // Merged 64 <= d <= 126 explicit-tensor records
+        assert_eq!(
+            map.get("DESUP_NEW_ORD_d90_NEW_CSUP-058"),
+            Some(&("true", "0", "true", "CHEVALLEY_LIFTABLE"))
+        );
+        for (obs_id, restr) in &[
+            ("DESUP_NEW_ORD_d64_NEW_CSUP-047", "true"),
+            ("DESUP_NEW_ORD_d84_NEW_CSUP-051", "false"),
+            ("DESUP_NEW_ORD_d90_NEW_CSUP-054", "false"),
+            ("DESUP_NEW_ORD_d90_NEW_CSUP-055", "true"),
+            ("DESUP_NEW_ORD_d90_NEW_CSUP-057", "false"),
+            ("DESUP_NEW_ORD_d93_NEW_CSUP-060", "false"),
+        ] {
+            assert_eq!(
+                map.get(obs_id),
+                Some(&("false", "1", *restr, "OBSTRUCTED_W2_JACOBI")),
+                "Mismatch on merged d64_126 obstructed record {}",
+                obs_id
+            );
+        }
+    }
+
+    #[test]
     fn test_parse_w3_sidecar_tsv_valid_and_u64_branches() {
         let sample = concat!(
             "id\tw3_lift\tw3_h3_rank\tw3_regime\tw3_branch_behavior\tw3_liftable_branches\tw3_tested_branches\tw3_witness_verified_mod8\tnonrestr_failure_dim\tnonrestr_mechanism\tnonrestr_form_type\n",
@@ -2692,15 +2760,41 @@ mod tests {
     }
 
     #[test]
-    fn test_load_repo_w3_sidecar_tsv_24_rows() {
+    fn test_load_repo_w3_sidecar_tsv_merged_d64_126() {
         let p = Path::new("w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv");
         let raw = fs::read_to_string(p).expect("w3_lift_sidecar_clean.tsv must exist");
         let map = parse_w3_sidecar_tsv(&raw);
-        assert_eq!(map.len(), 24, "Expected all 24 W_2 survivors in W_3 sidecar");
+        assert_eq!(map.len(), 25, "Expected 24 base + 1 d64_126 W_2 survivors in W_3 sidecar");
         let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W3_LIFTABLE\"").count();
         let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W3_OBSTRUCTED\"").count();
         let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W3_LIFTABLE\"").count();
-        assert_eq!((chev_lift, chev_obs, nonr_lift), (8, 1, 15));
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (8, 2, 15));
+
+        // Preserved d <= 63 spot checks
+        let d5 = map.get("Chev_D5_prime_d44").expect("missing Chev_D5_prime_d44");
+        assert_eq!(d5.lift_js, "false");
+        assert_eq!(d5.h3_js, "1");
+        assert_eq!(d5.regime_js, "\"CHEVALLEY_W3_OBSTRUCTED\"");
+        assert_eq!(d5.tested_branches_js, "1024");
+
+        let psl3 = map.get("Classical::psl_3_GF2").expect("missing Classical::psl_3_GF2");
+        assert_eq!(psl3.lift_js, "true");
+        assert_eq!(psl3.regime_js, "\"CHEVALLEY_W3_LIFTABLE\"");
+
+        // Merged 64 <= d <= 126 record
+        let d90 = map
+            .get("DESUP_NEW_ORD_d90_NEW_CSUP-058")
+            .expect("missing merged DESUP_NEW_ORD_d90_NEW_CSUP-058");
+        assert_eq!(d90.lift_js, "false");
+        assert_eq!(d90.h3_js, "1");
+        assert_eq!(d90.regime_js, "\"CHEVALLEY_W3_OBSTRUCTED\"");
+        assert_eq!(d90.branch_behavior_js, "\"ALL_BRANCHES_OBSTRUCTED\"");
+        assert_eq!(d90.lift_branches_js, "0");
+        assert_eq!(d90.tested_branches_js, "16384");
+        assert_eq!(d90.witness_mod8_js, "false");
+        assert_eq!(d90.failure_dim_js, "null");
+        assert_eq!(d90.mechanism_js, "null");
+        assert_eq!(d90.form_type_js, "null");
     }
 
     #[test]
