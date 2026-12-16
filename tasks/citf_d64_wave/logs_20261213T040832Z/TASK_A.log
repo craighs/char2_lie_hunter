@@ -1,0 +1,21 @@
+root agent idle; waiting for 1 background task(s) to finish
+I have updated [stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs) with the 2-term/3-term XOR nilpotent-kernel search (including $x_0^{(1)} + x_1^{(1)} + x_2^{(1)}$), raised the exhaustive Gray-code traversal cap to `<= 16`, and tightened the live RSS check. Waiting for the compilation to finish before running the verification gate.
+Compilation succeeded cleanly with zero warnings; `/tmp/stage19_citf_orth_symp_a` is now running through the `d = 1023` and `d = 2047` strata. Waiting for it to finish before verifying the calibration output and JSON records.
+Completed TASK-A (Stage-19 Unconditional Nilpotent-Kernel Certification) within the exclusive write targets.
+
+### Changes Made
+- **[stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs)**
+  - Upgraded the nilpotent-kernel search ([L483-L553](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L483-L553)): whenever single basis vectors from `fast_generators()` yield `best_kb.len() > 8`, it searches 2-term XOR sums `e_u ^ e_v`, then explicitly tests the sum of the 3 lowest flag generators $x_0^{(1)} + x_1^{(1)} + x_2^{(1)}$ (`flag_shifts[0..3] - 1`) and 3-term XOR sums `e_u ^ e_v ^ e_w` across `fast_generators()`, stopping early as soon as `kb.len() <= 8`.
+  - Raised the exhaustive Gray-code traversal cap from `<= 15` to `<= 16` (`65,535` non-zero kernel vectors) with precomputed `fast_generators()` passed into `ideal_dim_with_gens` ([L263-L303](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L263-L303), [L532-L551](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L532-L551)) and early nilpotency termination in `nilpotent_kernel` ([L330-L335](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L330-L335)).
+  - Enforced strict `< HARD_RSS_CAP_BYTES` (`64 MiB`) on live `/proc/self/statm` RSS ([L562](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L562)), zero stored tensors (`Bv2048` stack bitsets), and atomic `.tmp` + `flush()` + `sync_all()` + `fs::rename` persistence.
+- **[stage19_citf_d63_to_2047_procedural_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/stage19_citf_d63_to_2047_procedural_strata.json)**
+  - Regenerated atomically from `/tmp/stage19_citf_orth_symp_a` with all 24 unconditionally proven Stage-19 strata (`d = 63..2047`).
+
+### Verification Gate Results
+- **Compilation:** `rustc -O -C target-cpu=native tools/stage19_citf_orth_symp_d64_to_2047.rs -o /tmp/stage19_citf_orth_symp_a` exited `0` with zero warnings.
+- **Calibration (`d = 31`):**
+  - `Stage19_CITF_d31_32_ShallowOrth`: `nnz = 249` (`PROVEN_SIMPLE_KER_4`)
+  - `Stage19_CITF_d31_311_Decoupled`: `nnz = 192` (`PROVEN_SIMPLE_KER_4`)
+  - `Stage19_CITF_d31_221_Coupled`: `nnz = 295` (`PROVEN_SIMPLE_KER_8`)
+- **Higher Strata (`d = 63..2047`):** Verified **24/24** records have `"is_simple": true`, `"jacobi_violations": 0`, and `"simplicity_certificate"` in `{"PROVEN_SIMPLE_KER_4", "PROVEN_SIMPLE_KER_8"}`.
+- **Peak RSS:** `3,788,800` bytes (`3.61 MiB`), strictly below `16,777,216` bytes (`16 MiB`) and the `64 MiB` hard cap.

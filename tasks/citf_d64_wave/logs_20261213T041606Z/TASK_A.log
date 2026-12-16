@@ -1,0 +1,19 @@
+root agent idle; waiting for 1 background task(s) to finish
+I am compiling and running the Stage-19 certifier (`tools/stage19_citf_orth_symp_d64_to_2047.rs`) to verify the current implementation against the calibration and certification gates. Waiting for the run to finish.
+Task-A verification and certification are complete, with all exclusive write locks respected (no files outside the two targets were modified).
+
+### Implementation Audit
+Inspected [stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs) and verified that all required upgrades and safeguards are in place and mathematically sound:
+- **Nilpotent-kernel search ([stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L472-L558)):** Tests single generators from `fast_generators()` (early exit at `ker <= 4`), then 2-term XOR sums `e_u ^ e_v`, the 3-lowest-flag-generator sum `x_0^(1) + x_1^(1) + x_2^(1)` (`flag_shifts[0..3] - 1`), and 3-term XOR sums `e_u ^ e_v ^ e_w` whenever `best_kb.len() > 8` (early exit at `ker <= 8`).
+- **Exhaustive Gray-code kernel closure ([stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L533-L551)):** Supports up to `kb.len() <= 16` (`65,535` non-zero kernel vectors) using `ideal_dim_with_gens(alg, cur, &cands) == d` with full-basis fallback.
+- **Memory & Atomic I/O ([stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L27-L68), [stage19_citf_orth_symp_d64_to_2047.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/stage19_citf_orth_symp_d64_to_2047.rs#L632-L651)):** Zero stored tensors (`Bv2048([u64; 32])`), live `/proc/self/statm` check against `HARD_RSS_CAP_BYTES = 64 MiB`, and atomic `.tmp` + `flush()` + `sync_all()` + `fs::rename` write.
+
+### Verification Gate Results
+1. **Compilation:** `rustc -O -C target-cpu=native tools/stage19_citf_orth_symp_d64_to_2047.rs -o /tmp/stage19_citf_orth_symp_a` succeeded cleanly (exit 0, zero warnings).
+2. **Calibration (`d = 31`):**
+   - `Stage19_CITF_d31_32_ShallowOrth`: `nnz = 249` (`PROVEN_SIMPLE_KER_4`)
+   - `Stage19_CITF_d31_311_Decoupled`: `nnz = 192` (`PROVEN_SIMPLE_KER_4`)
+   - `Stage19_CITF_d31_221_Coupled`: `nnz = 295` (`PROVEN_SIMPLE_KER_8`)
+3. **Unconditional Certification (`d = 63..2047`):** Regenerated and verified [stage19_citf_d63_to_2047_procedural_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/stage19_citf_d63_to_2047_procedural_strata.json):
+   - **24/24 records** (`d ∈ {63, 127, 255, 511, 1023, 2047}`) have `"is_simple": true`, `"jacobi_violations": 0`, `"derived_dim": d`, and unconditional certificates (`12` × `PROVEN_SIMPLE_KER_4`, `12` × `PROVEN_SIMPLE_KER_8`, including all 6 `ChainDet1` strata).
+4. **Peak RSS:** Maximum `rss_bytes` across all 24 records is `3,788,800` bytes (`3.61 MiB`), strictly below the `16 MiB` gate (`16,777,216` bytes) and `64 MiB` hard cap.

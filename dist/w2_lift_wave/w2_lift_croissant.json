@@ -1,0 +1,625 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "W_2(F_2) = Z/4Z Mod-4 Skew-Symmetric Jacobi Liftability Sweep Dataset for Characteristic-Two Lie Algebras",
+  "alternateName": "char2_lie_hunter_w2_lift_sweep_v1",
+  "description": "Exact mod-4 skew-symmetric Jacobi liftability and H^3(L, L) Witt-2 Bockstein obstruction sweep across 3,922 deduplicated ordinary characteristic-2 Lie algebra catalog records (spanning dimensions d = 3..4096) from the Canonical Orbit Catalog of Characteristic-Two Lie Algebras (char2-lie-db.pages.dev). Covers 100% of unique primary IDs in canonical_master_catalog.json, 100% of the 1,501 PRIMARY_ORBIT_REP classes, and both promoted desuperized ordinary simple records (DESUP_NEW_ORD_d28_CSUP-020 and DESUP_NEW_ORD_d56_CSUP-044). All 132 real-tensor algebras with d <= 63 were decoded from binary payloads (52 DenseBitPackedU32, 80 SparseTriplesU16) with 0 bit-for-bit mismatches against JSON brackets and solved via exact sparse F_2 Gaussian elimination over the carry-bit system A * x = b paired with exact Jacobson [2]-restrictedness testing, classifying 9 CHEVALLEY_LIFTABLE, 15 NON_RESTRICTED_LIFTABLE, 108 OBSTRUCTED_W2_JACOBI (10 restricted and 98 non-restricted), 0 CORRUPTED_JACOBI, 781 SKIPPED_NO_TENSOR, 3,009 SKIPPED_DIM_CAP, and 0 TIMEOUT_EXCEEDED records. Licensed under CC BY 4.0: explicit attribution and citation to Steven Lane Craighead (https://char2-lie-db.pages.dev) are mandatory.",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-15",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "isLiveDataset": false,
+  "url": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json",
+  "sameAs": [
+    "https://char2-lie-db.pages.dev",
+    "https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html",
+    "https://github.com/craighs"
+  ],
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "givenName": "Steven Lane",
+    "familyName": "Craighead",
+    "url": "https://char2-lie-db.pages.dev",
+    "sameAs": "https://github.com/craighs"
+  },
+  "publisher": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "url": "https://char2-lie-db.pages.dev"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "copyrightNotice": "Copyright (c) 2026 Steven Lane Craighead. Open-access mathematical dataset licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Explicit attribution and citation to Steven Lane Craighead (https://char2-lie-db.pages.dev) are mandatory.",
+  "citeAs": "@misc{Craighead2026W2LiftSweep,\n  author    = {Craighead, Steven Lane},\n  title     = {{Exact W_2(F_2) = Z/4Z Mod-4 Skew-Symmetric Jacobi Liftability Classification and H^3 Bockstein Sweep of Characteristic-Two Lie Algebras}},\n  year      = {2026},\n  month     = {dec},\n  url       = {https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json},\n  note      = {Dataset component of Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras (https://char2-lie-db.pages.dev). Open-access under CC BY 4.0; attribution to Steven Lane Craighead required.}\n}",
+  "citation": "@misc{Craighead2026Char2LieDB,\n  author    = {Craighead, Steven Lane},\n  title     = {{Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras}},\n  year      = {2026},\n  url       = {https://char2-lie-db.pages.dev},\n  note      = {Open-access mathematical monograph / dataset (CC BY 4.0 attribution required)}\n}",
+  "keywords": [
+    "characteristic-2 Lie algebras",
+    "Witt vectors W_2(F_2)",
+    "Z/4Z mod-4 Jacobi lifting",
+    "H^3 Bockstein obstruction",
+    "Jacobson [2]-restricted Lie algebras",
+    "Chevalley Lie algebras mod 2",
+    "Cartan-type Lie algebras",
+    "Shen gs(2) octonion derivation lattice",
+    "Canonical Orbit Catalog",
+    "char2_lie_hunter",
+    "Steven Lane Craighead"
+  ],
+  "isPartOf": {
+    "@type": "sc:Dataset",
+    "name": "Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras",
+    "creator": {
+      "@type": "sc:Person",
+      "name": "Steven Lane Craighead",
+      "url": "https://char2-lie-db.pages.dev"
+    },
+    "url": "https://char2-lie-db.pages.dev",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_03_lift_sweep_json",
+      "name": "results_03_lift_sweep.json",
+      "description": "Primary W_2(F_2) = Z/4Z mod-4 skew-symmetric Jacobi liftability sweep JSON containing global summary statistics, regime counts, 1,501 PRIMARY_ORBIT_REP coverage audit, DESUP_NEW_ORD_* evaluations, 7 pre-flight unit test certificates, and all 3,922 deduplicated catalog records.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_03_lift_sweep.json",
+      "encodingFormat": "application/json",
+      "sha256": "0d5a618736b295c30e7abc8ac053dd9e5626d16311e3f781c6b8535fc5852ac3",
+      "contentSize": "1358585 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "w2_lift_sidecar_clean_tsv",
+      "name": "w2_lift_sidecar_clean.tsv",
+      "description": "Validated strict 7-bit ASCII tab-separated sidecar table (3,922 records, 0 rejects) mapping canonical catalog id to w2_jacobi_liftable, h3_bockstein_rank, is_restricted_p2, and lift_regime.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_sidecar_clean.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "cf9d88d229656244e45ffd1932ae1e64d5eff4dbaa7a21b91c85a447c34524c7",
+      "contentSize": "261976 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "w2_lift_sidecar_clean_json",
+      "name": "w2_lift_sidecar_clean.json",
+      "description": "Validated clean JSON lookup index (by_id) of all 3,922 liftability records prepared for Cloudflare Pages site ingestion.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_sidecar_clean.json",
+      "encodingFormat": "application/json",
+      "sha256": "ccc09092fbe28fd4e2aad66ce72dc511e8ddcdd518c75807e7df3f64e3f18ffa",
+      "contentSize": "1032243 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_03_checkpoint_jsonl",
+      "name": "results_03_checkpoint.jsonl",
+      "description": "Resumable line-delimited JSON checkpoint log of all 3,922 evaluated and bypassed records (fsync every 25 records).",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_03_checkpoint.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "1e51f4c624074dfced429f6b8ece56bfb4b14869cec148dfab1c1a792b1a0886",
+      "contentSize": "1335904 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_02_family_matrix_json",
+      "name": "results_02_family_matrix.json",
+      "description": "Family-level classification matrix covering all 132 real catalog algebras and 33 synthesized benchmark Lie algebras across Chevalley, Cartan, Melikian, Shen, Skryabin, Kaplansky, Jurman, and desuperized families.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_02_family_matrix.json",
+      "encodingFormat": "application/json",
+      "sha256": "d6713ea55530f85dce1edd0ff5a7a0ef01a41571b7549b3b89d5e2d59129cb6a",
+      "contentSize": "145622 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_01_mod4_jacobi_math_md",
+      "name": "results_01_mod4_jacobi_math.md",
+      "description": "Mathematical derivation of the exact mod-4 skew-symmetric Jacobi lift linear system A * x = b, the H^3(L, L) Witt-2 Bockstein obstruction class [Omega_2(L)], and restricted [2]-integrality Theorem 2.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_01_mod4_jacobi_math.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "01c116d3f10313c0ea1419a3a0f7479fc3701e7ce23c6129678f1a84008c2164",
+      "contentSize": "31426 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_02_family_classification_md",
+      "name": "results_02_family_classification.md",
+      "description": "Complete mathematical family classification report establishing the Cartan-matrix v_2 invariant-factor law, integral octonion lattice realization of Shen gs(2) = Der(O_Z) mod 2, Weil restriction functoriality, and desuperization separation.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_02_family_classification.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "d80b2bba147898771730e02d4d3b5a8a5cad84a44e0253bd1f773c768ed805e7",
+      "contentSize": "31577 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results_03_summary_md",
+      "name": "results_03_summary.md",
+      "description": "Executive summary of the Subtask 03 liftability sweep with complete tables of CHEVALLEY_LIFTABLE, NON_RESTRICTED_LIFTABLE, and restricted OBSTRUCTED_W2_JACOBI classes, dimension breakdowns, and verification audits.",
+      "contentUrl": "https://char2-lie-db.pages.dev/w2_lift_wave/results_03_summary.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "ae279ded7951bde555d06c0eb41d63886b260c9feaa110912314d3ad39d1c35d",
+      "contentSize": "13178 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "w2_lift_sweep_records",
+      "name": "w2_lift_sweep_records",
+      "description": "Per-algebra W_2(F_2) = Z/4Z mod-4 skew-symmetric Jacobi liftability classification records extracted from results_03_lift_sweep.json (3,922 deduplicated ordinary F_2 Lie algebra records).",
+      "key": {
+        "@id": "w2_lift_sweep_records/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/id",
+          "name": "id",
+          "description": "Unique deduplicated canonical catalog identifier for the ordinary F_2 Lie algebra record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/d",
+          "name": "d",
+          "description": "Vector-space dimension of the Lie algebra over F_2 (integer in [3, 4096]).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].d"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/w2_jacobi_liftable",
+          "name": "w2_jacobi_liftable",
+          "description": "True if a flat, strictly skew-symmetric Lie algebra lift exists over W_2(F_2) = Z/4Z (A * x = b solvable over F_2), false if obstructed, or null if skipped (no tensor payload or d > 63).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].w2_jacobi_liftable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/h3_bockstein_rank",
+          "name": "h3_bockstein_rank",
+          "description": "F_2 rank of the Witt-2 Bockstein obstruction class [Omega_2(L)] in H^3(L, L): 0 if liftable, 1 if obstructed, or null if skipped.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].h3_bockstein_rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/is_restricted_p2",
+          "name": "is_restricted_p2",
+          "description": "True if L is Jacobson [2]-restricted (ad(x)^2 in Inn(L) for all x in L, equivalently frob0 == 0), false if non-restricted, or null if skipped.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].is_restricted_p2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/elapsed_ms",
+          "name": "elapsed_ms",
+          "description": "Wall-clock evaluation time in milliseconds for decoding and solving the algebra (0 for skipped or sub-millisecond records).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].elapsed_ms"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/lift_regime",
+          "name": "lift_regime",
+          "description": "Discrete classification label: CHEVALLEY_LIFTABLE, NON_RESTRICTED_LIFTABLE, OBSTRUCTED_W2_JACOBI, CORRUPTED_JACOBI, SKIPPED_NO_TENSOR, SKIPPED_DIM_CAP, or TIMEOUT_EXCEEDED.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].lift_regime"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/tensor_source",
+          "name": "tensor_source",
+          "description": "Payload origin for the structure constants: packed_DenseBitPackedU32, packed_SparseTriplesU16, none, or dim_cap_bypass.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].tensor_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/nnz_brackets",
+          "name": "nnz_brackets",
+          "description": "Number of nonzero ordered upper-triangular bracket triples (i < j, k) with c_{ij}^k = 1 in F_2.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].nnz_brackets"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/dim_inn",
+          "name": "dim_inn",
+          "description": "Dimension of the inner derivation algebra Inn(L) = ad(L) over F_2 (null if skipped).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].dim_inn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/frob0",
+          "name": "frob0",
+          "description": "Dimension defect dim(L_{[2]} / Inn(L)) measuring failure of Jacobson [2]-restrictedness (0 iff is_restricted_p2 is true; null if skipped).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].frob0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/dim_b3",
+          "name": "dim_b3",
+          "description": "Dimension of the 3-coboundary space B^3(L, L) = im(d_2) over F_2 (rank of the sparse coboundary matrix A; null if skipped).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].dim_b3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/omega2_raw_nnz",
+          "name": "omega2_raw_nnz",
+          "description": "Hamming weight (number of nonzero F_2 coordinates) of the raw canonical ordered sign-lift obstruction cocycle Omega_2(s) in Z^3(L, L) (null if skipped).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].omega2_raw_nnz"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/is_primary_orbit_rep",
+          "name": "is_primary_orbit_rep",
+          "description": "True if this record ID directly matches a PRIMARY_ORBIT_REP entry in discoveries/gl_global_canonical_orbit_ledger_2535.json.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].is_primary_orbit_rep"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sweep_records/is_desup_new_ord",
+          "name": "is_desup_new_ord",
+          "description": "True if this record is a promoted ordinary simple Lie algebra obtained by desuperization (DESUP_NEW_ORD_*).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.records[*].is_desup_new_ord"
+            }
+          }
+        }
+      ],
+      "examples": [
+        {
+          "id": "Classical::psl_3_GF2",
+          "d": 8,
+          "w2_jacobi_liftable": true,
+          "h3_bockstein_rank": 0,
+          "is_restricted_p2": true,
+          "elapsed_ms": 0,
+          "lift_regime": "CHEVALLEY_LIFTABLE",
+          "tensor_source": "packed_DenseBitPackedU32",
+          "nnz_brackets": 18,
+          "dim_inn": 8,
+          "frob0": 0,
+          "dim_b3": 168,
+          "omega2_raw_nnz": 18,
+          "is_primary_orbit_rep": false,
+          "is_desup_new_ord": false
+        },
+        {
+          "id": "CITF::S_exp(3;1,1,1)_derived",
+          "d": 14,
+          "w2_jacobi_liftable": true,
+          "h3_bockstein_rank": 0,
+          "is_restricted_p2": false,
+          "elapsed_ms": 1,
+          "lift_regime": "NON_RESTRICTED_LIFTABLE",
+          "tensor_source": "packed_DenseBitPackedU32",
+          "nnz_brackets": 51,
+          "dim_inn": 14,
+          "frob0": 3,
+          "dim_b3": 1086,
+          "omega2_raw_nnz": 73,
+          "is_primary_orbit_rep": false,
+          "is_desup_new_ord": false
+        },
+        {
+          "id": "DESUP_NEW_ORD_d28_CSUP-020",
+          "d": 28,
+          "w2_jacobi_liftable": false,
+          "h3_bockstein_rank": 1,
+          "is_restricted_p2": false,
+          "elapsed_ms": 37,
+          "lift_regime": "OBSTRUCTED_W2_JACOBI",
+          "tensor_source": "packed_DenseBitPackedU32",
+          "nnz_brackets": 165,
+          "dim_inn": 28,
+          "frob0": 3,
+          "dim_b3": 9827,
+          "omega2_raw_nnz": 428,
+          "is_primary_orbit_rep": false,
+          "is_desup_new_ord": true
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "w2_lift_sidecar_tsv_records",
+      "name": "w2_lift_sidecar_tsv_records",
+      "description": "Flat 5-column tab-separated sidecar view of the 3,922 W_2 liftability classifications from w2_lift_sidecar_clean.tsv for lightweight tabular ingestion.",
+      "key": {
+        "@id": "w2_lift_sidecar_tsv_records/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sidecar_tsv_records/id",
+          "name": "id",
+          "description": "Unique canonical catalog identifier (matches w2_lift_sweep_records/id).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "w2_lift_sidecar_clean_tsv"
+            },
+            "extract": {
+              "column": "id"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "w2_lift_sweep_records/id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sidecar_tsv_records/w2_jacobi_liftable",
+          "name": "w2_jacobi_liftable",
+          "description": "String-encoded boolean ('true', 'false', or 'null') indicating W_2(F_2) skew-symmetric Jacobi liftability.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "w2_lift_sidecar_clean_tsv"
+            },
+            "extract": {
+              "column": "w2_jacobi_liftable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sidecar_tsv_records/h3_bockstein_rank",
+          "name": "h3_bockstein_rank",
+          "description": "String-encoded integer ('0', '1', or 'null') giving the F_2 rank of [Omega_2(L)] in H^3(L, L).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "w2_lift_sidecar_clean_tsv"
+            },
+            "extract": {
+              "column": "h3_bockstein_rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sidecar_tsv_records/is_restricted_p2",
+          "name": "is_restricted_p2",
+          "description": "String-encoded boolean ('true', 'false', or 'null') indicating Jacobson [2]-restrictedness.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "w2_lift_sidecar_clean_tsv"
+            },
+            "extract": {
+              "column": "is_restricted_p2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_sidecar_tsv_records/lift_regime",
+          "name": "lift_regime",
+          "description": "Discrete W_2 liftability classification regime.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "w2_lift_sidecar_clean_tsv"
+            },
+            "extract": {
+              "column": "lift_regime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "w2_lift_unit_test_validation",
+      "name": "w2_lift_unit_test_validation",
+      "description": "Pre-flight verification certificates (7 automated self-tests covering LA2_001..004, Cartan W(1;3)', 7-byte SparseTriplesU16 header / missing-tensor guard, and zero-budget timeout guard) stored in results_03_lift_sweep.json.",
+      "key": {
+        "@id": "w2_lift_unit_test_validation/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_unit_test_validation/name",
+          "name": "name",
+          "description": "Identifier of the pre-flight unit test case.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.unit_test_validation[*].name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_unit_test_validation/passed",
+          "name": "passed",
+          "description": "Boolean pass/fail outcome of the unit test (all 7 passed).",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.unit_test_validation[*].passed"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "w2_lift_unit_test_validation/detail",
+          "name": "detail",
+          "description": "Diagnostic invariant summary emitted by the unit test.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "results_03_lift_sweep_json"
+            },
+            "extract": {
+              "jsonPath": "$.unit_test_validation[*].detail"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

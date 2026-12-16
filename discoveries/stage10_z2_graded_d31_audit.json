@@ -1,10 +1,12 @@
 {
   "stage": "Stage 10: Bottom-Up Z2-Graded Extension Completeness Audit (g_31 = h_15 (+) V_16)",
-  "total_d15_seeds_audited": 10,
+  "total_d15_seeds_audited": 13,
   "total_simple_d31_extensions_verified": 8,
   "novel_strata_outside_canonical_16": 0,
   "seed_audit_summaries": [
     { "seed_name": "W1_4_H2_Simple_Class_1", "num_modules_tested": 17, "max_hom_dim": 4, "simple_extensions_found": 8 },
+    { "seed_name": "W1_4_H2_Simple_Class_2", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
+    { "seed_name": "W1_4_H2_Simple_Class_3", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
     { "seed_name": "W1_4_H2_Simple_Class_4", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
     { "seed_name": "W1_4_H2_Simple_Class_5", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
     { "seed_name": "W1_4_H2_Simple_Class_6", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
@@ -12,8 +14,9 @@
     { "seed_name": "W1_4_H2_Simple_Class_8", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
     { "seed_name": "W1_4_H2_Simple_Class_9", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
     { "seed_name": "W1_4_H2_Simple_Class_10", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
-    { "seed_name": "W1_4_H2_Simple_Class_11", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
-    { "seed_name": "W1_4_H2_Simple_Class_12", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 }
+    { "seed_name": "Kap3_6_H2_Simple_Class_11", "num_modules_tested": 31, "max_hom_dim": 2, "simple_extensions_found": 0 },
+    { "seed_name": "Kap3_6_H2_Simple_Class_12", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 },
+    { "seed_name": "Kap3_6_H2_Simple_Class_13", "num_modules_tested": 15, "max_hom_dim": 2, "simple_extensions_found": 0 }
   ],
   "verified_simple_extensions": [
     {

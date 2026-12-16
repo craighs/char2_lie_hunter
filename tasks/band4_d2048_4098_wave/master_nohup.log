@@ -1,0 +1,16 @@
+nohup: ignoring input
+==================================================================
+ BAND 4 (2047 < d <= 4098) Bv4160 ANTIGRAVITY WAVE (20261213T093147Z)
+ Logs       : tasks/band4_d2048_4098_wave/logs_20261213T093147Z
+ Checkpoint : tasks/band4_d2048_4098_wave/wave_checkpoint.log
+ Quarantine : tasks/band4_d2048_4098_wave/wave_quarantine.log
+==================================================================
+[09:31:47] [START] TASK_1_ENUM -> tasks/band4_d2048_4098_wave/logs_20261213T093147Z/TASK_1_ENUM.log
+[09:47:28] [PASS]  TASK_1_ENUM (exit=0, checkpoint fsynced)
+[09:47:28] [START] TASK_2_CERT -> tasks/band4_d2048_4098_wave/logs_20261213T093147Z/TASK_2_CERT.log
+[10:23:35] [PASS]  TASK_2_CERT (exit=0, checkpoint fsynced)
+==================================================================
+ [BAND 4 WAVE COMPLETE] 2026-12-13T10:23:35Z
+ Manifest : discoveries/band4_d2048_to_4098_manifest.json
+ Certs    : discoveries/band4_d2048_to_4098_certified_strata.json
+==================================================================

@@ -1,0 +1,305 @@
+{
+  "certified_strata_count": 7,
+  "live_contact_d2048_jacobi_errors": 0,
+  "live_contact_d2048_sampled_triples": 8,
+  "negative_controls_rejected": 2,
+  "presieve_enabled": true,
+  "records": [
+    {
+      "algebra_id": "Zassenhaus_W1_prime(10)_d1023",
+      "characteristic": 2,
+      "dimension": 1023,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 255,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_51f655244a4440bc",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          1023,
+          1033,
+          1033,
+          0
+        ],
+        "kappa_constructability": 1,
+        "ordered_tree_signature": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "rotabaxter_twist_weight": 0,
+        "weisfeiler_filtration_depth": 11
+      },
+      "stage_dims": [
+        2,
+        67,
+        146,
+        231,
+        321,
+        414,
+        511,
+        609,
+        710,
+        813,
+        917,
+        1023
+      ]
+    },
+    {
+      "algebra_id": "RotaBaxter_PostLie_W1(10)_Twist_d1023",
+      "characteristic": 2,
+      "dimension": 1023,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 511,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_ea376f06a724d370",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          1023,
+          1033,
+          1033,
+          0
+        ],
+        "kappa_constructability": 2,
+        "ordered_tree_signature": [
+          1,
+          3,
+          0,
+          2,
+          4,
+          5
+        ],
+        "rotabaxter_twist_weight": 1,
+        "weisfeiler_filtration_depth": 6
+      },
+      "stage_dims": [
+        3,
+        133,
+        291,
+        463,
+        643,
+        830,
+        1023
+      ]
+    },
+    {
+      "algebra_id": "Triality_H3_I3(1,1,8)_d1023",
+      "characteristic": 2,
+      "dimension": 1023,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 255,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_57cb0034d36574db",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          1023,
+          1033,
+          1033,
+          0
+        ],
+        "kappa_constructability": 3,
+        "ordered_tree_signature": [
+          1,
+          4,
+          0,
+          5,
+          2,
+          3,
+          6
+        ],
+        "rotabaxter_twist_weight": 1,
+        "weisfeiler_filtration_depth": 7
+      },
+      "stage_dims": [
+        4,
+        113,
+        245,
+        389,
+        539,
+        696,
+        857,
+        1023
+      ]
+    },
+    {
+      "algebra_id": "Fano_H4_I4(1,1,1,7)_d1023",
+      "characteristic": 2,
+      "dimension": 1023,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 255,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_881d7e64561592b8",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          1023,
+          1033,
+          1033,
+          0
+        ],
+        "kappa_constructability": 4,
+        "ordered_tree_signature": [
+          1,
+          5,
+          0,
+          6,
+          2,
+          7,
+          3,
+          4,
+          8
+        ],
+        "rotabaxter_twist_weight": 1,
+        "weisfeiler_filtration_depth": 9
+      },
+      "stage_dims": [
+        5,
+        86,
+        186,
+        293,
+        406,
+        523,
+        644,
+        767,
+        894,
+        1023
+      ]
+    },
+    {
+      "algebra_id": "PG82_H10_I10(1^10)_d1023",
+      "characteristic": 2,
+      "dimension": 1023,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 511,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_7d2e2165281a015a",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          1023,
+          1033,
+          1033,
+          0
+        ],
+        "kappa_constructability": 4,
+        "ordered_tree_signature": [
+          1,
+          5,
+          0,
+          6,
+          2,
+          7,
+          3,
+          4,
+          8
+        ],
+        "rotabaxter_twist_weight": 1,
+        "weisfeiler_filtration_depth": 9
+      },
+      "stage_dims": [
+        5,
+        86,
+        186,
+        293,
+        406,
+        523,
+        644,
+        767,
+        894,
+        1023
+      ]
+    },
+    {
+      "algebra_id": "Zassenhaus_W1_prime(11)_d2047",
+      "characteristic": 2,
+      "dimension": 2047,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 511,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_4bdedb08aeecd2c2",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          2047,
+          2058,
+          2058,
+          0
+        ],
+        "kappa_constructability": 1,
+        "ordered_tree_signature": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "rotabaxter_twist_weight": 0,
+        "weisfeiler_filtration_depth": 12
+      },
+      "stage_dims": [
+        2,
+        119,
+        263,
+        417,
+        580,
+        749,
+        924,
+        1102,
+        1285,
+        1471,
+        1660,
+        1852,
+        2047
+      ]
+    },
+    {
+      "algebra_id": "Contact_K(11;1^11)_d2048",
+      "characteristic": 2,
+      "dimension": 2048,
+      "gate1_jacobi_certified": true,
+      "gate2_simplicity_orthogonal_core_rank": 512,
+      "gate3_nullcone_multiplicity_passed": true,
+      "gate4_gl_f2_canonical_hash": "gl2_ec86491db53a7733",
+      "gate5_genomic_dna": {
+        "hasse_schmidt_derivation_profile": [
+          2048,
+          2059,
+          2059,
+          0
+        ],
+        "kappa_constructability": 2,
+        "ordered_tree_signature": [
+          1,
+          3,
+          0,
+          2,
+          4,
+          5
+        ],
+        "rotabaxter_twist_weight": 0,
+        "weisfeiler_filtration_depth": 6
+      },
+      "stage_dims": [
+        3,
+        264,
+        581,
+        925,
+        1286,
+        1661,
+        2048
+      ]
+    }
+  ],
+  "schema_ref": "dist/inbox_5gate_schema_v2.json"
+}

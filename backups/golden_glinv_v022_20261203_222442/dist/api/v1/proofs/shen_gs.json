@@ -1,0 +1,8 @@
+{
+  "family": "shen_gs",
+  "title": "Shen's Characteristic-2 Variation gs(2) & Alternating Hamiltonian Resolution",
+  "dimension_formula": "d = 14 (binom(14, 3) = 364 Jacobi triples, 0 errors)",
+  "summary": "Central-simple 14-dimensional GF(2)-Lie algebra distinguished from psl_4(F_2) (der_dim = 21, two_closure_dim = 14) by der_dim = 20 and two_closure_dim = 17, admitting a unique full-rank ad-invariant symmetric bilinear form (q2_rad0 = true) and realized via BGLLS desuperization in Stage 17B.",
+  "theorem_reference": "Shen (1983); Vaughan-Lee (2006), LMS J. Comput. Math. 9; Stage 17B stage17b_bglls_desuperization_and_1370_taxonomy.tex.",
+  "pdf_url": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+}

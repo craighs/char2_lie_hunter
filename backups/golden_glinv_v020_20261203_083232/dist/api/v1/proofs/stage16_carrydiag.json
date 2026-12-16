@@ -1,0 +1,8 @@
+{
+  "family": "stage16_carrydiag",
+  "title": "Stage 16 Binary Carry-Diagonal Cohomology & wk(4) -> F(mb(3;1^5|8))^(1)",
+  "dimension_formula": "Lucas carry locus (a & b) != 0 in O(m; N)",
+  "summary": "Characterizes 2-cocycles concentrated on binary carry boundaries of divided-power prolongations and establishes the isomorphism between deformed Weisfeiler-Kac wk(4) strata and the derived BGLLS desuperization F(mb(3;1^5|8))^(1).",
+  "theorem_reference": "char2_lie_hunter Stage 16 Theorem Package (stage16_carrydiag_and_wk4_mb38_theorems.tex).",
+  "pdf_url": "/assets/proofs/stage16_carrydiag_and_wk4_mb38_theorems.pdf"
+}

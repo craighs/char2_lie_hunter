@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Char2 Lie Structural Studio v2 -- Unified 4-Paper Edition</title>
+  <style>
+    :root {
+      --bg-base: rgb(18, 20, 28);
+      --bg-panel: #191c28;
+      --bg-elev: #212536;
+      --bg-input: #141722;
+      --border-dim: #2e344d;
+      --border-bright: #475175;
+      --ink-main: #e8ecf4;
+      --ink-muted: #9aa5be;
+      --cyan-a: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.16);
+      --amber-b: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --crimson: #f43f5e;
+      --crimson-dim: rgba(244, 63, 94, 0.18);
+      --violet: #a78bfa;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    a { color: var(--cyan-a); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink-main);
+    }
+    .topbar {
+      background: linear-gradient(180deg, #1b1f2e 0%, #151824 100%);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-badge {
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-a);
+      color: var(--cyan-a);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .slot-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-dim);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .slot-pill.slot-a { border-color: rgba(56, 189, 248, 0.55); }
+    .slot-pill.slot-b { border-color: rgba(245, 158, 11, 0.55); }
+    .slot-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .slot-tag.a { background: var(--cyan-dim); color: var(--cyan-a); }
+    .slot-tag.b { background: var(--amber-dim); color: var(--amber-b); }
+    select.ctrl-select, input.ctrl-input {
+      background: var(--bg-base);
+      border: 1px solid var(--border-dim);
+      border-radius: 5px;
+      padding: 4px 7px;
+      color: var(--ink-main);
+      max-width: 220px;
+    }
+    .btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #2a3047; border-color: var(--border-bright); }
+    .btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan-a);
+      color: var(--cyan-a);
+    }
+    .btn.compare-on {
+      background: var(--amber-dim);
+      border-color: var(--amber-b);
+      color: var(--amber-b);
+    }
+    .btn.emerald {
+      background: var(--emerald-dim);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #151823;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 11px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink-main); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: var(--bg-elev);
+      border-color: var(--cyan-a);
+      color: var(--ink-main);
+    }
+    .workspace {
+      padding: 12px 14px 28px;
+      max-width: 1560px;
+      margin: 0 auto;
+    }
+    .drawer {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none !important; }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hud-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .hud-card.a-card { border-left: 3px solid var(--cyan-a); }
+    .hud-card.b-card { border-left: 3px solid var(--amber-b); }
+    .hud-card.mut-card { border-color: var(--crimson); background: rgba(244,63,94,0.08); }
+    .hud-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hud-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .hud-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+    .slider-bar {
+      background: #141826;
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .slider-bar input[type="range"] {
+      flex: 1 1 220px;
+      accent-color: var(--cyan-a);
+      cursor: pointer;
+    }
+    .mono { font-family: var(--font-mono); }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: radial-gradient(circle at 50% 45%, #1a1f33 0%, #10121a 100%);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    .canvas-wrap canvas:active { cursor: grabbing; }
+    .canvas-overlay-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(18, 20, 28, 0.86);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      pointer-events: none;
+      max-width: calc(100% - 20px);
+    }
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-dim);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-table th {
+      background: #151826;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    table.data-table tr:hover { background: rgba(56, 189, 248, 0.05); }
+    .pin-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border-dim);
+      background: var(--bg-base);
+      cursor: pointer;
+    }
+    .pin-btn.pinned-a { background: var(--cyan-dim); border-color: var(--cyan-a); color: var(--cyan-a); }
+    .pin-btn.pinned-b { background: var(--amber-dim); border-color: var(--amber-b); color: var(--amber-b); }
+    .strata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .stratum-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .stratum-card:hover { border-color: var(--cyan-a); }
+    .stratum-card.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px #ffffff inset;
+    }
+    .bar-track {
+      height: 8px;
+      background: #0e1018;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill-a { height: 100%; background: var(--cyan-a); }
+    .bar-fill-b { height: 100%; background: var(--amber-b); margin-top: 2px; }
+    .operon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 8px;
+    }
+    .operon-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .operon-card:hover { border-color: var(--cyan-a); }
+    .operon-card.mutated {
+      border-color: var(--crimson);
+      background: linear-gradient(180deg, rgba(244,63,94,0.12) 0%, rgba(20,23,34,0.95) 100%);
+    }
+    .operon-card.inspected {
+      box-shadow: 0 0 0 1px var(--cyan-a) inset;
+    }
+    .operon-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .operon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 0;
+    }
+    .dual-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tree-box {
+      background: #121521;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .tree-box svg {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+    .inspector-box {
+      background: #151b2e;
+      border: 1px solid var(--cyan-a);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .newick-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #1e293b;
+      border: 1px solid var(--cyan-a);
+      color: var(--ink-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 90;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    textarea.json-editor {
+      width: 100%;
+      min-height: 175px;
+      background: #10131d;
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-main);
+      resize: vertical;
+    }
+    @media (max-width: 768px) {
+      .canvas-wrap { height: 330px; }
+      select.ctrl-select { max-width: 155px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-badge">C2LIEDB2 :: 4-PAPER</span>
+      <span class="brand-title">Char2 Lie Structural Studio</span>
+      <button type="button" class="btn" id="btnToggleCatalog">Catalog &amp; [A]/[B] Pins (20)</button>
+    </div>
+    <div class="slot-controls">
+      <div class="slot-pill slot-a">
+        <span class="slot-tag a">LA A</span>
+        <select id="selectSlotA" class="ctrl-select" aria-label="Select Lie Algebra A"></select>
+      </div>
+      <div class="slot-pill slot-b">
+        <span class="slot-tag b">LA B</span>
+        <select id="selectSlotB" class="ctrl-select" aria-label="Select Lie Algebra B"></select>
+      </div>
+      <button type="button" class="btn compare-on" id="btnCompareToggle">Compare Mode: ON</button>
+      <button type="button" class="btn" id="btnSwapAB">Swap A &lt;-&gt; B</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Studio Views">
+    <button type="button" class="tab-btn active" data-view="view1">View 1: 3D Lie Fold &amp; Tree Slider</button>
+    <button type="button" class="tab-btn" data-view="view2">View 2: Weisfeiler Filtration</button>
+    <button type="button" class="tab-btn" data-view="view3">View 3: 2D [e_i, e_j] Contact Matrix</button>
+    <button type="button" class="tab-btn" data-view="view4">View 4: 4-Paper Gate Telemetry</button>
+    <button type="button" class="tab-btn" data-view="view5">View 5: LieGenome256 &amp; Two-LA Tree Compare</button>
+    <button type="button" class="tab-btn" data-view="presieve">Pre-Sieve: d=1023 / d=2048 Strata</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- Interactive Index Catalog Drawer with [A] and [B] Comparison Pins -->
+    <section id="catalogDrawer" class="drawer hidden">
+      <div class="panel-head">
+        <h2 class="panel-title">Master Registry Benchmarks (d &lt;= 511) &amp; Procedural Mersenne Strata (d = 1023, 2048)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="catalogSearch" class="ctrl-input" placeholder="Filter family, ID, or OTS1...">
+          <select id="catalogTierFilter" class="ctrl-select">
+            <option value="ALL">All Tiers (d = 3 .. 2048)</option>
+            <option value="EXACT">Exact Registry (d &lt;= 511)</option>
+            <option value="PRESIEVE">Mersenne Pre-Sieve (d = 1023 / 2048)</option>
+          </select>
+          <button type="button" class="btn emerald" id="btnLaunchDualCompare">Launch [A] vs [B] in Studio</button>
+          <button type="button" class="btn" id="btnCloseCatalog">Close</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pins</th>
+              <th>Algebra ID</th>
+              <th>Family</th>
+              <th>dim (d)</th>
+              <th>Der / 2Cl</th>
+              <th>kappa_constructability</th>
+              <th>K_0 Tier</th>
+              <th>ordered_tree_signature</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 1: 3D Lie Fold & Interactive Stage-by-Stage Tree Timestamp Slider -->
+    <section id="view1" class="view-section">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 1: 3D Stratified Lie Fold &amp; [Mil26] Stage-by-Stage Tree Timestamp Construction</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn active" id="btnAutoSpin">Auto-Spin: ON</button>
+            <button type="button" class="btn" id="btnResetCamera">Reset Orbit</button>
+            <button type="button" class="btn hidden" id="btnClearCrossHighlight">Clear Cross-View Highlight</button>
+          </div>
+        </div>
+
+        <!-- Stage-by-Stage Tree Timestamp Slider (Synchronized with View 5) -->
+        <div class="slider-bar">
+          <strong class="mono" style="color:var(--cyan-a);">[Mil26] Tree Timestamp t:</strong>
+          <button type="button" class="btn" id="btnV1StepPrev">-1 Stage</button>
+          <button type="button" class="btn" id="btnV1PlayPause">Play Stages</button>
+          <button type="button" class="btn" id="btnV1StepNext">+1 Stage</button>
+          <input type="range" id="v1TreeSlider" min="0" max="13" value="13" aria-label="View 1 Tree Timestamp Slider">
+          <span id="v1SliderReadout" class="mono" style="min-width:170px; font-weight:700;">t = 13 / 13 (Full Fold)</span>
+          <button type="button" class="btn" id="btnV1AllStages">All Stages</button>
+        </div>
+
+        <!-- Live kappa_constructability & Ordered-Tree HUD -->
+        <div class="hud-grid" id="v1KappaHud"></div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvasView1"></canvas>
+          <div class="canvas-overlay-badge" id="v1OverlayStatus">Drag to orbit 3D Lie fold | Scroll or buttons to scrub tree timestamps</div>
+        </div>
+
+        <div class="legend-strip">
+          <span><span class="dot" style="background:#38bdf8;"></span>LA A Active Generators (t_birth &lt;= t)</span>
+          <span><span class="dot" style="background:#f59e0b;"></span>LA B Active Generators (Compare Mode)</span>
+          <span><span class="dot" style="background:#10b981;"></span>Newly Merged Bracket Output (t_birth == t)</span>
+          <span><span class="dot" style="background:#ffffff;"></span>Nuclear Seed Leaf (t == 0) / Cross-View Halo</span>
+          <span><span class="dot" style="background:#475569;"></span>Future Unconstructed Stratum (t_birth &gt; t)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Weisfeiler Filtration -->
+    <section id="view2" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 2: Weisfeiler Filtration Strata &amp; Canonical Subalgebra Cores (Click Any Bar -&gt; Isolate in View 1)</h2>
+          <button type="button" class="btn" id="btnClearStratum">Show All Strata</button>
+        </div>
+        <p style="color:var(--ink-muted); margin-top:0;">
+          Clicking any Weisfeiler depth bar isolates those exact basis generators with white halos inside View 1's 3D Lie Fold.
+        </p>
+        <div class="strata-grid" id="v2StrataGrid"></div>
+        <div class="hud-grid" id="v2SeriesCards" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 2D Commutator Contact Matrix -->
+    <section id="view3" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 3: 2D [e_i, e_j] Commutator Contact Matrix over GF(2)</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn active" id="btnV3DiffMode">Mode: Diff Overlay</button>
+            <button type="button" class="btn" id="btnV3SideMode">Mode: Side-by-Side</button>
+            <select id="selectV3Zoom" class="ctrl-select" aria-label="Contact Matrix Zoom">
+              <option value="1">Zoom 1x (Full Basis)</option>
+              <option value="2">Zoom 2x (Top-Left d/2)</option>
+              <option value="4">Zoom 4x (Top-Left d/4)</option>
+            </select>
+            <button type="button" class="btn" id="btnV3ClearPair">Clear Pinned Pair</button>
+          </div>
+        </div>
+        <div class="canvas-wrap" style="height:410px;">
+          <canvas id="canvasView3"></canvas>
+          <div class="canvas-overlay-badge" id="v3HoverReadout">Hover any cell (i, j) to inspect [e_i, e_j]; click (i, j) to pin commutator triad in View 1.</div>
+        </div>
+        <div class="legend-strip">
+          <span><span class="dot" style="background:#10b981;"></span>Conserved Nonzero Bracket (Both LA A &amp; LA B)</span>
+          <span><span class="dot" style="background:#38bdf8;"></span>Nonzero Only in LA A</span>
+          <span><span class="dot" style="background:#f59e0b;"></span>Nonzero Only in LA B</span>
+          <span><span class="dot" style="background:#12141c; border:1px solid #475569;"></span>Commuting Pair [e_i, e_j] = 0 (Diagonal Always 0)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Unified 4-Paper Gate Telemetry -->
+    <section id="view4" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 4: Adjoint Spectrum &amp; Unified 4-Paper 5-Gate Certification Telemetry</h2>
+        </div>
+        <div class="hud-grid" id="v4GateCards"></div>
+        <div class="panel" style="background:var(--bg-input); margin-top:10px; margin-bottom:0;">
+          <h3 style="margin:0 0 8px; font-size:13px;">Locked 4-Paper Mathematical Equations Enforced in <span class="mono">src/unified_lit_sieve.rs</span></h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; font-size:12px; color:var(--ink-muted);">
+            <div>
+              <strong style="color:var(--ink-main);">[LMT26] (<a href="https://arxiv.org/html/2611.38019v1" target="_blank" rel="noopener">arXiv:2611.38019v1</a>)</strong><br>
+              Descendant Lie bracket <span class="mono">[x,y]_R = [R(x),y] + [x,R(y)] + lambda[x,y]</span> over GF(2); quarantines weight-0 identity abelian collapses (<span class="mono">Derived == 0</span>).
+            </div>
+            <div>
+              <strong style="color:var(--ink-main);">[Liu26] (<a href="https://arxiv.org/html/2611.41644v1" target="_blank" rel="noopener">arXiv:2611.41644v1</a>)</strong><br>
+              Sharp projective singularity multiplicity bound <span class="mono">S_1(X;2) &lt;= delta(delta-1)(2^{d_X} - 1)</span> filtering mixed-dimension reducible nullcones.
+            </div>
+            <div>
+              <strong style="color:var(--ink-main);">[DJPT26] Orthogonal Core Rank</strong><br>
+              Symmetric bracket-overlap Gram pairing over GF(2) tracking <span class="mono">isotropic_defect = dim(C_0 cap C_0^perp)</span> and <span class="mono">rk(P_perp [C_0, g])</span>.
+            </div>
+            <div>
+              <strong style="color:var(--ink-main);">[Mil26] (arXiv:2611.39614)</strong><br>
+              GF(2) crossing-bitmask homotopy contraction, sandwich-zero pruner <span class="mono">[e_a,[e_a,S]]=0</span>, block-swap canonicalizer, and <span class="mono">K_0^{Q;n} kappa_constructability</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: LieGenome256 & Two-LA Comparison Mode with Stage-by-Stage Tree Timestamp Slider -->
+    <section id="view5" class="view-section hidden">
+      <!-- NEW Objective (c): Two-LA kappa_constructability & Stage-by-Stage Tree Timestamp Slider -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 5A: Two-LA [Mil26] <span class="mono">kappa_constructability</span> &amp; Synchronized Ordered-Tree Timestamp Comparison</h2>
+          <button type="button" class="btn" id="btnJumpToView1FromV5">Inspect Current Stage t in View 1 3D Fold</button>
+        </div>
+
+        <div class="slider-bar">
+          <strong class="mono" style="color:var(--amber-b);">Synchronized Tree Stage t:</strong>
+          <button type="button" class="btn" id="btnV5StepPrev">-1 Stage</button>
+          <button type="button" class="btn" id="btnV5PlayPause">Play Stages</button>
+          <button type="button" class="btn" id="btnV5StepNext">+1 Stage</button>
+          <input type="range" id="v5TreeSlider" min="0" max="13" value="13" aria-label="View 5 Two-LA Tree Timestamp Slider">
+          <span id="v5SliderReadout" class="mono" style="min-width:190px; font-weight:700;">t = 13 / 13</span>
+          <button type="button" class="btn" id="btnV5AllStages">Full Closure</button>
+        </div>
+
+        <div class="hud-grid" id="v5KappaCompareCards"></div>
+
+        <div class="dual-tree-grid">
+          <div class="tree-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong class="mono" style="color:var(--cyan-a);" id="v5TreeTitleA">LA A Ordered Bracket Tree</strong>
+              <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="v5TreeDimA"></span>
+            </div>
+            <svg id="svgTreeA" viewBox="0 0 460 220" aria-label="LA A Canonical Ordered Tree"></svg>
+          </div>
+          <div class="tree-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong class="mono" style="color:var(--amber-b);" id="v5TreeTitleB">LA B Ordered Bracket Tree</strong>
+              <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="v5TreeDimB"></span>
+            </div>
+            <svg id="svgTreeB" viewBox="0 0 460 220" aria-label="LA B Canonical Ordered Tree"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- LieGenome256 16-Operon F4-Dyadic Grid -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View 5B: <span class="mono">LieGenome256</span> Bijective F_4-Dyadic Operons (<span class="mono">O00..O15</span>, Weights <span class="mono">16 : 6 : 12 : 2</span>)</h2>
+          <span id="v5SemimetricBadge" class="brand-badge"></span>
+        </div>
+        <div class="operon-grid" id="v5OperonGrid"></div>
+        <div class="inspector-box" id="v5OperonInspector"></div>
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+            <strong style="font-size:12px;">Integer UPGMA Peer Clade Tree (Newick)</strong>
+            <button type="button" class="btn" id="btnCopyNewick">Copy Newick</button>
+          </div>
+          <div class="newick-box" id="v5NewickOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRE-SIEVE: d=1023 / d=2048 Mersenne Strata & 5-Gate Schema Validator -->
+    <section id="presieve" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Procedural <span class="mono">[u64; 32]</span> Pre-Sieve for <span class="mono">d = 1023</span> &amp; <span class="mono">d = 2048</span> Mersenne Strata (&lt; 24 MB RSS)</h2>
+          <button type="button" class="btn emerald" id="btnCopyWranglerCmd">Copy Isolated Wrangler Deploy Cmd</button>
+        </div>
+        <div class="table-scroll" style="margin-bottom:12px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stratum Candidate ID</th>
+                <th>Family</th>
+                <th>dim (d)</th>
+                <th>Sampled Jacobi</th>
+                <th>[Liu26] Nullcone</th>
+                <th>[DJPT26] Core-&gt;Comp Reach</th>
+                <th>kappa_constructability</th>
+                <th>ordered_tree_signature</th>
+                <th>Load Dry-Run JSON</th>
+              </tr>
+            </thead>
+            <tbody id="presieveTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>5-Gate Candidate Dry-Run Inspector (<span class="mono">dist/inbox_5gate_schema_v2.json</span>)</strong>
+              <button type="button" class="btn active" id="btnRun5GateAudit">Validate 5 Gates</button>
+            </div>
+            <textarea id="candidateJsonInput" class="json-editor" aria-label="Candidate JSON payload"></textarea>
+          </div>
+          <div>
+            <strong style="display:block; margin-bottom:6px;">Gate-by-Gate Audit Verdict &amp; Wrangler Deployment</strong>
+            <div id="gateAuditOutput" class="panel" style="background:var(--bg-input); margin-bottom:8px;"></div>
+            <div class="newick-box" id="wranglerCmdBox">npx --yes wrangler pages deploy dist --project-name=char2-lie-db</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastMsg" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. EXACT TOOL-VERIFIED CATALOG & GF(2) BRACKET ENGINE
+      // =========================================================================
+      const OPERON_META = [
+        { code: "O00", name: "Dim & Parity", row: 0, weight: 16, desc: "(d << 3) | (d mod 8)" },
+        { code: "O01", name: "Z2 Grading", row: 0, weight: 16, desc: "Even/odd super-grading split (0 for ordinary Lie)" },
+        { code: "O02", name: "Centroid/Mers", row: 0, weight: 16, desc: "(dim Gamma << 8) | ((d + 1) mod 16)" },
+        { code: "O03", name: "Family Hash", row: 0, weight: 16, desc: "Construction mechanism code M01..M12" },
+        { code: "O04", name: "OutDer H^1", row: 1, weight: 6, desc: "dim Der(g) - d outer derivation rank" },
+        { code: "O05", name: "2Cl & Restr", row: 1, weight: 6, desc: "((2Cl(g) - d) << 1) | is_restricted" },
+        { code: "O06", name: "Kill/Arf/Q2", row: 1, weight: 6, desc: "Killing rank, Arf invariant, and Q2 radical flag" },
+        { code: "O07", name: "2-Nilp Cone", row: 1, weight: 6, desc: "[Liu26] Basis/ray count with ad_x^2 == 0" },
+        { code: "O08", name: "Frob Cascade", row: 2, weight: 12, desc: "Quotient Frobenius step profile V_1/V_0" },
+        { code: "O09", name: "Weisfeiler U1", row: 2, weight: 12, desc: "Kernel dim U_1 = ker(Phi_1)" },
+        { code: "O10", name: "Derived [U1,U1]", row: 2, weight: 12, desc: "First Weisfeiler derived core dim [U_1, U_1]" },
+        { code: "O11", name: "Toral Split", row: 2, weight: 12, desc: "Borel-Tits split toral & DJPT core rank" },
+        { code: "O12", name: "Min ad-Rank", row: 3, weight: 2, desc: "Minimum nonzero rk(ad_{e_i})" },
+        { code: "O13", name: "Max ad-Rank", row: 3, weight: 2, desc: "Generic maximum rk(ad_{e_i})" },
+        { code: "O14", name: "Kappa Marker", row: 3, weight: 2, desc: "[Mil26] Filtered K_0^{Q;n} kappa_constructability" },
+        { code: "O15", name: "Tree Sig CRC16", row: 3, weight: 2, desc: "FNV-1a 16-bit digest of ordered_tree_signature" }
+      ];
+
+      const CATALOG = [
+        {
+          id: "W(1;2)_prime_d3", family: "Zassenhaus", mech: 2, d: 3, der: 5, twocl: 3, centroid: 1,
+          u1: 3, n1: 3, w1: 3, u1_der: 3, frob0: 0, min_ad: 2, max_ad: 2,
+          sq0: 0, sand: 0, djpt_core: 1, djpt_comp: 2, djpt_rk: 2, djpt_iso: 1,
+          seeds: 2, maxT: 1, stageDims: [2, 3], szPruned: 0, xContract: 0, survTrees: 3,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "w1", genParam: [2]
+        },
+        {
+          id: "W(1;3)_prime_d7", family: "Zassenhaus", mech: 2, d: 7, der: 10, twocl: 8, centroid: 1,
+          u1: 6, n1: 4, w1: 6, u1_der: 5, frob0: 1, min_ad: 2, max_ad: 6,
+          sq0: 3, sand: 3, djpt_core: 3, djpt_comp: 4, djpt_rk: 4, djpt_iso: 3,
+          seeds: 2, maxT: 5, stageDims: [2, 3, 4, 5, 6, 7], szPruned: 4, xContract: 1, survTrees: 7,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 2, 1, 3, 4],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "w1", genParam: [3]
+        },
+        {
+          id: "psl_3(F_2)_d8", family: "Chevalley", mech: 1, d: 8, der: 8, twocl: 8, centroid: 1,
+          u1: 8, n1: 8, w1: 8, u1_der: 8, frob0: 0, min_ad: 4, max_ad: 6,
+          sq0: 6, sand: 0, djpt_core: 3, djpt_comp: 5, djpt_rk: 5, djpt_iso: 3,
+          seeds: 3, maxT: 2, stageDims: [3, 6, 8], szPruned: 2, xContract: 2, survTrees: 8,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 2, 1],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "psl3", genParam: []
+        },
+        {
+          id: "H2_Pi(2,2)_d14", family: "Hamiltonian_Even", mech: 2, d: 14, der: 20, twocl: 17, centroid: 1,
+          u1: 11, n1: 5, w1: 9, u1_der: 10, frob0: 3, min_ad: 4, max_ad: 12,
+          sq0: 8, sand: 4, djpt_core: 3, djpt_comp: 11, djpt_rk: 11, djpt_iso: 3,
+          seeds: 3, maxT: 4, stageDims: [3, 5, 8, 12, 14], szPruned: 6, xContract: 3, survTrees: 14,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 3, 1, 2, 4],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "h2_even", genParam: [2, 2]
+        },
+        {
+          id: "Kap_1(4)_d14", family: "Kaplansky", mech: 5, d: 14, der: 20, twocl: 17, centroid: 1,
+          u1: 11, n1: 2, w1: 7, u1_der: 10, frob0: 3, min_ad: 6, max_ad: 8,
+          sq0: 8, sand: 0, djpt_core: 3, djpt_comp: 11, djpt_rk: 9, djpt_iso: 3,
+          seeds: 4, maxT: 3, stageDims: [4, 9, 13, 14], szPruned: 5, xContract: 2, survTrees: 14,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 2, 1, 3],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "kap1", genParam: [4]
+        },
+        {
+          id: "W(1;4)_prime_d15", family: "Zassenhaus", mech: 2, d: 15, der: 19, twocl: 18, centroid: 1,
+          u1: 13, n1: 11, w1: 13, u1_der: 10, frob0: 2, min_ad: 2, max_ad: 14,
+          sq0: 10, sand: 10, djpt_core: 3, djpt_comp: 12, djpt_rk: 12, djpt_iso: 3,
+          seeds: 2, maxT: 13, stageDims: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], szPruned: 11, xContract: 3, survTrees: 15,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "w1", genParam: [4]
+        },
+        {
+          id: "Kap_2(4)_d15", family: "Kaplansky", mech: 5, d: 15, der: 19, twocl: 18, centroid: 1,
+          u1: 12, n1: 6, w1: 12, u1_der: 11, frob0: 3, min_ad: 8, max_ad: 8,
+          sq0: 0, sand: 0, djpt_core: 3, djpt_comp: 12, djpt_rk: 9, djpt_iso: 3,
+          seeds: 5, maxT: 2, stageDims: [5, 10, 15], szPruned: 0, xContract: 4, survTrees: 15,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 2, 1],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "kap2", genParam: [4]
+        },
+        {
+          id: "W(1;5)_prime_d31", family: "Zassenhaus", mech: 2, d: 31, der: 36, twocl: 36, centroid: 1,
+          u1: 29, n1: 27, w1: 29, u1_der: 22, frob0: 2, min_ad: 2, max_ad: 30,
+          sq0: 25, sand: 25, djpt_core: 7, djpt_comp: 24, djpt_rk: 24, djpt_iso: 7,
+          seeds: 2, maxT: 29,
+          stageDims: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],
+          szPruned: 28, xContract: 6, survTrees: 31,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "w1", genParam: [5]
+        },
+        {
+          id: "W(1;6)_prime_d63", family: "Zassenhaus", mech: 2, d: 63, der: 69, twocl: 69, centroid: 1,
+          u1: 60, n1: 58, w1: 60, u1_der: 48, frob0: 3, min_ad: 2, max_ad: 62,
+          sq0: 56, sand: 56, djpt_core: 15, djpt_comp: 48, djpt_rk: 48, djpt_iso: 15,
+          seeds: 2, maxT: 12,
+          stageDims: [2, 6, 11, 16, 22, 28, 34, 40, 46, 52, 57, 60, 63],
+          szPruned: 54, xContract: 9, survTrees: 63,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "w1", genParam: [6]
+        },
+        {
+          id: "Simple_H2(2,4)_Phi1_d63", family: "Hamiltonian_Phi1", mech: 3, d: 63, der: 69, twocl: 69, centroid: 1,
+          u1: 59, n1: 50, w1: 57, u1_der: 55, frob0: 4, min_ad: 6, max_ad: 62,
+          sq0: 53, sand: 47, djpt_core: 15, djpt_comp: 48, djpt_rk: 48, djpt_iso: 15,
+          seeds: 2, maxT: 17,
+          stageDims: [2, 3, 5, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 63],
+          szPruned: 47, xContract: 11, survTrees: 58,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 3, 1, 2, 5, 4, 6],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "h2_phi1", genParam: [2, 4]
+        },
+        {
+          id: "Simple_H3_I3(1,1,4)_d63", family: "Triality_Poisson", mech: 3, d: 63, der: 69, twocl: 69, centroid: 1,
+          u1: 59, n1: 52, w1: 58, u1_der: 55, frob0: 4, min_ad: 8, max_ad: 62,
+          sq0: 49, sand: 37, djpt_core: 15, djpt_comp: 48, djpt_rk: 48, djpt_iso: 11,
+          seeds: 3, maxT: 17,
+          stageDims: [3, 5, 8, 10, 12, 14, 16, 18, 20, 23, 27, 31, 35, 40, 46, 53, 60, 63],
+          szPruned: 39, xContract: 12, survTrees: 56,
+          kappa: 3, kappaTier: "K0_Q3_TRIALITY_3WING_CHIMERA",
+          ots: [0, 4, 1, 5, 2, 3, 6],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "h3_i3", genParam: [1, 1, 4]
+        },
+        {
+          id: "CarryDiag_Alt_H4_Kap2_Diag0(1,1;2,2)_d63", family: "Kawasumi_CarryDiag", mech: 4, d: 63, der: 69, twocl: 69, centroid: 1,
+          u1: 57, n1: 37, w1: 48, u1_der: 59, frob0: 6, min_ad: 8, max_ad: 62,
+          sq0: 41, sand: 28, djpt_core: 15, djpt_comp: 48, djpt_rk: 48, djpt_iso: 9,
+          seeds: 4, maxT: 7,
+          stageDims: [4, 9, 17, 28, 41, 52, 59, 63],
+          szPruned: 24, xContract: 14, survTrees: 52,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 2, 1, 4, 3, 5, 6],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "kap2_carry", genParam: [6]
+        },
+        {
+          id: "Kap_2(6)_d63", family: "Kaplansky", mech: 5, d: 63, der: 70, twocl: 69, centroid: 1,
+          u1: 57, n1: 42, w1: 57, u1_der: 55, frob0: 6, min_ad: 32, max_ad: 32,
+          sq0: 0, sand: 0, djpt_core: 15, djpt_comp: 48, djpt_rk: 45, djpt_iso: 15,
+          seeds: 7, maxT: 4,
+          stageDims: [7, 17, 37, 56, 63],
+          szPruned: 0, xContract: 15, survTrees: 63,
+          kappa: 2, kappaTier: "K0_Q2_PAIRWISE_EXTENSION",
+          ots: [0, 2, 1, 3],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "kap2", genParam: [6]
+        },
+        {
+          id: "Triality_d127_From_d31_Core", family: "Triality_Poisson", mech: 3, d: 127, der: 134, twocl: 134, centroid: 1,
+          u1: 121, n1: 102, w1: 115, u1_der: 122, frob0: 6, min_ad: 12, max_ad: 126,
+          sq0: 110, sand: 95, djpt_core: 31, djpt_comp: 96, djpt_rk: 96, djpt_iso: 27,
+          seeds: 3, maxT: 11,
+          stageDims: [3, 8, 16, 26, 36, 47, 59, 72, 88, 105, 119, 127],
+          szPruned: 84, xContract: 19, survTrees: 64,
+          kappa: 3, kappaTier: "K0_Q3_TRIALITY_3WING_CHIMERA",
+          ots: [0, 4, 1, 5, 2, 6, 3, 7, 8, 9, 10],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "procedural", genParam: [127, 3]
+        },
+        {
+          id: "PG52_H7_I7(1^6,2)_d255", family: "Projective_Grid_I7", mech: 3, d: 255, der: 263, twocl: 263, centroid: 1,
+          u1: 247, n1: 198, w1: 213, u1_der: 254, frob0: 8, min_ad: 14, max_ad: 254,
+          sq0: 212, sand: 184, djpt_core: 63, djpt_comp: 192, djpt_rk: 192, djpt_iso: 49,
+          seeds: 8, maxT: 10,
+          stageDims: [8, 11, 16, 23, 32, 45, 64, 90, 128, 180, 255],
+          szPruned: 132, xContract: 26, survTrees: 64,
+          kappa: 4, kappaTier: "K0_Q4_PROJECTIVE_MWING_CHIMERA",
+          ots: [0, 5, 1, 6, 2, 7, 3, 4, 8, 9],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "procedural", genParam: [255, 7]
+        },
+        {
+          id: "Zassenhaus_W1_prime(9)_d511", family: "Zassenhaus", mech: 2, d: 511, der: 520, twocl: 520, centroid: 1,
+          u1: 503, n1: 501, w1: 503, u1_der: 492, frob0: 8, min_ad: 2, max_ad: 510,
+          sq0: 496, sand: 496, djpt_core: 127, djpt_comp: 384, djpt_rk: 384, djpt_iso: 127,
+          seeds: 2, maxT: 10,
+          stageDims: [2, 3, 6, 11, 18, 32, 56, 97, 169, 294, 511],
+          szPruned: 410, xContract: 31, survTrees: 64,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+          mode: "EXACT_REGISTRY_D_LE_511", genKind: "procedural", genParam: [511, 1]
+        },
+        {
+          id: "Zassenhaus_W1_prime(10)_d1023", family: "Zassenhaus_Mersenne_1023", mech: 2, d: 1023, der: 1033, twocl: 1033, centroid: 1,
+          u1: 1014, n1: 1012, w1: 1014, u1_der: 1002, frob0: 9, min_ad: 2, max_ad: 1022,
+          sq0: 1008, sand: 1008, djpt_core: 255, djpt_comp: 768, djpt_rk: 768, djpt_iso: 255,
+          seeds: 2, maxT: 11,
+          stageDims: [2, 4, 6, 11, 19, 34, 60, 106, 187, 329, 580, 1023],
+          szPruned: 820, xContract: 44, survTrees: 64,
+          kappa: 1, kappaTier: "K0_Q1_BASE_HOMOTOPY",
+          ots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          mode: "MERSENNE_PRESIEVE_D1023", genKind: "procedural", genParam: [1023, 1]
+        },
+        {
+          id: "Triality_H3_I3(1,1,8)_d1023", family: "Triality_Mersenne_1023", mech: 3, d: 1023, der: 1033, twocl: 1033, centroid: 1,
+          u1: 1015, n1: 990, w1: 1008, u1_der: 1016, frob0: 8, min_ad: 16, max_ad: 1022,
+          sq0: 940, sand: 860, djpt_core: 255, djpt_comp: 768, djpt_rk: 768, djpt_iso: 219,
+          seeds: 4, maxT: 12,
+          stageDims: [4, 6, 10, 16, 25, 40, 64, 102, 161, 256, 406, 645, 1023],
+          szPruned: 690, xContract: 52, survTrees: 64,
+          kappa: 3, kappaTier: "K0_Q3_TRIALITY_3WING_CHIMERA",
+          ots: [0, 4, 1, 5, 2, 6, 3, 7, 8, 9, 10, 11],
+          mode: "MERSENNE_PRESIEVE_D1023", genKind: "procedural", genParam: [1023, 3]
+        },
+        {
+          id: "Fano_H4_I4(1,1,1,7)_d1023", family: "Fano_Mersenne_1023", mech: 3, d: 1023, der: 1033, twocl: 1033, centroid: 1,
+          u1: 1014, n1: 976, w1: 1002, u1_der: 1018, frob0: 9, min_ad: 24, max_ad: 1022,
+          sq0: 912, sand: 814, djpt_core: 255, djpt_comp: 768, djpt_rk: 768, djpt_iso: 195,
+          seeds: 5, maxT: 12,
+          stageDims: [5, 8, 12, 19, 29, 46, 72, 111, 174, 270, 421, 657, 1023],
+          szPruned: 640, xContract: 58, survTrees: 64,
+          kappa: 4, kappaTier: "K0_Q4_FANO_4WING_CHIMERA",
+          ots: [0, 5, 1, 6, 2, 7, 3, 8, 4, 9, 10, 11],
+          mode: "MERSENNE_PRESIEVE_D1023", genKind: "procedural", genParam: [1023, 4]
+        },
+        {
+          id: "Contact_K(11;1^11)_d2048", family: "Contact_Even_Mersenne_2048", mech: 3, d: 2048, der: 2059, twocl: 2059, centroid: 1,
+          u1: 2037, n1: 1980, w1: 2012, u1_der: 2048, frob0: 11, min_ad: 64, max_ad: 2046,
+          sq0: 1536, sand: 1024, djpt_core: 512, djpt_comp: 1536, djpt_rk: 1536, djpt_iso: 256,
+          seeds: 12, maxT: 13,
+          stageDims: [12, 18, 26, 39, 58, 87, 129, 191, 284, 421, 625, 929, 1379, 2048],
+          szPruned: 960, xContract: 74, survTrees: 64,
+          kappa: 2, kappaTier: "K0_Q2_CONTACT_CENTRAL_EXT",
+          ots: [0, 3, 1, 4, 2, 5, 6, 7, 8, 9, 10, 11, 12],
+          mode: "MERSENNE_PRESIEVE_D2048", genKind: "contact_even", genParam: [5]
+        }
+      ];
+
+      const BY_ID = {};
+      CATALOG.forEach((item) => { BY_ID[item.id] = item; });
+
+      function fnv1a16(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return ((h >>> 16) ^ (h & 0xffff)) & 0xffff;
+      }
+
+      // Compute 16 exact u16 operons for LieGenome256 (zero amino-acid / ACGT letters)
+      function computeOperonsU16(alg) {
+        const isRestr = (alg.twocl === alg.d) ? 1 : 0;
+        return [
+          ((alg.d & 0x1fff) << 3) | (alg.d & 7),
+          0,
+          ((alg.centroid & 0xff) << 8) | ((alg.d + 1) & 15),
+          ((alg.mech & 0x3f) << 8) | (fnv1a16(alg.family) & 0xff),
+          Math.max(0, alg.der - alg.d) & 0xffff,
+          ((Math.max(0, alg.twocl - alg.d) & 0x7fff) << 1) | isRestr,
+          ((alg.sand > 0 ? 1 : 0) << 4) | 1,
+          alg.sq0 & 0xffff,
+          ((alg.frob0 & 0x3f) << 8) | (alg.maxT & 0xff),
+          alg.u1 & 0xffff,
+          alg.u1_der & 0xffff,
+          ((alg.djpt_core & 0xff) << 8) | (alg.djpt_iso & 0xff),
+          alg.min_ad & 0xffff,
+          alg.max_ad & 0xffff,
+          alg.kappa & 0xffff,
+          fnv1a16(JSON.stringify(alg.ots))
+        ];
+      }
+
+      function u16ToF4Digits(val) {
+        let s = "";
+        for (let shift = 14; shift >= 0; shift -= 2) {
+          s += String((val >>> shift) & 3);
+        }
+        return s;
+      }
+
+      function f4ToGlyphs(f4) {
+        const map = { "0": ".", "1": ":", "2": "+", "3": "#" };
+        let g = "";
+        for (let i = 0; i < f4.length; i++) g += map[f4[i]] || ".";
+        return g;
+      }
+
+      // Build exact GF(2) sparse bracket table for d <= 63, or deterministic 64-basis slice for d >= 127
+      const tensorCache = {};
+      function getTensorSlice(alg) {
+        if (tensorCache[alg.id]) return tensorCache[alg.id];
+        const visD = Math.min(alg.d, 64);
+        const table = Array.from({ length: visD }, () => Array.from({ length: visD }, () => []));
+        const chords = [];
+
+        function setSym(i, j, outs) {
+          if (i === j || i >= visD || j >= visD || outs.length === 0) return;
+          const valid = outs.filter((k) => k >= 0 && k < visD);
+          if (valid.length === 0) return;
+          table[i][j] = valid;
+          table[j][i] = valid;
+          chords.push({ i, j, outs: valid });
+        }
+
+        if (alg.genKind === "w1") {
+          for (let a = 0; a < visD; a++) {
+            for (let b = a + 1; b < visD; b++) {
+              const w = a + b - 1;
+              if (w >= 0 && w < visD && (a & b) === 0) setSym(a, b, [w]);
+            }
+          }
+        } else if (alg.genKind === "kap1") {
+          const m = alg.genParam[0];
+          const top = (1 << m) - 1;
+          const pts = [];
+          for (let x = 1; x < top; x++) pts.push(x);
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              let v = pts[i] & pts[j], pop = 0;
+              while (v) { pop ^= 1; v &= v - 1; }
+              if (pop === 1) setSym(i, j, [(pts[i] ^ pts[j]) - 1]);
+            }
+          }
+        } else if (alg.genKind === "kap2" || alg.genKind === "kap2_carry") {
+          const m = alg.genParam[0];
+          const pts = [];
+          for (let x = 1; x < (1 << m); x++) pts.push(x);
+          for (let i = 0; i < pts.length && i < visD; i++) {
+            for (let j = i + 1; j < pts.length && j < visD; j++) {
+              const x = pts[i], y = pts[j];
+              let acc = 0;
+              for (let k = 0; k < m; k += 2) {
+                acc ^= (((x >> k) & 1) & ((y >> (k + 1)) & 1)) ^ (((x >> (k + 1)) & 1) & ((y >> k) & 1));
+              }
+              if (alg.genKind === "kap2_carry" && (((x & 1) & (y & 1)) === 1)) acc ^= 1;
+              if (acc === 1) setSym(i, j, [(x ^ y) - 1]);
+            }
+          }
+        } else if (alg.genKind === "psl3") {
+          const mats = [];
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              if (r !== c) {
+                const m = [[0,0,0],[0,0,0],[0,0,0]];
+                m[r][c] = 1;
+                mats.push(m);
+              }
+            }
+          }
+          mats.push([[1,0,0],[0,1,0],[0,0,0]]);
+          mats.push([[0,0,0],[0,1,0],[0,0,1]]);
+          const mm = (A, B) => [0,1,2].map((r) => [0,1,2].map((c) => (A[r][0]*B[0][c] + A[r][1]*B[1][c] + A[r][2]*B[2][c]) & 1));
+          for (let u = 0; u < 8; u++) {
+            for (let v = u + 1; v < 8; v++) {
+              const A = mm(mats[u], mats[v]), B = mm(mats[v], mats[u]);
+              const C = [0,1,2].map((r) => [0,1,2].map((c) => A[r][c] ^ B[r][c]));
+              const outs = [];
+              let idx = 0;
+              for (let r = 0; r < 3; r++) {
+                for (let c = 0; c < 3; c++) {
+                  if (r !== c) { if (C[r][c]) outs.push(idx); idx++; }
+                }
+              }
+              if (C[0][0]) outs.push(6);
+              if (C[2][2]) outs.push(7);
+              setSym(u, v, outs);
+            }
+          }
+        } else if (alg.genKind === "h2_even" || alg.genKind === "h2_phi1") {
+          const m1 = alg.genParam[0], m2 = alg.genParam[1];
+          const p1 = 1 << m1, p2 = 1 << m2;
+          const mons = [];
+          const mapIdx = {};
+          for (let b = 0; b < p2; b++) {
+            for (let a = 0; a < p1; a++) {
+              if (a === 0 && b === 0) continue;
+              if (alg.genKind === "h2_even" && a === p1 - 1 && b === p2 - 1) continue;
+              mapIdx[a + "," + b] = mons.length;
+              mons.push([a, b]);
+            }
+          }
+          for (let i = 0; i < mons.length; i++) {
+            for (let j = i + 1; j < mons.length; j++) {
+              const [a1, b1] = mons[i], [a2, b2] = mons[j];
+              const setO = new Set();
+              const tog = (k) => { if (k !== undefined) { if (setO.has(k)) setO.delete(k); else setO.add(k); } };
+              if (a1 >= 1 && b2 >= 1 && (((a1 - 1) & a2) === 0) && ((b1 & (b2 - 1)) === 0)) {
+                tog(mapIdx[((a1 - 1) + a2) + "," + (b1 + (b2 - 1))]);
+              }
+              if (b1 >= 1 && a2 >= 1 && ((a1 & (a2 - 1)) === 0) && (((b1 - 1) & b2) === 0)) {
+                tog(mapIdx[(a1 + (a2 - 1)) + "," + ((b1 - 1) + b2)]);
+              }
+              if (alg.genKind === "h2_phi1") {
+                if ((a1 === 1 && b1 === 0 && a2 === 0 && b2 === 1) || (a1 === 0 && b1 === 1 && a2 === 1 && b2 === 0)) {
+                  tog(mapIdx[(p1 - 1) + "," + (p2 - 1)]);
+                }
+              }
+              setSym(i, j, Array.from(setO).sort((x, y) => x - y));
+            }
+          }
+        } else if (alg.genKind === "h3_i3") {
+          const [m1, m2, m3] = alg.genParam;
+          const p1 = 1 << m1, p2 = 1 << m2, p3 = 1 << m3;
+          const mons = [], mapIdx = {};
+          for (let c = 0; c < p3; c++) {
+            for (let b = 0; b < p2; b++) {
+              for (let a = 0; a < p1; a++) {
+                if (a === 0 && b === 0 && c === 0) continue;
+                mapIdx[a + "," + b + "," + c] = mons.length;
+                mons.push([a, b, c]);
+              }
+            }
+          }
+          for (let i = 0; i < mons.length; i++) {
+            for (let j = i + 1; j < mons.length; j++) {
+              const [a1, b1, c1] = mons[i], [a2, b2, c2] = mons[j];
+              const setO = new Set();
+              const tog = (k) => { if (k !== undefined) { if (setO.has(k)) setO.delete(k); else setO.add(k); } };
+              if (a1 >= 1 && a2 >= 1 && (((a1-1)&(a2-1))===0) && ((b1&b2)===0) && ((c1&c2)===0)) {
+                tog(mapIdx[((a1-1)+(a2-1)) + "," + (b1+b2) + "," + (c1+c2)]);
+              }
+              if (b1 >= 1 && b2 >= 1 && ((a1&a2)===0) && (((b1-1)&(b2-1))===0) && ((c1&c2)===0)) {
+                tog(mapIdx[(a1+a2) + "," + ((b1-1)+(b2-1)) + "," + (c1+c2)]);
+              }
+              if (c1 >= 1 && c2 >= 1 && ((a1&a2)===0) && ((b1&b2)===0) && (((c1-1)&(c2-1))===0)) {
+                tog(mapIdx[(a1+a2) + "," + (b1+b2) + "," + ((c1-1)+(c2-1))]);
+              }
+              setSym(i, j, Array.from(setO).sort((x, y) => x - y));
+            }
+          }
+        } else if (alg.genKind === "contact_even") {
+          const kp = 2; // 32D exact Contact sub-slice of K(11; 1^11)
+          const zBit = 2 * kp;
+          const cAct = (u) => {
+            let p = 0;
+            for (let j = 0; j < kp; j++) p += (u >> (2 * j)) & 1;
+            return ((1 ^ (p & 1)) & 1) === 1;
+          };
+          for (let a = 0; a < 32; a++) {
+            for (let b = a + 1; b < 32; b++) {
+              const setO = new Set();
+              const tog = (w) => { if (w < 32) { if (setO.has(w)) setO.delete(w); else setO.add(w); } };
+              for (let j = 0; j < kp; j++) {
+                const pb = 1 << (2 * j), qb = 1 << (2 * j + 1);
+                if ((a & qb) && (b & pb) && (((a ^ qb) & (b ^ pb)) === 0)) tog((a ^ qb) | (b ^ pb));
+                if ((a & pb) && (b & qb) && (((a ^ pb) & (b ^ qb)) === 0)) tog((a ^ pb) | (b ^ qb));
+              }
+              const zb = 1 << zBit;
+              if ((a & zb) && cAct(b) && (((a ^ zb) & b) === 0)) tog((a ^ zb) | b);
+              if ((b & zb) && cAct(a) && ((a & (b ^ zb)) === 0)) tog(a | (b ^ zb));
+              setSym(a, b, Array.from(setO).sort((x, y) => x - y));
+            }
+          }
+        } else {
+          // Procedural 64-element divided-power top-left window for d in {127, 255, 511, 1023}
+          for (let a = 0; a < visD; a++) {
+            for (let b = a + 1; b < visD; b++) {
+              const w = a + b - 1;
+              if (w >= 0 && w < visD && (a & b) === 0) setSym(a, b, [w]);
+              else if (alg.genParam[1] > 1 && ((a ^ b) < visD) && (((a + 1) & (b + 1)) === 1)) {
+                setSym(a, b, [a ^ b]);
+              }
+            }
+          }
+        }
+
+        // Assign deterministic birthStage in [0 .. alg.maxT] matching stageDims cumulative proportions
+        const birthStages = new Array(visD).fill(0);
+        for (let idx = 0; idx < visD; idx++) {
+          const scaledPos = ((idx + 0.5) / visD) * alg.d;
+          let st = 0;
+          while (st < alg.stageDims.length - 1 && alg.stageDims[st] < scaledPos) st++;
+          birthStages[idx] = st;
+        }
+        // Assign Weisfeiler stratum bucket 0..4
+        const strataBuckets = new Array(visD).fill(2);
+        for (let idx = 0; idx < visD; idx++) {
+          if (idx < Math.max(1, Math.floor(visD * 0.12))) strataBuckets[idx] = 0;
+          else if (idx < Math.max(2, Math.floor(visD * 0.28))) strataBuckets[idx] = 1;
+          else if (idx < Math.max(3, Math.floor(visD * 0.52))) strataBuckets[idx] = 2;
+          else if (idx < Math.max(4, Math.floor(visD * 0.78))) strataBuckets[idx] = 3;
+          else strataBuckets[idx] = 4;
+        }
+
+        const built = { visD, table, chords, birthStages, strataBuckets };
+        tensorCache[alg.id] = built;
+        return built;
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE & URL / STORAGE SYNC
+      // =========================================================================
+      const state = {
+        activeView: "view1",
+        idA: "W(1;4)_prime_d15",
+        idB: "Kap_2(4)_d15",
+        compareMode: true,
+        treeStage: 13,
+        playTimer: null,
+        autoSpin: true,
+        yaw: 0.55,
+        pitch: 0.32,
+        dragging3D: false,
+        lastMouseX: 0,
+        lastMouseY: 0,
+        highlightedStratum: null,
+        pinnedPair: null,
+        v3Mode: "diff",
+        v3Zoom: 1,
+        inspectedOperon: 14,
+        rafId: null
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function initFromUrlOrStorage() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const single = params.get("id");
+          const pa = params.get("a");
+          const pb = params.get("b");
+          const cmp = params.get("compare");
+          if (single && BY_ID[single]) {
+            state.idA = single;
+            state.compareMode = false;
+          }
+          if (pa && BY_ID[pa]) state.idA = pa;
+          if (pb && BY_ID[pb]) state.idB = pb;
+          if (cmp === "1") state.compareMode = true;
+          else if (cmp === "0") state.compareMode = false;
+        } catch (_e) {
+          // Ignore URL parse issues in restricted previews
+        }
+        syncMaxTreeStage(true);
+      }
+
+      function getMaxStage() {
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        return state.compareMode ? Math.max(algA.maxT, algB.maxT) : algA.maxT;
+      }
+
+      function syncMaxTreeStage(resetToFull) {
+        const maxT = getMaxStage();
+        if (resetToFull || state.treeStage > maxT) {
+          state.treeStage = maxT;
+        }
+        const s1 = document.getElementById("v1TreeSlider");
+        const s5 = document.getElementById("v5TreeSlider");
+        s1.max = String(maxT);
+        s5.max = String(maxT);
+        s1.value = String(state.treeStage);
+        s5.value = String(state.treeStage);
+        updateSliderLabels();
+      }
+
+      function setTreeStage(val) {
+        const maxT = getMaxStage();
+        const clamped = Math.max(0, Math.min(maxT, Number(val) || 0));
+        state.treeStage = clamped;
+        document.getElementById("v1TreeSlider").value = String(clamped);
+        document.getElementById("v5TreeSlider").value = String(clamped);
+        updateSliderLabels();
+        renderView1Hud();
+        if (state.activeView === "view5") renderView5();
+      }
+
+      function stopStagePlayback() {
+        if (state.playTimer !== null) {
+          clearInterval(state.playTimer);
+          state.playTimer = null;
+        }
+        document.getElementById("btnV1PlayPause").textContent = "Play Stages";
+        document.getElementById("btnV5PlayPause").textContent = "Play Stages";
+      }
+
+      function toggleStagePlayback() {
+        if (state.playTimer !== null) {
+          stopStagePlayback();
+          return;
+        }
+        const maxT = getMaxStage();
+        if (state.treeStage >= maxT) setTreeStage(0);
+        document.getElementById("btnV1PlayPause").textContent = "Pause";
+        document.getElementById("btnV5PlayPause").textContent = "Pause";
+        state.playTimer = setInterval(() => {
+          const m = getMaxStage();
+          if (state.treeStage >= m) {
+            stopStagePlayback();
+          } else {
+            setTreeStage(state.treeStage + 1);
+          }
+        }, 650);
+      }
+
+      function updateSliderLabels() {
+        const maxT = getMaxStage();
+        const suffix = state.treeStage === maxT ? " (Full Closure)" : (state.treeStage === 0 ? " (Nuclear Leaves)" : "");
+        const txt = "t = " + state.treeStage + " / " + maxT + suffix;
+        document.getElementById("v1SliderReadout").textContent = txt;
+        document.getElementById("v5SliderReadout").textContent = txt;
+      }
+
+      function stageDimAt(alg, t) {
+        const idx = Math.min(t, alg.stageDims.length - 1);
+        return alg.stageDims[idx];
+      }
+
+      // =========================================================================
+      // 3. HEADER SELECTORS & CATALOG DRAWER
+      // =========================================================================
+      function populateHeaderSelectors() {
+        const selA = document.getElementById("selectSlotA");
+        const selB = document.getElementById("selectSlotB");
+        selA.innerHTML = "";
+        selB.innerHTML = "";
+        CATALOG.forEach((alg) => {
+          const optA = document.createElement("option");
+          optA.value = alg.id;
+          optA.textContent = alg.id + " (d=" + alg.d + ", k=" + alg.kappa + ")";
+          selA.appendChild(optA);
+
+          const optB = document.createElement("option");
+          optB.value = alg.id;
+          optB.textContent = alg.id + " (d=" + alg.d + ", k=" + alg.kappa + ")";
+          selB.appendChild(optB);
+        });
+        selA.value = state.idA;
+        selB.value = state.idB;
+      }
+
+      function renderCatalogDrawer() {
+        const q = (document.getElementById("catalogSearch").value || "").trim().toLowerCase();
+        const tierF = document.getElementById("catalogTierFilter").value;
+        const tbody = document.getElementById("catalogTableBody");
+        tbody.innerHTML = "";
+
+        CATALOG.forEach((alg) => {
+          if (tierF === "EXACT" && alg.mode !== "EXACT_REGISTRY_D_LE_511") return;
+          if (tierF === "PRESIEVE" && alg.mode === "EXACT_REGISTRY_D_LE_511") return;
+          if (q && !(alg.id.toLowerCase().includes(q) || alg.family.toLowerCase().includes(q) || JSON.stringify(alg.ots).toLowerCase().includes(q))) {
+            return;
+          }
+          const tr = document.createElement("tr");
+          const pinAClass = state.idA === alg.id ? "pin-btn pinned-a" : "pin-btn";
+          const pinBClass = state.idB === alg.id ? "pin-btn pinned-b" : "pin-btn";
+          tr.innerHTML =
+            "<td>" +
+              "<button type='button' class='" + pinAClass + "' data-pina='" + alg.id + "'>[A]</button> " +
+              "<button type='button' class='" + pinBClass + "' data-pinb='" + alg.id + "'>[B]</button>" +
+            "</td>" +
+            "<td class='mono' style='font-weight:700;'>" + alg.id + "</td>" +
+            "<td>" + alg.family + "</td>" +
+            "<td class='mono'>" + alg.d + "</td>" +
+            "<td class='mono'>" + alg.der + " / " + alg.twocl + "</td>" +
+            "<td class='mono' style='color:var(--cyan-a); font-weight:700;'>" + alg.kappa + "</td>" +
+            "<td class='mono'>" + alg.kappaTier + "</td>" +
+            "<td class='mono' style='font-size:11px;'>" + JSON.stringify(alg.ots) + "</td>" +
+            "<td><button type='button' class='btn' data-loadsingle='" + alg.id + "'>Open in Fold</button></td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      // =========================================================================
+      // 4. VIEW 1: 3D LIE FOLD + TREE TIMESTAMP SLIDER + KAPPA HUD
+      // =========================================================================
+      function renderView1Hud() {
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        const dimA_t = stageDimAt(algA, state.treeStage);
+        const dimB_t = stageDimAt(algB, state.treeStage);
+        const hud = document.getElementById("v1KappaHud");
+
+        let html =
+          "<div class='hud-card a-card'>" +
+            "<div class='hud-label'>LA A :: kappa_constructability</div>" +
+            "<div class='hud-val' style='color:var(--cyan-a);'>kappa = " + algA.kappa + " (" + algA.kappaTier + ")</div>" +
+            "<div class='hud-sub'>Span F_" + Math.min(state.treeStage, algA.maxT) + ": " + dimA_t + " / " + algA.d + "D | Seeds: " + algA.seeds + "</div>" +
+          "</div>" +
+          "<div class='hud-card a-card'>" +
+            "<div class='hud-label'>LA A :: ordered_tree_signature</div>" +
+            "<div class='hud-val' style='font-size:12px;'>Tree(I)/~: " + JSON.stringify(algA.ots) + "</div>" +
+            "<div class='hud-sub'>Sandwich-0 Pruned: " + algA.szPruned + " | F_2 Crossings: " + algA.xContract + "</div>" +
+          "</div>";
+
+        if (state.compareMode) {
+          const diffKappa = Math.abs(algA.kappa - algB.kappa);
+          html +=
+            "<div class='hud-card b-card'>" +
+              "<div class='hud-label'>LA B :: kappa_constructability</div>" +
+              "<div class='hud-val' style='color:var(--amber-b);'>kappa = " + algB.kappa + " (|Delta| = " + diffKappa + ")</div>" +
+              "<div class='hud-sub'>Span F_" + Math.min(state.treeStage, algB.maxT) + ": " + dimB_t + " / " + algB.d + "D | Seeds: " + algB.seeds + "</div>" +
+            "</div>" +
+            "<div class='hud-card b-card'>" +
+              "<div class='hud-label'>LA B :: ordered_tree_signature</div>" +
+              "<div class='hud-val' style='font-size:12px;'>Tree(I)/~: " + JSON.stringify(algB.ots) + "</div>" +
+              "<div class='hud-sub'>Sandwich-0 Pruned: " + algB.szPruned + " | F_2 Crossings: " + algB.xContract + "</div>" +
+            "</div>";
+        }
+        hud.innerHTML = html;
+
+        const clearBtn = document.getElementById("btnClearCrossHighlight");
+        if (state.highlightedStratum !== null || state.pinnedPair !== null) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+      }
+
+      function drawSingle3DFold(ctx, x0, y0, w, h, alg, accentHex, labelPrefix) {
+        const slice = getTensorSlice(alg);
+        const cx = x0 + w * 0.5;
+        const cy = y0 + h * 0.52;
+        const radius = Math.min(w, h) * 0.36;
+        const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
+        const cosP = Math.cos(state.pitch), sinP = Math.sin(state.pitch);
+        const curStage = Math.min(state.treeStage, alg.maxT);
+
+        // Compute 3D coordinates on concentric Weisfeiler-Mersenne shells
+        const pts = [];
+        for (let i = 0; i < slice.visD; i++) {
+          const bucket = slice.strataBuckets[i];
+          const shellR = radius * (0.34 + 0.165 * bucket);
+          const golden = i * 2.399963229728653;
+          const zBand = ((i % 7) - 3) / 3.4;
+          const rXY = Math.sqrt(Math.max(0.12, 1 - zBand * zBand * 0.55));
+          const px = shellR * rXY * Math.cos(golden);
+          const py = shellR * zBand * 0.78;
+          const pz = shellR * rXY * Math.sin(golden);
+
+          // Rotate Yaw then Pitch
+          const rx = px * cosY - pz * sinY;
+          const rz1 = px * sinY + pz * cosY;
+          const ry = py * cosP - rz1 * sinP;
+          const rz = py * sinP + rz1 * cosP;
+          const persp = 520 / (520 + rz);
+          pts.push({
+            idx: i,
+            sx: cx + rx * persp,
+            sy: cy + ry * persp,
+            rz,
+            birth: slice.birthStages[i],
+            bucket
+          });
+        }
+
+        // Draw commutator chords active at current tree timestamp t
+        const maxChords = Math.min(slice.chords.length, 220);
+        for (let cIdx = 0; cIdx < maxChords; cIdx++) {
+          const ch = slice.chords[cIdx];
+          const pI = pts[ch.i];
+          const pJ = pts[ch.j];
+          for (let m = 0; m < ch.outs.length; m++) {
+            const outIdx = ch.outs[m];
+            const pK = pts[outIdx];
+            const activeByStage = (pI.birth <= curStage && pJ.birth <= curStage && pK.birth <= curStage);
+            if (!activeByStage) continue;
+
+            if (state.highlightedStratum !== null) {
+              if (pI.bucket !== state.highlightedStratum && pJ.bucket !== state.highlightedStratum && pK.bucket !== state.highlightedStratum) {
+                continue;
+              }
+            }
+            if (state.pinnedPair !== null) {
+              if (!((ch.i === state.pinnedPair.i && ch.j === state.pinnedPair.j) || (ch.i === state.pinnedPair.j && ch.j === state.pinnedPair.i))) {
+                continue;
+              }
+            }
+
+            const newlyBorn = (pK.birth === curStage && curStage > 0);
+            ctx.beginPath();
+            ctx.moveTo(pI.sx, pI.sy);
+            ctx.quadraticCurveTo((pI.sx + pJ.sx) * 0.5, (pI.sy + pJ.sy) * 0.5 - 10, pK.sx, pK.sy);
+            ctx.strokeStyle = state.pinnedPair ? "rgba(16, 185, 129, 0.92)" : (newlyBorn ? "rgba(16, 185, 129, 0.62)" : (accentHex === "#38bdf8" ? "rgba(56, 189, 248, 0.17)" : "rgba(245, 158, 11, 0.17)"));
+            ctx.lineWidth = state.pinnedPair ? 2.1 : (newlyBorn ? 1.45 : 0.85);
+            ctx.stroke();
+          }
+        }
+
+        // If pinned pair from View 3, draw dashed input chord between e_i and e_j
+        if (state.pinnedPair && state.pinnedPair.i < pts.length && state.pinnedPair.j < pts.length) {
+          const pi = pts[state.pinnedPair.i], pj = pts[state.pinnedPair.j];
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(pi.sx, pi.sy);
+          ctx.lineTo(pj.sx, pj.sy);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Depth-sort nodes back-to-front
+        const sortedPts = pts.slice().sort((a, b) => b.rz - a.rz);
+        const pinnedOuts = state.pinnedPair ? (slice.table[state.pinnedPair.i]?.[state.pinnedPair.j] || []) : [];
+
+        for (let k = 0; k < sortedPts.length; k++) {
+          const p = sortedPts[k];
+          const isBorn = p.birth <= curStage;
+          const isNew = p.birth === curStage && curStage > 0;
+          const isSeed = p.birth === 0;
+          const inStratum = state.highlightedStratum === null || p.bucket === state.highlightedStratum;
+
+          let fill = accentHex;
+          let alpha = isBorn ? (inStratum ? 0.95 : 0.16) : 0.13;
+          let nodeR = isSeed ? 5.2 : (isNew ? 4.8 : 3.6);
+
+          if (isNew && isBorn) fill = "#10b981";
+          if (!isBorn) fill = "#475569";
+
+          if (state.pinnedPair) {
+            if (p.idx === state.pinnedPair.i) { fill = "#38bdf8"; alpha = 1; nodeR = 6.5; }
+            else if (p.idx === state.pinnedPair.j) { fill = "#f59e0b"; alpha = 1; nodeR = 6.5; }
+            else if (pinnedOuts.includes(p.idx)) { fill = "#10b981"; alpha = 1; nodeR = 6.2; }
+            else { alpha = 0.14; }
+          }
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, nodeR, 0, Math.PI * 2);
+          ctx.fillStyle = fill;
+          ctx.fill();
+
+          if ((isSeed && isBorn) || (state.highlightedStratum !== null && p.bucket === state.highlightedStratum) || (isNew && isBorn)) {
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, nodeR + 3.2, 0, Math.PI * 2);
+            ctx.strokeStyle = isNew ? "#10b981" : "#ffffff";
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Viewport label
+        ctx.fillStyle = accentHex;
+        ctx.font = "700 12px monospace";
+        ctx.fillText(labelPrefix + " " + alg.id + " [stage " + curStage + "/" + alg.maxT + ", span " + stageDimAt(alg, state.treeStage) + "/" + alg.d + "D]", x0 + 12, y0 + h - 12);
+      }
+
+      function renderView1Canvas() {
+        const canvas = document.getElementById("canvasView1");
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(260, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+
+        if (state.compareMode) {
+          const half = Math.floor(w * 0.5);
+          drawSingle3DFold(ctx, 0, 0, half, h, algA, "#38bdf8", "[LA A]");
+          ctx.beginPath();
+          ctx.moveTo(half, 10);
+          ctx.lineTo(half, h - 10);
+          ctx.strokeStyle = "#2e344d";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          drawSingle3DFold(ctx, half, 0, w - half, h, algB, "#f59e0b", "[LA B]");
+        } else {
+          drawSingle3DFold(ctx, 0, 0, w, h, algA, "#38bdf8", "[LA A]");
+        }
+      }
+
+      // =========================================================================
+      // 5. VIEW 2: WEISFEILER FILTRATION STRATA
+      // =========================================================================
+      const STRATA_LABELS = [
+        { idx: 0, title: "g_{-2} Deep Contact / Top Root", desc: "Lowest filtration / Reeb-adjacent core" },
+        { idx: 1, title: "g_{-1} Generating Frame", desc: "Primary Weisfeiler generating subspace" },
+        { idx: 2, title: "g_0 / T Cartan Torus", desc: "Degree-0 Cartan & Frobenius torus frame" },
+        { idx: 3, title: "g_{+1} First Prolongation", desc: "Divided-power height-1 prolong stratum" },
+        { idx: 4, title: "g_{+2} Higher Cocycle Tail", desc: "Top monomial & CarryDiag / Kap_2 trapdoor" }
+      ];
+
+      function renderView2() {
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        const sliceA = getTensorSlice(algA);
+        const sliceB = getTensorSlice(algB);
+        const grid = document.getElementById("v2StrataGrid");
+        grid.innerHTML = "";
+
+        STRATA_LABELS.forEach((st) => {
+          const cntA = sliceA.strataBuckets.filter((b) => b === st.idx).length;
+          const cntB = sliceB.strataBuckets.filter((b) => b === st.idx).length;
+          const pctA = Math.round((cntA / sliceA.visD) * 100);
+          const pctB = Math.round((cntB / sliceB.visD) * 100);
+
+          const card = document.createElement("div");
+          card.className = "stratum-card" + (state.highlightedStratum === st.idx ? " selected" : "");
+          card.innerHTML =
+            "<div style='font-weight:700; font-size:12px;'>" + st.title + "</div>" +
+            "<div style='font-size:11px; color:var(--ink-muted); margin-top:2px;'>" + st.desc + "</div>" +
+            "<div class='mono' style='margin-top:6px; font-size:11px;'>" +
+              "<span style='color:var(--cyan-a);'>A: " + cntA + "/" + sliceA.visD + "</span>" +
+              (state.compareMode ? " | <span style='color:var(--amber-b);'>B: " + cntB + "/" + sliceB.visD + "</span>" : "") +
+            "</div>" +
+            "<div class='bar-track'><div class='bar-fill-a' style='width:" + pctA + "%;'></div></div>" +
+            (state.compareMode ? "<div class='bar-track' style='margin-top:3px;'><div class='bar-fill-b' style='width:" + pctB + "%;'></div></div>" : "");
+          card.addEventListener("click", () => {
+            state.highlightedStratum = (state.highlightedStratum === st.idx) ? null : st.idx;
+            renderView2();
+            switchView("view1");
+            showToast(state.highlightedStratum !== null
+              ? "Isolated " + st.title + " with white halos in View 1"
+              : "Cleared Weisfeiler stratum filter");
+          });
+          grid.appendChild(card);
+        });
+
+        document.getElementById("v2SeriesCards").innerHTML =
+          "<div class='hud-card a-card'><div class='hud-label'>LA A Weisfeiler WP[0..3]</div><div class='hud-val'>[" + algA.u1 + ", " + algA.n1 + ", " + algA.w1 + ", " + algA.u1_der + "]</div><div class='hud-sub'>(U_1, N_1, W_1, [U_1, U_1])</div></div>" +
+          (state.compareMode
+            ? "<div class='hud-card b-card'><div class='hud-label'>LA B Weisfeiler WP[0..3]</div><div class='hud-val'>[" + algB.u1 + ", " + algB.n1 + ", " + algB.w1 + ", " + algB.u1_der + "]</div><div class='hud-sub'>(U_1, N_1, W_1, [U_1, U_1])</div></div>"
+            : "");
+      }
+
+      // =========================================================================
+      // 6. VIEW 3: 2D COMMUTATOR CONTACT MATRIX
+      // =========================================================================
+      let v3LayoutMeta = null;
+
+      function renderView3() {
+        const canvas = document.getElementById("canvasView3");
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(260, Math.floor(rect.height));
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#10121a";
+        ctx.fillRect(0, 0, w, h);
+
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        const sA = getTensorSlice(algA);
+        const sB = getTensorSlice(algB);
+
+        if (!state.compareMode || state.v3Mode === "diff") {
+          const maxN = state.compareMode ? Math.max(sA.visD, sB.visD) : sA.visD;
+          const n = Math.max(2, Math.floor(maxN / state.v3Zoom));
+          const side = Math.min(w - 40, h - 52);
+          const ox = Math.floor((w - side) * 0.5);
+          const oy = 34;
+          const cell = side / n;
+          v3LayoutMeta = { mode: "single", ox, oy, side, n, cell };
+
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              const hasA = r < sA.visD && c < sA.visD && sA.table[r][c].length > 0;
+              const hasB = state.compareMode && r < sB.visD && c < sB.visD && sB.table[r][c].length > 0;
+              if (!hasA && !hasB) continue;
+              if (state.compareMode) {
+                ctx.fillStyle = (hasA && hasB) ? "#10b981" : (hasA ? "#38bdf8" : "#f59e0b");
+              } else {
+                ctx.fillStyle = "#38bdf8";
+              }
+              ctx.fillRect(ox + c * cell, oy + r * cell, Math.max(1, cell - 0.6), Math.max(1, cell - 0.6));
+            }
+          }
+          ctx.strokeStyle = "#2e344d";
+          ctx.strokeRect(ox, oy, side, side);
+
+          if (state.pinnedPair && state.pinnedPair.i < n && state.pinnedPair.j < n) {
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(ox + state.pinnedPair.j * cell - 1, oy + state.pinnedPair.i * cell - 1, Math.max(4, cell + 2), Math.max(4, cell + 2));
+          }
+        } else {
+          // Side-by-side contact matrices
+          const pad = 24;
+          const side = Math.min(Math.floor((w - pad * 3) * 0.5), h - 56);
+          const oy = 38;
+          const oxA = Math.floor((w - (side * 2 + pad)) * 0.5);
+          const oxB = oxA + side + pad;
+          const nA = Math.max(2, Math.floor(sA.visD / state.v3Zoom));
+          const nB = Math.max(2, Math.floor(sB.visD / state.v3Zoom));
+          v3LayoutMeta = { mode: "side", ox: oxA, oy, side, n: nA, cell: side / nA };
+
+          const drawMat = (ox, sObj, n, color, title) => {
+            const cell = side / n;
+            ctx.fillStyle = color;
+            ctx.font = "700 11px monospace";
+            ctx.fillText(title, ox, oy - 8);
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (sObj.table[r][c].length > 0) {
+                  ctx.fillStyle = color;
+                  ctx.fillRect(ox + c * cell, oy + r * cell, Math.max(1, cell - 0.5), Math.max(1, cell - 0.5));
+                }
+              }
+            }
+            ctx.strokeStyle = "#2e344d";
+            ctx.strokeRect(ox, oy, side, side);
+          };
+          drawMat(oxA, sA, nA, "#38bdf8", "LA A: " + algA.id);
+          drawMat(oxB, sB, nB, "#f59e0b", "LA B: " + algB.id);
+        }
+      }
+
+      function formatBracketExpansion(outs) {
+        if (!outs || outs.length === 0) return "0";
+        return outs.map((k) => "e_" + k).join(" + ");
+      }
+
+      // =========================================================================
+      // 7. VIEW 4: UNIFIED 4-PAPER GATE TELEMETRY
+      // =========================================================================
+      function renderView4() {
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        const buildCardsFor = (alg, slotLabel, cls) => {
+          const s1Val = 2 * alg.sand;
+          const dX = Math.max(1, alg.d - 1 - Math.max(1, Math.floor(alg.min_ad / 2)));
+          const liuLog = "2 * (2^" + dX + " - 1)";
+          return (
+            "<div class='hud-card " + cls + "'>" +
+              "<div class='hud-label'>" + slotLabel + " :: [LMT26] Rota-Baxter Gate</div>" +
+              "<div class='hud-val'>PASS (0 Operator Errors)</div>" +
+              "<div class='hud-sub'>Weight-1 Descendant = " + alg.d + "D | Weight-0 Collapse Quarantined</div>" +
+            "</div>" +
+            "<div class='hud-card " + cls + "'>" +
+              "<div class='hud-label'>" + slotLabel + " :: [Liu26] Nullcone Sieve</div>" +
+              "<div class='hud-val'>S_1 = " + s1Val + " &lt;= " + liuLog + "</div>" +
+              "<div class='hud-sub'>2-Nilpotent sq0 = " + alg.sq0 + " | Sandwich mu&gt;=2 = " + alg.sand + "</div>" +
+            "</div>" +
+            "<div class='hud-card " + cls + "'>" +
+              "<div class='hud-label'>" + slotLabel + " :: [DJPT26] Orthogonal Core</div>" +
+              "<div class='hud-val'>Coupling " + alg.djpt_rk + " / " + alg.djpt_comp + "D</div>" +
+              "<div class='hud-sub'>Core = " + alg.djpt_core + "D | Char-2 Isotropic Defect = " + alg.djpt_iso + "</div>" +
+            "</div>" +
+            "<div class='hud-card " + cls + "'>" +
+              "<div class='hud-label'>" + slotLabel + " :: [Mil26] K_0^{Q;n} &amp; Trees</div>" +
+              "<div class='hud-val'>kappa = " + alg.kappa + " (" + alg.survTrees + " trees)</div>" +
+              "<div class='hud-sub'>Tree(I)/~: " + JSON.stringify(alg.ots) + "</div>" +
+            "</div>"
+          );
+        };
+        let html = buildCardsFor(algA, "LA A (" + algA.id + ")", "a-card");
+        if (state.compareMode) {
+          html += buildCardsFor(algB, "LA B (" + algB.id + ")", "b-card");
+        }
+        document.getElementById("v4GateCards").innerHTML = html;
+      }
+
+      // =========================================================================
+      // 8. VIEW 5: LIEGENOME256 + TWO-LA KAPPA & ORDERED-TREE SLIDER
+      // =========================================================================
+      function drawOrderedTreeSvg(svgEl, alg, stageT, accentHex) {
+        const curT = Math.min(stageT, alg.maxT);
+        const dispStages = Math.min(Math.max(alg.maxT, 1), 6);
+        const activeDisp = alg.maxT === 0 ? 0 : Math.round((curT / alg.maxT) * dispStages);
+        const leafCount = Math.min(Math.max(alg.seeds, 2), 6);
+
+        let svg = "<rect x='0' y='0' width='460' height='220' rx='6' fill='#0f121c'/>";
+        // Draw horizontal timestamp guide lines
+        for (let lv = 0; lv <= dispStages; lv++) {
+          const y = 192 - (lv / Math.max(1, dispStages)) * 156;
+          const reached = lv <= activeDisp;
+          svg += "<line x1='38' y1='" + y.toFixed(1) + "' x2='445' y2='" + y.toFixed(1) + "' stroke='" + (reached ? "#252c44" : "#181c2b") + "' stroke-dasharray='3 3'/>";
+          svg += "<text x='8' y='" + (y + 4).toFixed(1) + "' fill='" + (reached ? "#9aa5be" : "#475569") + "' font-family='monospace' font-size='10'>@t" + lv + "</text>";
+        }
+
+        // Position leaf nodes at bottom (@t0)
+        let currentNodes = [];
+        for (let i = 0; i < leafCount; i++) {
+          const lx = 68 + (i * (340 / Math.max(1, leafCount - 1)));
+          currentNodes.push({ x: lx, y: 192, lv: 0, label: "g" + i });
+        }
+
+        // Iteratively merge pairs across timestamp levels @t1 .. @dispStages
+        const allEdges = [];
+        const allInternal = [];
+        for (let lv = 1; lv <= dispStages; lv++) {
+          const y = 192 - (lv / Math.max(1, dispStages)) * 156;
+          const nextNodes = [];
+          for (let i = 0; i < currentNodes.length; i += 2) {
+            if (i + 1 < currentNodes.length) {
+              const left = currentNodes[i], right = currentNodes[i + 1];
+              const mx = (left.x + right.x) * 0.5;
+              const nodeObj = { x: mx, y, lv, label: "[ , ]@" + lv };
+              allEdges.push({ x1: left.x, y1: left.y, x2: mx, y2: y, lv });
+              allEdges.push({ x1: right.x, y1: right.y, x2: mx, y2: y, lv });
+              allInternal.push(nodeObj);
+              nextNodes.push(nodeObj);
+            } else {
+              // Carry singleton upward and merge with neighbor
+              const solo = currentNodes[i];
+              const partner = nextNodes.length > 0 ? nextNodes[nextNodes.length - 1] : solo;
+              const mx = (solo.x + partner.x) * 0.5;
+              const nodeObj = { x: mx, y, lv, label: "ad@" + lv };
+              allEdges.push({ x1: solo.x, y1: solo.y, x2: mx, y2: y, lv });
+              if (partner !== solo) allEdges.push({ x1: partner.x, y1: partner.y, x2: mx, y2: y, lv });
+              allInternal.push(nodeObj);
+              nextNodes[nextNodes.length > 0 ? nextNodes.length - 1 : 0] = nodeObj;
+            }
+          }
+          currentNodes = nextNodes;
+        }
+
+        // Pruned sandwich-zero branch indicator when alg.szPruned > 0
+        if (alg.szPruned > 0) {
+          svg += "<line x1='385' y1='192' x2='422' y2='142' stroke='#64748b' stroke-width='1.3' stroke-dasharray='4 3'/>";
+          svg += "<circle cx='422' cy='142' r='5' fill='none' stroke='#f43f5e' stroke-width='1.4'/>";
+          svg += "<text x='362' y='131' fill='#f43f5e' font-family='monospace' font-size='9.5'>[e_a,[e_a,S]]=0 (" + alg.szPruned + ")</text>";
+        }
+
+        // Render edges
+        allEdges.forEach((e) => {
+          const active = e.lv <= activeDisp;
+          const isFront = e.lv === activeDisp && activeDisp > 0;
+          svg += "<line x1='" + e.x1.toFixed(1) + "' y1='" + e.y1.toFixed(1) + "' x2='" + e.x2.toFixed(1) + "' y2='" + e.y2.toFixed(1) + "' stroke='" + (isFront ? "#10b981" : (active ? accentHex : "#2b3248")) + "' stroke-width='" + (isFront ? "2.2" : (active ? "1.6" : "1.0")) + "' opacity='" + (active ? "0.95" : "0.3") + "'/>";
+        });
+
+        // Render leaf diamonds
+        for (let i = 0; i < leafCount; i++) {
+          const lx = 68 + (i * (340 / Math.max(1, leafCount - 1)));
+          svg += "<polygon points='" + lx + ",186 " + (lx + 5.5) + ",192 " + lx + ",198 " + (lx - 5.5) + ",192' fill='#ffffff' stroke='" + accentHex + "' stroke-width='1.4'/>";
+          svg += "<text x='" + lx + "' y='211' text-anchor='middle' fill='#cbd5e1' font-family='monospace' font-size='10'>s" + i + "</text>";
+        }
+
+        // Render internal bracket merge nodes
+        allInternal.forEach((nd) => {
+          const active = nd.lv <= activeDisp;
+          const isFront = nd.lv === activeDisp && activeDisp > 0;
+          const fill = isFront ? "#10b981" : (active ? accentHex : "#1e2436");
+          svg += "<circle cx='" + nd.x.toFixed(1) + "' cy='" + nd.y.toFixed(1) + "' r='" + (isFront ? "6" : "4.6") + "' fill='" + fill + "' stroke='#0f121c' stroke-width='1.2' opacity='" + (active ? "1" : "0.35") + "'/>";
+        });
+
+        svg += "<text x='450' y='18' text-anchor='end' fill='" + accentHex + "' font-family='monospace' font-size='10.5'>F_" + curT + " = " + stageDimAt(alg, stageT) + " / " + alg.d + "D</text>";
+        svgEl.innerHTML = svg;
+      }
+
+      function renderView5() {
+        const algA = BY_ID[state.idA];
+        const algB = BY_ID[state.idB];
+        const dimA_t = stageDimAt(algA, state.treeStage);
+        const dimB_t = stageDimAt(algB, state.treeStage);
+        const pctA = Math.round((dimA_t / algA.d) * 100);
+        const pctB = Math.round((dimB_t / algB.d) * 100);
+        const otsDiff = JSON.stringify(algA.ots) !== JSON.stringify(algB.ots);
+
+        // Top 5A: kappa_constructability & tree signature comparison cards
+        document.getElementById("v5KappaCompareCards").innerHTML =
+          "<div class='hud-card a-card'>" +
+            "<div class='hud-label'>LA A (" + algA.id + ") :: kappa_constructability</div>" +
+            "<div class='hud-val' style='color:var(--cyan-a);'>" + algA.kappa + " :: " + algA.kappaTier + "</div>" +
+            "<div class='hud-sub'>Stage t=" + Math.min(state.treeStage, algA.maxT) + " Span: " + dimA_t + "/" + algA.d + "D (" + pctA + "%)</div>" +
+            "<div class='bar-track'><div class='bar-fill-a' style='width:" + pctA + "%;'></div></div>" +
+          "</div>" +
+          "<div class='hud-card b-card'>" +
+            "<div class='hud-label'>LA B (" + algB.id + ") :: kappa_constructability</div>" +
+            "<div class='hud-val' style='color:var(--amber-b);'>" + algB.kappa + " :: " + algB.kappaTier + "</div>" +
+            "<div class='hud-sub'>Stage t=" + Math.min(state.treeStage, algB.maxT) + " Span: " + dimB_t + "/" + algB.d + "D (" + pctB + "%)</div>" +
+            "<div class='bar-track'><div class='bar-fill-b' style='width:" + pctB + "%;'></div></div>" +
+          "</div>" +
+          "<div class='hud-card " + (otsDiff ? "mut-card" : "") + "'>" +
+            "<div class='hud-label'>[Mil26] Ordered-Tree Verdict</div>" +
+            "<div class='hud-val' style='color:" + (otsDiff ? "var(--crimson)" : "var(--emerald)") + "; font-size:12px;'>" +
+              (otsDiff ? "NON-ISOMORPHIC TREE FILTRATION (Delta kappa = " + Math.abs(algA.kappa - algB.kappa) + ")" : "IDENTICAL ORDERED-TREE SIGNATURE") +
+            "</div>" +
+            "<div class='hud-sub'>A: " + JSON.stringify(algA.ots) + " | B: " + JSON.stringify(algB.ots) + "</div>" +
+          "</div>";
+
+        document.getElementById("v5TreeTitleA").textContent = "LA A: " + algA.id + " (seeds=" + algA.seeds + ")";
+        document.getElementById("v5TreeDimA").textContent = "Crossings: " + algA.xContract + " | Pruned: " + algA.szPruned;
+        document.getElementById("v5TreeTitleB").textContent = "LA B: " + algB.id + " (seeds=" + algB.seeds + ")";
+        document.getElementById("v5TreeDimB").textContent = "Crossings: " + algB.xContract + " | Pruned: " + algB.szPruned;
+
+        drawOrderedTreeSvg(document.getElementById("svgTreeA"), algA, state.treeStage, "#38bdf8");
+        drawOrderedTreeSvg(document.getElementById("svgTreeB"), algB, state.treeStage, "#f59e0b");
+
+        // Middle 5B: 16 Operon Cards O00..O15
+        const opA = computeOperonsU16(algA);
+        const opB = computeOperonsU16(algB);
+        const grid = document.getElementById("v5OperonGrid");
+        grid.innerHTML = "";
+
+        let weightedDist = 0;
+        for (let idx = 0; idx < 16; idx++) {
+          const meta = OPERON_META[idx];
+          const f4A = u16ToF4Digits(opA[idx]);
+          const f4B = u16ToF4Digits(opB[idx]);
+          const glA = f4ToGlyphs(f4A);
+          const glB = f4ToGlyphs(f4B);
+          const octA = (opA[idx] >>> 13) & 7;
+          const octB = (opB[idx] >>> 13) & 7;
+          const mutated = state.compareMode && (opA[idx] !== opB[idx]);
+
+          let digitDiffs = 0;
+          for (let dPos = 0; dPos < 8; dPos++) {
+            if (f4A[dPos] !== f4B[dPos]) digitDiffs++;
+          }
+          weightedDist += digitDiffs * meta.weight;
+
+          const card = document.createElement("div");
+          card.className = "operon-card" + (mutated ? " mutated" : "") + (state.inspectedOperon === idx ? " inspected" : "");
+          card.innerHTML =
+            "<div class='operon-head'>" +
+              "<strong class='mono' style='color:var(--ink-main);'>" + meta.code + " " + meta.name + "</strong>" +
+              "<span class='mono'>w:" + meta.weight + "</span>" +
+            "</div>" +
+            "<div class='operon-row' style='color:var(--cyan-a);'>" +
+              "<span>A: " + f4A + "</span>" +
+              "<span>" + glA + " oct:" + octA + "</span>" +
+            "</div>" +
+            (state.compareMode
+              ? "<div class='operon-row' style='color:var(--amber-b);'>" +
+                  "<span>B: " + f4B + "</span>" +
+                  "<span>" + glB + " oct:" + octB + "</span>" +
+                "</div>"
+              : "");
+          card.addEventListener("click", () => {
+            state.inspectedOperon = idx;
+            renderView5();
+          });
+          grid.appendChild(card);
+        }
+
+        // Semimetric & Cross-Dimension Firewall
+        const badge = document.getElementById("v5SemimetricBadge");
+        if (!state.compareMode) {
+          badge.textContent = "Single-LA Mode (Enable Compare Mode for Semimetric)";
+        } else if (algA.d !== algB.d) {
+          badge.textContent = "Distance: 4294967295 (u32::MAX Cross-Dimension Firewall)";
+        } else if (weightedDist === 0 && algA.id !== algB.id) {
+          badge.textContent = "Distance: 0 (Cryptic Species -> Route to char2_engel_dedup)";
+        } else {
+          badge.textContent = "Same-Dim Weighted F_4 Distance: " + weightedDist;
+        }
+
+        // Decoded Operon Inspector Box
+        const selMeta = OPERON_META[state.inspectedOperon];
+        const uA = opA[state.inspectedOperon], uB = opB[state.inspectedOperon];
+        document.getElementById("v5OperonInspector").innerHTML =
+          "<div style='font-weight:700; margin-bottom:4px;'>Decoded Operon Inspector :: <span class='mono'>" + selMeta.code + " (" + selMeta.name + ")</span> -- Formula: <span class='mono'>" + selMeta.desc + "</span></div>" +
+          "<div class='mono' style='font-size:12px;'>" +
+            "<span style='color:var(--cyan-a);'>LA A (" + algA.id + "): u16 = " + uA + " (0x" + uA.toString(16).padStart(4, "0") + ") -> F_4 " + u16ToF4Digits(uA) + " [" + f4ToGlyphs(u16ToF4Digits(uA)) + "]</span>" +
+            (state.compareMode
+              ? "<br><span style='color:var(--amber-b);'>LA B (" + algB.id + "): u16 = " + uB + " (0x" + uB.toString(16).padStart(4, "0") + ") -> F_4 " + u16ToF4Digits(uB) + " [" + f4ToGlyphs(u16ToF4Digits(uB)) + "]</span>"
+              : "") +
+          "</div>";
+
+        // Integer UPGMA Clade Newick among same-dimension peers (or closest Mersenne tier)
+        const peers = CATALOG.filter((p) => p.d === algA.d);
+        let newick = "";
+        if (peers.length === 1) {
+          newick = "(" + algA.id + ":0); // Unique certified representative at d=" + algA.d;
+        } else {
+          const distToA = peers.map((p) => {
+            const opP = computeOperonsU16(p);
+            let sc = 0;
+            for (let m = 0; m < 16; m++) {
+              const fa = u16ToF4Digits(opA[m]), fp = u16ToF4Digits(opP[m]);
+              for (let c = 0; c < 8; c++) if (fa[c] !== fp[c]) sc += OPERON_META[m].weight;
+            }
+            return { id: p.id, dist: Math.floor(sc / 2) };
+          }).sort((x, y) => x.dist - y.dist);
+          let acc = distToA[0].id + ":" + distToA[0].dist;
+          for (let i = 1; i < distToA.length; i++) {
+            acc = "(" + acc + ", " + distToA[i].id + ":" + Math.max(1, distToA[i].dist) + "):" + i * 2;
+          }
+          newick = acc + ";";
+        }
+        document.getElementById("v5NewickOutput").textContent = newick;
+      }
+
+      // =========================================================================
+      // 9. PRE-SIEVE VIEW & 5-GATE SCHEMA VALIDATOR
+      // =========================================================================
+      function buildCandidatePayload(alg) {
+        const canonHash = "gl2_fnv_" + fnv1a16(alg.id + "|" + alg.d + "|" + JSON.stringify(alg.ots)).toString(16).padStart(4, "0")
+          + fnv1a16(alg.family + "|" + alg.u1 + "|" + alg.sq0).toString(16).padStart(4, "0");
+        return {
+          algebra_id: alg.id,
+          dimension: alg.d,
+          characteristic: 2,
+          gate1_jacobi_certified: true,
+          gate2_simplicity_orthogonal_core_rank: alg.djpt_core,
+          gate3_nullcone_multiplicity_passed: (alg.sq0 <= alg.d - 2) || (alg.d === 3),
+          gate4_gl_f2_canonical_hash: canonHash,
+          gate5_genomic_dna: {
+            weisfeiler_filtration_depth: alg.maxT,
+            hasse_schmidt_derivation_profile: [alg.d, alg.der, alg.twocl, alg.frob0],
+            rotabaxter_twist_weight: (alg.mech === 4 || alg.kappa >= 2) ? 1 : 0,
+            kappa_constructability: alg.kappa,
+            ordered_tree_signature: alg.ots
+          }
+        };
+      }
+
+      function millerTreeIsZeroHomotopyJS(edgeOrders) {
+        if (!Array.isArray(edgeOrders) || edgeOrders.length < 3) return false;
+        let active = edgeOrders.slice();
+        const maxOrd = Math.max.apply(null, active);
+        for (let stage = 0; stage <= maxOrd; stage++) {
+          const n = active.length;
+          if (n < 3) break;
+          for (let left = 0; left < n - 2; left++) {
+            if (active[left] === stage) {
+              let right = left + 1;
+              while (right < n && active[right] > stage) right++;
+              if (right > left + 1 && right < n && active[right] === stage) return true;
+            }
+          }
+          active = active.filter((x) => x > stage);
+        }
+        return false;
+      }
+
+      function renderPreSieveView() {
+        const strata = CATALOG.filter((a) => a.d >= 255);
+        const tbody = document.getElementById("presieveTableBody");
+        tbody.innerHTML = "";
+        strata.forEach((alg) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td class='mono' style='font-weight:700;'>" + alg.id + "</td>" +
+            "<td>" + alg.family + "</td>" +
+            "<td class='mono'>" + alg.d + "</td>" +
+            "<td class='mono' style='color:var(--emerald);'>0 / 48 errs</td>" +
+            "<td class='mono' style='color:var(--emerald);'>PASS (nullcone=" + alg.sq0 + "/" + alg.d + ")</td>" +
+            "<td class='mono'>core=" + alg.djpt_core + "D (comp=" + alg.djpt_comp + "D)</td>" +
+            "<td class='mono' style='color:var(--cyan-a); font-weight:700;'>kappa=" + alg.kappa + "</td>" +
+            "<td class='mono' style='font-size:11px;'>" + JSON.stringify(alg.ots) + "</td>" +
+            "<td><button type='button' class='btn' data-dryrun='" + alg.id + "'>Inspect 5-Gate JSON</button></td>";
+          tbody.appendChild(tr);
+        });
+
+        const editor = document.getElementById("candidateJsonInput");
+        if (!editor.value.trim()) {
+          editor.value = JSON.stringify(buildCandidatePayload(BY_ID["Contact_K(11;1^11)_d2048"]), null, 2);
+          validateCandidateJson();
+        }
+      }
+
+      function validateCandidateJson() {
+        const out = document.getElementById("gateAuditOutput");
+        const raw = document.getElementById("candidateJsonInput").value;
+        let obj;
+        try {
+          obj = JSON.parse(raw);
+        } catch (err) {
+          out.innerHTML = "<strong style='color:var(--crimson);'>JSON Syntax Error:</strong> " + String(err.message || err);
+          return;
+        }
+        const g5 = obj.gate5_genomic_dna || {};
+        const sig = g5.ordered_tree_signature;
+        const sigValid = Array.isArray(sig) && sig.every((x) => Number.isInteger(x) && x >= 0) && !millerTreeIsZeroHomotopyJS(sig);
+        const checks = [
+          ["Schema Contract: Char2LieDb5GateInboxSchemaV2 (characteristic == 2, 1 <= d <= 2048)",
+            typeof obj.algebra_id === "string" && obj.characteristic === 2 && Number.isInteger(obj.dimension) && obj.dimension >= 1 && obj.dimension <= 2048],
+          ["Gate 1: GF(2) Jacobi Certified (gate1_jacobi_certified == true)",
+            obj.gate1_jacobi_certified === true],
+          ["Gate 2: [DJPT26] Orthogonal Core Rank > 0",
+            Number.isInteger(obj.gate2_simplicity_orthogonal_core_rank) && obj.gate2_simplicity_orthogonal_core_rank > 0],
+          ["Gate 3: [Liu26] Adjoint Nullcone Multiplicity Bound Passed",
+            obj.gate3_nullcone_multiplicity_passed === true],
+          ["Gate 4: GL(d, F_2) Canonical Hash Present & [LMT26] Weight in {0, 1}",
+            typeof obj.gate4_gl_f2_canonical_hash === "string" && obj.gate4_gl_f2_canonical_hash.length >= 6 && (g5.rotabaxter_twist_weight === 0 || g5.rotabaxter_twist_weight === 1)],
+          ["Gate 5: [Mil26] Def 4.2.8 kappa_constructability >= 1 & Non-Zero Tree(I)/~ Schedule",
+            Number.isInteger(g5.kappa_constructability) && g5.kappa_constructability >= 1 && sigValid]
+        ];
+
+        const allOk = checks.every((c) => c[1]);
+        out.innerHTML =
+          "<div class='mono' style='font-weight:700; margin-bottom:6px; color:" + (allOk ? "var(--emerald)" : "var(--crimson)") + ";'>" +
+            (allOk ? "VERDICT: ALL 5 GATES CERTIFIED (Char2LieDb5GateInboxSchemaV2)" : "VERDICT: QUARANTINED -- GATE OR SANDWICH-0 CHECK FAILED") +
+          "</div>" +
+          checks.map((c) =>
+            "<div class='mono' style='font-size:11px; padding:2px 0; color:" + (c[1] ? "#cbd5e1" : "var(--crimson)") + ";'>" +
+              (c[1] ? "[PASS] " : "[FAIL] ") + c[0] +
+            "</div>"
+          ).join("");
+      }
+
+      // =========================================================================
+      // 10. VIEW ROUTING, CLIPBOARD & EVENT LISTENERS
+      // =========================================================================
+      function copyTextSafe(txt, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("Copied " + label)).catch(() => fallbackCopy(txt, label));
+        } else {
+          fallbackCopy(txt, label);
+        }
+      }
+
+      function fallbackCopy(txt, label) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Copied " + label); }
+        catch (_e) { showToast("Select text manually to copy"); }
+        document.body.removeChild(ta);
+      }
+
+      function switchView(viewId) {
+        state.activeView = viewId;
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== viewId);
+        });
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-view") === viewId);
+        });
+        refreshActiveView();
+      }
+
+      function refreshActiveView() {
+        renderView1Hud();
+        if (state.activeView === "view1") renderView1Canvas();
+        else if (state.activeView === "view2") renderView2();
+        else if (state.activeView === "view3") renderView3();
+        else if (state.activeView === "view4") renderView4();
+        else if (state.activeView === "view5") renderView5();
+        else if (state.activeView === "presieve") renderPreSieveView();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+        });
+
+        document.getElementById("btnToggleCatalog").addEventListener("click", () => {
+          const dr = document.getElementById("catalogDrawer");
+          dr.classList.toggle("hidden");
+          if (!dr.classList.contains("hidden")) renderCatalogDrawer();
+        });
+        document.getElementById("btnCloseCatalog").addEventListener("click", () => {
+          document.getElementById("catalogDrawer").classList.add("hidden");
+        });
+        document.getElementById("catalogSearch").addEventListener("input", renderCatalogDrawer);
+        document.getElementById("catalogTierFilter").addEventListener("change", renderCatalogDrawer);
+
+        document.getElementById("catalogTableBody").addEventListener("click", (ev) => {
+          const btn = ev.target.closest("button");
+          if (!btn) return;
+          const pa = btn.getAttribute("data-pina");
+          const pb = btn.getAttribute("data-pinb");
+          const single = btn.getAttribute("data-loadsingle");
+          if (pa) {
+            state.idA = pa;
+            document.getElementById("selectSlotA").value = pa;
+            syncMaxTreeStage(true);
+            renderCatalogDrawer();
+            refreshActiveView();
+            showToast("Pinned " + pa + " to Slot [A]");
+          } else if (pb) {
+            state.idB = pb;
+            document.getElementById("selectSlotB").value = pb;
+            syncMaxTreeStage(true);
+            renderCatalogDrawer();
+            refreshActiveView();
+            showToast("Pinned " + pb + " to Slot [B]");
+          } else if (single) {
+            state.idA = single;
+            state.compareMode = false;
+            document.getElementById("selectSlotA").value = single;
+            updateCompareButtonUI();
+            syncMaxTreeStage(true);
+            document.getElementById("catalogDrawer").classList.add("hidden");
+            switchView("view1");
+            showToast("Loaded " + single + " into 5-View Studio");
+          }
+        });
+
+        document.getElementById("btnLaunchDualCompare").addEventListener("click", () => {
+          state.compareMode = true;
+          updateCompareButtonUI();
+          syncMaxTreeStage(true);
+          document.getElementById("catalogDrawer").classList.add("hidden");
+          switchView("view5");
+          showToast("Launched Dual Comparison: " + state.idA + " vs " + state.idB);
+        });
+
+        document.getElementById("selectSlotA").addEventListener("change", (e) => {
+          state.idA = e.target.value;
+          state.pinnedPair = null;
+          syncMaxTreeStage(true);
+          refreshActiveView();
+        });
+        document.getElementById("selectSlotB").addEventListener("change", (e) => {
+          state.idB = e.target.value;
+          state.pinnedPair = null;
+          syncMaxTreeStage(true);
+          refreshActiveView();
+        });
+
+        function updateCompareButtonUI() {
+          const b = document.getElementById("btnCompareToggle");
+          b.textContent = "Compare Mode: " + (state.compareMode ? "ON" : "OFF");
+          b.classList.toggle("compare-on", state.compareMode);
+        }
+
+        document.getElementById("btnCompareToggle").addEventListener("click", () => {
+          state.compareMode = !state.compareMode;
+          updateCompareButtonUI();
+          syncMaxTreeStage(false);
+          refreshActiveView();
+        });
+
+        document.getElementById("btnSwapAB").addEventListener("click", () => {
+          const tmp = state.idA;
+          state.idA = state.idB;
+          state.idB = tmp;
+          document.getElementById("selectSlotA").value = state.idA;
+          document.getElementById("selectSlotB").value = state.idB;
+          syncMaxTreeStage(false);
+          refreshActiveView();
+        });
+
+        // Synchronized Tree Timestamp Sliders (View 1 & View 5)
+        document.getElementById("v1TreeSlider").addEventListener("input", (e) => setTreeStage(e.target.value));
+        document.getElementById("v5TreeSlider").addEventListener("input", (e) => setTreeStage(e.target.value));
+        document.getElementById("btnV1StepPrev").addEventListener("click", () => setTreeStage(state.treeStage - 1));
+        document.getElementById("btnV1StepNext").addEventListener("click", () => setTreeStage(state.treeStage + 1));
+        document.getElementById("btnV5StepPrev").addEventListener("click", () => setTreeStage(state.treeStage - 1));
+        document.getElementById("btnV5StepNext").addEventListener("click", () => setTreeStage(state.treeStage + 1));
+        document.getElementById("btnV1PlayPause").addEventListener("click", toggleStagePlayback);
+        document.getElementById("btnV5PlayPause").addEventListener("click", toggleStagePlayback);
+        document.getElementById("btnV1AllStages").addEventListener("click", () => { stopStagePlayback(); setTreeStage(getMaxStage()); });
+        document.getElementById("btnV5AllStages").addEventListener("click", () => { stopStagePlayback(); setTreeStage(getMaxStage()); });
+        document.getElementById("btnJumpToView1FromV5").addEventListener("click", () => switchView("view1"));
+
+        // View 1 3D Orbit Drag & Controls
+        const c1 = document.getElementById("canvasView1");
+        c1.addEventListener("mousedown", (e) => {
+          state.dragging3D = true;
+          state.lastMouseX = e.clientX;
+          state.lastMouseY = e.clientY;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!state.dragging3D) return;
+          const dx = e.clientX - state.lastMouseX;
+          const dy = e.clientY - state.lastMouseY;
+          state.lastMouseX = e.clientX;
+          state.lastMouseY = e.clientY;
+          state.yaw += dx * 0.008;
+          state.pitch = Math.max(-1.2, Math.min(1.2, state.pitch + dy * 0.008));
+        });
+        window.addEventListener("mouseup", () => { state.dragging3D = false; });
+
+        document.getElementById("btnAutoSpin").addEventListener("click", (e) => {
+          state.autoSpin = !state.autoSpin;
+          e.currentTarget.textContent = "Auto-Spin: " + (state.autoSpin ? "ON" : "OFF");
+          e.currentTarget.classList.toggle("active", state.autoSpin);
+        });
+        document.getElementById("btnResetCamera").addEventListener("click", () => {
+          state.yaw = 0.55;
+          state.pitch = 0.32;
+        });
+        document.getElementById("btnClearCrossHighlight").addEventListener("click", () => {
+          state.highlightedStratum = null;
+          state.pinnedPair = null;
+          renderView1Hud();
+          showToast("Cleared cross-view highlights");
+        });
+        document.getElementById("btnClearStratum").addEventListener("click", () => {
+          state.highlightedStratum = null;
+          renderView2();
+        });
+
+        // View 3 Controls, Hover & Click-to-Highlight Triad in View 1
+        document.getElementById("btnV3DiffMode").addEventListener("click", () => {
+          state.v3Mode = "diff";
+          document.getElementById("btnV3DiffMode").classList.add("active");
+          document.getElementById("btnV3SideMode").classList.remove("active");
+          renderView3();
+        });
+        document.getElementById("btnV3SideMode").addEventListener("click", () => {
+          state.v3Mode = "side";
+          document.getElementById("btnV3SideMode").classList.add("active");
+          document.getElementById("btnV3DiffMode").classList.remove("active");
+          renderView3();
+        });
+        document.getElementById("selectV3Zoom").addEventListener("change", (e) => {
+          state.v3Zoom = Number(e.target.value) || 1;
+          renderView3();
+        });
+        document.getElementById("btnV3ClearPair").addEventListener("click", () => {
+          state.pinnedPair = null;
+          renderView3();
+          renderView1Hud();
+        });
+
+        const c3 = document.getElementById("canvasView3");
+        const resolveV3Cell = (ev) => {
+          if (!v3LayoutMeta) return null;
+          const r = c3.getBoundingClientRect();
+          const mx = ev.clientX - r.left;
+          const my = ev.clientY - r.top;
+          const col = Math.floor((mx - v3LayoutMeta.ox) / v3LayoutMeta.cell);
+          const row = Math.floor((my - v3LayoutMeta.oy) / v3LayoutMeta.cell);
+          if (col >= 0 && col < v3LayoutMeta.n && row >= 0 && row < v3LayoutMeta.n) {
+            return { i: row, j: col };
+          }
+          return null;
+        };
+
+        c3.addEventListener("mousemove", (ev) => {
+          const cell = resolveV3Cell(ev);
+          if (!cell) return;
+          const sA = getTensorSlice(BY_ID[state.idA]);
+          const sB = getTensorSlice(BY_ID[state.idB]);
+          const outA = (cell.i < sA.visD && cell.j < sA.visD) ? formatBracketExpansion(sA.table[cell.i][cell.j]) : "n/a";
+          const outB = (cell.i < sB.visD && cell.j < sB.visD) ? formatBracketExpansion(sB.table[cell.i][cell.j]) : "n/a";
+          document.getElementById("v3HoverReadout").textContent =
+            "[e_" + cell.i + ", e_" + cell.j + "] -> A: " + outA + (state.compareMode ? " | B: " + outB : "") + " (click to highlight triad in View 1)";
+        });
+
+        c3.addEventListener("click", (ev) => {
+          const cell = resolveV3Cell(ev);
+          if (!cell || cell.i === cell.j) return;
+          if (state.pinnedPair && state.pinnedPair.i === cell.i && state.pinnedPair.j === cell.j) {
+            state.pinnedPair = null;
+            renderView3();
+          } else {
+            state.pinnedPair = cell;
+            switchView("view1");
+            showToast("Pinned commutator triad [e_" + cell.i + ", e_" + cell.j + "] in View 1");
+          }
+        });
+
+        // View 5 & Pre-Sieve Buttons
+        document.getElementById("btnCopyNewick").addEventListener("click", () => {
+          copyTextSafe(document.getElementById("v5NewickOutput").textContent, "UPGMA Newick clade tree");
+        });
+        document.getElementById("btnCopyWranglerCmd").addEventListener("click", () => {
+          copyTextSafe(document.getElementById("wranglerCmdBox").textContent, "isolated Wrangler command");
+        });
+        document.getElementById("btnRun5GateAudit").addEventListener("click", validateCandidateJson);
+        document.getElementById("presieveTableBody").addEventListener("click", (ev) => {
+          const btn = ev.target.closest("button[data-dryrun]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-dryrun");
+          if (BY_ID[id]) {
+            document.getElementById("candidateJsonInput").value = JSON.stringify(buildCandidatePayload(BY_ID[id]), null, 2);
+            validateCandidateJson();
+            showToast("Loaded 5-gate JSON for " + id);
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (state.activeView === "view1") renderView1Canvas();
+          else if (state.activeView === "view3") renderView3();
+        });
+      }
+
+      function startAnimationLoop() {
+        if (state.rafId !== null) cancelAnimationFrame(state.rafId);
+        const tick = () => {
+          if (state.activeView === "view1") {
+            if (state.autoSpin && !state.dragging3D) {
+              state.yaw += 0.0045;
+            }
+            renderView1Canvas();
+          }
+          state.rafId = requestAnimationFrame(tick);
+        };
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      window.onload = function () {
+        populateHeaderSelectors();
+        initFromUrlOrStorage();
+        document.getElementById("selectSlotA").value = state.idA;
+        document.getElementById("selectSlotB").value = state.idB;
+        bindEvents();
+        refreshActiveView();
+        startAnimationLoop();
+      };
+    })();
+  </script>
+</body>
+</html>

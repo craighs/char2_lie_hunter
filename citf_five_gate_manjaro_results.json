@@ -1,0 +1,195 @@
+{
+  "local_d15_records": [
+    {
+      "dim": 15,
+      "dim_Der": 19,
+      "name": "W1_4_H2_Simple_Class_1",
+      "outer_H1": 4,
+      "restricted_2": false,
+      "rho_min": 2,
+      "status": "SIMPLE",
+      "strong_sandwiches": 575,
+      "weak_sq0": 575,
+      "weisfeiler_codim_r": 1,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_2",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_3",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_4",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_5",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_6",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_7",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "dim_Der": 19,
+      "name": "W1_4_H2_Simple_Class_8",
+      "outer_H1": 4,
+      "restricted_2": false,
+      "rho_min": 2,
+      "status": "SIMPLE",
+      "strong_sandwiches": 31,
+      "weak_sq0": 175,
+      "weisfeiler_codim_r": 2,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_9",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "name": "W1_4_H2_Simple_Class_10",
+      "status": "QUARANTINED_JACOBI"
+    },
+    {
+      "dim": 15,
+      "dim_Der": 20,
+      "name": "Kap3_6_H2_Simple_Class_11",
+      "outer_H1": 5,
+      "restricted_2": false,
+      "rho_min": 4,
+      "status": "SIMPLE",
+      "strong_sandwiches": 1,
+      "weak_sq0": 151,
+      "weisfeiler_codim_r": 4,
+      "witt2_liftable_Bockstein_zero": true
+    },
+    {
+      "dim": 15,
+      "dim_Der": 19,
+      "name": "Kap3_6_H2_Simple_Class_12",
+      "outer_H1": 4,
+      "restricted_2": false,
+      "rho_min": 4,
+      "status": "SIMPLE",
+      "strong_sandwiches": 1,
+      "weak_sq0": 79,
+      "weisfeiler_codim_r": 3,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 15,
+      "dim_Der": 19,
+      "name": "Kap3_6_H2_Simple_Class_13",
+      "outer_H1": 4,
+      "restricted_2": false,
+      "rho_min": 4,
+      "status": "SIMPLE",
+      "strong_sandwiches": 1,
+      "weak_sq0": 79,
+      "weisfeiler_codim_r": 4,
+      "witt2_liftable_Bockstein_zero": false
+    }
+  ],
+  "reference_benchmarks": [
+    {
+      "derived_dim": 1,
+      "dim": 3,
+      "name": "sl_2(F_2) [3D Nilpotent Control]",
+      "status": "NON_SIMPLE"
+    },
+    {
+      "dim": 3,
+      "dim_Der": 5,
+      "name": "W(1; 2)^(1) [3D Simple Zassenhaus]",
+      "outer_H1": 2,
+      "restricted_2": false,
+      "rho_min": 2,
+      "status": "SIMPLE",
+      "strong_sandwiches": 0,
+      "weak_sq0": 0,
+      "weisfeiler_codim_r": null,
+      "witt2_liftable_Bockstein_zero": true
+    },
+    {
+      "dim": 7,
+      "dim_Der": 10,
+      "name": "W(1; 3)^(1) [7D Mersenne Zassenhaus]",
+      "outer_H1": 3,
+      "restricted_2": false,
+      "rho_min": 2,
+      "status": "SIMPLE",
+      "strong_sandwiches": 7,
+      "weak_sq0": 7,
+      "weisfeiler_codim_r": 1,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 14,
+      "dim_Der": 21,
+      "name": "H(4; 1)^(2) ~= psl_4(F_2) [14D]",
+      "outer_H1": 7,
+      "restricted_2": true,
+      "rho_min": 6,
+      "status": "SIMPLE",
+      "strong_sandwiches": 0,
+      "weak_sq0": 315,
+      "weisfeiler_codim_r": null,
+      "witt2_liftable_Bockstein_zero": true
+    },
+    {
+      "dim": 14,
+      "dim_Der": 20,
+      "name": "Kap_3(4) = K_orth(4) [14D Orthogonal Gradient]",
+      "outer_H1": 6,
+      "restricted_2": false,
+      "rho_min": 6,
+      "status": "SIMPLE",
+      "strong_sandwiches": 0,
+      "weak_sq0": 99,
+      "weisfeiler_codim_r": null,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 15,
+      "dim_Der": 19,
+      "name": "W(1; 4)^(1) [15D Zassenhaus]",
+      "outer_H1": 4,
+      "restricted_2": false,
+      "rho_min": 2,
+      "status": "SIMPLE",
+      "strong_sandwiches": 575,
+      "weak_sq0": 575,
+      "weisfeiler_codim_r": 1,
+      "witt2_liftable_Bockstein_zero": false
+    },
+    {
+      "dim": 15,
+      "dim_Der": 20,
+      "name": "Kap_alt(4) [15D Symplectic Alternating]",
+      "outer_H1": 5,
+      "restricted_2": false,
+      "rho_min": 4,
+      "status": "SIMPLE",
+      "strong_sandwiches": 1,
+      "weak_sq0": 151,
+      "weisfeiler_codim_r": 4,
+      "witt2_liftable_Bockstein_zero": true
+    }
+  ]
+}

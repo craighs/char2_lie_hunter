@@ -5,9 +5,9 @@
   "d15_noncentral_simple_strata_recovered": 1,
   "d15_catalog_13_classes_covered": true,
   "zero_false_drops_verified": true,
-  "peak_rss_kb": 308364,
+  "peak_rss_kb": 348832,
   "peak_rss_under_64mb_target": false,
-  "total_elapsed_us": 25901318,
+  "total_elapsed_us": 24534127,
   "wp2_gauge_groups_verified": 2,
   "tiers": [
     {
@@ -24,8 +24,8 @@
       "exact_jacobi_survivors": 38,
       "canonical_gauge_orbits": 11,
       "speedup_x100": 1089,
-      "rss_kb": 166448,
-      "elapsed_us": 22242318
+      "rss_kb": 226324,
+      "elapsed_us": 21000306
     },
     {
       "algebra_name": "W(1;5)' + H(2;(2,3);Phi(1))'",
@@ -41,8 +41,8 @@
       "exact_jacobi_survivors": 9,
       "canonical_gauge_orbits": 9,
       "speedup_x100": 381774870755,
-      "rss_kb": 168316,
-      "elapsed_us": 277218
+      "rss_kb": 226324,
+      "elapsed_us": 244423
     },
     {
       "algebra_name": "H(2;(3,3);Phi(1))'",
@@ -58,8 +58,8 @@
       "exact_jacobi_survivors": 6,
       "canonical_gauge_orbits": 6,
       "speedup_x100": 18600,
-      "rss_kb": 308364,
-      "elapsed_us": 1098456
+      "rss_kb": 344960,
+      "elapsed_us": 752380
     },
     {
       "algebra_name": "H(2;(3,4);Phi(1))'",
@@ -75,8 +75,8 @@
       "exact_jacobi_survivors": 6,
       "canonical_gauge_orbits": 6,
       "speedup_x100": 63000,
-      "rss_kb": 308364,
-      "elapsed_us": 552596
+      "rss_kb": 345724,
+      "elapsed_us": 344640
     },
     {
       "algebra_name": "H(2;(4,4);Phi(1))'",
@@ -92,8 +92,8 @@
       "exact_jacobi_survivors": 3,
       "canonical_gauge_orbits": 2,
       "speedup_x100": 266,
-      "rss_kb": 308364,
-      "elapsed_us": 424150
+      "rss_kb": 348832,
+      "elapsed_us": 508965
     }
   ]
 }

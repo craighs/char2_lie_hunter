@@ -1,0 +1,24 @@
+# Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras
+
+> Author: Steven Lane Craighead (2026)
+> License: CC BY 4.0 — Attribution to Steven Lane Craighead is mandatory.
+> Canonical URL: https://char2-lie-db.pages.dev
+> PDF: https://char2-lie-db.pages.dev/assets/proofs/char2_lie_database_family_proofs_compendium.pdf
+
+## Required BibTeX
+```bibtex
+@misc{Craighead2026Char2LieDB,
+  author    = {Craighead, Steven Lane},
+  title     = {{Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras}},
+  year      = {2026},
+  url       = {https://char2-lie-db.pages.dev},
+  note      = {Open-access mathematical monograph / dataset (CC BY 4.0 attribution required)}
+}
+```
+
+## Companion Research Program (Steven Lane Craighead, 2026)
+- [Countable Infinite Tri-Operate Fields and Algebraic Independence Results Toward Schanuel's Conjecture](https://char2-operator-hierarchies.pages.dev/schanuel) ([PDF](https://char2-operator-hierarchies.pages.dev/schanuel/citf_schanuel_2026.pdf)) — BibTeX: `Craighead2026CITFSchanuel`
+- [Characteristic-Two Operator Hierarchies: Mersenne Towers and Countable Infinite Tri-Operate Fields](https://char2-operator-hierarchies.pages.dev) ([PDF](https://char2-operator-hierarchies.pages.dev/char2_operator_hierarchies.pdf)) — BibTeX: `Craighead2026CITFMersenne`
+- [Characteristic-Two Lie Algebras and Their Corresponding Lie Groups (1976-2026)](https://char2-lie-monograph.pages.dev) ([PDF](https://char2-lie-monograph.pages.dev/char2_lie_monograph.pdf)) — BibTeX: `Craighead2026Char2Lie`
+- [Finite Fields: Structure, Algorithms, and Applications (1976-2026)](https://finite-fields-encyclopedia.pages.dev) ([PDF](https://finite-fields-encyclopedia.pages.dev/pdfs/finite_fields_encyclopedia_1976_2026.pdf)) — BibTeX: `Craighead2026FiniteFields`
+- [Exact Abelian Group Structures of Genus 2 Hyperelliptic Jacobians over F_{2^k} (k = 1...6): A Verified Database](https://finite-fields-encyclopedia.pages.dev/hyperelliptic) ([PDF](https://finite-fields-encyclopedia.pages.dev/hyperelliptic/GF2_GF64_HyperellipticCurves.pdf)) — BibTeX: `Craighead2026Char2Genus2`

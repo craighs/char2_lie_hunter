@@ -60,6 +60,9 @@ pub fn export_sagemath(meta: &AlgebraMeta, tensor: &DecodedTensor) -> String {
     let _ = writeln!(s, "# ==========================================================================");
     let _ = writeln!(s, "# char2_lie_hunter :: SageMath Verification Script");
     let _ = writeln!(s, "# Algebra ID : {}", meta.id);
+    if !meta.aliases.is_empty() {
+        let _ = writeln!(s, "# Aliases    : {}", meta.aliases.join(", "));
+    }
     let _ = writeln!(s, "# Stage      : {}{} | Family: {}", meta.stage, meta.sub_stage, meta.family);
     let _ = writeln!(s, "# Dimension  : {} (Superalgebra: {})", meta.dimension, meta.is_superalgebra);
     let _ = writeln!(s, "# Invariants : Stratum={} | dim Der(L)={} | dim H^1={} | dim H^2={}",
@@ -192,6 +195,14 @@ pub fn export_zenodo_json(meta: &AlgebraMeta, tensor: &DecodedTensor, audit: &Li
     let mut s = String::with_capacity(4096);
     let _ = writeln!(s, "{{");
     let _ = writeln!(s, "  \"id\": {:?},", meta.id);
+    let _ = write!(s, "  \"aliases\": [");
+    for (idx, alias) in meta.aliases.iter().enumerate() {
+        if idx > 0 {
+            let _ = write!(s, ", ");
+        }
+        let _ = write!(s, "{:?}", alias);
+    }
+    let _ = writeln!(s, "],");
     let _ = writeln!(s, "  \"source_file\": {:?},", meta.source_file);
     let _ = writeln!(s, "  \"stage\": {},", meta.stage);
     let _ = writeln!(s, "  \"sub_stage\": {:?},", meta.sub_stage);

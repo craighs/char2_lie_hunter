@@ -1,0 +1,2 @@
+{"source":"stage19_citf_d31_d63_contact_galois_strata.json","name":"unparsed_candidate","gate":"Gate1_Schema","alt_errors":0,"jacobi_errors":0,"first_failing_triple":null,"reason":"missing integer 'dim' or 'd' field"}
+{"source":"stage19_citf_d31_skryabin_strata.json","name":"unparsed_candidate","gate":"Gate1_Schema","alt_errors":0,"jacobi_errors":0,"first_failing_triple":null,"reason":"candidate JSON must provide 'brackets', 'triples', 'dense_u64_upper', or 'format': 'procedural'"}

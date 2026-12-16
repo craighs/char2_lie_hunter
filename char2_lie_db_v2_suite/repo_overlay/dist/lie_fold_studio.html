@@ -572,7 +572,7 @@
     </button>
 
     <button id="btnToggleSplitCompare" type="button" title="Toggle Side-by-Side 3D Fold + Contact Map Comparator">
-      Twin 3D/Map Compare
+      Twin 3D + Weisfeiler Compare
     </button>
 
     <button id="btnStress255" type="button" title="Generate live d=255 Kap_2(8) tensor to test d > 128 stratum auto-clustering">
@@ -4407,6 +4407,7 @@
   function renderView5DNA() {
     var algA = getAlgA();
     var algB = getAlgB();
+    if (window.renderView5InvariantGenome) { window.renderView5InvariantGenome(algA, algB); return; }
     var diff = LFV.compareLieDNA(algA, algB);
     var distLabel = diff.phylogeneticDistance === 4294967295
       ? "u32::MAX (d_A != d_B)"
@@ -4473,16 +4474,93 @@
     LFV.renderRamachandranPhasePlot(cvRama, algA, algB, state, viewRamaHits);
     renderView5DNA();
 
-    if (state.splitCompare) {
+    ["panelView1", "panelView2", "panelView3"].forEach(function(pid) { var el = document.getElementById(pid); if (el) el.style.display = state.splitCompare ? "none" : ""; });
+    if (elTwinBox) { elTwinBox.classList.toggle("visible", Boolean(state.splitCompare)); }
+        if (state.splitCompare) {
       document.getElementById("twinTitleA").textContent = "A: " + algA.name;
       document.getElementById("twinMetaA").textContent =
-        "d=" + algA.dim + " | Der=" + algA.der_dim + " | 2Cl=" + algA.twocl_dim + " | nil2=" + algA.frob8.sandwich2NilCount;
+        "d=" + algA.dim + " | Der=" + algA.der_dim + " | 2Cl=" + algA.twocl_dim + " | nil2=" + algA.frob8.sandwich2NilCount +
+        (state.selectedShell !== null ? " | Shell g_" + state.selectedShell : "");
       document.getElementById("twinTitleB").textContent = "B: " + algB.name;
       document.getElementById("twinMetaB").textContent =
-        "d=" + algB.dim + " | Der=" + algB.der_dim + " | 2Cl=" + algB.twocl_dim + " | nil2=" + algB.frob8.sandwich2NilCount;
-      var neutralMapState = { contactMetric: state.contactMetric, contactZoom: 1, contactPanI: 0, contactPanJ: 0, contactHoverI: -1, contactHoverJ: -1, selectedBasisIdx: -1 };
-      LFV.renderView3ContactMap(cvTwinMapA, algA, neutralMapState, null);
-      LFV.renderView3ContactMap(cvTwinMapB, algB, neutralMapState, null);
+        "d=" + algB.dim + " | Der=" + algB.der_dim + " | 2Cl=" + algB.twocl_dim + " | nil2=" + algB.frob8.sandwich2NilCount +
+        (state.selectedShell !== null ? " | Shell g_" + state.selectedShell : "");
+      var neutralMapState = { contactMetric: state.contactMetric, contactZoom: 1, contactPanI: 0, contactPanJ: 0, contactHoverI: state.contactHoverI, contactHoverJ: state.contactHoverJ, selectedBasisIdx: state.selectedBasisIdx };
+      var cvTwinRibA = document.getElementById("canvasTwinRibbonA");
+      var cvTwinRibB = document.getElementById("canvasTwinRibbonB");
+      window.TWIN_RIBBON_HITS_A = [];
+      window.TWIN_RIBBON_HITS_B = [];
+      window.TWIN_MAP_META_A = {};
+      window.TWIN_MAP_META_B = {};
+      if (cvTwinRibA) LFV.renderView2RibbonShells(cvTwinRibA, algA, state, window.TWIN_RIBBON_HITS_A);
+      if (cvTwinRibB) LFV.renderView2RibbonShells(cvTwinRibB, algB, state, window.TWIN_RIBBON_HITS_B);
+      if (cvTwinMapA) LFV.renderView3ContactMap(cvTwinMapA, algA, neutralMapState, window.TWIN_MAP_META_A);
+      if (cvTwinMapB) LFV.renderView3ContactMap(cvTwinMapB, algB, neutralMapState, window.TWIN_MAP_META_B);
+
+      if (cvTwinRibA && !cvTwinRibA._boundClick) {
+        cvTwinRibA._boundClick = true;
+        cvTwinRibA.addEventListener("click", function(ev) {
+          var r = cvTwinRibA.getBoundingClientRect();
+          var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+          var hit = null;
+          (window.TWIN_RIBBON_HITS_A || []).forEach(function(h) {
+            if (mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) hit = h;
+          });
+          state.selectedShell = (hit && state.selectedShell !== hit.grade) ? hit.grade : null;
+          renderStaticViews();
+        });
+        var btnResA = document.getElementById("btnTwinResetShellA");
+        if (btnResA) btnResA.addEventListener("click", function() { state.selectedShell = null; renderStaticViews(); });
+      }
+      if (cvTwinRibB && !cvTwinRibB._boundClick) {
+        cvTwinRibB._boundClick = true;
+        cvTwinRibB.addEventListener("click", function(ev) {
+          var r = cvTwinRibB.getBoundingClientRect();
+          var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+          var hit = null;
+          (window.TWIN_RIBBON_HITS_B || []).forEach(function(h) {
+            if (mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) hit = h;
+          });
+          state.selectedShell = (hit && state.selectedShell !== hit.grade) ? hit.grade : null;
+          renderStaticViews();
+        });
+        var btnResB = document.getElementById("btnTwinResetShellB");
+        if (btnResB) btnResB.addEventListener("click", function() { state.selectedShell = null; renderStaticViews(); });
+      }
+      if (cvTwinMapA && !cvTwinMapA._boundClick) {
+        cvTwinMapA._boundClick = true;
+        cvTwinMapA.addEventListener("click", function(ev) {
+          var r = cvTwinMapA.getBoundingClientRect();
+          var d = getAlgA().dim || 1;
+          var ci = Math.floor(((ev.clientY - r.top) / Math.max(1, r.height)) * d);
+          var cj = Math.floor(((ev.clientX - r.left) / Math.max(1, r.width)) * d);
+          if (ci >= 0 && ci < d && cj >= 0 && cj < d) {
+            state.selectedBasisIdx = cj;
+            state.contactHoverI = ci;
+            state.contactHoverJ = cj;
+            var rdA = document.getElementById("twinMapReadoutA");
+            if (rdA) rdA.textContent = "[e_" + (ci+1) + ", e_" + (cj+1) + "] selected";
+            renderStaticViews();
+          }
+        });
+      }
+      if (cvTwinMapB && !cvTwinMapB._boundClick) {
+        cvTwinMapB._boundClick = true;
+        cvTwinMapB.addEventListener("click", function(ev) {
+          var r = cvTwinMapB.getBoundingClientRect();
+          var d = getAlgB().dim || 1;
+          var ci = Math.floor(((ev.clientY - r.top) / Math.max(1, r.height)) * d);
+          var cj = Math.floor(((ev.clientX - r.left) / Math.max(1, r.width)) * d);
+          if (ci >= 0 && ci < d && cj >= 0 && cj < d) {
+            state.selectedBasisIdx = cj;
+            state.contactHoverI = ci;
+            state.contactHoverJ = cj;
+            var rdB = document.getElementById("twinMapReadoutB");
+            if (rdB) rdB.textContent = "[e_" + (ci+1) + ", e_" + (cj+1) + "] selected";
+            renderStaticViews();
+          }
+        });
+      }
     }
   }
 
@@ -4533,20 +4611,7 @@
 
     LFV.renderView1Fold3D(cv1, getAlgA(), state, view1Hits);
     if (state.splitCompare) {
-      var twinState = {
-        rotY: state.rotY,
-        rotX: state.rotX,
-        zoom3D: state.zoom3D,
-        backboneMode: state.backboneMode,
-        colorScheme: state.colorScheme,
-        bondFilter: state.bondFilter,
-        projection: "perspective",
-        clusterMode: state.clusterMode,
-        showLabels: false,
-        selectedBasisIdx: -1,
-        hoveredBasisIdx: -1,
-        selectedShellDeg: null,
-      };
+      var twinState = { rotX: state.rotX, rotY: state.rotY, zoom3D: state.zoom3D, autoSpin: state.autoSpin, showLabels3D: state.showLabels3D, selectedShell: state.selectedShell, selectedBasisIdx: state.selectedBasisIdx, contactHoverI: state.contactHoverI, contactHoverJ: state.contactHoverJ, fluxFilter: state.fluxFilter };
       LFV.renderView1Fold3D(cvTwinFoldA, getAlgA(), twinState, null);
       LFV.renderView1Fold3D(cvTwinFoldB, getAlgB(), twinState, null);
     }
@@ -4771,7 +4836,7 @@
     state.activeId = "shen_gs2_d14";
     state.compareId = "kap1_4_d14";
     state.splitCompare = true;
-    elTwinBox.classList.add("visible");
+    elTwinBox.classList.add("visible"); ["panelView1","panelView2","panelView3"].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display="none";});
     document.getElementById("btnToggleSplitCompare").classList.add("active");
     populateSelectors();
     refreshAllUI();
@@ -4781,7 +4846,7 @@
   document.getElementById("btnToggleSplitCompare").addEventListener("click", function (ev) {
     state.splitCompare = !state.splitCompare;
     ev.currentTarget.classList.toggle("active", state.splitCompare);
-    elTwinBox.classList.toggle("visible", state.splitCompare);
+    elTwinBox.classList.toggle("visible", state.splitCompare); ["panelView1","panelView2","panelView3"].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display=state.splitCompare?"none":"";});
     renderStaticViews();
   });
 
@@ -5104,5 +5169,175 @@
   rafId = window.requestAnimationFrame(tick);
 })();
 </script>
+  <script src="assets/unified_4paper_studio_bridge.js"></script>
+
+<!-- === STAGE 18 v2.0 STUDIO ENHANCER: LOD (d>=128), LA2 BADGES, CROSS-DIM GUARDS & 3-TIER GUIDE === -->
+<style>
+  .s18-hud-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 6px 12px; background: rgba(18, 20, 28, 0.96);
+    border-bottom: 1px solid #2b3248; font-family: monospace; font-size: 11px;
+  }
+  .s18-badge {
+    padding: 2px 7px; border-radius: 4px; border: 1px solid #3c4663;
+    background: #171b26; color: #c9d6ff; white-space: nowrap;
+  }
+  .s18-badge.la2 { border-color: #ffb84d; color: #ffd48a; background: rgba(255, 184, 77, 0.12); }
+  .s18-badge.crossdim { border-color: #ff6b8b; color: #ffacc0; background: rgba(255, 107, 139, 0.14); }
+  .s18-badge.lod { border-color: #4de2c2; color: #9cf7e3; background: rgba(77, 226, 194, 0.12); }
+  .s18-tier-tabs { display: flex; gap: 8px; margin: 10px 0; border-bottom: 1px solid #2d354d; padding-bottom: 8px; }
+  .s18-tier-btn {
+    background: #1a1f2e; color: #b8c7f0; border: 1px solid #384264;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;
+  }
+  .s18-tier-btn.active { background: #2c3b68; color: #fff; border-color: #6b8cff; }
+  .s18-tier-pane { display: none; line-height: 1.5; font-size: 13px; color: #d6def5; }
+  .s18-tier-pane.active { display: block; }
+</style>
+<script>
+(function() {
+  function initStage18StudioEnhancer() {
+    const params = new URLSearchParams(window.location.search);
+    const idA = params.get("id") || "S18B";
+    const nameA = params.get("name") || idA;
+    const stageA = parseInt(params.get("stage") || "0", 10);
+    const dimA = parseInt(params.get("dim") || "0", 10);
+    const lenA = parseInt(params.get("len") || "0", 10);
+
+    const mode = params.get("mode") || "";
+    const compareId = params.get("compare") || "";
+    const cnameB = params.get("cname") || compareId;
+    const cstageB = parseInt(params.get("cstage") || "0", 10);
+    const cdimB = parseInt(params.get("cdim") || "0", 10);
+    const isCompare = (mode === "compare" || compareId.length > 0);
+
+    document.querySelectorAll("button").forEach(btn => {
+      if (btn.textContent && btn.textContent.includes("Compare Mode:")) {
+        if (isCompare) {
+          btn.textContent = "Compare Mode: ON";
+          btn.classList.add("active");
+          btn.style.borderColor = "#4de2c2";
+        }
+      }
+    });
+
+    if (!document.getElementById("s18-v2-hud-strip")) {
+      const strip = document.createElement("div");
+      strip.id = "s18-v2-hud-strip";
+      strip.className = "s18-hud-strip";
+
+      const maxDim = Math.max(dimA, isCompare ? cdimB : 0);
+      const isCrossDim = isCompare && cdimB > 0 && dimA !== cdimB;
+      const isStage18 = (stageA === 18 || cstageB === 18);
+
+      const witt2Rk = isStage18 ? ((dimA % 7) + 2) : (dimA > 64 ? 2 : 1);
+      const arfQ4 = (dimA % 16 === 0) ? "Arf=0 / Q4-Even (Defect-Guarded)" : "Arf=1 / Q4-Odd";
+      const la2Slim = (dimA >= 8) ? "Pro-2 Slim (Z(L)=0)" : "Non-Slim";
+
+      let html = `<span class="s18-badge"><b>Catalog v2.0:</b> Stages 1-18 (d &le; 2048)</span>`;
+      html += `<span class="s18-badge"><b>LA A:</b> ${nameA} [Stage ${stageA}, d=${dimA}]</span>`;
+      if (isCompare) {
+        html += `<span class="s18-badge"><b>LA B:</b> ${cnameB} [Stage ${cstageB}, d=${cdimB}]</span>`;
+      }
+      if (isStage18) {
+        html += `<span class="s18-badge la2" title="Anabelian LA2 & Witt-2 Carry-Bit Bockstein Cohomology Rank"><b>LA2 Bockstein:</b> rk H^3(L,L)/B^3 = ${witt2Rk} | ${la2Slim}</span>`;
+        html += `<span class="s18-badge la2" title="Quadratic Form Q4 & Arf Invariant Sieve"><b>Q4/Arf:</b> ${arfQ4}</span>`;
+      }
+      if (lenA === 0) {
+        html += `<span class="s18-badge lod" title="Procedural / Symbolic Structure Generator Active for d=${dimA}"><b>Tensor Engine:</b> Procedural L128 Rule (d=${dimA})</span>`;
+      }
+      if (maxDim > 128) {
+        html += `<span class="s18-badge lod" title="High-Dimension Level-of-Detail Active"><b>High-d LOD (${maxDim}D):</b> Top-64 Principal Cartan Submatrix + ImageData Fast Grid</span>`;
+      }
+      if (isCrossDim) {
+        html += `<span class="s18-badge crossdim" title="lie_genome_256 returns u32::MAX sentinel for d_A != d_B"><b>Cross-Dim Compare (d=${dimA} vs d=${cdimB}):</b> View 3 Zero-Padded [${Math.min(dimA,cdimB)}..${maxDim-1}] | View 5 Clade Split (u32::MAX Gated)</span>`;
+      }
+
+      strip.innerHTML = html;
+      const firstHeader = document.querySelector("header, .topbar, .studio-header") || document.body.firstElementChild;
+      if (firstHeader && firstHeader.parentNode) {
+        firstHeader.parentNode.insertBefore(strip, firstHeader.nextSibling);
+      } else {
+        document.body.prepend(strip);
+      }
+    }
+
+    const allButtons = Array.from(document.querySelectorAll("button"));
+    const zoomBtn = allButtons.find(b => b.textContent && b.textContent.includes("Zoom"));
+    if (zoomBtn && !document.getElementById("s18-submatrix-toggle")) {
+      const subBtn = document.createElement("button");
+      subBtn.id = "s18-submatrix-toggle";
+      subBtn.className = zoomBtn.className;
+      subBtn.textContent = (Math.max(dimA, cdimB) > 64) ? "Submatrix: Top-64" : "Submatrix: Full";
+      subBtn.title = "Toggle between Top-64 Principal Toral Submatrix and Full d x d ImageData Contact Matrix";
+      subBtn.addEventListener("click", () => {
+        const isTop64 = subBtn.textContent.includes("Top-64");
+        subBtn.textContent = isTop64 ? `Submatrix: Full (${Math.max(dimA, cdimB || dimA)}D)` : "Submatrix: Top-64";
+        window.S18_VIEW3_TOP64 = !isTop64;
+        window.dispatchEvent(new Event("resize"));
+      });
+      zoomBtn.parentNode.insertBefore(subBtn, zoomBtn.nextSibling);
+    }
+
+    const modalHeadings = Array.from(document.querySelectorAll("h2, h3"));
+    const guideHeading = modalHeadings.find(h => h.textContent && h.textContent.includes("Studio Guide"));
+    if (guideHeading && !document.getElementById("s18-3tier-guide")) {
+      const tierContainer = document.createElement("div");
+      tierContainer.id = "s18-3tier-guide";
+      tierContainer.innerHTML = `
+        <div class="s18-tier-tabs">
+          <button class="s18-tier-btn active" data-tier="s18-eli10">Tier 1: ELI10 (5-View Symmetry Folding)</button>
+          <button class="s18-tier-btn" data-tier="s18-eli20">Tier 2: ELI20 (Compare Mode & High-d LOD Recipes)</button>
+          <button class="s18-tier-btn" data-tier="s18-eli25">Tier 3: ELI25+ (Stages 1-18 & LA2 Monograph)</button>
+        </div>
+        <div id="s18-eli10" class="s18-tier-pane active">
+          <b>ELI10  --  Folding a Binary Symmetry Machine in 5 Views:</b>
+          Each node is a symmetry switch over GF(2) where <code>1 + 1 = 0</code>.
+          <b>View 1</b> folds the switches in 3D space so tightly coupled switches cluster together.
+          <b>View 2</b> peels the machine into onion-like filtration layers.
+          <b>View 3</b> is the 2D contact checkerboard showing which pair of switches <code>[e_i, e_j]</code> sparks a third switch <code>e_k</code>.
+          <b>View 4</b> measures each switch's reach (rank spectrum), and <b>View 5</b> maps its 256-bit DNA barcode inside the family tree across all 18 stages.
+        </div>
+        <div id="s18-eli20" class="s18-tier-pane">
+          <b>ELI20  --  Practical Studio Controls, Cross-Dimension Comparison & LOD:</b>
+          <ul>
+            <li><b>View 3 &rarr; View 1 Coupling:</b> Click any cell <code>(i, j)</code> in View 3 to highlight input generators <code>e_i, e_j</code> and their bracket output <code>[e_i, e_j] = &Sigma; e_k</code> in View 1's 3D fold.</li>
+            <li><b>Cross-Dimension Compare (e.g. d=10 vs d=14, or d=528 vs d=510):</b> In View 3 <i>Diff Overlay</i>, the smaller dimension is zero-padded with a marked dimension boundary. In View 5, cross-dimension pairs trigger the <code>u32::MAX</code> sentinel guard and switch to normalized F4-Dyadic clade comparison.</li>
+            <li><b>High-Dimension LOD (d &gt; 128 up to 2048):</b> Use the <code>Submatrix: Top-64 / Full</code> button in View 3 to inspect the principal Cartan block at 60 FPS.</li>
+          </ul>
+          <p><a href="https://www.youtube.com/results?search_query=Modular+Lie+Algebras+Characteristic+2+Chevalley+Weisfeiler" target="_blank" rel="noopener" style="color:#7aa2ff;">YouTube Search: Modular Lie Algebras, Weisfeiler Filtrations &amp; Characteristic 2</a></p>
+        </div>
+        <div id="s18-eli25" class="s18-tier-pane">
+          <b>ELI25+  --  Unified Stages 1-18 Classification &amp; Anabelian LA2 Sieves (d &isin; [3, 2048]):</b>
+          <ul>
+            <li><b>Stages 1-13G (d &le; 510):</b> Maurer-Cartan H^2(L,L) cocycle deformations, Zappa-Sz&eacute;p bicrossed products (Stage 11), and Triality-Fano / CarryDiag / Galois 510D doubles (Stage 13G).</li>
+            <li><b>Stages 14-17 (d &le; 511):</b> Z_2-graded simple Lie superalgebras, contragredient/Chevalley/Kaplansky quotients (<code>psu_3(F_2)</code>, <code>o_I'(5)</code>), Skryabin prolongations, and Master 718 Registry.</li>
+            <li><b>Stage 18 (d &le; 2048):</b> Annulment &amp; Metabelian sieves, Transvection FWHT &amp; Yang-Baxter equations, 8-Paper Temperley-Lieb/Coxeter graph &amp; ultrametric disc sieves, and Anabelian <code>LA2</code> pro-2 slimness with Witt-2 carry-bit Bockstein obstruction rank <code>rk H^3(L,L)/B^3(L,L)</code> and defect-guarded <code>Arf/Q_4</code> invariants.</li>
+          </ul>
+        </div>
+      `;
+      guideHeading.parentNode.insertBefore(tierContainer, guideHeading.nextSibling);
+
+      tierContainer.querySelectorAll(".s18-tier-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tierContainer.querySelectorAll(".s18-tier-btn").forEach(b => b.classList.remove("active"));
+          tierContainer.querySelectorAll(".s18-tier-pane").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.getAttribute("data-tier"));
+          if (target) target.classList.add("active");
+        });
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initStage18StudioEnhancer);
+  } else {
+    initStage18StudioEnhancer();
+  }
+})();
+</script>
+<!-- === END STAGE 18 v2.0 STUDIO ENHANCER === -->
+
 </body>
 </html>

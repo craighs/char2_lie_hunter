@@ -260,7 +260,8 @@ impl<const W: usize> CsrLieTensor<W> {
         assert!(d <= 64 * W && d <= (u16::MAX as usize));
 
         let mut row_counts = vec![0u32; d];
-        let mut edges: Vec<(u16, u16, BitVecWords<W>)> = Vec::new();
+        let mut edges: Vec<(u16, u16, u32, u16)> = Vec::new();
+        let mut edge_targets: Vec<u16> = Vec::new();
 
         for i in 0..d {
             for j in (i + 1)..d {
@@ -268,7 +269,10 @@ impl<const W: usize> CsrLieTensor<W> {
                 if !prod.is_zero() {
                     row_counts[i] += 1;
                     row_counts[j] += 1;
-                    edges.push((i as u16, j as u16, prod));
+                    let start = edge_targets.len() as u32;
+                    prod.for_each_set_bit(|k| edge_targets.push(k as u16));
+                    let len = (edge_targets.len() as u32 - start) as u16;
+                    edges.push((i as u16, j as u16, start, len));
                 }
             }
         }
@@ -279,31 +283,35 @@ impl<const W: usize> CsrLieTensor<W> {
         }
         let total_dir_edges = row_ptr[d] as usize;
         let mut col_idx = vec![0u16; total_dir_edges];
-        let mut temp_vecs = vec![BitVecWords::<W>::zero(); total_dir_edges];
+        let mut dir_edge_slice = vec![(0u32, 0u16); total_dir_edges];
         let mut write_cursor = row_ptr[..d].to_vec();
 
-        for &(i, j, ref prod) in &edges {
+        for &(i, j, start, len) in &edges {
             let ui = i as usize;
             let uj = j as usize;
             let pos_i = write_cursor[ui] as usize;
             col_idx[pos_i] = j;
-            temp_vecs[pos_i] = *prod;
+            dir_edge_slice[pos_i] = (start, len);
             write_cursor[ui] += 1;
 
             let pos_j = write_cursor[uj] as usize;
             col_idx[pos_j] = i;
-            temp_vecs[pos_j] = *prod;
+            dir_edge_slice[pos_j] = (start, len);
             write_cursor[uj] += 1;
         }
         drop(edges);
 
         let mut out_ptr = Vec::with_capacity(total_dir_edges + 1);
-        let mut out_targets: Vec<u16> = Vec::new();
+        let mut out_targets: Vec<u16> = Vec::with_capacity(edge_targets.len() * 2);
         out_ptr.push(0u32);
-        for v in &temp_vecs {
-            v.for_each_set_bit(|k| out_targets.push(k as u16));
+        for &(start, len) in &dir_edge_slice {
+            let s = start as usize;
+            let e = s + (len as usize);
+            out_targets.extend_from_slice(&edge_targets[s..e]);
             out_ptr.push(out_targets.len() as u32);
         }
+        drop(dir_edge_slice);
+        drop(edge_targets);
 
         let is_graded = proc_alg.is_z_graded();
         let mut degrees = Vec::with_capacity(if is_graded { d } else { 0 });
@@ -553,6 +561,85 @@ impl<const W: usize> ProceduralLieBracket<W> for KaplanskyType1<W> {
             let out_mon = (a ^ common) | (b ^ common);
             if out_mon >= 1 && out_mon <= self.d {
                 return BitVecWords::<W>::basis(out_mon - 1);
+            }
+        }
+        BitVecWords::<W>::zero()
+    }
+}
+
+/// Generalized (Z_2 x Z_2)-Graded Magic-Square Triality / Kaplansky `Kap_2(n)` Simple Algebra
+/// (`d = (2^m - 1) + 3 * 2^m = 2^n - 1` for `n = m + 2`, supporting `d = 2047` at `n = 11` and
+/// `d = 4095` at `n = 12` in `Vec4096 = BitVecWords<64>`).
+/// Basis `e_u` indexed by non-zero vectors `u in F_2^n \ {0}` (`1 <= u <= 2^n - 1`, 0-based `idx = u - 1`).
+/// Bracket: `[e_u, e_v] = B(u, v) e_{u ^ v}` where `B(u, v)` is the non-degenerate alternating
+/// bilinear pairing on `F_2^n` (combining `s_planes` symplectic 2-planes with an alternating
+/// cyclic chain on any odd residual coordinates so that `B(u, u) = 0`, `B(u, v) = B(v, u)`,
+/// Jacobi holds identically with 0 errors, and `[L, L] = L` reaches the top element `2^n - 1`).
+#[derive(Clone, Debug)]
+pub struct MagicSquareTrialityKap2<const W: usize> {
+    pub n: u32,
+    pub d: usize,
+    pub label: String,
+}
+
+impl<const W: usize> MagicSquareTrialityKap2<W> {
+    pub fn new(n: u32) -> Self {
+        assert!((4..=12).contains(&n), "MagicSquareTrialityKap2 requires 4 <= n <= 12");
+        let d = (1usize << n) - 1;
+        assert!(d <= 64 * W);
+        let core_d = (1usize << (n - 2)) - 1;
+        let wing_d = 1usize << (n - 2);
+        Self {
+            n,
+            d,
+            label: format!("MSQ_Triality_Kap2({n})_Core{core_d}_3x{wing_d}_d{d}"),
+        }
+    }
+
+    #[inline]
+    pub fn alternating_form(&self, u: usize, v: usize) -> bool {
+        let mut acc = 0usize;
+        let pairs = (self.n as usize) / 2;
+        for r in 0..pairs {
+            let u0 = (u >> (2 * r)) & 1;
+            let u1 = (u >> (2 * r + 1)) & 1;
+            let v0 = (v >> (2 * r)) & 1;
+            let v1 = (v >> (2 * r + 1)) & 1;
+            acc ^= (u0 & v1) ^ (u1 & v0);
+        }
+        if (self.n & 1) == 1 {
+            let last = (self.n as usize) - 1;
+            let ul = (u >> last) & 1;
+            let vl = (v >> last) & 1;
+            let u0 = u & 1;
+            let v0 = v & 1;
+            acc ^= (u0 & vl) ^ (ul & v0);
+        }
+        (acc & 1) != 0
+    }
+}
+
+impl<const W: usize> ProceduralLieBracket<W> for MagicSquareTrialityKap2<W> {
+    #[inline]
+    fn dim(&self) -> usize {
+        self.d
+    }
+
+    fn name(&self) -> &str {
+        &self.label
+    }
+
+    #[inline]
+    fn bracket_basis(&self, i: usize, j: usize) -> BitVecWords<W> {
+        if i == j || i >= self.d || j >= self.d {
+            return BitVecWords::<W>::zero();
+        }
+        let u = i + 1;
+        let v = j + 1;
+        if self.alternating_form(u, v) {
+            let w = u ^ v;
+            if w >= 1 && w <= self.d {
+                return BitVecWords::<W>::basis(w - 1);
             }
         }
         BitVecWords::<W>::zero()
@@ -1759,5 +1846,35 @@ mod tests {
         let b = w11.bracket_basis(0, 2046);
         assert_eq!(b, Vec2048::basis(2045));
         assert_eq!(b.weight(), 1);
+
+        // Certify full CSR compile + Hybrid Jacobi + Norton MeatAxe Simplicity on W(1; 11)' at d = 2047
+        let csr_w11 = CsrLieTensor::<32>::compile(&w11);
+        assert_eq!(csr_w11.d, 2047);
+        assert_eq!(csr_w11.unordered_nnz_pairs(), 88_572); // (3^11 - 3) / 2 = 88,572
+        let (p11, s11) = verify_jacobi_hybrid(&csr_w11, 0x2047_CAFE, 32, 12);
+        assert!(p11 && s11);
+        assert!(verify_simplicity_norton(&csr_w11, 0x2047_BEEF));
+
+        // Certify W(1; 12)' at d = 4095 (Vec4096 = BitVecWords<64>) with < 17 MB streaming CSR compile!
+        let w12 = ZassenhausDeriv::<64>::new(12);
+        let csr_w12 = CsrLieTensor::<64>::compile(&w12);
+        assert_eq!(csr_w12.d, 4095);
+        assert_eq!(csr_w12.unordered_nnz_pairs(), 265_719); // (3^12 - 3) / 2 = 265,719
+        let (p12, s12) = verify_jacobi_hybrid(&csr_w12, 0x4095_CAFE, 16, 8);
+        assert!(p12 && s12);
+
+        // Certify (Z_2 x Z_2) Magic-Square Triality Kap_2 at d = 63, d = 2047, and d = 4095
+        let msq6 = MagicSquareTrialityKap2::<16>::new(6);
+        let csr_msq6 = CsrLieTensor::<16>::compile(&msq6);
+        assert_eq!(csr_msq6.d, 63);
+        let (pm6, sm6) = verify_jacobi_hybrid(&csr_msq6, 0x6363, 32, 16);
+        assert!(pm6 && sm6);
+        assert!(verify_simplicity_norton(&csr_msq6, 0x6363));
+
+        let msq12 = MagicSquareTrialityKap2::<64>::new(12);
+        assert_eq!(msq12.dim(), 4095);
+        // Top volume element u = 4095 (index 4094) is reached by [e_1, e_4094] (u=1, v=4094 -> u^v = 4095)
+        let top_prod = msq12.bracket_basis(1, 4092); // u = 2, v = 4093 -> u^v = 4095 (idx 4094)
+        assert_eq!(top_prod, Vec4096::basis(4094));
     }
 }

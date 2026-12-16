@@ -1,0 +1,40 @@
+I wrote [citf_d64_w20_orbit_diff.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/citf_d64_w20_orbit_diff.rs), compiled it cleanly, and launched the full `d = 31..511` run; waiting for the final `d = 511` strata to finish.
+I refined the ledger structural-overlap audit in [citf_d64_w20_orbit_diff.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/citf_d64_w20_orbit_diff.rs), cleared both compiler warnings, and launched a clean rebuild and run. Waiting for the final run to finish.
+root agent idle; waiting for 1 background task(s) to finish
+Waiting for the final clean build, execution, and JSON validation of [citf_d64_w20_orbit_diff.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/citf_d64_w20_orbit_diff.rs) to finish.
+TASK-B is complete. Both exclusive write targets were generated cleanly without touching any forbidden files:
+
+- [citf_d64_w20_orbit_diff.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/citf_d64_w20_orbit_diff.rs) — pure-`std`, zero-dense-tensor, stack-resident `Bv2048([u64; 32])` exact basis-free Weisfeiler-20 (`wp8`, `series8`), 4-step `frob_out`, exact `2-Cl(L)`, canonical 2-map image ranks (`u1_sq_span_dim`, `w1_sq_span_dim`, `n1_sq_span_dim`, `sand_zn1_dim`, `sand_zw1_dim`), and minimal nilpotent kernel certifier.
+- [stage19_citf_gl_f2_novelty_cert.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/stage19_citf_gl_f2_novelty_cert.json) — atomically written (`flush` + `sync_all` + `rename`) basis-free $\text{GL}(d, \mathbb{F}_2)$ orbit separation & ledger diff certificate (`28` records across `d = 31, 63, 127, 255, 511`).
+
+### Build, Memory & Verification Gates
+- **Compile & Run:** `rustc -O -C target-cpu=native tools/citf_d64_w20_orbit_diff.rs -o /tmp/citf_d64_w20_orbit_diff && /tmp/citf_d64_w20_orbit_diff` — **0 warnings**, exit code `0`, total runtime **8.21 s**.
+- **Peak RSS (`/proc/self/statm`):** **22.80 MiB** (well below the 48 MiB target and 64 MiB hard cap, even while computing exact full `W20` + exact `2-Cl(L)` at `d = 511`).
+- **Gate A ($\text{GL}(d, \mathbb{F}_2)$ Invariance):** Dense 120-shear conjugation at `d = 31` (`nnz: 295 → 7041`) and `d = 63` (`nnz: 970 → 34933`) matched bit-for-bit across all basis-free invariants (`assert_eq!`).
+- **Gate B (`d = 31` Ground-Truth Calibration):** Exact `assert_eq!` reproduction of [stage19_citf_d31_skryabin_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/inbox/stage19_citf_d31_skryabin_strata.json):
+  - `32_ShallowOrth`: `wp8 = [27, 19, 24, 25, 24, 24, 24, 24]`, `series8 = [8, 17, 20, 23, 0, 6, 2, 0]`, `2-Cl = 36`, `nnz = 249`
+  - `311_Decoupled`: `wp8 = [27, 15, 22, 28, 22, 22, 22, 22]`, `series8 = [5, 17, 20, 25, 0, 4, 0, 0]`, `2-Cl = 36`, `nnz = 192`
+  - `221_Coupled`: `wp8 = [26, 11, 16, 29, 16, 16, 16, 16]`, `series8 = [1, 7, 18, 20, 0, 9, 4, 0]`, `2-Cl = 36`, `nnz = 295`
+- **Gate C (`d = 63` Stage-19B Diff):** Loaded all 4 records from [stage19_citf_d63_contact_galois_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/stage19_citf_d63_contact_galois_strata.json) (`K5_1111_z2`, `K5_1211_z1`, `Res_GF8_oI_prime_7`, `Res_GF512_W1_prime_3`), verified exact `2-Cl = [64, 64, 81, 90]`, and proved all 4 Stage-19C CITF strata are strictly non-isomorphic to all 4 Stage-19B strata (`2-Cl = 69` vs `64, 81, 90`).
+
+### Exact Basis-Free Orbit Separation (`d = 63, 127, 255, 511`)
+At every dimension $d = 2^m - 1 \in \{63, 127, 255, 511\}$, all 4 Stage-19 CITF families and $W(1; m)'$ are **100% pairwise separated** by exact basis-free `wp8`, `series8`, and `frob_out`:
+
+| Family ($d = 2^m - 1$) | `frob_out` | `wp8` (`[U1, N1, W1, [U1,U1]]` prefix) | `Z(U1), Z(N1), Z(W1), C_L(U1)` |
+|---|---|---|---|
+| `ShallowOrth (m-2, 2)` | `[4, 5, 6, min(7,m)]` | `[d-4, d-12, d-7, d-(m+1)]` | `[0, 6, 2, 0]` |
+| `Decoupled (m-2, 1, 1)` | `[4, 5, 6, min(7,m)]` | `[d-4, d-16, d-9, d-3]` | `[0, 4, 0, 0]` |
+| `Coupled (m-3, 2, 1)` | `[5, min(6,m), min(7,m), min(8,m)]` | `[d-5, d-22, d-15, d-2]` | `[0, 4, 1, 0]` |
+| `ChainDet1 (m-4, 2, 2)` | `[6, min(7,m), min(8,m), min(9,m)]` | `[d-6, d-27*, d-14, d-9*]` (*`d=63`: `37, 57`) | `[0, 4, 0, 0]` (*`d=63`: `0, 8, 1, 0`) |
+| `Zassenhaus W(1; m)'` | `[2, 3, 4, 5]` | `[d-2, d-4, d-2, d-(2m-1)]` | `[1, 3, 1, 1]` |
+
+### Devil's Advocate Ledger Diff vs `gl_global_canonical_orbit_ledger_2535.json`
+Cross-checking exact `W20` and flag-preserving divided-power automorphisms ($B \mapsto P B P^T$ with lower-triangular $P$ on $h_0 \ge h_1 \ge h_2$) against [gl_global_canonical_orbit_ledger_2535.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/gl_global_canonical_orbit_ledger_2535.json) revealed two critical findings:
+1. **6 Certified Novel $\text{GL}(d, \mathbb{F}_2)$ Orbits Absent from Ledger-2535 (zero W20 matches across `discoveries/`):**
+   - `d = 127`: `Stage19_CITF_d127_5_2_ShallowOrth`
+   - `d = 255`: all 4 (`6_2_ShallowOrth`, `6_1_1_Decoupled`, `5_2_1_Coupled`, `4_2_2_ChainDet1`)
+   - `d = 511`: `Stage19_CITF_d511_7_1_1_Decoupled`
+2. **Exact Flag-Congruence Aliases & 3 Rescued False Collapses in Ledger-2535 at `d = 63`:**
+   - `Decoupled(m-2, 1, 1)` is a variable permutation of `Simple_H3_Pi12I3(1, 1, m-2)`; `Coupled(m-3, 2, 1)` and `ChainDet1(m-4, 2, 2)` are flag-congruent ($P I_3 P^T$) to `PureOrth` $I_3(m-3, 2, 1)$ and $I_3(m-4, 2, 2)$ respectively.
+   - At `d = 63`, Ledger-2535 erroneously collapsed `Simple_H3_Pi12I3(1,1,4)_d63`, `Simple_H3_I3(1,2,3)_d63`, and `Simple_H3_I3(2,2,2)_d63` onto `W(1;6_prime)_d63`; exact `W20` proves all 3 are strictly non-isomorphic to $W(1;6)'$ and pairwise distinct, rescuing them as distinct primary orbits.
+   - At `d = 127` and `d = 511`, `Decoupled(5,1,1)`, `Coupled(4,2,1)` / `(6,2,1)`, `ChainDet1(3,2,2)` / `(5,2,2)` match existing primary `Simple_H3_Pi12I3` / `Simple_H3_I3` / `PG62_H3_I3` orbits, and `ShallowOrth(4,2)` / `(7,2)` match the `W20` of `H2(2,4)_Cross(-2,+16)x(-1,+1)_0_0_Der69` (`d = 63`) and `CarryDiag_Alt_H2_Kap2_Diag0(2,7)_d511` (`d = 511`).

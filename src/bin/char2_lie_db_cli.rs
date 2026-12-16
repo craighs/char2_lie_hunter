@@ -18,7 +18,7 @@ mod wasm_verifier;
 #[path = "../cas_exporter.rs"]
 mod cas_exporter;
 
-use catalog_schema::{decode_tensor_payload, CatalogIndex};
+use catalog_schema::{decode_tensor_payload, AlgebraMeta, CatalogIndex, TensorEncoding};
 use std::collections::BTreeMap;
 use std::fs;
 use wasm_verifier::run_live_audit;
@@ -80,31 +80,40 @@ fn main() {
     }
 
     if let Some(target_id) = export_id {
-        if let Some(rec) = catalog.records.iter().find(|r| r.id == target_id || r.id.contains(&target_id)) {
+        if let Some((rec, resolved_via_alias)) = resolve_record_by_id_or_alias(&catalog.records, &target_id) {
             let pack_path = format!("assets/tensors/stage_{:02}.bin", rec.stage_chunk_id);
             let pack = fs::read(&pack_path).expect("Missing stage pack");
             let slice = &pack[rec.byte_offset as usize..(rec.byte_offset + rec.byte_len) as usize];
             let decoded = decode_tensor_payload(rec.encoding, slice).unwrap();
             let audit = run_live_audit(rec, &decoded);
             println!("=== Live Audit for {} ===", rec.id);
+            if resolved_via_alias {
+                println!("  Alias  : {} -> {}", target_id, rec.id);
+            }
+            if !rec.aliases.is_empty() {
+                println!("  Aliases: {}", rec.aliases.join(", "));
+            }
+            println!("  Dim    : {} | Encoding: {:?} | NNZ: {}", rec.dimension, rec.encoding, rec.nnz_brackets);
             println!("  Status : {}", audit.status_badge);
             println!("  SHA256 : {}", audit.sha256_hex);
             println!("\n{}", cas_exporter::export_sagemath(rec, &decoded));
         } else {
             eprintln!("No algebra matching '{}' found.", target_id);
+            std::process::exit(1);
         }
         return;
     }
 
     // Default summary by Stage
-    let mut by_stage: BTreeMap<u8, (usize, usize, usize)> = BTreeMap::new();
+    let mut by_stage: BTreeMap<u8, (usize, usize, usize, usize)> = BTreeMap::new();
+    let mut total_aliases = 0usize;
     for r in &catalog.records {
         if let Some(sf) = stage_filter {
             if r.stage != sf {
                 continue;
             }
         }
-        let entry = by_stage.entry(r.stage).or_insert((0, 0, 0));
+        let entry = by_stage.entry(r.stage).or_insert((0, 0, 0, 0));
         entry.0 += 1;
         if r.is_superalgebra {
             entry.1 += 1;
@@ -112,15 +121,71 @@ fn main() {
         if r.nnz_brackets > 0 {
             entry.2 += 1;
         }
+        entry.3 += r.aliases.len();
+        total_aliases += r.aliases.len();
     }
 
     println!("==================================================================");
-    println!(" char2_lie_hunter :: Binary Catalog Summary ({} total records)", catalog.records.len());
+    println!(
+        " char2_lie_hunter :: Binary Catalog Summary ({} primary records, {} aliases)",
+        catalog.records.len(),
+        total_aliases
+    );
     println!("==================================================================");
-    println!("  Stage | Total Records | Superalgebras | Explicit Bit-Packed Tensors");
-    println!("  ------+---------------+---------------+----------------------------");
-    for (s, (tot, sup, ten)) in by_stage {
-        println!("    {:>2}  | {:>13} | {:>13} | {:>26}", s, tot, sup, ten);
+    println!("  Stage | Primary Recs  | Superalgebras | Real Explicit Tensors | Aliases");
+    println!("  ------+---------------+---------------+-----------------------+--------");
+    for (s, (tot, sup, ten, als)) in by_stage {
+        println!("    {:>2}  | {:>13} | {:>13} | {:>21} | {:>7}", s, tot, sup, ten, als);
     }
     println!("==================================================================");
+}
+
+/// Resolve a query against primary IDs and merged canonical aliases with deterministic priority:
+///   1. Exact primary ID match (real explicit tensor preferred if ever tied)
+///   2. Exact alias match on a certified real explicit tensor record
+///   3. Exact alias match on a procedural/metadata record
+///   4. Substring fallback on primary ID (real explicit first), then substring on aliases (real explicit first)
+fn resolve_record_by_id_or_alias<'a>(
+    records: &'a [AlgebraMeta],
+    query: &str,
+) -> Option<(&'a AlgebraMeta, bool)> {
+    let is_real = |r: &&AlgebraMeta| r.encoding != TensorEncoding::ProceduralOnly;
+
+    if let Some(r) = records.iter().find(|r| r.id == query && is_real(r)) {
+        return Some((r, false));
+    }
+    if let Some(r) = records.iter().find(|r| r.id == query) {
+        return Some((r, false));
+    }
+    if let Some(r) = records
+        .iter()
+        .find(|r| is_real(r) && r.aliases.iter().any(|a| a == query))
+    {
+        return Some((r, true));
+    }
+    if let Some(r) = records
+        .iter()
+        .find(|r| r.aliases.iter().any(|a| a == query))
+    {
+        return Some((r, true));
+    }
+    if let Some(r) = records.iter().find(|r| is_real(r) && r.id.contains(query)) {
+        return Some((r, false));
+    }
+    if let Some(r) = records.iter().find(|r| r.id.contains(query)) {
+        return Some((r, false));
+    }
+    if let Some(r) = records
+        .iter()
+        .find(|r| is_real(r) && r.aliases.iter().any(|a| a.contains(query)))
+    {
+        return Some((r, true));
+    }
+    if let Some(r) = records
+        .iter()
+        .find(|r| r.aliases.iter().any(|a| a.contains(query)))
+    {
+        return Some((r, true));
+    }
+    None
 }

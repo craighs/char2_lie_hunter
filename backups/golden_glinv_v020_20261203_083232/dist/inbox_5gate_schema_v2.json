@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Char2LieDb5GateInboxSchemaV2",
+  "description": "5-Gate Inbox Schema for char2_lie_db_v2_suite integrating [LMT26], [Liu26], [DJPT26], and [Mil26]",
+  "type": "object",
+  "required": [
+    "algebra_id",
+    "dimension",
+    "characteristic",
+    "gate1_jacobi_certified",
+    "gate2_simplicity_orthogonal_core_rank",
+    "gate3_nullcone_multiplicity_passed",
+    "gate4_gl_f2_canonical_hash",
+    "gate5_genomic_dna"
+  ],
+  "properties": {
+    "algebra_id": {
+      "type": "string"
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048
+    },
+    "characteristic": {
+      "type": "integer",
+      "const": 2
+    },
+    "gate1_jacobi_certified": {
+      "type": "boolean"
+    },
+    "gate2_simplicity_orthogonal_core_rank": {
+      "type": "integer",
+      "description": "[DJPT26] Orthogonal-complement inductive core dimension"
+    },
+    "gate3_nullcone_multiplicity_passed": {
+      "type": "boolean",
+      "description": "[Liu26] Adjoint nullcone projective singularity multiplicity bound satisfied"
+    },
+    "gate4_gl_f2_canonical_hash": {
+      "type": "string"
+    },
+    "gate5_genomic_dna": {
+      "type": "object",
+      "required": [
+        "weisfeiler_filtration_depth",
+        "hasse_schmidt_derivation_profile",
+        "rotabaxter_twist_weight",
+        "kappa_constructability",
+        "ordered_tree_signature"
+      ],
+      "properties": {
+        "weisfeiler_filtration_depth": {
+          "type": "integer"
+        },
+        "hasse_schmidt_derivation_profile": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "rotabaxter_twist_weight": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "description": "[LMT26] Rota-Baxter operator weight in F_2"
+        },
+        "kappa_constructability": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "[Mil26] Def 4.2.8 filtered K_0^{Q;n} constructability index (2 = pairwise reducible, >=3 = indecomposable n-wing chimera)"
+        },
+        "ordered_tree_signature": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "[Mil26] Canonicalized discrete edge-attachment timestamps in Tree(I)/~"
+        }
+      }
+    }
+  }
+}

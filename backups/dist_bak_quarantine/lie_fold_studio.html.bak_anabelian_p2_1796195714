@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Char2 Lie 5-View Structural &amp; Fold Studio</title>
+  <style>
+    :root {
+      --bg: #12141c;
+      --panel: #171a24;
+      --panel-alt: #1d2230;
+      --border: #2b3245;
+      --ink: #e5e9f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+      --rose: #f43f5e;
+      --mono: 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: rgb(18, 20, 28); color: var(--ink);
+      font-family: var(--sans); font-size: 13px; overflow: hidden;
+    }
+    .app-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 7px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .nav-cluster, .ctrl-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .back-link {
+      color: var(--cyan); text-decoration: none; font-family: var(--mono); font-size: 12px;
+      padding: 4px 8px; border: 1px solid var(--border); border-radius: 5px; background: #121520;
+    }
+    .back-link:hover { border-color: var(--cyan); background: #192132; }
+    .studio-title { font-weight: 700; font-size: 13px; letter-spacing: 0.02em; color: #f8fafc; }
+    select, input[type="search"] {
+      background: #10131c; color: var(--ink); border: 1px solid var(--border);
+      border-radius: 5px; padding: 4px 8px; font-family: var(--mono); font-size: 11.5px;
+      max-width: 245px;
+    }
+    .btn {
+      background: var(--panel-alt); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 5px; padding: 4px 9px; font-size: 11.5px; font-family: var(--mono);
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .btn:hover { border-color: #64748b; background: #262d40; }
+    .btn.active-cmp { background: #0f766e; border-color: #2dd4bf; color: #ffffff; font-weight: 700; }
+    .btn-help { border-color: var(--indigo); color: #c7d2fe; }
+
+    .telemetry-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 5px 12px; background: #141823; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11.5px;
+    }
+    .alg-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 3px 9px;
+      border-radius: 5px; background: #191f2e; border: 1px solid var(--border);
+    }
+    .alg-badge.badge-a { border-left: 3px solid var(--cyan); }
+    .alg-badge.badge-b { border-left: 3px solid var(--amber); }
+    .tag-a { color: var(--cyan); font-weight: 700; }
+    .tag-b { color: var(--amber); font-weight: 700; }
+    .status-pill {
+      padding: 2px 7px; border-radius: 4px; font-size: 10.5px;
+      background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status-pill.warn {
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .grid-5view {
+      flex: 1; min-height: 0; display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      grid-template-rows: 1.05fr 0.95fr;
+      gap: 6px; padding: 6px; background: var(--bg);
+    }
+    .view-card {
+      position: relative; display: flex; flex-direction: column; min-height: 0;
+      background: #0e1118; border: 1px solid var(--border); border-radius: 7px; overflow: hidden;
+    }
+    #card-view1 { grid-column: 1 / 2; grid-row: 1 / 3; }
+    #card-view2 { grid-column: 2 / 3; grid-row: 1 / 2; }
+    #card-view3 { grid-column: 3 / 4; grid-row: 1 / 2; }
+    #card-view4 { grid-column: 2 / 3; grid-row: 2 / 3; }
+    #card-view5 { grid-column: 3 / 4; grid-row: 2 / 3; }
+
+    .view-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 8px; background: #151924; border-bottom: 1px solid #222838;
+      font-family: var(--mono); font-size: 11px; color: var(--cyan);
+    }
+    .view-hdr-ctrls { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      background: #1c2230; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 3px; padding: 1px 6px; font-family: var(--mono); font-size: 10px; cursor: pointer;
+    }
+    .mini-btn.active { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
+    .view-body { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+    canvas.view-canvas { width: 100%; height: 100%; display: block; }
+    .view-readout {
+      position: absolute; left: 8px; bottom: 6px; right: 8px; pointer-events: none;
+      font-family: var(--mono); font-size: 10.5px; color: #cbd5e1;
+      background: rgba(14, 17, 24, 0.84); padding: 3px 6px; border-radius: 4px;
+      border: 1px solid rgba(51, 65, 85, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .view5-scroll {
+      height: 100%; overflow-y: auto; padding: 8px 10px; font-family: var(--mono); font-size: 11px;
+    }
+    .operon-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px;
+    }
+    .operon-cell {
+      padding: 4px 5px; border-radius: 4px; background: #151a26; border: 1px solid #283044;
+      font-size: 10px; line-height: 1.35;
+    }
+    .operon-cell { cursor: pointer; }
+    .operon-cell:hover { border-color: var(--cyan); }
+    .operon-cell.mutated { border-color: var(--rose); background: rgba(244, 63, 94, 0.12); }
+    .operon-cell.selected-op { outline: 1.5px solid #ffffff; }
+    .operon-id { color: #94a3b8; font-weight: 700; display: flex; justify-content: space-between; gap: 4px; }
+    .operon-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .operon-oct { flex-shrink: 0; color: #64748b; }
+    .dyadic-a { color: var(--cyan); letter-spacing: 0.04em; }
+    .dyadic-b { color: var(--amber); letter-spacing: 0.04em; }
+    .newick-box {
+      padding: 6px 8px; border-radius: 4px; background: #121722; border: 1px solid #283044;
+      color: #cbd5e1; font-size: 10.5px; white-space: pre-wrap; word-break: break-all;
+    }
+
+    #help-modal {
+      position: fixed; inset: 0; z-index: 9999; display: none;
+      align-items: center; justify-content: center; background: rgba(9, 11, 16, 0.78);
+    }
+    #help-modal.open { display: flex; }
+    .help-dialog {
+      width: min(640px, 92vw); max-height: 84vh; overflow-y: auto;
+      background: #171b26; border: 1px solid var(--cyan); border-radius: 9px;
+      padding: 16px 20px; color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+    .help-dialog h2 { margin: 0 0 8px 0; font-size: 16px; color: var(--cyan); }
+    .help-dialog p { margin: 0 0 10px 0; line-height: 1.5; font-size: 13px; }
+    .help-dialog code { font-family: var(--mono); background: #10131c; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="nav-cluster">
+        <a href="index.html" class="back-link">&lt;-- Catalog Index</a>
+        <span class="studio-title">Char2 Lie 5-View Studio</span>
+        <input id="catalog-filter" type="search" placeholder="Filter 2,526 LAs (id/name/d=14)..." aria-label="Filter catalog">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--cyan);">LA A:</label>
+        <select id="select-alg-a" aria-label="Primary Lie Algebra A"></select>
+      </div>
+      <div class="ctrl-cluster">
+        <button type="button" id="btn-toggle-compare" class="btn">Compare Mode: OFF</button>
+        <label style="font-family:var(--mono);font-size:11px;color:var(--amber);">LA B:</label>
+        <select id="select-alg-b" aria-label="Comparison Lie Algebra B"></select>
+        <button type="button" id="btn-swap-ab" class="btn" title="Swap Algebra A and Algebra B">Swap A/B</button>
+        <button type="button" id="btn-help" class="btn btn-help" title="Context Help (? or F1)">[?] Help</button>
+      </div>
+    </header>
+
+    <div class="telemetry-strip" id="telemetry-strip">
+      <div id="telemetry-left">Loading selected Lie algebra...</div>
+      <div id="telemetry-right"><span class="status-pill" id="tensor-status-pill">Initializing...</span></div>
+    </div>
+
+    <main class="grid-5view">
+      <section class="view-card" id="card-view1" data-help="view1">
+        <div class="view-hdr">
+          <span id="hdr-view1">View 1: 3D Toral &amp; Cocycle Structural Fold</span>
+          <div class="view-hdr-ctrls">
+            <button type="button" class="mini-btn active" data-bond="all">All</button>
+            <button type="button" class="mini-btn" data-bond="backbone">Weisfeiler</button>
+            <button type="button" class="mini-btn" data-bond="cocycle">Cocycle Jumps</button>
+            <button type="button" class="mini-btn active" id="btn-spin">Spin</button>
+            <button type="button" class="mini-btn" data-help-btn="view1">?</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <canvas id="canvas-view1" class="view-canvas"></canvas>
+          <div class="view-readout" id="readout-view1">Drag to rotate 3D projection, scroll to zoom, click a generator node to inspect [e_i, -].</div>
+        </div>
+      </section>
+
+      <section class="view-card" id="card-view2" data-help="view2">
+        <div class="view-hdr">
+          <span>View 2: Weisfeiler Filtration &amp; Der/2Cl Envelope</span>
+          <div class="view-hdr-ctrls">
+            <button type="button" class="mini-btn" id="btn-clear-shell" style="display:none;">All Strata</button>
+            <button type="button" class="mini-btn" data-help-btn="view2">?</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <canvas id="canvas-view2" class="view-canvas"></canvas>
+          <div class="view-readout" id="readout-view2">Filtration shells g_{-q}..g_s, outer derivations Der(g)/ad(g), and [2]-closure halo.</div>
+        </div>
+      </section>
+
+      <section class="view-card" id="card-view3" data-help="view3">
+        <div class="view-hdr">
+          <span>View 3: 2D [e_i, e_j] Commutator Contact Matrix</span>
+          <div class="view-hdr-ctrls">
+            <button type="button" class="mini-btn" id="btn-clear-pair" style="display:none;">Clear Pair</button>
+            <button type="button" class="mini-btn active" data-c3mode="diff" id="btn-c3-diff">Diff Overlay</button>
+            <button type="button" class="mini-btn" data-c3mode="split" id="btn-c3-split">Side-by-Side</button>
+            <button type="button" class="mini-btn" id="btn-c3-zoom">Zoom 1x</button>
+            <button type="button" class="mini-btn" data-help-btn="view3">?</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <canvas id="canvas-view3" class="view-canvas"></canvas>
+          <div class="view-readout" id="readout-view3">Hover any cell (i, j) to inspect exact GF(2) structure-constant sum [e_i, e_j].</div>
+        </div>
+      </section>
+
+      <section class="view-card" id="card-view4" data-help="view4">
+        <div class="view-hdr">
+          <span>View 4: Adjoint &amp; [2]-Power Rank Spectrum</span>
+          <div class="view-hdr-ctrls">
+            <button type="button" class="mini-btn" data-help-btn="view4">?</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <canvas id="canvas-view4" class="view-canvas"></canvas>
+          <div class="view-readout" id="readout-view4">Sorted per-generator rk(ad_x) and rk(ad_x^2) curves plus frob8 / wp8 profile.</div>
+        </div>
+      </section>
+
+      <section class="view-card" id="card-view5" data-help="view5">
+        <div class="view-hdr">
+          <span>View 5: LieGenome256 F4-Dyadic &amp; UPGMA Clades</span>
+          <div class="view-hdr-ctrls">
+            <button type="button" class="mini-btn" data-help-btn="view5">?</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <div class="view5-scroll" id="view5-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" role="dialog" aria-modal="true">
+    <div class="help-dialog">
+      <h2 id="help-title">Studio Guide</h2>
+      <div id="help-body"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;">
+        <a href="assets/char2_lie_database_family_proofs_compendium.pdf" target="_blank" class="back-link">Open Family Proofs Compendium (PDF)</a>
+        <button type="button" class="btn" id="btn-close-help">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/studio_catalog_manifest.js"></script>
+  <script src="assets/char2_db_context_help.js" onerror="void 0"></script>
+  <script src="assets/lie_structural_visualizer.js"></script>
+  <script src="assets/unified_4paper_studio_bridge.js"></script>
+</body>
+</html>

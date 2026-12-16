@@ -1,0 +1,9 @@
+nohup: ignoring input
+==================================================================
+ CITF m=12 (d=4095) ANTIGRAVITY RUNNER (20261213T091926Z)
+ Logs       : tasks/citf_d4096_wave/logs_20261213T091926Z
+ Checkpoint : tasks/citf_d4096_wave/wave_checkpoint.log
+ Quarantine : tasks/citf_d4096_wave/wave_quarantine.log
+==================================================================
+[09:19:26] [START] TASK_D4096 -> tasks/citf_d4096_wave/logs_20261213T091926Z/TASK_D4096.log
+[09:25:25] [PASS]  TASK_D4096 (exit=0, checkpoint fsynced)

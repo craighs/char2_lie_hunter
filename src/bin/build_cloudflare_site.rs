@@ -19,6 +19,114 @@ use std::io::Write;
 use std::path::Path;
 use wasm_verifier::{run_live_audit, LiveAuditReport};
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct W3SidecarEntry {
+    lift_js: String,
+    h3_js: String,
+    regime_js: String,
+    branch_behavior_js: String,
+    lift_branches_js: String,
+    tested_branches_js: String,
+    witness_mod8_js: String,
+    failure_dim_js: String,
+    mechanism_js: String,
+    form_type_js: String,
+}
+
+fn is_upper_ident(s: &str) -> bool {
+    !s.is_empty() && s.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+}
+
+fn parse_w3_sidecar_tsv(raw_tsv: &str) -> std::collections::HashMap<String, W3SidecarEntry> {
+    let mut out = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 11 {
+            eprintln!("  [WARN] Skipping malformed w3_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let rid = cols[0].trim();
+        if rid.is_empty() {
+            eprintln!("  [WARN] Empty record ID on w3_sidecar TSV line {}", line_idx + 1);
+            continue;
+        }
+        let parse_bool_opt = |tok: &str| -> Option<String> {
+            match tok.trim() {
+                "true" => Some("true".to_string()),
+                "false" => Some("false".to_string()),
+                "null" => Some("null".to_string()),
+                _ => None,
+            }
+        };
+        let parse_u64_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" || t.parse::<u64>().is_ok() {
+                Some(t.to_string())
+            } else {
+                None
+            }
+        };
+        let parse_ident_opt = |tok: &str| -> Option<String> {
+            let t = tok.trim();
+            if t == "null" {
+                Some("null".to_string())
+            } else if is_upper_ident(t) {
+                Some(format!("\"{}\"", t))
+            } else {
+                None
+            }
+        };
+
+        let (
+            Some(lift_js),
+            Some(h3_js),
+            Some(regime_js),
+            Some(branch_behavior_js),
+            Some(lift_branches_js),
+            Some(tested_branches_js),
+            Some(witness_mod8_js),
+            Some(failure_dim_js),
+            Some(mechanism_js),
+            Some(form_type_js),
+        ) = (
+            parse_bool_opt(cols[1]),
+            parse_u64_opt(cols[2]),
+            parse_ident_opt(cols[3]),
+            parse_ident_opt(cols[4]),
+            parse_u64_opt(cols[5]),
+            parse_u64_opt(cols[6]),
+            parse_bool_opt(cols[7]),
+            parse_u64_opt(cols[8]),
+            parse_ident_opt(cols[9]),
+            parse_ident_opt(cols[10]),
+        )
+        else {
+            eprintln!("  [WARN] Invalid token on w3_sidecar TSV line {}", line_idx + 1);
+            continue;
+        };
+
+        out.insert(
+            rid.to_string(),
+            W3SidecarEntry {
+                lift_js,
+                h3_js,
+                regime_js,
+                branch_behavior_js,
+                lift_branches_js,
+                tested_branches_js,
+                witness_mod8_js,
+                failure_dim_js,
+                mechanism_js,
+                form_type_js,
+            },
+        );
+    }
+    out
+}
+
 fn orig_build_cloudflare_site_main() {
     println!("==================================================================");
     println!(" char2_lie_hunter :: Phase C/D Cloudflare Pages Studio Generator");
@@ -115,6 +223,26 @@ fn orig_build_cloudflare_site_main() {
         println!("  [INFO] No w2_lift_sidecar_clean.tsv found; emitting null W_2 lift fields");
     }
 
+    // 1c. Optional W_3 (Z/8Z) liftability & non-restricted diagnostic sidecar left-join
+    //     1-to-1 alongside w2_lift_wave (pure-std Rust, never mutates canonical_master_catalog.json)
+    let w3_tsv_path = std::path::Path::new("w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv");
+    let w3_sidecar: std::collections::HashMap<String, W3SidecarEntry> = if w3_tsv_path.exists() {
+        match fs::read_to_string(w3_tsv_path) {
+            Ok(raw_tsv) => {
+                let parsed = parse_w3_sidecar_tsv(&raw_tsv);
+                println!("  [OK] Loaded {} W_3 (Z/8Z) liftability sidecar records", parsed.len());
+                parsed
+            }
+            Err(e) => {
+                eprintln!("  [WARN] Failed to read w3_lift_sidecar_clean.tsv: {}", e);
+                std::collections::HashMap::new()
+            }
+        }
+    } else {
+        println!("  [INFO] No w3_lift_sidecar_clean.tsv found; emitting null W_3 lift fields");
+        std::collections::HashMap::new()
+    };
+
     // 2. Build dist/assets/catalog_payload.js containing metadata + compact bit-packed tensors
     //    for 0ms local filtering and live in-browser F_2 bitboard Jacobi verification
     let mut js = String::with_capacity(1024 * 1024);
@@ -169,6 +297,33 @@ fn orig_build_cloudflare_site_main() {
             } else {
                 ("null", "null", "null", "null")
             };
+        let (
+            w3_lift_js,
+            w3_h3_js,
+            w3_regime_js,
+            w3_behavior_js,
+            w3_lift_br_js,
+            w3_tested_br_js,
+            w3_wit_js,
+            w3_fail_dim_js,
+            w3_mech_js,
+            w3_form_js,
+        ) = if let Some(w3) = w3_sidecar.get(&rec.id) {
+            (
+                w3.lift_js.as_str(),
+                w3.h3_js.as_str(),
+                w3.regime_js.as_str(),
+                w3.branch_behavior_js.as_str(),
+                w3.lift_branches_js.as_str(),
+                w3.tested_branches_js.as_str(),
+                w3.witness_mod8_js.as_str(),
+                w3.failure_dim_js.as_str(),
+                w3.mechanism_js.as_str(),
+                w3.form_type_js.as_str(),
+            )
+        } else {
+            ("null", "null", "null", "null", "null", "null", "null", "null", "null", "null")
+        };
         let comma = if idx + 1 < catalog.records.len() { "," } else { "" };
         let _ = writeln!(
             js,
@@ -180,7 +335,10 @@ fn orig_build_cloudflare_site_main() {
                 "sha256:{:?},chunk:{},offset:{},len:{},enc:{},nnz:{},",
                 "jacobiChecked:{},jacobiViol:{},derivedDim:{},centerDim:{},",
                 "adMin:{},adMax:{},masks:{},sparse:{},",
-                "w2Lift:{},w2H3Rank:{},w2Restr:{},w2Regime:{}}}{}"
+                "w2Lift:{},w2H3Rank:{},w2Restr:{},w2Regime:{},",
+                "w3Lift:{},w3H3Rank:{},w3Regime:{},w3BranchBehavior:{},",
+                "w3LiftBranches:{},w3TestedBranches:{},w3WitnessMod8:{},",
+                "w3FailureDim:{},w3Mechanism:{},w3FormType:{}}}{}"
             ),
             idx,
             rec.id,
@@ -223,6 +381,16 @@ fn orig_build_cloudflare_site_main() {
             w2_h3_js,
             w2_restr_js,
             w2_regime_js,
+            w3_lift_js,
+            w3_h3_js,
+            w3_regime_js,
+            w3_behavior_js,
+            w3_lift_br_js,
+            w3_tested_br_js,
+            w3_wit_js,
+            w3_fail_dim_js,
+            w3_mech_js,
+            w3_form_js,
             comma
         );
     }
@@ -260,6 +428,24 @@ pages_build_output_dir = "dist"
         }
     }
     println!("  [OK] Copied {} W_2 SAO/Croissant artifacts to dist/w2_lift_wave/", w2_copied);
+    let dist_w3 = std::path::Path::new("dist/w3_mod8_lift_wave");
+    let _ = fs::create_dir_all(dist_w3);
+    let mut w3_copied = 0usize;
+    for fname in &[
+        "results_04_w3_lift_sweep.json",
+        "nonrestr_mod4_diagnostic.json",
+        "w3_summary.md",
+        "w3_lift_sidecar_clean.json",
+        "w3_lift_sidecar_clean.tsv",
+        "w3_lift_croissant.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("w3_mod8_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w3.join(fname)).is_ok() { w3_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_3 (Z/8Z) sidecar/Croissant artifacts to dist/w3_mod8_lift_wave/", w3_copied);
     println!(
         "  [OK] Generated dist/assets/catalog_payload.js ({:.1} KB)",
         js.len() as f64 / 1024.0
@@ -547,6 +733,7 @@ fn generate_studio_html() -> &'static str {
   .tier-content a:hover { text-decoration: underline; }
 </style>
 <link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_croissant.json" />
 <link rel="alternate" type="text/html" href="https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html" title="W_2 Liftability Scholar Metadata" />
 </head>
 <body>
@@ -636,6 +823,18 @@ fn generate_studio_html() -> &'static str {
       <option value="OBSTRUCTED_W2_JACOBI">Obstructed W_2 Jacobi</option>
       <option value="SKIPPED_DIM_CAP">Skipped (d &gt; 63 Cap)</option>
       <option value="SKIPPED_NO_TENSOR">Skipped (No Tensor)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w3">W_3 (Z/8Z):</label>
+    <select id="f-w3" onchange="applyFilters()">
+      <option value="all">All W_3 Regimes</option>
+      <option value="evaluated">Evaluated (24 W_2 Survivors)</option>
+      <option value="CHEVALLEY_W3_LIFTABLE">Chevalley W_3 Liftable (8)</option>
+      <option value="NON_RESTRICTED_W3_LIFTABLE">Non-Restricted W_3 Liftable (15)</option>
+      <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (1)</option>
+      <option value="ORTHOGONAL_FORM_INTEGRAL_LATTICE">Non-Restr: Orthogonal Form (11)</option>
+      <option value="ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE">Non-Restr: Alternating/Octonion (4)</option>
     </select>
   </div>
   <button class="btn" onclick="resetFilters()">Reset Filters</button>
@@ -800,6 +999,16 @@ function applyFilters() {
         return false;
       }
     }
+    const w3Val = document.getElementById('f-w3').value;
+    if (w3Val !== 'all') {
+      if (w3Val === 'evaluated') {
+        if (!r.w3Regime) return false;
+      } else if (w3Val === 'ORTHOGONAL_FORM_INTEGRAL_LATTICE' || w3Val === 'ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE') {
+        if (r.w3Mechanism !== w3Val) return false;
+      } else if (r.w3Regime !== w3Val) {
+        return false;
+      }
+    }
     if (q) {
       const hay = (r.id + ' ' + r.family + ' ' + r.src + ' ' + r.sha256).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -835,6 +1044,7 @@ function resetFilters() {
   document.getElementById('f-dim').value = 'all';
   document.getElementById('f-super').value = 'all';
   document.getElementById('f-w2').value = 'all';
+  document.getElementById('f-w3').value = 'all';
   applyFilters();
 }
 
@@ -861,7 +1071,7 @@ function renderTable() {
       <td>${r.stratum}</td>
       <td>${r.der}</td>
       <td>${r.h2}</td>
-      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}</td>
+      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -894,6 +1104,15 @@ function selectAlgebra(r) {
     ['Non-Zero F_2 Brackets', r.nnz],
     ['SHA-256 Certificate', r.sha256.slice(0, 24) + '...']
   ];
+  if (r.w2Regime) {
+    kv.push(['W_2 (Z/4Z) Regime', `${r.w2Regime} (lift=${r.w2Lift}, H3=${r.w2H3Rank}, restr=${r.w2Restr})`]);
+  }
+  if (r.w3Regime) {
+    kv.push(['W_3 (Z/8Z) Regime', `${r.w3Regime} (${r.w3LiftBranches}/${r.w3TestedBranches} branches, ver8=${r.w3WitnessMod8})`]);
+  }
+  if (r.w3Mechanism) {
+    kv.push(['Non-Restr Diagnostic', `Delta_restr=${r.w3FailureDim} | ${r.w3Mechanism}`]);
+  }
 
   document.getElementById('insp-kv-grid').innerHTML = kv.map(([k,v]) =>
     `<div class="kv-item"><span class="kv-label">${escapeHtml(String(k))}</span><span class="kv-val">${escapeHtml(String(v))}</span></div>`
@@ -1216,5 +1435,46 @@ fn main() {
     if let Err(err) = lie_fold_site_bridge::wire_lie_fold_into_dist(std::path::Path::new(".")) {
         eprintln!("[build_cloudflare_site LieFold ERROR] {}", err);
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_parse_w3_sidecar_tsv_valid_and_u64_branches() {
+        let sample = concat!(
+            "id\tw3_lift\tw3_h3_rank\tw3_regime\tw3_branch_behavior\tw3_liftable_branches\tw3_tested_branches\tw3_witness_verified_mod8\tnonrestr_failure_dim\tnonrestr_mechanism\tnonrestr_form_type\n",
+            "Chev_D5_prime_d44\tfalse\t1\tCHEVALLEY_W3_OBSTRUCTED\tALL_BRANCHES_OBSTRUCTED\t0\t1024\tfalse\tnull\tnull\tnull\n",
+            "ScalarExt_W1_prime(2)_tensor_F2pow21_d63\ttrue\t0\tNON_RESTRICTED_W3_LIFTABLE\tALL_BRANCHES_LIFT\t4398046511104\t4398046511104\ttrue\t42\tORTHOGONAL_FORM_INTEGRAL_LATTICE\tNONDEGENERATE_SYMMETRIC_NON_ALTERNATING_ORTHOGONAL_FORM\n",
+            "BAD_ROW\tinvalid\n"
+        );
+        let map = parse_w3_sidecar_tsv(sample);
+        assert_eq!(map.len(), 2);
+        let d5 = map.get("Chev_D5_prime_d44").expect("missing Chev_D5_prime_d44");
+        assert_eq!(d5.lift_js, "false");
+        assert_eq!(d5.h3_js, "1");
+        assert_eq!(d5.regime_js, "\"CHEVALLEY_W3_OBSTRUCTED\"");
+        assert_eq!(d5.failure_dim_js, "null");
+
+        let ext = map
+            .get("ScalarExt_W1_prime(2)_tensor_F2pow21_d63")
+            .expect("missing ScalarExt");
+        assert_eq!(ext.lift_branches_js, "4398046511104");
+        assert_eq!(ext.failure_dim_js, "42");
+        assert_eq!(ext.mechanism_js, "\"ORTHOGONAL_FORM_INTEGRAL_LATTICE\"");
+    }
+
+    #[test]
+    fn test_load_repo_w3_sidecar_tsv_24_rows() {
+        let p = Path::new("w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv");
+        let raw = fs::read_to_string(p).expect("w3_lift_sidecar_clean.tsv must exist");
+        let map = parse_w3_sidecar_tsv(&raw);
+        assert_eq!(map.len(), 24, "Expected all 24 W_2 survivors in W_3 sidecar");
+        let chev_lift = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W3_LIFTABLE\"").count();
+        let chev_obs = map.values().filter(|v| v.regime_js == "\"CHEVALLEY_W3_OBSTRUCTED\"").count();
+        let nonr_lift = map.values().filter(|v| v.regime_js == "\"NON_RESTRICTED_W3_LIFTABLE\"").count();
+        assert_eq!((chev_lift, chev_obs, nonr_lift), (8, 1, 15));
     }
 }

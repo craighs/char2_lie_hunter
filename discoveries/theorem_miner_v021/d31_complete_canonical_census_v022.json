@@ -1,0 +1,1165 @@
+{
+  "canonical_orbits": [
+    {
+      "K1_derived_dims": [
+        29,
+        22,
+        16,
+        2,
+        0
+      ],
+      "canonical_rep": "W(1;5)_prime_d31",
+      "members": [
+        "H2_14_Simple_Class_18",
+        "LDS_d31_Deform_Class_1",
+        "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+        "LDS_d31_NonLinShear_Class_2",
+        "W(1;5)_prime_d31",
+        "W1_5_H2_Simple_Class_1"
+      ],
+      "orbit_size": 6,
+      "phase1_sig_hash": "2348a7918c9d31d9"
+    },
+    {
+      "K1_derived_dims": [
+        29,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "H2_14_Simple_Class_19",
+      "members": [
+        "H2_14_Simple_Class_19",
+        "W1_5_H2_Simple_Class_15",
+        "W1_5_H2_Simple_Class_7"
+      ],
+      "orbit_size": 3,
+      "phase1_sig_hash": "7fb61733099678b5"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_45",
+      "members": [
+        "H2_14_BFS2_Simple_Class_45",
+        "W1_5_H2_Simple_Class_19"
+      ],
+      "orbit_size": 2,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_12",
+      "members": [
+        "W1_5_H2_Simple_Class_12",
+        "W1_5_H2_Simple_Class_8"
+      ],
+      "orbit_size": 2,
+      "phase1_sig_hash": "81687381bcc796c5"
+    },
+    {
+      "K1_derived_dims": [
+        29,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_17",
+      "members": [
+        "W1_5_H2_Simple_Class_17",
+        "W1_5_H2_Simple_Class_9"
+      ],
+      "orbit_size": 2,
+      "phase1_sig_hash": "7fb61733099678b5"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_42",
+      "members": [
+        "H2_14_BFS2_Simple_Class_42"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "51720e33fd9f4747"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_43",
+      "members": [
+        "H2_14_BFS2_Simple_Class_43"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "81687381bcc796c5"
+    },
+    {
+      "K1_derived_dims": [
+        24,
+        22,
+        16,
+        2,
+        0
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_44",
+      "members": [
+        "H2_14_BFS2_Simple_Class_44"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "b96150fd2e3f9a56"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        30,
+        31,
+        31
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_46",
+      "members": [
+        "H2_14_BFS2_Simple_Class_46"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "99a0d38e7b69bebd"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        31,
+        31
+      ],
+      "canonical_rep": "H2_14_BFS2_Simple_Class_47",
+      "members": [
+        "H2_14_BFS2_Simple_Class_47"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "49146914f9de5958"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        27,
+        24,
+        22,
+        16,
+        3,
+        0
+      ],
+      "canonical_rep": "H2_14_Simple_Class_20",
+      "members": [
+        "H2_14_Simple_Class_20"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "f31856f6db1f3f94"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        30,
+        31,
+        31
+      ],
+      "canonical_rep": "H2_14_Simple_Class_21",
+      "members": [
+        "H2_14_Simple_Class_21"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "497855876148681b"
+    },
+    {
+      "K1_derived_dims": [
+        25,
+        28,
+        30,
+        31,
+        31
+      ],
+      "canonical_rep": "H2_14_Simple_Class_22",
+      "members": [
+        "H2_14_Simple_Class_22"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "3ac96dacbb4cbafb"
+    },
+    {
+      "K1_derived_dims": [
+        25,
+        27,
+        28,
+        28
+      ],
+      "canonical_rep": "H2_14_Simple_Class_23",
+      "members": [
+        "H2_14_Simple_Class_23"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "9937f670504c9277"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_10",
+      "members": [
+        "W1_5_H2_Simple_Class_10"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "81687381bcc796c5"
+    },
+    {
+      "K1_derived_dims": [
+        29,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_11",
+      "members": [
+        "W1_5_H2_Simple_Class_11"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "7fb61733099678b5"
+    },
+    {
+      "K1_derived_dims": [
+        29,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_13",
+      "members": [
+        "W1_5_H2_Simple_Class_13"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "7fb61733099678b5"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_14",
+      "members": [
+        "W1_5_H2_Simple_Class_14"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "81687381bcc796c5"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_16",
+      "members": [
+        "W1_5_H2_Simple_Class_16"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "5e79e8386d4ae88f"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        24,
+        18,
+        4,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_18",
+      "members": [
+        "W1_5_H2_Simple_Class_18"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "51720e33fd9f4747"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        25,
+        25
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_2",
+      "members": [
+        "W1_5_H2_Simple_Class_2"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "7e23f5da8c85c56e"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_20",
+      "members": [
+        "W1_5_H2_Simple_Class_20"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "b8c2c288387d6854"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_21",
+      "members": [
+        "W1_5_H2_Simple_Class_21"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_22",
+      "members": [
+        "W1_5_H2_Simple_Class_22"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_23",
+      "members": [
+        "W1_5_H2_Simple_Class_23"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_24",
+      "members": [
+        "W1_5_H2_Simple_Class_24"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        24,
+        20,
+        19,
+        11,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_25",
+      "members": [
+        "W1_5_H2_Simple_Class_25"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "dcf70f092dd576c1"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        30,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_26",
+      "members": [
+        "W1_5_H2_Simple_Class_26"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "99a0d38e7b69bebd"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        30,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_27",
+      "members": [
+        "W1_5_H2_Simple_Class_27"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "5e8e0daf7378c5e6"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_28",
+      "members": [
+        "W1_5_H2_Simple_Class_28"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "140ce485f6c3d7e6"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        28,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_29",
+      "members": [
+        "W1_5_H2_Simple_Class_29"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "140ce485f6c3d7e6"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        22,
+        16,
+        2,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_3",
+      "members": [
+        "W1_5_H2_Simple_Class_3"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "72fd4fafff35c7cd"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        23,
+        18,
+        6,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_30",
+      "members": [
+        "W1_5_H2_Simple_Class_30"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "e45efe20d0f4fef0"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        23,
+        18,
+        6,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_31",
+      "members": [
+        "W1_5_H2_Simple_Class_31"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "ecbb9067cc9aa44c"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        26
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_32",
+      "members": [
+        "W1_5_H2_Simple_Class_32"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "62dcb36f2a78b153"
+    },
+    {
+      "K1_derived_dims": [
+        26,
+        26
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_33",
+      "members": [
+        "W1_5_H2_Simple_Class_33"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "e58f7699e15501ed"
+    },
+    {
+      "K1_derived_dims": [
+        25,
+        29,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_34",
+      "members": [
+        "W1_5_H2_Simple_Class_34"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "7f435bbaf8bf7a19"
+    },
+    {
+      "K1_derived_dims": [
+        24,
+        24
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_35",
+      "members": [
+        "W1_5_H2_Simple_Class_35"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "b04e6b8b8d76b6bd"
+    },
+    {
+      "K1_derived_dims": [
+        25,
+        29,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_36",
+      "members": [
+        "W1_5_H2_Simple_Class_36"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "7f435bbaf8bf7a19"
+    },
+    {
+      "K1_derived_dims": [
+        24,
+        28,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_37",
+      "members": [
+        "W1_5_H2_Simple_Class_37"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "e05e09fd2facafd5"
+    },
+    {
+      "K1_derived_dims": [
+        24,
+        24
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_38",
+      "members": [
+        "W1_5_H2_Simple_Class_38"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "b04e6b8b8d76b6bd"
+    },
+    {
+      "K1_derived_dims": [
+        23,
+        20,
+        12,
+        1,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_39",
+      "members": [
+        "W1_5_H2_Simple_Class_39"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "8d1a437d9f013119"
+    },
+    {
+      "K1_derived_dims": [
+        27,
+        29,
+        31,
+        31
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_4",
+      "members": [
+        "W1_5_H2_Simple_Class_4"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "4e7c8e5209467aec"
+    },
+    {
+      "K1_derived_dims": [
+        24,
+        24
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_40",
+      "members": [
+        "W1_5_H2_Simple_Class_40"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "b04e6b8b8d76b6bd"
+    },
+    {
+      "K1_derived_dims": [
+        23,
+        20,
+        12,
+        1,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_41",
+      "members": [
+        "W1_5_H2_Simple_Class_41"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "8d1a437d9f013119"
+    },
+    {
+      "K1_derived_dims": [
+        29,
+        22,
+        16,
+        2,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_5",
+      "members": [
+        "W1_5_H2_Simple_Class_5"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "ca35116669d6fbea"
+    },
+    {
+      "K1_derived_dims": [
+        28,
+        25,
+        22,
+        16,
+        2,
+        0
+      ],
+      "canonical_rep": "W1_5_H2_Simple_Class_6",
+      "members": [
+        "W1_5_H2_Simple_Class_6"
+      ],
+      "orbit_size": 1,
+      "phase1_sig_hash": "3bd606f439824725"
+    }
+  ],
+  "certified_merges": [
+    {
+      "duplicate": "W1_5_H2_Simple_Class_15",
+      "intertwiner_rows_u32": [
+        65537,
+        65536,
+        2,
+        131072,
+        262148,
+        262144,
+        8,
+        655362,
+        1310740,
+        1310720,
+        40,
+        2097160,
+        4194368,
+        4194304,
+        128,
+        11010088,
+        22020432,
+        22020096,
+        672,
+        35651712,
+        71304256,
+        71303168,
+        2176,
+        169869984,
+        339743808,
+        339738624,
+        10368,
+        536873088,
+        1073758208,
+        1073741824,
+        32768
+      ],
+      "leaves_checked": 1,
+      "nodes": 22,
+      "post_1d_nullity": 530,
+      "rep": "H2_14_Simple_Class_19"
+    },
+    {
+      "duplicate": "W1_5_H2_Simple_Class_7",
+      "intertwiner_rows_u32": [
+        1,
+        65536,
+        2,
+        131072,
+        4,
+        262144,
+        8,
+        524288,
+        16,
+        1048576,
+        32,
+        2097152,
+        64,
+        4194304,
+        128,
+        8388608,
+        256,
+        16777216,
+        512,
+        33554432,
+        1024,
+        67108864,
+        2048,
+        134217728,
+        4096,
+        268435456,
+        8192,
+        536870912,
+        16384,
+        1073741824,
+        32768
+      ],
+      "leaves_checked": 1,
+      "nodes": 22,
+      "post_1d_nullity": 530,
+      "rep": "H2_14_Simple_Class_19"
+    },
+    {
+      "duplicate": "W1_5_H2_Simple_Class_9",
+      "intertwiner_rows_u32": [
+        65536,
+        2,
+        262144,
+        8,
+        1310720,
+        40,
+        4194304,
+        128,
+        22282240,
+        680,
+        71303168,
+        2176,
+        335544320,
+        10240,
+        1073741824,
+        32768,
+        1,
+        131072,
+        4,
+        655360,
+        20,
+        2097152,
+        64,
+        11141120,
+        340,
+        35651584,
+        1088,
+        167772160,
+        5120,
+        536870912,
+        16384
+      ],
+      "leaves_checked": 1,
+      "nodes": 20,
+      "post_1d_nullity": 530,
+      "rep": "W1_5_H2_Simple_Class_17"
+    },
+    {
+      "duplicate": "W1_5_H2_Simple_Class_19",
+      "intertwiner_rows_u32": [
+        131073,
+        262146,
+        4,
+        8,
+        2097168,
+        4194336,
+        64,
+        128,
+        33554688,
+        67109376,
+        1024,
+        2048,
+        536875016,
+        1073750016,
+        16384,
+        32768,
+        65536,
+        131072,
+        262144,
+        525312,
+        1050624,
+        2097152,
+        4194304,
+        8388608,
+        16777216,
+        33554432,
+        67108864,
+        134217728,
+        268435456,
+        536870912,
+        1073741824
+      ],
+      "leaves_checked": 1,
+      "nodes": 592,
+      "post_1d_nullity": 508,
+      "rep": "H2_14_BFS2_Simple_Class_45"
+    },
+    {
+      "duplicate": "LDS_d31_Deform_Class_1",
+      "intertwiner_rows_u32": [
+        32769,
+        65536,
+        65538,
+        131072,
+        131076,
+        262144,
+        262152,
+        524288,
+        524304,
+        1048576,
+        1048608,
+        2097152,
+        2097216,
+        4194304,
+        4194432,
+        8388608,
+        8388864,
+        16777216,
+        16777728,
+        33554432,
+        33555456,
+        67108864,
+        67110912,
+        134217728,
+        134221824,
+        268435456,
+        268443648,
+        536870912,
+        536887296,
+        1073741824,
+        1073774592
+      ],
+      "leaves_checked": 1,
+      "nodes": 27,
+      "post_1d_nullity": 399,
+      "rep": "H2_14_Simple_Class_18"
+    },
+    {
+      "duplicate": "LDS_d31_NonLinShear_Class_2",
+      "intertwiner_rows_u32": [
+        1,
+        2,
+        1073741828,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576,
+        2097152,
+        4194304,
+        8388608,
+        16777216,
+        33554432,
+        67108864,
+        134217728,
+        268435456,
+        536870912,
+        1073741824
+      ],
+      "leaves_checked": 1,
+      "nodes": 26,
+      "post_1d_nullity": 399,
+      "rep": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2"
+    },
+    {
+      "duplicate": "W(1;5)_prime_d31",
+      "intertwiner_rows_u32": [
+        1048576,
+        64,
+        4194304,
+        128,
+        8388608,
+        256,
+        16777216,
+        512,
+        33554432,
+        1024,
+        67108864,
+        2048,
+        134217728,
+        4096,
+        268435456,
+        8192,
+        536870912,
+        16384,
+        1073741824,
+        32768,
+        1,
+        65536,
+        2,
+        131072,
+        4,
+        262144,
+        8,
+        524288,
+        16,
+        2097152,
+        32
+      ],
+      "leaves_checked": 1,
+      "nodes": 27,
+      "post_1d_nullity": 399,
+      "rep": "H2_14_Simple_Class_18"
+    },
+    {
+      "duplicate": "W1_5_H2_Simple_Class_1",
+      "intertwiner_rows_u32": [
+        1,
+        65536,
+        2,
+        131072,
+        4,
+        262144,
+        8,
+        524288,
+        16,
+        1048576,
+        32,
+        2097152,
+        64,
+        4194304,
+        128,
+        8388608,
+        256,
+        16777216,
+        512,
+        33554432,
+        1024,
+        67108864,
+        2048,
+        134217728,
+        4096,
+        268435456,
+        8192,
+        536870912,
+        16384,
+        1073741824,
+        32768
+      ],
+      "leaves_checked": 1,
+      "nodes": 27,
+      "post_1d_nullity": 399,
+      "rep": "H2_14_Simple_Class_18"
+    },
+    {
+      "duplicate": "W1_5_H2_Simple_Class_8",
+      "intertwiner_rows_u32": [
+        8462336,
+        33816834,
+        135267336,
+        541069344,
+        16793728,
+        67109376,
+        268437504,
+        1073750016,
+        33816576,
+        1032,
+        541065216,
+        16512,
+        67108864,
+        2048,
+        1073741824,
+        2141880320,
+        857898965,
+        1009280580,
+        807434320,
+        1786798144,
+        570447104,
+        671106048,
+        536891392,
+        857882624,
+        26180,
+        807403520,
+        24640,
+        570425344,
+        17408,
+        536870912,
+        16384
+      ],
+      "leaves_checked": 1,
+      "nodes": 24,
+      "post_1d_nullity": 519,
+      "rep": "W1_5_H2_Simple_Class_12"
+    },
+    {
+      "duplicate": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+      "intertwiner_rows_u32": [
+        129,
+        1082195968,
+        33026,
+        16908288,
+        8454660,
+        33816576,
+        16909320,
+        67633152,
+        33818640,
+        135266304,
+        67637280,
+        270532608,
+        135274560,
+        541065216,
+        270549120,
+        1082130432,
+        541065472,
+        16777216,
+        1082130944,
+        33554432,
+        16778240,
+        67108864,
+        33556480,
+        134217728,
+        67112960,
+        268435456,
+        134225920,
+        536870912,
+        268451840,
+        1073741824,
+        536903680
+      ],
+      "leaves_checked": 1,
+      "nodes": 1047,
+      "post_1d_nullity": 399,
+      "rep": "H2_14_Simple_Class_18"
+    }
+  ],
+  "dimension": 31,
+  "elapsed_sec": 258.04,
+  "final_pair_resolution": {
+    "a": "H2_14_Simple_Class_18",
+    "b": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+    "result": {
+      "intertwiner_rows_u32": [
+        129,
+        1082195968,
+        33026,
+        16908288,
+        8454660,
+        33816576,
+        16909320,
+        67633152,
+        33818640,
+        135266304,
+        67637280,
+        270532608,
+        135274560,
+        541065216,
+        270549120,
+        1082130432,
+        541065472,
+        16777216,
+        1082130944,
+        33554432,
+        16778240,
+        67108864,
+        33556480,
+        134217728,
+        67112960,
+        268435456,
+        134225920,
+        536870912,
+        268451840,
+        1073741824,
+        536903680
+      ],
+      "leaves_checked": 1,
+      "nodes": 1047,
+      "post_1d_nullity": 399,
+      "status": "CERTIFIED_ISOMORPHIC"
+    }
+  },
+  "initial_primary_orbit_reps": 57,
+  "total_gl31_collapses": 10,
+  "true_gl31_orbits": 47
+}

@@ -1,0 +1,982 @@
+{
+  "d15_buckets": {
+    "2d3485e4176cb161": [
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 2,
+        "exact_dim_Der": 22,
+        "exact_dim_g2": 17,
+        "id": "Deform_Class_1",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 38,
+        "orbitCert": "6f9dfebf4668fce8",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "0d9184a07f9f624a"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 20,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_5",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 39,
+        "orbitCert": "9b3fa23685026537",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "615af89efa5ad552"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 3,
+        "exact_dim_Der": 21,
+        "exact_dim_g2": 18,
+        "id": "Deform_Class_7_trial_75454_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 39,
+        "orbitCert": "6f9dfebf4668fce8",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "057278b0b3c0300c"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 3,
+        "exact_dim_Der": 21,
+        "exact_dim_g2": 18,
+        "id": "LDS_d15_TrueCohomology_Class_4",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 39,
+        "orbitCert": "6f9dfebf4668fce8",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "1715123a7c53509e"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 20,
+        "exact_dim_g2": 19,
+        "id": "SecondOrder_Class_1",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 39,
+        "orbitCert": "c65a6b18ffd2d1b8",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "4524ae4baff26db3"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 20,
+        "exact_dim_g2": 19,
+        "id": "SecondOrder_Class_6",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 7104
+        },
+        "nnz": 40,
+        "orbitCert": "9b3fa23685026537",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "7": 64,
+          "8": 15296,
+          "13": 8192,
+          "14": 8192
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560,
+          "7": 64
+        },
+        "tensorSha": "328a1d1e620c30e2"
+      }
+    ],
+    "edf2a59d8b71fd95": [
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Base_W1_4",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 40,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "682ccb16a34fb235"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Base_W1_4_trial_1043_dim_15::Base_W1_4",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 40,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "c253b6b31a464fc6"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_2",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 40,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "19ca9d3ee3b669dc"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_2_trial_2349_dim_15::Deform_Class_2",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "69b09d9814df9e3e"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_7_trial_190029_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "ce2045e58ff2521c"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_7_trial_190120_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "7f0c0a3c28f64d9e"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_7_trial_375840_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "87f8389e6211b919"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_7_trial_42488_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "0a0c8bec125b0a2c"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_7_trial_59154_dim_15::Deform_Class_7",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "525179470dee6aef"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "Deform_Class_8",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 41,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "2d410902587b561d"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "H2(2,2)_Phi1_d15",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 39,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "34616c89cc987695"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 19,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "KK_H3_Pi12I3(1,2;1)_d15",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 39,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "99a2189175f771f4"
+      },
+      {
+        "cat_H": [
+          0,
+          0,
+          0
+        ],
+        "cat_twoClosure": 15,
+        "delta2": 4,
+        "exact_dim_Der": 19,
+        "exact_dim_g2": 19,
+        "id": "LDS_Deform_Class_1",
+        "killing_diag_wt": 0,
+        "killing_rank": 0,
+        "nil3_by_rank": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 7168
+        },
+        "nnz": 40,
+        "orbitCert": "fd58113e0a1ce813",
+        "rank_hist": {
+          "2": 15,
+          "4": 560,
+          "6": 448,
+          "8": 15360,
+          "14": 16384
+        },
+        "rare_rk2": {
+          "brackets_landing_in_S": 0,
+          "comm_deg_hist": {
+            "14": 15
+          },
+          "dim_SS": 0,
+          "dim_span_S": 4,
+          "distinct_nonzero_brackets": 0,
+          "jacobi_triple_span": {
+            "0": 455
+          },
+          "size": 15,
+          "strong_sandwiches": 15,
+          "weak_sandwiches": 15
+        },
+        "rare_rk4": {},
+        "sq0_by_rank": {
+          "2": 15,
+          "4": 560
+        },
+        "tensorSha": "05cf11dfeadadb07"
+      }
+    ]
+  }
+}

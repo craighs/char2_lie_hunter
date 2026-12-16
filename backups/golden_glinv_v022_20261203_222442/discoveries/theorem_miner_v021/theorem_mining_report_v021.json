@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "catalog_sample_keys": [
+      "adMax",
+      "adMin",
+      "canonicalId",
+      "canonicalStatus",
+      "centerDim",
+      "centroid",
+      "chunk",
+      "d",
+      "d0",
+      "d1",
+      "der",
+      "derivedDim",
+      "enc",
+      "engel",
+      "engelHash",
+      "ext",
+      "family",
+      "frob8",
+      "gramRanks",
+      "h1",
+      "h2",
+      "h3",
+      "id",
+      "idx",
+      "isSimple",
+      "isSuper",
+      "jacobiChecked",
+      "jacobiViol",
+      "killRad",
+      "len",
+      "masks",
+      "nextRung",
+      "nnz",
+      "offset",
+      "orbitCert",
+      "pClass",
+      "parent",
+      "prevRung",
+      "reg17Frob",
+      "reg17Wp",
+      "rootSeed",
+      "sha256",
+      "sparse",
+      "src",
+      "stage",
+      "stratum",
+      "sub",
+      "tensorSha",
+      "towerStem",
+      "twinSpecies",
+      "twins",
+      "twoClosure",
+      "wp8"
+    ],
+    "elapsed_sec": 1.041,
+    "ledger_sample_keys": [
+      "canonicalId",
+      "canonicalStatus",
+      "d",
+      "engelHash",
+      "id",
+      "tensorSha",
+      "tier2_invariant_sha256"
+    ],
+    "status_counts": {
+      "GL_ISOMORPHIC_LITERATURE_ALIAS": 16,
+      "GL_ISOMORPHIC_TRIAL_DUPLICATE": 50,
+      "IDENTICAL_TENSOR_ALIAS": 553,
+      "PRIMARY_ORBIT_REP": 1916
+    },
+    "version": "theorem_miner_v021"
+  },
+  "theorem_a_certificates": {
+    "all_invertible": true,
+    "all_lup_verified": true,
+    "count": 0,
+    "entries": []
+  },
+  "theorem_b_d15_twins": {
+    "2d3485e4176cb161": {
+      "decoded_count": 0,
+      "distinct_invariant_fingerprints": 0,
+      "orbit_count": 6,
+      "orbits": [
+        {
+          "decoded": false,
+          "name": "Deform_Class_1",
+          "slice_meta": {
+            "length": null,
+            "offset": 19651,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_5",
+          "slice_meta": {
+            "length": null,
+            "offset": 82420,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_75454_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 119996,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "SecondOrder_Class_1",
+          "slice_meta": {
+            "length": null,
+            "offset": 124693,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "SecondOrder_Class_6",
+          "slice_meta": {
+            "length": null,
+            "offset": 126401,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "LDS_d15_TrueCohomology_Class_4",
+          "slice_meta": {
+            "length": null,
+            "offset": 1717,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 6
+          },
+          "slice_sha256": ""
+        }
+      ],
+      "unresolved_collisions": []
+    },
+    "edf2a59d8b71fd95": {
+      "decoded_count": 0,
+      "distinct_invariant_fingerprints": 0,
+      "orbit_count": 13,
+      "orbits": [
+        {
+          "decoded": false,
+          "name": "Base_W1_4",
+          "slice_meta": {
+            "length": null,
+            "offset": 9,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Base_W1_4_trial_1043_dim_15::Base_W1_4",
+          "slice_meta": {
+            "length": null,
+            "offset": 436,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_2",
+          "slice_meta": {
+            "length": null,
+            "offset": 34169,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_2_trial_2349_dim_15::Deform_Class_2",
+          "slice_meta": {
+            "length": null,
+            "offset": 39293,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_190029_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 114872,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_190120_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 115299,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_375840_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 117434,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_42488_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 117861,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_7_trial_59154_dim_15::Deform_Class_7",
+          "slice_meta": {
+            "length": null,
+            "offset": 119569,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "Deform_Class_8",
+          "slice_meta": {
+            "length": null,
+            "offset": 120850,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "LDS_Deform_Class_1",
+          "slice_meta": {
+            "length": null,
+            "offset": 123412,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "H2(2,2)_Phi1_d15",
+          "slice_meta": {
+            "length": null,
+            "offset": 128107,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        },
+        {
+          "decoded": false,
+          "name": "KK_H3_Pi12I3(1,2;1)_d15",
+          "slice_meta": {
+            "length": null,
+            "offset": 128534,
+            "reason": "MISSING_SLICE_POINTER",
+            "stage": 1
+          },
+          "slice_sha256": ""
+        }
+      ],
+      "unresolved_collisions": []
+    }
+  },
+  "theorem_c_global_laws": {
+    "centerless_count": 1430,
+    "delta2_histogram": {},
+    "dim_max": 2048,
+    "dim_min": 3,
+    "dim_mod2": {
+      "0": 1188,
+      "1": 728
+    },
+    "dim_mod4": {
+      "0": 646,
+      "1": 35,
+      "2": 542,
+      "3": 693
+    },
+    "dim_mod8": {
+      "0": 550,
+      "1": 10,
+      "2": 76,
+      "3": 20,
+      "4": 96,
+      "5": 25,
+      "6": 466,
+      "7": 673
+    },
+    "distinct_dimensions": 184,
+    "distinct_octal_dna": 0,
+    "frob17_collision_groups": 0,
+    "isospectral_engel_families_top25": [
+      {
+        "key": "d127:adf61d95ebff306b",
+        "orbit_count": 114
+      },
+      {
+        "key": "d511:9da623b7d9ffc6b7",
+        "orbit_count": 77
+      },
+      {
+        "key": "d63:1ace0e30c91daa07",
+        "orbit_count": 70
+      },
+      {
+        "key": "d63:1ace1030c91dad6d",
+        "orbit_count": 68
+      },
+      {
+        "key": "d127:306cdf46fc85bbcf",
+        "orbit_count": 63
+      },
+      {
+        "key": "d31:38d57120705139e6",
+        "orbit_count": 54
+      },
+      {
+        "key": "d510:0013a1dfa48edcbe",
+        "orbit_count": 47
+      },
+      {
+        "key": "d127:d4a9da35cc77cbfb",
+        "orbit_count": 23
+      },
+      {
+        "key": "d254:8bc18c5b9526eebd",
+        "orbit_count": 22
+      },
+      {
+        "key": "d255:bc2518ab9f32d2cb",
+        "orbit_count": 21
+      },
+      {
+        "key": "d63:55d28cf75bc1dbd7",
+        "orbit_count": 19
+      },
+      {
+        "key": "d126:c823268e2e37ef3f",
+        "orbit_count": 19
+      },
+      {
+        "key": "d254:ebc137376bdb2d15",
+        "orbit_count": 19
+      },
+      {
+        "key": "d510:ec7967834eadf719",
+        "orbit_count": 19
+      },
+      {
+        "key": "d255:e2779ff3e691fff4",
+        "orbit_count": 15
+      },
+      {
+        "key": "d510:e465e8d268b1a8a7",
+        "orbit_count": 14
+      },
+      {
+        "key": "d15:edf2a59d8b71fd95",
+        "orbit_count": 13
+      },
+      {
+        "key": "d510:646b2686a4b03f6c",
+        "orbit_count": 13
+      },
+      {
+        "key": "d511:3ffdd1f66117e813",
+        "orbit_count": 13
+      },
+      {
+        "key": "d512:7e9fea130bd10e83",
+        "orbit_count": 13
+      },
+      {
+        "key": "d62:23a944b206779ac1",
+        "orbit_count": 11
+      },
+      {
+        "key": "d512:e7d1466f488c1717",
+        "orbit_count": 11
+      },
+      {
+        "key": "d510:012f1fdbed9949e0",
+        "orbit_count": 10
+      },
+      {
+        "key": "d127:b8a20fefa0fbea1f",
+        "orbit_count": 9
+      },
+      {
+        "key": "d126:7cfa6f352728f78e",
+        "orbit_count": 9
+      }
+    ],
+    "killing_rank_histogram_top20": [],
+    "perfect_and_centerless_count": 1424,
+    "perfect_count": 1425,
+    "perfect_killing_odd_rank_violations": [],
+    "primary_orbit_count": 1916,
+    "special_dim_counts": {
+      "2^n_exact": 232,
+      "2^n_minus_1": 664,
+      "2^n_minus_2": 405
+    },
+    "top_15_dimensions": [
+      [
+        127,
+        221
+      ],
+      [
+        63,
+        173
+      ],
+      [
+        510,
+        164
+      ],
+      [
+        511,
+        122
+      ],
+      [
+        254,
+        120
+      ],
+      [
+        512,
+        82
+      ],
+      [
+        256,
+        61
+      ],
+      [
+        126,
+        60
+      ],
+      [
+        31,
+        59
+      ],
+      [
+        255,
+        55
+      ],
+      [
+        62,
+        49
+      ],
+      [
+        384,
+        47
+      ],
+      [
+        128,
+        46
+      ],
+      [
+        15,
+        31
+      ],
+      [
+        64,
+        29
+      ]
+    ]
+  }
+}

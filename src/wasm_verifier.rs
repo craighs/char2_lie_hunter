@@ -131,7 +131,7 @@ impl UnpackedBitAlgebra {
             while word != 0 {
                 let tz = word.trailing_zeros() as usize;
                 let basis_i = limb_idx * 64 + tz;
-                if basis_i < self.d {
+                if basis_i < self.d && basis_i != k {
                     let row = self.bracket_slice(basis_i, k);
                     for l in 0..self.limbs {
                         out[l] ^= row[l];
@@ -175,12 +175,83 @@ impl UnpackedBitAlgebra {
     }
 }
 
+/// Matrix-free O(d)-space procedural live audit (`< 16 MiB` RAM) for zero-tensor
+/// `TensorEncoding::ProceduralOnly` catalog entries resolved via
+/// `procedural_d64_catalog_dispatch::resolve_procedural_d64`.
+pub fn run_procedural_live_audit(meta: &AlgebraMeta) -> Option<LiveAuditReport> {
+    let sha256_hex = LiveAuditReport::to_hex(&meta.sha256);
+    let base_id = meta.id.split("::d").next().unwrap_or(&meta.id);
+    let proc_alg = char2_lie_hunter::procedural_d64_catalog_dispatch::resolve_procedural_d64(
+        base_id,
+        &meta.family,
+        meta.dimension as usize,
+    )?;
+
+    let summary = proc_alg.audit_connected_perfect_z0();
+    let total_violations =
+        (summary.jacobi_violations + summary.alt_violations + summary.sym_violations) as u64;
+    let nontrivial = summary.derived_dim > 0 && summary.jacobi_checked > 0;
+    let jacobi_passed = total_violations == 0 && nontrivial;
+    let is_perfect = summary.derived_dim == summary.dim;
+    let is_centerless = summary.center_dim == 0;
+
+    let status_badge = if jacobi_passed && summary.is_perfect_z0_connected {
+        format!(
+            "PASS: PROCEDURAL MATRIX-FREE JACOBI ({} CHECKS) + PERFECT [L,L]=L + CENTERLESS + CONNECTED (d={})",
+            summary.jacobi_checked, meta.dimension
+        )
+    } else {
+        format!(
+            "AUDIT PROCEDURAL: Viol={} (Jac={},Alt={},Sym={}) | dim[L,L]={}/{} | dimZ(L)={} | ideal(e0)={}",
+            total_violations,
+            summary.jacobi_violations,
+            summary.alt_violations,
+            summary.sym_violations,
+            summary.derived_dim,
+            summary.dim,
+            summary.center_dim,
+            summary.ideal_closure_e0_dim
+        )
+    };
+
+    Some(LiveAuditReport {
+        algebra_id: meta.id.clone(),
+        dimension: meta.dimension,
+        is_superalgebra: meta.is_superalgebra,
+        encoding: meta.encoding,
+        has_explicit_tensor: false,
+        jacobi_triples_checked: summary.jacobi_checked as u64,
+        jacobi_violations: total_violations,
+        jacobi_passed,
+        derived_dim: summary.derived_dim as u16,
+        is_perfect,
+        center_dim: summary.center_dim as u16,
+        is_centerless,
+        ad_rank_min: 0,
+        ad_rank_max: summary.derived_dim as u16,
+        ad_rank_histogram: Vec::new(),
+        sha256_hex,
+        status_badge,
+    })
+}
+
 /// Run a live verification audit on an `AlgebraMeta` and its `DecodedTensor`.
 pub fn run_live_audit(meta: &AlgebraMeta, tensor: &DecodedTensor) -> LiveAuditReport {
     let sha256_hex = LiveAuditReport::to_hex(&meta.sha256);
 
+    if meta.encoding == TensorEncoding::ProceduralOnly
+        || matches!(tensor, DecodedTensor::ProceduralOnly)
+    {
+        if let Some(proc_report) = run_procedural_live_audit(meta) {
+            return proc_report;
+        }
+    }
+
     let Some(alg) = UnpackedBitAlgebra::from_decoded(meta, tensor) else {
-        // Procedural / higher-stage census entry without embedded raw brackets
+        if let Some(proc_report) = run_procedural_live_audit(meta) {
+            return proc_report;
+        }
+        // Fallback for unresolved procedural / census entries without embedded raw brackets
         return LiveAuditReport {
             algebra_id: meta.id.clone(),
             dimension: meta.dimension,
@@ -255,7 +326,9 @@ pub fn run_live_audit(meta: &AlgebraMeta, tensor: &DecodedTensor) -> LiveAuditRe
             let row = alg.bracket_slice(i, j);
             if row.iter().any(|&w| w != 0) {
                 is_central = false;
-                ad_i_rows.push(row.to_vec());
+                if i != j {
+                    ad_i_rows.push(row.to_vec());
+                }
                 if i <= j {
                     all_brackets.push(row.to_vec());
                 }
@@ -307,5 +380,83 @@ pub fn run_live_audit(meta: &AlgebraMeta, tensor: &DecodedTensor) -> LiveAuditRe
         ad_rank_histogram,
         sha256_hex,
         status_badge,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn make_procedural_meta(id: &str, family: &str, stage: u8, dimension: u16) -> AlgebraMeta {
+        AlgebraMeta {
+            id: id.to_string(),
+            source_file: "test_procedural.json".to_string(),
+            stage,
+            sub_stage: "19C".to_string(),
+            dimension,
+            even_dim: dimension,
+            odd_dim: 0,
+            is_superalgebra: false,
+            is_simple: true,
+            family: family.to_string(),
+            stratum_id: 0,
+            derivation_dim: 0,
+            h1_dim: 0,
+            h2_dim: 0,
+            h3_dim: 0,
+            killing_radical_dim: dimension,
+            centroid_dim: 1,
+            engel_spectrum_hash: 0,
+            engel_summary: String::new(),
+            gl_f2_orbit_certified: true,
+            parent_id: String::new(),
+            extension_type: String::new(),
+            sha256: [0u8; 32],
+            stage_chunk_id: stage.clamp(1, 17),
+            byte_offset: 0,
+            byte_len: 0,
+            encoding: TensorEncoding::ProceduralOnly,
+            nnz_brackets: 0,
+            aliases: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn test_wasm_verifier_procedural_live_audit_stage19_and_stage18() {
+        let cases: &[(&str, &str, u8, u16)] = &[
+            ("Stage19_CITF_d63_4_2_ShallowOrth", "Modified_CITF_Skryabin_DividedPower", 19, 63),
+            ("Stage19_CITF_d127_5_1_1_Decoupled", "Modified_CITF_Skryabin_DividedPower", 19, 127),
+            ("Stage19_CITF_d255_5_2_1_Coupled", "Modified_CITF_Skryabin_DividedPower", 19, 255),
+            ("Stage19_CITF_d511_5_2_2_ChainDet1", "Modified_CITF_Skryabin_DividedPower", 19, 511),
+            ("Stage19_CITF_d1023_8_2_ShallowOrth", "Modified_CITF_Skryabin_DividedPower", 19, 1023),
+            ("Stage19_CITF_d2047_7_2_2_ChainDet1", "Modified_CITF_Skryabin_DividedPower", 19, 2047),
+            ("S18_0001", "Stage18_Symplectic_Orthogonal_Prolongation_d528", 18, 528),
+            ("S18_0008", "Stage18_Unified_4Paper_Mersenne_Tower", 18, 1023),
+            ("S18_0009", "Stage18_Unified_4Paper_Contact_Apex", 18, 2048),
+        ];
+
+        for &(id, family, stage, dim) in cases {
+            let meta = make_procedural_meta(id, family, stage, dim);
+            let report = run_live_audit(&meta, &DecodedTensor::ProceduralOnly);
+            assert!(
+                report.jacobi_triples_checked >= 200,
+                "expected matrix-free procedural Jacobi checks on {} (d={}), got {}",
+                id,
+                dim,
+                report.jacobi_triples_checked
+            );
+            assert_eq!(report.jacobi_violations, 0, "violations on {}: {:?}", id, report);
+            assert!(report.jacobi_passed, "jacobi failed on {}: {:?}", id, report);
+            assert_eq!(report.derived_dim, dim, "not perfect on {}: {:?}", id, report);
+            assert!(report.is_perfect);
+            assert_eq!(report.center_dim, 0, "nonzero center on {}: {:?}", id, report);
+            assert!(report.is_centerless);
+            assert!(
+                report.status_badge.starts_with("PASS: PROCEDURAL MATRIX-FREE JACOBI"),
+                "unexpected badge on {}: {}",
+                id,
+                report.status_badge
+            );
+        }
     }
 }

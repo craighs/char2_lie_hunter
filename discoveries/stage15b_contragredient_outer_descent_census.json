@@ -1,396 +1,963 @@
 {
-  "schema_version": "char2_lie_hunter.stage15b.contragredient_outer_descent.v1",
-  "stage": "Stage 15B -- Indigenous Characteristic-2 Contragredients (#7) & Galois Outer-Automorphism Twisted Descent (#12) Census",
-  "certified_date": "2026-11-28",
-  "characteristic": 2,
   "base_field": "GF(2)",
-  "mechanism_coverage_status": "12_of_12_complete",
-  "rss_budget_mb": 64,
-  "references": [
-    "Boris Weisfeiler & Victor G. Kac (1971), Math. USSR-Izv. 5(4), 777-803 (https://www.mathnet.ru/eng/im2052)",
-    "Sofiane Bouarroudj, Pavel Grozman & Dimitry Leites (2009), SIGMA 5, 060 (https://arxiv.org/abs/0710.5149)",
-    "Sofiane Bouarroudj, Pavel Grozman & Dimitry Leites (2023), SIGMA 19, 031 (http://www.sigma-journal.com/2023/031/sigma23-031.pdf)",
-    "Uma N. Iyer, Dimitry Leites, Mohamed Messaoudene & Irina Shchepochkina (2010), J. Nonlinear Math. Phys. 17(Suppl. 1), 311-374 (https://www.atlantis-press.com/article/125951072.pdf)",
-    "Sofiane Bouarroudj, Alexei Lebedev, Dimitry Leites & Irina Shchepochkina (2015), Math. Res. Lett. 22, arXiv:1301.2781v4 (https://arxiv.org/html/1301.2781v4)",
-    "Michael Vaughan-Lee (2006), LMS J. Comput. Math. 9, 174-192 (https://www.cambridge.org/core/journals/lms-journal-of-computation-and-mathematics/article/simple-lie-algebras-of-low-dimension-over-gf-2/D57227A8787CBE66B570C46853C35D3B)",
-    "G. M. D. Hogeweij (1982), Nederl. Akad. Wetensch. Indag. Math. 44(4), 441-460 (https://www.semanticscholar.org/paper/Almost-classical-Lie-algebras.-II-Hogeweij/d744be57c36ff57608c6ab4d2f8bf8fb3586af0c)",
-    "Bettina Eick & Tobias Moede (2022), Comm. Math. 30(2), 37-50 (https://arxiv.org/pdf/2205.03155)"
-  ],
-  "stage13_parity_self_check": {
-    "anchor_name": "Zassenhaus_W1_prime(6)_d63",
-    "dimension": 63,
-    "all_27_invariants_exact_match": true
-  },
-  "summary_counts": {
-    "total_stage15b_new_simple_classes": 28,
-    "mechanism_7_indigenous_contragredient_and_noncartan_classes": 18,
-    "mechanism_7_wk_and_prolong_weil_restriction_classes": 9,
-    "mechanism_7_indigenous_noncartan_central_classes": 9,
-    "mechanism_12_galois_outer_descent_central_classes": 10,
-    "mechanism_12_unitary_psu_m_distinct_classes": 9,
-    "mechanism_12_exceptional_2E6_classes": 1,
-    "reference_baselines_certified": 16,
-    "quarantined_non_simple_or_collapsed_entries": 16
-  },
-  "unitary_psu_vs_psl_comparison": [
+  "certified_date": "2026-11-28",
+  "certified_reference_baselines": [
     {
-      "m": 3,
-      "dimension": 8,
-      "psl_name": "psl_3_GF2_d8",
-      "psu_name": "psu_3_GF2_d8",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "der_dim": 69,
+      "derived_dim": 63,
+      "dimension": 63,
+      "e4_rk": 0,
+      "family": "Baseline_Zassenhaus",
+      "frob8": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_02_DividedPower_Vectorial",
+      "min_ideal_dim": 63,
+      "minor2_rk": 0,
+      "name": "Zassenhaus_W1_prime(6)_d63",
+      "note": "Stage 13 parity self-check W(1;6)'",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "q2_rad0": true,
+      "series8": [
+        44,
+        52,
+        52,
+        52,
+        1,
+        3,
+        1,
+        1
+      ],
+      "stage_dims": [
+        2,
+        9,
+        16,
+        25,
+        34,
+        43,
+        53,
+        63
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage13_parity_anchor",
+      "two_closure_dim": 69,
+      "wp8": [
+        61,
+        59,
+        61,
+        52,
+        61,
+        61,
+        61,
+        61
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        8,
+        1,
+        1
+      ],
       "der_dim": 8,
+      "derived_dim": 8,
+      "dimension": 8,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 8,
+      "minor2_rk": 0,
+      "name": "psl_3_GF2_d8",
+      "note": "Untwisted Chevalley baseline psl_3(GF(2)) = [gl_3(GF(2)), gl_3(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "q2_rad0": true,
+      "series8": [
+        8,
+        8,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 8,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        2,
-        1,
-        2
-      ],
-      "psu_toral_anisotropy_cert": [
-        2,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        4,
-        1,
+      "wp8": [
         8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        8,
+        1,
+        14,
         1,
         1
       ],
-      "psu_charpoly_lead_qform": [
-        4,
-        1,
-        8,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=2) vs psu=0 (max_isoT=0); Arf(Q_4): psl=1 vs psu=0"
-    },
-    {
-      "m": 4,
-      "dimension": 14,
-      "psl_name": "psl_4_GF2_d14",
-      "psu_name": "psu_4_GF2_d14",
       "der_dim": 21,
+      "derived_dim": 14,
+      "dimension": 14,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 14,
+      "minor2_rk": 0,
+      "name": "psl_4_GF2_d14",
+      "note": "Untwisted Chevalley baseline psl_4(GF(2)) = [gl_4(GF(2)), gl_4(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "q2_rad0": true,
+      "series8": [
+        14,
+        14,
+        14,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        4,
+        6,
+        9,
+        11,
+        14
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 14,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        2,
-        1,
-        2
-      ],
-      "psu_toral_anisotropy_cert": [
-        2,
-        1,
-        2
-      ],
-      "psl_charpoly_lead_qform": [
-        8,
-        1,
+      "wp8": [
         14,
-        1,
-        1
-      ],
-      "psu_charpoly_lead_qform": [
-        8,
-        1,
         14,
-        1,
-        1
-      ],
-      "genuinely_non_isomorphic_over_gf2": false,
-      "separation_or_collapse_witness": "Collapsed: psu_4(GF(2)) ~= psl_4(GF(2)) = sp_6(GF(2))'/Z via H^1(GF(2), Sp_6) = 1 (explicit 14x14 GF(2) isomorphism verified)"
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ]
     },
     {
-      "m": 5,
-      "dimension": 24,
-      "psl_name": "psl_5_GF2_d24",
-      "psu_name": "psu_5_GF2_d24",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        24,
+        1,
+        1
+      ],
       "der_dim": 24,
+      "derived_dim": 24,
+      "dimension": 24,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 24,
+      "minor2_rk": 0,
+      "name": "psl_5_GF2_d24",
+      "note": "Untwisted Chevalley baseline psl_5(GF(2)) = [gl_5(GF(2)), gl_5(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        24,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        5,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        1,
+        4
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 24,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        4,
-        1,
-        4
-      ],
-      "psu_toral_anisotropy_cert": [
-        4,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        4,
-        1,
+      "wp8": [
         24,
-        1,
-        1
-      ],
-      "psu_charpoly_lead_qform": [
-        4,
-        1,
         24,
-        1,
-        1
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=4) vs psu=0 (max_isoT=0)"
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ]
     },
     {
-      "m": 6,
-      "dimension": 34,
-      "psl_name": "psl_6_GF2_d34",
-      "psu_name": "psu_6_GF2_d34",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        16,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 35,
+      "derived_dim": 34,
+      "dimension": 34,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 34,
+      "minor2_rk": 0,
+      "name": "psl_6_GF2_d34",
+      "note": "Untwisted Chevalley baseline psl_6(GF(2)) = [gl_6(GF(2)), gl_6(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        34,
+        34,
+        34,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        6,
+        11,
+        16,
+        22,
+        28,
+        34
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        1,
+        4
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 34,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        4,
-        1,
-        4
-      ],
-      "psu_toral_anisotropy_cert": [
-        4,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        16,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        16,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=4) vs psu=0 (max_isoT=0)"
+      "wp8": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
     },
     {
-      "m": 7,
-      "dimension": 48,
-      "psl_name": "psl_7_GF2_d48",
-      "psu_name": "psu_7_GF2_d48",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        48,
+        1,
+        0
+      ],
       "der_dim": 48,
+      "derived_dim": 48,
+      "dimension": 48,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 48,
+      "minor2_rk": 0,
+      "name": "psl_7_GF2_d48",
+      "note": "Untwisted Chevalley baseline psl_7(GF(2)) = [gl_7(GF(2)), gl_7(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "q2_rad0": true,
+      "series8": [
+        48,
+        48,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        7,
+        13,
+        19,
+        26,
+        33,
+        41,
+        48
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        6,
+        1,
+        6
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 48,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        6,
-        1,
-        6
-      ],
-      "psu_toral_anisotropy_cert": [
-        6,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        4,
-        1,
+      "wp8": [
         48,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        4,
-        1,
         48,
-        1,
-        1
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=6) vs psu=0 (max_isoT=0); Arf(Q_4): psl=0 vs psu=1"
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ]
     },
     {
-      "m": 8,
-      "dimension": 62,
-      "psl_name": "psl_8_GF2_d62",
-      "psu_name": "psu_8_GF2_d62",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 63,
-      "two_closure_dim": 62,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
+      "derived_dim": 62,
+      "dimension": 62,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 62,
+      "minor2_rk": 0,
+      "name": "psl_8_GF2_d62",
+      "note": "Untwisted Chevalley baseline psl_8(GF(2)) = [gl_8(GF(2)), gl_8(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "q2_rad0": true,
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        8,
+        16,
+        25,
+        34,
+        43,
+        52,
+        62
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
         6,
         1,
         6
       ],
-      "psu_toral_anisotropy_cert": [
-        6,
-        0,
-        4
-      ],
-      "psl_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=6) vs psu=0 (max_isoT=4)"
+      "track_role": "baseline",
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ]
     },
     {
-      "m": 9,
-      "dimension": 80,
-      "psl_name": "psl_9_GF2_d80",
-      "psu_name": "psu_9_GF2_d80",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 80,
+      "derived_dim": 80,
+      "dimension": 80,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 80,
+      "minor2_rk": 0,
+      "name": "psl_9_GF2_d80",
+      "note": "Untwisted Chevalley baseline psl_9(GF(2)) = [gl_9(GF(2)), gl_9(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "q2_rad0": true,
+      "series8": [
+        80,
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        10,
+        20,
+        31,
+        43,
+        55,
+        67,
+        80
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        8,
+        1,
+        8
+      ],
+      "track_role": "baseline",
       "two_closure_dim": 80,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
-        8,
-        1,
-        8
-      ],
-      "psu_toral_anisotropy_cert": [
-        8,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=8) vs psu=0 (max_isoT=0)"
+      "wp8": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
     },
     {
-      "m": 10,
-      "dimension": 98,
-      "psl_name": "psl_10_GF2_d98",
-      "psu_name": "psu_10_GF2_d98",
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 99,
-      "two_closure_dim": 98,
-      "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
+      "derived_dim": 98,
+      "dimension": 98,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 98,
+      "minor2_rk": 0,
+      "name": "psl_10_GF2_d98",
+      "note": "Untwisted Chevalley baseline psl_10(GF(2)) = [gl_10(GF(2)), gl_10(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "q2_rad0": true,
+      "series8": [
+        98,
+        98,
+        98,
+        98,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        11,
+        21,
+        33,
+        45,
+        58,
+        71,
+        84,
+        98
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
         8,
         1,
         8
       ],
-      "psu_toral_anisotropy_cert": [
-        8,
-        0,
-        0
-      ],
-      "psl_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=8) vs psu=0 (max_isoT=0)"
+      "track_role": "baseline",
+      "two_closure_dim": 98,
+      "wp8": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ]
     },
     {
-      "m": 12,
-      "dimension": 142,
-      "psl_name": "psl_12_GF2_d142",
-      "psu_name": "psu_12_GF2_d142",
-      "der_dim": 143,
-      "two_closure_dim": 142,
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "der_dim": 143,
+      "derived_dim": 142,
+      "dimension": 142,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 142,
+      "minor2_rk": 0,
+      "name": "psl_12_GF2_d142",
+      "note": "Untwisted Chevalley baseline psl_12(GF(2)) = [gl_12(GF(2)), gl_12(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "q2_rad0": true,
+      "series8": [
+        142,
+        142,
+        142,
+        142,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        15,
+        30,
+        47,
+        65,
+        84,
+        103,
+        122,
+        142
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
         10,
         1,
         10
       ],
-      "psu_toral_anisotropy_cert": [
-        10,
-        0,
-        6
-      ],
-      "psl_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=10) vs psu=0 (max_isoT=6)"
+      "track_role": "baseline",
+      "two_closure_dim": 142,
+      "wp8": [
+        142,
+        142,
+        142,
+        142,
+        142,
+        142,
+        142,
+        142
+      ]
     },
     {
-      "m": 16,
-      "dimension": 254,
-      "psl_name": "psl_16_GF2_d254",
-      "psu_name": "psu_16_GF2_d254",
-      "der_dim": 255,
-      "two_closure_dim": 254,
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 1,
-      "psl_toral_anisotropy_cert": [
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "der_dim": 255,
+      "derived_dim": 254,
+      "dimension": 254,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_psl",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 254,
+      "minor2_rk": 0,
+      "name": "psl_16_GF2_d254",
+      "note": "Untwisted Chevalley baseline psl_16(GF(2)) = [gl_16(GF(2)), gl_16(GF(2))]/Z",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "q2_rad0": true,
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        22,
+        47,
+        73,
+        101,
+        130,
+        160,
+        191,
+        222,
+        254
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
         14,
         1,
         14
       ],
-      "psu_toral_anisotropy_cert": [
-        14,
-        0,
-        8
-      ],
-      "psl_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "psu_charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "genuinely_non_isomorphic_over_gf2": true,
-      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=14) vs psu=0 (max_isoT=8)"
-    }
-  ],
-  "d62_cross_family_separation": [
+      "track_role": "baseline",
+      "two_closure_dim": 254,
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ]
+    },
     {
-      "name": "psl_8_GF2_d62",
-      "family": "Chevalley_Untwisted_psl",
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 1,
-      "der_dim": 63,
-      "two_closure_dim": 62,
+      "charpoly_lead_qform": [
+        16,
+        1,
+        26,
+        1,
+        1
+      ],
+      "der_dim": 52,
+      "derived_dim": 26,
+      "dimension": 26,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_D4",
       "frob8": [
         0,
         0,
@@ -401,80 +968,166 @@
         0,
         0
       ],
-      "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 26,
+      "minor2_rk": 0,
+      "name": "pso_plus_8_GF2_d26",
+      "note": "Untwisted 26D D_4(GF(2))'/Z = short-root ideal of F_4(GF(2)) (DerDim=52)",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
-        62,
-        62,
-        62,
-        62,
+        26,
+        26,
+        26,
+        26,
         0,
         0,
         0,
         0
       ],
+      "stage_dims": [
+        2,
+        5,
+        9,
+        13,
+        17,
+        21,
+        26
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "track_role": "baseline",
+      "two_closure_dim": 26,
+      "wp8": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "der_dim": 78,
+      "derived_dim": 78,
+      "dimension": 78,
+      "e4_rk": 0,
+      "family": "Chevalley_Untwisted_E6",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_01_Chevalley_Baseline",
+      "min_ideal_dim": 78,
+      "minor2_rk": 0,
+      "name": "E6_GF2_d78",
+      "note": "Untwisted Chevalley E_6(GF(2)) (78D central-simple, det(A_E6)=1 mod 2, chev_split=1, max_isoT=6)",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "q2_rad0": true,
+      "series8": [
+        78,
+        78,
+        78,
+        78,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        2,
+        10,
+        20,
+        31,
+        42,
+        54,
+        66,
+        78
+      ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         6,
         1,
         6
-      ]
-    },
-    {
-      "name": "psu_8_GF2_d62",
-      "family": "Steinberg_Unitary_psu",
-      "centroid_dim": 1,
-      "der_dim": 63,
-      "two_closure_dim": 62,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
       ],
+      "track_role": "baseline",
+      "two_closure_dim": 78,
       "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
-      ],
-      "series8": [
-        62,
-        62,
-        62,
-        62,
-        0,
-        0,
-        0,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        6,
-        0,
-        4
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
       ]
     },
     {
-      "name": "Res_GF4_W1_prime_5_d62",
-      "family": "WeilRestriction_Vectorial_Baseline",
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 2,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 72,
-      "two_closure_dim": 72,
+      "derived_dim": 62,
+      "dimension": 62,
+      "e4_rk": 0,
+      "family": "WeilRestriction_Vectorial_Baseline",
       "frob8": [
         4,
         6,
@@ -485,6 +1138,53 @@
         10,
         10
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_11_Weil_Restriction_Baseline",
+      "min_ideal_dim": 62,
+      "minor2_rk": 0,
+      "name": "Res_GF4_W1_prime_5_d62",
+      "note": "Res_{GF(4)/GF(2)}(W(1;5)') (62D, CentroidDim=2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        32,
+        44,
+        44,
+        44,
+        2,
+        6,
+        2,
+        2
+      ],
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "baseline",
+      "two_closure_dim": 72,
       "wp8": [
         58,
         54,
@@ -494,29 +1194,24 @@
         58,
         58,
         58
-      ],
-      "series8": [
-        32,
-        44,
-        44,
-        44,
-        2,
-        6,
-        2,
-        2
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "name": "Res_GF4_K_prime_5_d62",
-      "family": "WeilRestriction_Contact_Baseline",
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 2,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 64,
-      "two_closure_dim": 62,
+      "derived_dim": 62,
+      "dimension": 62,
+      "e4_rk": 0,
+      "family": "WeilRestriction_Contact_Baseline",
       "frob8": [
         0,
         0,
@@ -527,16 +1222,25 @@
         0,
         0
       ],
-      "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_11_Weil_Restriction_Baseline",
+      "min_ideal_dim": 62,
+      "minor2_rk": 0,
+      "name": "Res_GF4_K_prime_5_d62",
+      "note": "Res_{GF(4)/GF(2)}(K'(5;1^5)) (62D, CentroidDim=2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         62,
         62,
@@ -547,18 +1251,51 @@
         0,
         0
       ],
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
+      ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         3,
         0,
         3
+      ],
+      "track_role": "baseline",
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
       ]
     },
     {
-      "name": "Alt_H6_prime_d62",
-      "family": "Alternating_Hamiltonian_Baseline",
+      "alt_errors": 0,
+      "center_dim": 0,
       "centroid_dim": 1,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 71,
-      "two_closure_dim": 62,
+      "derived_dim": 62,
+      "dimension": 62,
+      "e4_rk": 0,
+      "family": "Alternating_Hamiltonian_Baseline",
       "frob8": [
         0,
         0,
@@ -569,16 +1306,26 @@
         0,
         0
       ],
-      "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 1,
+      "kill_rk": 0,
+      "mechanism": "Mech_02_DividedPower_Vectorial",
+      "min_ideal_dim": 62,
+      "minor2_rk": 0,
+      "name": "Alt_H6_prime_d62",
+      "note": "H'(6;1^6) alternating Hamiltonian (62D, CentroidDim=1)",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
       ],
+      "q2_rad0": true,
       "series8": [
         62,
         62,
@@ -589,37 +1336,54 @@
         0,
         0
       ],
+      "stage_dims": [
+        2,
+        8,
+        16,
+        25,
+        34,
+        43,
+        52,
+        62
+      ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         3,
         0,
         3
+      ],
+      "track_role": "baseline",
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
       ]
     }
   ],
   "certified_stage15b_simple_classes": [
     {
-      "status": "simple",
-      "name": "Res_GF4_wk3_omega_d32",
-      "dimension": 32,
-      "family": "WeisfeilerKac_wk3",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(4)/GF(2)}(wk^(1)(3;omega)/c) = Res_{GF(4)/GF(2)}(F(bgl^(1)(3;omega)/c)), omega^2+omega+1=0",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 32,
-      "min_ideal_dim": 32,
       "centroid_dim": 2,
-      "is_central_simple": false,
+      "charpoly_lead_qform": [
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 34,
-      "two_closure_dim": 34,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 32,
+      "dimension": 32,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk3",
       "frob8": [
         2,
         2,
@@ -630,6 +1394,53 @@
         2,
         2
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 32,
+      "minor2_rk": 0,
+      "name": "Res_GF4_wk3_omega_d32",
+      "note": "Res_{GF(4)/GF(2)}(wk^(1)(3;omega)/c) = Res_{GF(4)/GF(2)}(F(bgl^(1)(3;omega)/c)), omega^2+omega+1=0",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        2,
+        2,
+        18,
+        18,
+        0,
+        2,
+        2,
+        0
+      ],
+      "stage_dims": [
+        3,
+        7,
+        11,
+        16,
+        21,
+        27,
+        32
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 34,
       "wp8": [
         30,
         14,
@@ -639,17 +1450,12 @@
         14,
         14,
         14
-      ],
-      "series8": [
-        2,
-        2,
-        18,
-        18,
-        0,
-        2,
-        2,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 3,
       "charpoly_lead_qform": [
         8,
         0,
@@ -657,35 +1463,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF8_wk3_alpha_d48",
-      "dimension": 48,
-      "family": "WeisfeilerKac_wk3",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(8)/GF(2)}(wk^(1)(3;alpha)/c), alpha^3+alpha+1=0 (unique GF(2)-class across all 6 params in GF(8) minus {0,1})",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 48,
-      "min_ideal_dim": 48,
-      "centroid_dim": 3,
-      "is_central_simple": false,
       "der_dim": 51,
-      "two_closure_dim": 51,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 48,
+      "dimension": 48,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk3",
       "frob8": [
         3,
         3,
@@ -696,6 +1478,53 @@
         3,
         3
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 48,
+      "minor2_rk": 0,
+      "name": "Res_GF8_wk3_alpha_d48",
+      "note": "Res_{GF(8)/GF(2)}(wk^(1)(3;alpha)/c), alpha^3+alpha+1=0 (unique GF(2)-class across all 6 params in GF(8) minus {0,1})",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        3,
+        3,
+        27,
+        27,
+        0,
+        3,
+        3,
+        0
+      ],
+      "stage_dims": [
+        3,
+        9,
+        16,
+        23,
+        31,
+        39,
+        48
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 51,
       "wp8": [
         45,
         21,
@@ -705,53 +1534,24 @@
         21,
         21,
         21
-      ],
-      "series8": [
-        3,
-        3,
-        27,
-        27,
-        0,
-        3,
-        3,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 4,
       "charpoly_lead_qform": [
-        8,
+        0,
         0,
         0,
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF16_wk3_beta_d64",
-      "dimension": 64,
-      "family": "WeisfeilerKac_wk3",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(16)/GF(2)}(wk^(1)(3;beta)/c), beta^4+beta+1=0 (unique S3 x Gal(GF(16)/GF(2)) orbit on GF(16) minus GF(4))",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 64,
-      "min_ideal_dim": 64,
-      "centroid_dim": 4,
-      "is_central_simple": false,
       "der_dim": 68,
-      "two_closure_dim": 68,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 64,
+      "dimension": 64,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk3",
       "frob8": [
         4,
         4,
@@ -762,6 +1562,53 @@
         4,
         4
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 64,
+      "minor2_rk": 0,
+      "name": "Res_GF16_wk3_beta_d64",
+      "note": "Res_{GF(16)/GF(2)}(wk^(1)(3;beta)/c), beta^4+beta+1=0 (unique S3 x Gal(GF(16)/GF(2)) orbit on GF(16) minus GF(4))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        4,
+        4,
+        36,
+        36,
+        0,
+        4,
+        4,
+        0
+      ],
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        41,
+        52,
+        64
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 68,
       "wp8": [
         60,
         28,
@@ -771,17 +1618,12 @@
         28,
         28,
         28
-      ],
-      "series8": [
-        4,
-        4,
-        36,
-        36,
-        0,
-        4,
-        4,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 2,
       "charpoly_lead_qform": [
         0,
         0,
@@ -789,35 +1631,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF4_wk3_prolong_N12111_d64",
-      "dimension": 64,
-      "family": "WeisfeilerKac_wk3_Prolong",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(4)/GF(2)}(h_{omega,1}(5;(1,2,1,1,1))) height-2 Cartan prolong of wk(3;omega)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 64,
-      "min_ideal_dim": 64,
-      "centroid_dim": 2,
-      "is_central_simple": false,
       "der_dim": 68,
-      "two_closure_dim": 68,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 64,
+      "dimension": 64,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk3_Prolong",
       "frob8": [
         4,
         4,
@@ -828,16 +1646,25 @@
         4,
         4
       ],
-      "wp8": [
-        60,
-        38,
-        42,
-        64,
-        42,
-        42,
-        42,
-        42
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 64,
+      "minor2_rk": 0,
+      "name": "Res_GF4_wk3_prolong_N12111_d64",
+      "note": "Res_{GF(4)/GF(2)}(h_{omega,1}(5;(1,2,1,1,1))) height-2 Cartan prolong of wk(3;omega)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         22,
         28,
@@ -848,6 +1675,39 @@
         6,
         0
       ],
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        41,
+        52,
+        64
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 68,
+      "wp8": [
+        60,
+        38,
+        42,
+        64,
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 3,
       "charpoly_lead_qform": [
         0,
         0,
@@ -855,35 +1715,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF8_wk3_prolong_N12111_d96",
-      "dimension": 96,
-      "family": "WeisfeilerKac_wk3_Prolong",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(8)/GF(2)}(h_{alpha,1}(5;(1,2,1,1,1))) height-2 Cartan prolong of wk(3;alpha)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 96,
-      "min_ideal_dim": 96,
-      "centroid_dim": 3,
-      "is_central_simple": false,
       "der_dim": 102,
-      "two_closure_dim": 102,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 96,
+      "dimension": 96,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk3_Prolong",
       "frob8": [
         6,
         6,
@@ -894,16 +1730,25 @@
         6,
         6
       ],
-      "wp8": [
-        90,
-        57,
-        63,
-        96,
-        63,
-        63,
-        63,
-        63
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 96,
+      "minor2_rk": 0,
+      "name": "Res_GF8_wk3_prolong_N12111_d96",
+      "note": "Res_{GF(8)/GF(2)}(h_{alpha,1}(5;(1,2,1,1,1))) height-2 Cartan prolong of wk(3;alpha)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         33,
         42,
@@ -914,6 +1759,39 @@
         9,
         0
       ],
+      "stage_dims": [
+        3,
+        15,
+        29,
+        45,
+        61,
+        78,
+        96
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 102,
+      "wp8": [
+        90,
+        57,
+        63,
+        96,
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 2,
       "charpoly_lead_qform": [
         0,
         0,
@@ -921,35 +1799,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF4_wk4_omega_d68",
-      "dimension": 68,
-      "family": "WeisfeilerKac_wk4",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(4)/GF(2)}(wk(4;omega)), 34D over GF(4) -> 68D classically restricted simple over GF(2)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 68,
-      "min_ideal_dim": 68,
-      "centroid_dim": 2,
-      "is_central_simple": false,
       "der_dim": 68,
-      "two_closure_dim": 68,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 68,
+      "dimension": 68,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk4",
       "frob8": [
         0,
         0,
@@ -960,6 +1814,53 @@
         0,
         0
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 68,
+      "minor2_rk": 0,
+      "name": "Res_GF4_wk4_omega_d68",
+      "note": "Res_{GF(4)/GF(2)}(wk(4;omega)), 34D over GF(4) -> 68D classically restricted simple over GF(2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        68,
+        68,
+        68,
+        68,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        11,
+        21,
+        32,
+        44,
+        56,
+        68
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        0,
+        4
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 68,
       "wp8": [
         68,
         68,
@@ -969,17 +1870,12 @@
         68,
         68,
         68
-      ],
-      "series8": [
-        68,
-        68,
-        68,
-        68,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 3,
       "charpoly_lead_qform": [
         0,
         0,
@@ -987,35 +1883,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        4,
-        0,
-        4
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF8_wk4_alpha_d102",
-      "dimension": 102,
-      "family": "WeisfeilerKac_wk4",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(8)/GF(2)}(wk(4;alpha)), alpha^3+alpha+1=0 (unique GF(2)-class via Frob^2 + a<->1/a)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 102,
-      "min_ideal_dim": 102,
-      "centroid_dim": 3,
-      "is_central_simple": false,
       "der_dim": 102,
-      "two_closure_dim": 102,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 102,
+      "dimension": 102,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk4",
       "frob8": [
         0,
         0,
@@ -1026,6 +1898,53 @@
         0,
         0
       ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 102,
+      "minor2_rk": 0,
+      "name": "Res_GF8_wk4_alpha_d102",
+      "note": "Res_{GF(8)/GF(2)}(wk(4;alpha)), alpha^3+alpha+1=0 (unique GF(2)-class via Frob^2 + a<->1/a)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        102,
+        102,
+        102,
+        102,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        16,
+        31,
+        48,
+        65,
+        83,
+        102
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 102,
       "wp8": [
         102,
         102,
@@ -1035,17 +1954,12 @@
         102,
         102,
         102
-      ],
-      "series8": [
-        102,
-        102,
-        102,
-        102,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 4,
       "charpoly_lead_qform": [
         0,
         0,
@@ -1053,55 +1967,40 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        4,
+      "der_dim": 136,
+      "derived_dim": 136,
+      "dimension": 136,
+      "e4_rk": 0,
+      "family": "WeisfeilerKac_wk4",
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0
-      ]
-    },
-    {
-      "status": "simple",
+      ],
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 136,
+      "minor2_rk": 0,
       "name": "Res_GF16_wk4_prim_d136",
-      "dimension": 136,
-      "family": "WeisfeilerKac_wk4",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
       "note": "Res_{GF(16)/GF(2)}(wk(4;beta)), beta^4+beta+1=0 (order-15 non-self-reciprocal C2 x Gal orbit of size 8)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 136,
-      "min_ideal_dim": 136,
-      "centroid_dim": 4,
-      "is_central_simple": false,
-      "der_dim": 136,
-      "two_closure_dim": 136,
-      "kill_rk": 0,
-      "minor2_rk": 0,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
       "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        136,
-        136,
-        136,
-        136,
-        136,
-        136,
-        136,
-        136
-      ],
       "series8": [
         136,
         136,
@@ -1112,6 +2011,39 @@
         0,
         0
       ],
+      "stage_dims": [
+        3,
+        20,
+        41,
+        63,
+        86,
+        111,
+        136
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        0,
+        4
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 136,
+      "wp8": [
+        136,
+        136,
+        136,
+        136,
+        136,
+        136,
+        136,
+        136
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 4,
       "charpoly_lead_qform": [
         0,
         0,
@@ -1119,35 +2051,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        4,
-        0,
-        4
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Res_GF16_wk4_cyc5_d136",
+      "der_dim": 136,
+      "derived_dim": 136,
       "dimension": 136,
-      "family": "WeisfeilerKac_wk4",
-      "mechanism": "Mech_07_Indigenous_Contragredient",
-      "track_role": "stage15b_mech7_new",
-      "note": "Res_{GF(16)/GF(2)}(wk(4;gamma)), gamma^4+gamma^3+gamma^2+gamma+1=0 (order-5 self-reciprocal C2 x Gal orbit of size 4, non-isomorphic to beta)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 136,
-      "min_ideal_dim": 136,
-      "centroid_dim": 4,
-      "is_central_simple": false,
-      "der_dim": 136,
-      "two_closure_dim": 136,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
       "e4_rk": 0,
+      "family": "WeisfeilerKac_wk4",
       "frob8": [
         0,
         0,
@@ -1158,16 +2066,25 @@
         0,
         0
       ],
-      "wp8": [
-        136,
-        136,
-        136,
-        136,
-        136,
-        136,
-        136,
-        136
+      "is_central_simple": false,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_Contragredient",
+      "min_ideal_dim": 136,
+      "minor2_rk": 0,
+      "name": "Res_GF16_wk4_cyc5_d136",
+      "note": "Res_{GF(16)/GF(2)}(wk(4;gamma)), gamma^4+gamma^3+gamma^2+gamma+1=0 (order-5 self-reciprocal C2 x Gal orbit of size 4, non-isomorphic to beta)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         136,
         136,
@@ -1178,42 +2095,51 @@
         0,
         0
       ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
+      "stage_dims": [
+        3,
+        20,
+        41,
+        63,
+        86,
+        111,
+        136
       ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         4,
         0,
         4
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 136,
+      "wp8": [
+        136,
+        136,
+        136,
+        136,
+        136,
+        136,
+        136,
+        136
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(5)_d10",
-      "dimension": 10,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(5) = Kap_3(5)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 10,
-      "min_ideal_dim": 10,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        2,
+        1,
+        0,
+        0,
+        -1
+      ],
       "der_dim": 14,
-      "two_closure_dim": 14,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": false,
+      "derived_dim": 10,
+      "dimension": 10,
       "e4_rk": 4,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         4,
         4,
@@ -1224,16 +2150,22 @@
         4,
         4
       ],
-      "wp8": [
-        6,
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 10,
+      "minor2_rk": 0,
+      "name": "o_I_prime(5)_d10",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(5) = Kap_3(5)",
+      "ordered_tree_signature": [
         0,
-        6,
-        5,
-        6,
-        6,
-        6,
-        6
+        2,
+        1
       ],
+      "q2_rad0": false,
       "series8": [
         0,
         5,
@@ -1244,42 +2176,48 @@
         1,
         1
       ],
-      "charpoly_lead_qform": [
-        2,
-        1,
-        0,
-        0,
-        -1
+      "stage_dims": [
+        3,
+        5,
+        7,
+        10
       ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         -1,
         0,
         -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 14,
+      "wp8": [
+        6,
+        0,
+        6,
+        5,
+        6,
+        6,
+        6,
+        6
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(6)_d15",
-      "dimension": 15,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(6) = Kap_3(6)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 15,
-      "min_ideal_dim": 15,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        8,
+        1,
+        14,
+        1,
+        1
+      ],
       "der_dim": 20,
-      "two_closure_dim": 19,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 15,
+      "dimension": 15,
       "e4_rk": 0,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         4,
         4,
@@ -1290,6 +2228,53 @@
         4,
         4
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 15,
+      "minor2_rk": 0,
+      "name": "o_I_prime(6)_d15",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(6) = Kap_3(6)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        0,
+        9,
+        4,
+        9,
+        1,
+        5,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        5,
+        6,
+        8,
+        11,
+        13,
+        15
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 19,
       "wp8": [
         11,
         5,
@@ -1299,53 +2284,24 @@
         11,
         11,
         11
-      ],
-      "series8": [
-        0,
-        9,
-        4,
-        9,
-        1,
-        5,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        8,
-        1,
-        14,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(7)_d21",
-      "dimension": 21,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(7) = Kap_3(7)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 21,
-      "min_ideal_dim": 21,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        2,
+        1,
+        0,
+        0,
+        -1
+      ],
       "der_dim": 27,
-      "two_closure_dim": 27,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": false,
+      "derived_dim": 21,
+      "dimension": 21,
       "e4_rk": 6,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         6,
         6,
@@ -1356,6 +2312,53 @@
         6,
         6
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 21,
+      "minor2_rk": 0,
+      "name": "o_I_prime(7)_d21",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(7) = Kap_3(7)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": false,
+      "series8": [
+        0,
+        14,
+        0,
+        14,
+        1,
+        0,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        5,
+        8,
+        11,
+        14,
+        18,
+        21
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 27,
       "wp8": [
         15,
         0,
@@ -1365,53 +2368,24 @@
         15,
         15,
         15
-      ],
-      "series8": [
-        0,
-        14,
-        0,
-        14,
-        1,
-        0,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        2,
-        1,
-        0,
-        0,
-        -1
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(8)_d28",
-      "dimension": 28,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(8) = Kap_3(8)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 28,
-      "min_ideal_dim": 28,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        0,
+        0,
+        -1
+      ],
       "der_dim": 35,
-      "two_closure_dim": 34,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 28,
+      "dimension": 28,
       "e4_rk": 0,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         6,
         6,
@@ -1422,6 +2396,53 @@
         6,
         6
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 28,
+      "minor2_rk": 0,
+      "name": "o_I_prime(8)_d28",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(8) = Kap_3(8)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        0,
+        20,
+        6,
+        20,
+        1,
+        7,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        6,
+        10,
+        14,
+        19,
+        23,
+        28
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 34,
       "wp8": [
         22,
         7,
@@ -1431,53 +2452,24 @@
         22,
         22,
         22
-      ],
-      "series8": [
-        0,
-        20,
-        6,
-        20,
-        1,
-        7,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        0,
-        0,
-        -1
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(9)_d36",
-      "dimension": 36,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(9) = Kap_3(9)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 36,
-      "min_ideal_dim": 36,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        2,
+        1,
+        0,
+        0,
+        -1
+      ],
       "der_dim": 44,
-      "two_closure_dim": 44,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": false,
+      "derived_dim": 36,
+      "dimension": 36,
       "e4_rk": 8,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         8,
         8,
@@ -1488,6 +2480,53 @@
         8,
         8
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 36,
+      "minor2_rk": 0,
+      "name": "o_I_prime(9)_d36",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(9) = Kap_3(9)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": false,
+      "series8": [
+        0,
+        27,
+        0,
+        27,
+        1,
+        0,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        7,
+        12,
+        18,
+        24,
+        30,
+        36
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 44,
       "wp8": [
         28,
         0,
@@ -1497,53 +2536,24 @@
         28,
         28,
         28
-      ],
-      "series8": [
-        0,
-        27,
-        0,
-        27,
-        1,
-        0,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        2,
-        1,
-        0,
-        0,
-        -1
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "status": "simple",
-      "name": "o_I_prime(10)_d45",
-      "dimension": 45,
-      "family": "Indigenous_Orthogonal_Kap3",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(10) = Kap_3(10)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 45,
-      "min_ideal_dim": 45,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        8,
+        1,
+        44,
+        1,
+        1
+      ],
       "der_dim": 54,
-      "two_closure_dim": 53,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 45,
+      "dimension": 45,
       "e4_rk": 0,
+      "family": "Indigenous_Orthogonal_Kap3",
       "frob8": [
         8,
         8,
@@ -1554,16 +2564,25 @@
         8,
         8
       ],
-      "wp8": [
-        37,
-        9,
-        37,
-        35,
-        37,
-        37,
-        37,
-        37
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Orthogonal",
+      "min_ideal_dim": 45,
+      "minor2_rk": 0,
+      "name": "o_I_prime(10)_d45",
+      "note": "Indigenous non-Cartan-matrix zero-diagonal symmetric algebra o_I'(10) = Kap_3(10)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         0,
         35,
@@ -1574,42 +2593,51 @@
         1,
         1
       ],
-      "charpoly_lead_qform": [
+      "stage_dims": [
+        3,
         8,
-        1,
-        44,
-        1,
-        1
+        15,
+        22,
+        29,
+        37,
+        45
       ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         -1,
         0,
         -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 53,
+      "wp8": [
+        37,
+        9,
+        37,
+        35,
+        37,
+        37,
+        37,
+        37
       ]
     },
     {
-      "status": "simple",
-      "name": "Kap_4_1(6)_d36",
-      "dimension": 36,
-      "family": "Indigenous_Kaplansky_Kap4",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix Arf-1 quadric Lie algebra Kap_{4,1}(6) over GF(2)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 36,
-      "min_ideal_dim": 36,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        0,
+        0,
+        -1
+      ],
       "der_dim": 42,
-      "two_closure_dim": 42,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 36,
+      "dimension": 36,
       "e4_rk": 0,
+      "family": "Indigenous_Kaplansky_Kap4",
       "frob8": [
         6,
         6,
@@ -1620,16 +2648,25 @@
         6,
         6
       ],
-      "wp8": [
-        30,
-        15,
-        30,
-        29,
-        30,
-        30,
-        30,
-        30
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
+      "min_ideal_dim": 36,
+      "minor2_rk": 0,
+      "name": "Kap_4_1(6)_d36",
+      "note": "Indigenous non-Cartan-matrix Arf-1 quadric Lie algebra Kap_{4,1}(6) over GF(2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
+      "q2_rad0": true,
       "series8": [
         1,
         29,
@@ -1640,42 +2677,51 @@
         1,
         1
       ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        0,
-        0,
-        -1
+      "stage_dims": [
+        3,
+        7,
+        12,
+        18,
+        24,
+        30,
+        36
       ],
+      "status": "simple",
+      "sym_errors": 0,
       "toral_anisotropy_cert": [
         -1,
         0,
         -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 42,
+      "wp8": [
+        30,
+        15,
+        30,
+        29,
+        30,
+        30,
+        30,
+        30
       ]
     },
     {
-      "status": "simple",
-      "name": "Kap_4_0(8)_d120",
-      "dimension": 120,
-      "family": "Indigenous_Kaplansky_Kap4",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix Arf-0 quadric Lie algebra Kap_{4,0}(8) over GF(2)",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 120,
-      "min_ideal_dim": 120,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 128,
-      "two_closure_dim": 128,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 120,
+      "dimension": 120,
       "e4_rk": 0,
+      "family": "Indigenous_Kaplansky_Kap4",
       "frob8": [
         8,
         8,
@@ -1686,6 +2732,53 @@
         8,
         8
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
+      "min_ideal_dim": 120,
+      "minor2_rk": 0,
+      "name": "Kap_4_0(8)_d120",
+      "note": "Indigenous non-Cartan-matrix Arf-0 quadric Lie algebra Kap_{4,0}(8) over GF(2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        36,
+        111,
+        84,
+        111,
+        1,
+        9,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        18,
+        36,
+        56,
+        76,
+        98,
+        120
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 128,
       "wp8": [
         112,
         84,
@@ -1695,17 +2788,12 @@
         112,
         112,
         112
-      ],
-      "series8": [
-        36,
-        111,
-        84,
-        111,
-        1,
-        9,
-        1,
-        1
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -1713,35 +2801,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "Kap_4_1(8)_d136",
-      "dimension": 136,
-      "family": "Indigenous_Kaplansky_Kap4",
-      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
-      "track_role": "stage15b_mech7_new",
-      "note": "Indigenous non-Cartan-matrix Arf-1 quadric Lie algebra Kap_{4,1}(8) over GF(2)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 136,
-      "min_ideal_dim": 136,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 144,
-      "two_closure_dim": 144,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 136,
+      "dimension": 136,
       "e4_rk": 0,
+      "family": "Indigenous_Kaplansky_Kap4",
       "frob8": [
         8,
         8,
@@ -1752,6 +2816,53 @@
         8,
         8
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_07_Indigenous_NonCartan_Arf",
+      "min_ideal_dim": 136,
+      "minor2_rk": 0,
+      "name": "Kap_4_1(8)_d136",
+      "note": "Indigenous non-Cartan-matrix Arf-1 quadric Lie algebra Kap_{4,1}(8) over GF(2)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        36,
+        127,
+        100,
+        127,
+        1,
+        9,
+        1,
+        1
+      ],
+      "stage_dims": [
+        3,
+        20,
+        41,
+        63,
+        86,
+        111,
+        136
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        -1,
+        0,
+        -1
+      ],
+      "track_role": "stage15b_mech7_new",
+      "two_closure_dim": 144,
       "wp8": [
         128,
         100,
@@ -1761,53 +2872,24 @@
         128,
         128,
         128
-      ],
-      "series8": [
-        36,
-        127,
-        100,
-        127,
-        1,
-        9,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
       ]
     },
     {
-      "status": "simple",
-      "name": "psu_3_GF2_d8",
-      "dimension": 8,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_3(GF(2)) = [u_3(GF(4)/GF(2)), u_3]/Z (non-isomorphic over GF(2) to psl_3(GF(2)))",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 8,
-      "min_ideal_dim": 8,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        8,
+        1,
+        0
+      ],
       "der_dim": 8,
-      "two_closure_dim": 8,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 8,
+      "dimension": 8,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -1818,6 +2900,47 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 8,
+      "minor2_rk": 0,
+      "name": "psu_3_GF2_d8",
+      "note": "Steinberg unitary outer descent psu_3(GF(2)) = [u_3(GF(4)/GF(2)), u_3]/Z (non-isomorphic over GF(2) to psl_3(GF(2)))",
+      "ordered_tree_signature": [
+        0,
+        2,
+        1
+      ],
+      "q2_rad0": true,
+      "series8": [
+        8,
+        8,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        2,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 8,
       "wp8": [
         8,
         8,
@@ -1827,53 +2950,24 @@
         8,
         8,
         8
-      ],
-      "series8": [
-        8,
-        8,
-        8,
-        8,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        8,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        2,
-        0,
-        0
       ]
     },
     {
-      "status": "simple",
-      "name": "psu_5_GF2_d24",
-      "dimension": 24,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_5(GF(2)) = [u_5(GF(4)/GF(2)), u_5]/Z (non-isomorphic over GF(2) to psl_5(GF(2)))",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 24,
-      "min_ideal_dim": 24,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        24,
+        1,
+        1
+      ],
       "der_dim": 24,
-      "two_closure_dim": 24,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 24,
+      "dimension": 24,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -1884,6 +2978,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 24,
+      "minor2_rk": 0,
+      "name": "psu_5_GF2_d24",
+      "note": "Steinberg unitary outer descent psu_5(GF(2)) = [u_5(GF(4)/GF(2)), u_5]/Z (non-isomorphic over GF(2) to psl_5(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        24,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        6,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 24,
       "wp8": [
         24,
         24,
@@ -1893,53 +3034,24 @@
         24,
         24,
         24
-      ],
-      "series8": [
-        24,
-        24,
-        24,
-        24,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        24,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
-        4,
-        0,
-        0
       ]
     },
     {
-      "status": "simple",
-      "name": "psu_6_GF2_d34",
-      "dimension": 34,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_6(GF(2)) = [u_6(GF(4)/GF(2)), u_6]/Z (non-isomorphic over GF(2) to psl_6(GF(2)))",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 34,
-      "min_ideal_dim": 34,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        16,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 35,
-      "two_closure_dim": 34,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 34,
+      "dimension": 34,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -1950,6 +3062,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 34,
+      "minor2_rk": 0,
+      "name": "psu_6_GF2_d34",
+      "note": "Steinberg unitary outer descent psu_6(GF(2)) = [u_6(GF(4)/GF(2)), u_6]/Z (non-isomorphic over GF(2) to psl_6(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        34,
+        34,
+        34,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        7,
+        12,
+        17,
+        22,
+        28,
+        34
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        4,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 34,
       "wp8": [
         34,
         34,
@@ -1959,53 +3118,24 @@
         34,
         34,
         34
-      ],
-      "series8": [
-        34,
-        34,
-        34,
-        34,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        16,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        4,
-        0,
-        0
       ]
     },
     {
-      "status": "simple",
-      "name": "psu_7_GF2_d48",
-      "dimension": 48,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_7(GF(2)) = [u_7(GF(4)/GF(2)), u_7]/Z (non-isomorphic over GF(2) to psl_7(GF(2)))",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 48,
-      "min_ideal_dim": 48,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        4,
+        1,
+        48,
+        1,
+        1
+      ],
       "der_dim": 48,
-      "two_closure_dim": 48,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 48,
+      "dimension": 48,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2016,6 +3146,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 48,
+      "minor2_rk": 0,
+      "name": "psu_7_GF2_d48",
+      "note": "Steinberg unitary outer descent psu_7(GF(2)) = [u_7(GF(4)/GF(2)), u_7]/Z (non-isomorphic over GF(2) to psl_7(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        48,
+        48,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        9,
+        16,
+        23,
+        31,
+        39,
+        48
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        6,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 48,
       "wp8": [
         48,
         48,
@@ -2025,53 +3202,24 @@
         48,
         48,
         48
-      ],
-      "series8": [
-        48,
-        48,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        48,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
-        6,
-        0,
-        0
       ]
     },
     {
-      "status": "simple",
-      "name": "psu_8_GF2_d62",
-      "dimension": 62,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_8(GF(2)) = [u_8(GF(4)/GF(2)), u_8]/Z (non-isomorphic over GF(2) to psl_8(GF(2)))",
       "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
       "center_dim": 0,
-      "derived_dim": 62,
-      "min_ideal_dim": 62,
       "centroid_dim": 1,
-      "is_central_simple": true,
+      "charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
       "der_dim": 63,
-      "two_closure_dim": 62,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 62,
+      "dimension": 62,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2082,6 +3230,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 62,
+      "minor2_rk": 0,
+      "name": "psu_8_GF2_d62",
+      "note": "Steinberg unitary outer descent psu_8(GF(2)) = [u_8(GF(4)/GF(2)), u_8]/Z (non-isomorphic over GF(2) to psl_8(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        6,
+        0,
+        4
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 62,
       "wp8": [
         62,
         62,
@@ -2091,17 +3286,12 @@
         62,
         62,
         62
-      ],
-      "series8": [
-        62,
-        62,
-        62,
-        62,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -2109,35 +3299,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        6,
-        0,
-        4
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psu_9_GF2_d80",
-      "dimension": 80,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_9(GF(2)) = [u_9(GF(4)/GF(2)), u_9]/Z (non-isomorphic over GF(2) to psl_9(GF(2)))",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 80,
-      "min_ideal_dim": 80,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 80,
-      "two_closure_dim": 80,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 80,
+      "dimension": 80,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2148,6 +3314,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 80,
+      "minor2_rk": 0,
+      "name": "psu_9_GF2_d80",
+      "note": "Steinberg unitary outer descent psu_9(GF(2)) = [u_9(GF(4)/GF(2)), u_9]/Z (non-isomorphic over GF(2) to psl_9(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        80,
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        13,
+        25,
+        38,
+        51,
+        65,
+        80
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        8,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 80,
       "wp8": [
         80,
         80,
@@ -2157,17 +3370,12 @@
         80,
         80,
         80
-      ],
-      "series8": [
-        80,
-        80,
-        80,
-        80,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -2175,35 +3383,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        8,
-        0,
-        0
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psu_10_GF2_d98",
-      "dimension": 98,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_10(GF(2)) = [u_10(GF(4)/GF(2)), u_10]/Z (non-isomorphic over GF(2) to psl_10(GF(2)))",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 98,
-      "min_ideal_dim": 98,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 99,
-      "two_closure_dim": 98,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 98,
+      "dimension": 98,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2214,6 +3398,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 98,
+      "minor2_rk": 0,
+      "name": "psu_10_GF2_d98",
+      "note": "Steinberg unitary outer descent psu_10(GF(2)) = [u_10(GF(4)/GF(2)), u_10]/Z (non-isomorphic over GF(2) to psl_10(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        98,
+        98,
+        98,
+        98,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        15,
+        30,
+        46,
+        63,
+        80,
+        98
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        8,
+        0,
+        0
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 98,
       "wp8": [
         98,
         98,
@@ -2223,17 +3454,12 @@
         98,
         98,
         98
-      ],
-      "series8": [
-        98,
-        98,
-        98,
-        98,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -2241,35 +3467,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        8,
-        0,
-        0
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psu_12_GF2_d142",
-      "dimension": 142,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_12(GF(2)) = [u_12(GF(4)/GF(2)), u_12]/Z (non-isomorphic over GF(2) to psl_12(GF(2)))",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 142,
-      "min_ideal_dim": 142,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 143,
-      "two_closure_dim": 142,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 142,
+      "dimension": 142,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2280,6 +3482,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 142,
+      "minor2_rk": 0,
+      "name": "psu_12_GF2_d142",
+      "note": "Steinberg unitary outer descent psu_12(GF(2)) = [u_12(GF(4)/GF(2)), u_12]/Z (non-isomorphic over GF(2) to psl_12(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        142,
+        142,
+        142,
+        142,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        21,
+        42,
+        66,
+        90,
+        116,
+        142
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        10,
+        0,
+        6
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 142,
       "wp8": [
         142,
         142,
@@ -2289,17 +3538,12 @@
         142,
         142,
         142
-      ],
-      "series8": [
-        142,
-        142,
-        142,
-        142,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -2307,35 +3551,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        10,
-        0,
-        6
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psu_16_GF2_d254",
-      "dimension": 254,
-      "family": "Steinberg_Unitary_psu",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg unitary outer descent psu_16(GF(2)) = [u_16(GF(4)/GF(2)), u_16]/Z (non-isomorphic over GF(2) to psl_16(GF(2)))",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 254,
-      "min_ideal_dim": 254,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 255,
-      "two_closure_dim": 254,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 254,
+      "dimension": 254,
       "e4_rk": 0,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2346,6 +3566,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 254,
+      "minor2_rk": 0,
+      "name": "psu_16_GF2_d254",
+      "note": "Steinberg unitary outer descent psu_16(GF(2)) = [u_16(GF(4)/GF(2)), u_16]/Z (non-isomorphic over GF(2) to psl_16(GF(2)))",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        35,
+        74,
+        116,
+        160,
+        207,
+        254
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        14,
+        0,
+        8
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 254,
       "wp8": [
         254,
         254,
@@ -2355,17 +3622,12 @@
         254,
         254,
         254
-      ],
-      "series8": [
-        254,
-        254,
-        254,
-        254,
-        0,
-        0,
-        0,
-        0
-      ],
+      ]
+    },
+    {
+      "alt_errors": 0,
+      "center_dim": 0,
+      "centroid_dim": 1,
       "charpoly_lead_qform": [
         0,
         0,
@@ -2373,35 +3635,11 @@
         1,
         0
       ],
-      "toral_anisotropy_cert": [
-        14,
-        0,
-        8
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "2E6_GF2_d78",
-      "dimension": 78,
-      "family": "Steinberg_Twisted_2E6",
-      "mechanism": "Mech_12_Galois_Outer_Descent",
-      "track_role": "stage15b_mech12_new",
-      "note": "Steinberg outer-diagram descent ^2 E_6(GF(2)) = (E_6 (x) GF(4))^{pi_2 (x) Frob} (78D central-simple, chev_split=0, max_isoT=4)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 78,
-      "min_ideal_dim": 78,
-      "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 78,
-      "two_closure_dim": 78,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
+      "derived_dim": 78,
+      "dimension": 78,
       "e4_rk": 0,
+      "family": "Steinberg_Twisted_2E6",
       "frob8": [
         0,
         0,
@@ -2412,6 +3650,53 @@
         0,
         0
       ],
+      "is_central_simple": true,
+      "is_simple": true,
+      "jacobi_error_count": 0,
+      "kappa_constructability": 2,
+      "kill_rk": 0,
+      "mechanism": "Mech_12_Galois_Outer_Descent",
+      "min_ideal_dim": 78,
+      "minor2_rk": 0,
+      "name": "2E6_GF2_d78",
+      "note": "Steinberg outer-diagram descent ^2 E_6(GF(2)) = (E_6 (x) GF(4))^{pi_2 (x) Frob} (78D central-simple, chev_split=0, max_isoT=4)",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "q2_rad0": true,
+      "series8": [
+        78,
+        78,
+        78,
+        78,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_dims": [
+        3,
+        13,
+        24,
+        37,
+        50,
+        64,
+        78
+      ],
+      "status": "simple",
+      "sym_errors": 0,
+      "toral_anisotropy_cert": [
+        6,
+        0,
+        4
+      ],
+      "track_role": "stage15b_mech12_new",
+      "two_closure_dim": 78,
       "wp8": [
         78,
         78,
@@ -2421,461 +3706,62 @@
         78,
         78,
         78
-      ],
-      "series8": [
-        78,
-        78,
-        78,
-        78,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        6,
-        0,
-        4
       ]
     }
   ],
-  "certified_reference_baselines": [
+  "characteristic": 2,
+  "d62_cross_family_separation": [
     {
-      "status": "simple",
-      "name": "Zassenhaus_W1_prime(6)_d63",
-      "dimension": 63,
-      "family": "Baseline_Zassenhaus",
-      "mechanism": "Mech_02_DividedPower_Vectorial",
-      "track_role": "stage13_parity_anchor",
-      "note": "Stage 13 parity self-check W(1;6)'",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 63,
-      "min_ideal_dim": 63,
       "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 69,
-      "two_closure_dim": 69,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
+      "der_dim": 63,
+      "family": "Chevalley_Untwisted_psl",
       "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kappa_constructability": 1,
+      "name": "psl_8_GF2_d62",
+      "ordered_tree_signature": [
+        0,
+        1,
         2,
         3,
         4,
         5,
-        6,
-        6,
-        6,
         6
       ],
-      "wp8": [
-        61,
-        59,
-        61,
-        52,
-        61,
-        61,
-        61,
-        61
-      ],
       "series8": [
-        44,
-        52,
-        52,
-        52,
-        1,
-        3,
-        1,
-        1
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        -1,
-        0,
-        -1
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_3_GF2_d8",
-      "dimension": 8,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_3(GF(2)) = [gl_3(GF(2)), gl_3(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 8,
-      "min_ideal_dim": 8,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 8,
-      "two_closure_dim": 8,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
+        62,
+        62,
+        62,
+        62,
         0,
         0,
         0,
         0
       ],
-      "wp8": [
-        8,
-        8,
-        8,
-        8,
-        8,
-        8,
-        8,
-        8
-      ],
-      "series8": [
-        8,
-        8,
-        8,
-        8,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        8,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
+      "stage_dims": [
         2,
-        1,
-        2
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_4_GF2_d14",
-      "dimension": 14,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_4(GF(2)) = [gl_4(GF(2)), gl_4(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 14,
-      "min_ideal_dim": 14,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 21,
-      "two_closure_dim": 14,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14,
-        14
-      ],
-      "series8": [
-        14,
-        14,
-        14,
-        14,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
         8,
-        1,
-        14,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
-        2,
-        1,
-        2
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_5_GF2_d24",
-      "dimension": 24,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_5(GF(2)) = [gl_5(GF(2)), gl_5(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 24,
-      "min_ideal_dim": 24,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 24,
-      "two_closure_dim": 24,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        24,
-        24,
-        24,
-        24,
-        24,
-        24,
-        24,
-        24
-      ],
-      "series8": [
-        24,
-        24,
-        24,
-        24,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        24,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
-        4,
-        1,
-        4
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_6_GF2_d34",
-      "dimension": 34,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_6(GF(2)) = [gl_6(GF(2)), gl_6(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 34,
-      "min_ideal_dim": 34,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 35,
-      "two_closure_dim": 34,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        34,
-        34,
-        34,
-        34,
-        34,
-        34,
-        34,
-        34
-      ],
-      "series8": [
-        34,
-        34,
-        34,
-        34,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
         16,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        4,
-        1,
-        4
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_7_GF2_d48",
-      "dimension": 48,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_7(GF(2)) = [gl_7(GF(2)), gl_7(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 48,
-      "min_ideal_dim": 48,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 48,
-      "two_closure_dim": 48,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        48,
-        48,
-        48,
-        48,
-        48,
-        48,
-        48,
-        48
-      ],
-      "series8": [
-        48,
-        48,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        4,
-        1,
-        48,
-        1,
-        0
+        25,
+        34,
+        43,
+        52,
+        62
       ],
       "toral_anisotropy_cert": [
         6,
         1,
         6
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_8_GF2_d62",
-      "dimension": 62,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_8(GF(2)) = [gl_8(GF(2)), gl_8(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 62,
-      "min_ideal_dim": 62,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 63,
-      "two_closure_dim": 62,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
       ],
+      "two_closure_dim": 62,
       "wp8": [
         62,
         62,
@@ -2885,53 +3771,12 @@
         62,
         62,
         62
-      ],
-      "series8": [
-        62,
-        62,
-        62,
-        62,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        6,
-        1,
-        6
       ]
     },
     {
-      "status": "simple",
-      "name": "psl_9_GF2_d80",
-      "dimension": 80,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_9(GF(2)) = [gl_9(GF(2)), gl_9(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 80,
-      "min_ideal_dim": 80,
       "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 80,
-      "two_closure_dim": 80,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
+      "der_dim": 63,
+      "family": "Steinberg_Unitary_psu",
       "frob8": [
         0,
         0,
@@ -2942,392 +3787,56 @@
         0,
         0
       ],
-      "wp8": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
-      ],
-      "series8": [
-        80,
-        80,
-        80,
-        80,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
+      "kappa_constructability": 2,
+      "name": "psu_8_GF2_d62",
+      "ordered_tree_signature": [
         1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        8,
-        1,
-        8
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_10_GF2_d98",
-      "dimension": 98,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_10(GF(2)) = [gl_10(GF(2)), gl_10(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 98,
-      "min_ideal_dim": 98,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 99,
-      "two_closure_dim": 98,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
+        3,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        98,
-        98,
-        98,
-        98,
-        98,
-        98,
-        98,
-        98
-      ],
-      "series8": [
-        98,
-        98,
-        98,
-        98,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        8,
-        1,
-        8
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_12_GF2_d142",
-      "dimension": 142,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_12(GF(2)) = [gl_12(GF(2)), gl_12(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 142,
-      "min_ideal_dim": 142,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 143,
-      "two_closure_dim": 142,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        142,
-        142,
-        142,
-        142,
-        142,
-        142,
-        142,
-        142
-      ],
-      "series8": [
-        142,
-        142,
-        142,
-        142,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        10,
-        1,
-        10
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "psl_16_GF2_d254",
-      "dimension": 254,
-      "family": "Chevalley_Untwisted_psl",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley baseline psl_16(GF(2)) = [gl_16(GF(2)), gl_16(GF(2))]/Z",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 254,
-      "min_ideal_dim": 254,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 255,
-      "two_closure_dim": 254,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        254,
-        254,
-        254,
-        254,
-        254,
-        254,
-        254,
-        254
-      ],
-      "series8": [
-        254,
-        254,
-        254,
-        254,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "toral_anisotropy_cert": [
-        14,
-        1,
-        14
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "pso_plus_8_GF2_d26",
-      "dimension": 26,
-      "family": "Chevalley_Untwisted_D4",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted 26D D_4(GF(2))'/Z = short-root ideal of F_4(GF(2)) (DerDim=52)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 26,
-      "min_ideal_dim": 26,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 52,
-      "two_closure_dim": 26,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26
-      ],
-      "series8": [
-        26,
-        26,
-        26,
-        26,
-        0,
-        0,
-        0,
-        0
-      ],
-      "charpoly_lead_qform": [
-        16,
-        1,
-        26,
-        1,
-        1
-      ],
-      "toral_anisotropy_cert": [
         2,
-        1,
-        2
-      ]
-    },
-    {
-      "status": "simple",
-      "name": "E6_GF2_d78",
-      "dimension": 78,
-      "family": "Chevalley_Untwisted_E6",
-      "mechanism": "Mech_01_Chevalley_Baseline",
-      "track_role": "baseline",
-      "note": "Untwisted Chevalley E_6(GF(2)) (78D central-simple, det(A_E6)=1 mod 2, chev_split=1, max_isoT=6)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 78,
-      "min_ideal_dim": 78,
-      "centroid_dim": 1,
-      "is_central_simple": true,
-      "der_dim": 78,
-      "two_closure_dim": 78,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
-      "frob8": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "wp8": [
-        78,
-        78,
-        78,
-        78,
-        78,
-        78,
-        78,
-        78
+        4,
+        5
       ],
       "series8": [
-        78,
-        78,
-        78,
-        78,
+        62,
+        62,
+        62,
+        62,
         0,
         0,
         0,
         0
       ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
       ],
       "toral_anisotropy_cert": [
         6,
-        1,
-        6
+        0,
+        4
+      ],
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
       ]
     },
     {
-      "status": "simple",
-      "name": "Res_GF4_W1_prime_5_d62",
-      "dimension": 62,
-      "family": "WeilRestriction_Vectorial_Baseline",
-      "mechanism": "Mech_11_Weil_Restriction_Baseline",
-      "track_role": "baseline",
-      "note": "Res_{GF(4)/GF(2)}(W(1;5)') (62D, CentroidDim=2)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 62,
-      "min_ideal_dim": 62,
       "centroid_dim": 2,
-      "is_central_simple": false,
       "der_dim": 72,
-      "two_closure_dim": 72,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
+      "family": "WeilRestriction_Vectorial_Baseline",
       "frob8": [
         4,
         6,
@@ -3338,15 +3847,15 @@
         10,
         10
       ],
-      "wp8": [
-        58,
-        54,
-        58,
-        44,
-        58,
-        58,
-        58,
-        58
+      "kappa_constructability": 2,
+      "name": "Res_GF4_W1_prime_5_d62",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
       "series8": [
         32,
@@ -3358,42 +3867,36 @@
         2,
         2
       ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
       ],
       "toral_anisotropy_cert": [
         -1,
         0,
         -1
+      ],
+      "two_closure_dim": 72,
+      "wp8": [
+        58,
+        54,
+        58,
+        44,
+        58,
+        58,
+        58,
+        58
       ]
     },
     {
-      "status": "simple",
-      "name": "Res_GF4_K_prime_5_d62",
-      "dimension": 62,
-      "family": "WeilRestriction_Contact_Baseline",
-      "mechanism": "Mech_11_Weil_Restriction_Baseline",
-      "track_role": "baseline",
-      "note": "Res_{GF(4)/GF(2)}(K'(5;1^5)) (62D, CentroidDim=2)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 62,
-      "min_ideal_dim": 62,
       "centroid_dim": 2,
-      "is_central_simple": false,
       "der_dim": 64,
-      "two_closure_dim": 62,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
+      "family": "WeilRestriction_Contact_Baseline",
       "frob8": [
         0,
         0,
@@ -3404,15 +3907,15 @@
         0,
         0
       ],
-      "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+      "kappa_constructability": 2,
+      "name": "Res_GF4_K_prime_5_d62",
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
       ],
       "series8": [
         62,
@@ -3424,42 +3927,36 @@
         0,
         0
       ],
-      "charpoly_lead_qform": [
-        0,
-        0,
-        0,
-        1,
-        0
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
       ],
       "toral_anisotropy_cert": [
         3,
         0,
         3
+      ],
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
       ]
     },
     {
-      "status": "simple",
-      "name": "Alt_H6_prime_d62",
-      "dimension": 62,
-      "family": "Alternating_Hamiltonian_Baseline",
-      "mechanism": "Mech_02_DividedPower_Vectorial",
-      "track_role": "baseline",
-      "note": "H'(6;1^6) alternating Hamiltonian (62D, CentroidDim=1)",
-      "alt_errors": 0,
-      "sym_errors": 0,
-      "jacobi_error_count": 0,
-      "is_simple": true,
-      "center_dim": 0,
-      "derived_dim": 62,
-      "min_ideal_dim": 62,
       "centroid_dim": 1,
-      "is_central_simple": true,
       "der_dim": 71,
-      "two_closure_dim": 62,
-      "kill_rk": 0,
-      "minor2_rk": 0,
-      "q2_rad0": true,
-      "e4_rk": 0,
+      "family": "Alternating_Hamiltonian_Baseline",
       "frob8": [
         0,
         0,
@@ -3470,15 +3967,16 @@
         0,
         0
       ],
-      "wp8": [
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+      "kappa_constructability": 1,
+      "name": "Alt_H6_prime_d62",
+      "ordered_tree_signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
       ],
       "series8": [
         62,
@@ -3490,18 +3988,608 @@
         0,
         0
       ],
-      "charpoly_lead_qform": [
+      "stage_dims": [
+        2,
+        8,
+        16,
+        25,
+        34,
+        43,
+        52,
+        62
+      ],
+      "toral_anisotropy_cert": [
+        3,
+        0,
+        3
+      ],
+      "two_closure_dim": 62,
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ]
+    }
+  ],
+  "mechanism_coverage_status": "12_of_12_complete",
+  "references": [
+    "Boris Weisfeiler & Victor G. Kac (1971), Math. USSR-Izv. 5(4), 777-803 (https://www.mathnet.ru/eng/im2052)",
+    "Sofiane Bouarroudj, Pavel Grozman & Dimitry Leites (2009), SIGMA 5, 060 (https://arxiv.org/abs/0710.5149)",
+    "Sofiane Bouarroudj, Pavel Grozman & Dimitry Leites (2023), SIGMA 19, 031 (http://www.sigma-journal.com/2023/031/sigma23-031.pdf)",
+    "Uma N. Iyer, Dimitry Leites, Mohamed Messaoudene & Irina Shchepochkina (2010), J. Nonlinear Math. Phys. 17(Suppl. 1), 311-374 (https://www.atlantis-press.com/article/125951072.pdf)",
+    "Sofiane Bouarroudj, Alexei Lebedev, Dimitry Leites & Irina Shchepochkina (2015), Math. Res. Lett. 22, arXiv:1301.2781v4 (https://arxiv.org/html/1301.2781v4)",
+    "Michael Vaughan-Lee (2006), LMS J. Comput. Math. 9, 174-192 (https://www.cambridge.org/core/journals/lms-journal-of-computation-and-mathematics/article/simple-lie-algebras-of-low-dimension-over-gf-2/D57227A8787CBE66B570C46853C35D3B)",
+    "G. M. D. Hogeweij (1982), Nederl. Akad. Wetensch. Indag. Math. 44(4), 441-460 (https://www.semanticscholar.org/paper/Almost-classical-Lie-algebras.-II-Hogeweij/d744be57c36ff57608c6ab4d2f8bf8fb3586af0c)",
+    "Bettina Eick & Tobias Moede (2022), Comm. Math. 30(2), 37-50 (https://arxiv.org/pdf/2205.03155)"
+  ],
+  "rss_budget_mb": 64,
+  "schema_version": "char2_lie_hunter.stage15b.contragredient_outer_descent.v1",
+  "stage": "Stage 15B -- Indigenous Characteristic-2 Contragredients (#7) & Galois Outer-Automorphism Twisted Descent (#12) Census",
+  "stage13_parity_self_check": {
+    "all_27_invariants_exact_match": true,
+    "anchor_name": "Zassenhaus_W1_prime(6)_d63",
+    "dimension": 63,
+    "kappa_constructability": 1,
+    "ordered_tree_signature": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "stage_dims": [
+      2,
+      9,
+      16,
+      25,
+      34,
+      43,
+      53,
+      63
+    ]
+  },
+  "summary_counts": {
+    "mechanism_12_exceptional_2E6_classes": 1,
+    "mechanism_12_galois_outer_descent_central_classes": 10,
+    "mechanism_12_unitary_psu_m_distinct_classes": 9,
+    "mechanism_7_indigenous_contragredient_and_noncartan_classes": 18,
+    "mechanism_7_indigenous_noncartan_central_classes": 9,
+    "mechanism_7_wk_and_prolong_weil_restriction_classes": 9,
+    "quarantined_non_simple_or_collapsed_entries": 16,
+    "reference_baselines_certified": 16,
+    "total_stage15b_new_simple_classes": 28
+  },
+  "unitary_psu_vs_psl_comparison": [
+    {
+      "centroid_dim": 1,
+      "der_dim": 8,
+      "dimension": 8,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 3,
+      "ordered_tree_signature": [
+        0,
+        2,
+        1
+      ],
+      "psl_charpoly_lead_qform": [
+        4,
+        1,
+        8,
+        1,
+        1
+      ],
+      "psl_name": "psl_3_GF2_d8",
+      "psl_toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "psu_charpoly_lead_qform": [
+        4,
+        1,
+        8,
+        1,
+        0
+      ],
+      "psu_name": "psu_3_GF2_d8",
+      "psu_toral_anisotropy_cert": [
+        2,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=2) vs psu=0 (max_isoT=0); Arf(Q_4): psl=1 vs psu=0",
+      "stage_dims": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "two_closure_dim": 8
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 21,
+      "dimension": 14,
+      "genuinely_non_isomorphic_over_gf2": false,
+      "kappa_constructability": 2,
+      "m": 4,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        8,
+        1,
+        14,
+        1,
+        1
+      ],
+      "psl_name": "psl_4_GF2_d14",
+      "psl_toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "psu_charpoly_lead_qform": [
+        8,
+        1,
+        14,
+        1,
+        1
+      ],
+      "psu_name": "psu_4_GF2_d14",
+      "psu_toral_anisotropy_cert": [
+        2,
+        1,
+        2
+      ],
+      "separation_or_collapse_witness": "Collapsed: psu_4(GF(2)) ~= psl_4(GF(2)) = sp_6(GF(2))'/Z via H^1(GF(2), Sp_6) = 1 (explicit 14x14 GF(2) isomorphism verified)",
+      "stage_dims": [
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "two_closure_dim": 14
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 24,
+      "dimension": 24,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 5,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        4,
+        1,
+        24,
+        1,
+        1
+      ],
+      "psl_name": "psl_5_GF2_d24",
+      "psl_toral_anisotropy_cert": [
+        4,
+        1,
+        4
+      ],
+      "psu_charpoly_lead_qform": [
+        4,
+        1,
+        24,
+        1,
+        1
+      ],
+      "psu_name": "psu_5_GF2_d24",
+      "psu_toral_anisotropy_cert": [
+        4,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=4) vs psu=0 (max_isoT=0)",
+      "stage_dims": [
+        3,
+        6,
+        9,
+        12,
+        16,
+        20,
+        24
+      ],
+      "two_closure_dim": 24
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 35,
+      "dimension": 34,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 6,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        16,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psl_name": "psl_6_GF2_d34",
+      "psl_toral_anisotropy_cert": [
+        4,
+        1,
+        4
+      ],
+      "psu_charpoly_lead_qform": [
+        16,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_6_GF2_d34",
+      "psu_toral_anisotropy_cert": [
+        4,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=4) vs psu=0 (max_isoT=0)",
+      "stage_dims": [
+        3,
+        7,
+        12,
+        17,
+        22,
+        28,
+        34
+      ],
+      "two_closure_dim": 34
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 48,
+      "dimension": 48,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 7,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        4,
+        1,
+        48,
+        1,
+        0
+      ],
+      "psl_name": "psl_7_GF2_d48",
+      "psl_toral_anisotropy_cert": [
+        6,
+        1,
+        6
+      ],
+      "psu_charpoly_lead_qform": [
+        4,
+        1,
+        48,
+        1,
+        1
+      ],
+      "psu_name": "psu_7_GF2_d48",
+      "psu_toral_anisotropy_cert": [
+        6,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=6) vs psu=0 (max_isoT=0); Arf(Q_4): psl=0 vs psu=1",
+      "stage_dims": [
+        3,
+        9,
+        16,
+        23,
+        31,
+        39,
+        48
+      ],
+      "two_closure_dim": 48
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 63,
+      "dimension": 62,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 8,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
         0,
         0,
         0,
         1,
         0
       ],
-      "toral_anisotropy_cert": [
+      "psl_name": "psl_8_GF2_d62",
+      "psl_toral_anisotropy_cert": [
+        6,
+        1,
+        6
+      ],
+      "psu_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_8_GF2_d62",
+      "psu_toral_anisotropy_cert": [
+        6,
+        0,
+        4
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=6) vs psu=0 (max_isoT=4)",
+      "stage_dims": [
+        3,
+        11,
+        20,
+        30,
+        40,
+        51,
+        62
+      ],
+      "two_closure_dim": 62
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 80,
+      "dimension": 80,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 9,
+      "ordered_tree_signature": [
+        1,
         3,
         0,
-        3
-      ]
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psl_name": "psl_9_GF2_d80",
+      "psl_toral_anisotropy_cert": [
+        8,
+        1,
+        8
+      ],
+      "psu_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_9_GF2_d80",
+      "psu_toral_anisotropy_cert": [
+        8,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=8) vs psu=0 (max_isoT=0)",
+      "stage_dims": [
+        3,
+        13,
+        25,
+        38,
+        51,
+        65,
+        80
+      ],
+      "two_closure_dim": 80
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 99,
+      "dimension": 98,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 10,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psl_name": "psl_10_GF2_d98",
+      "psl_toral_anisotropy_cert": [
+        8,
+        1,
+        8
+      ],
+      "psu_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_10_GF2_d98",
+      "psu_toral_anisotropy_cert": [
+        8,
+        0,
+        0
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=8) vs psu=0 (max_isoT=0)",
+      "stage_dims": [
+        3,
+        15,
+        30,
+        46,
+        63,
+        80,
+        98
+      ],
+      "two_closure_dim": 98
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 143,
+      "dimension": 142,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 12,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psl_name": "psl_12_GF2_d142",
+      "psl_toral_anisotropy_cert": [
+        10,
+        1,
+        10
+      ],
+      "psu_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_12_GF2_d142",
+      "psu_toral_anisotropy_cert": [
+        10,
+        0,
+        6
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=10) vs psu=0 (max_isoT=6)",
+      "stage_dims": [
+        3,
+        21,
+        42,
+        66,
+        90,
+        116,
+        142
+      ],
+      "two_closure_dim": 142
+    },
+    {
+      "centroid_dim": 1,
+      "der_dim": 255,
+      "dimension": 254,
+      "genuinely_non_isomorphic_over_gf2": true,
+      "kappa_constructability": 2,
+      "m": 16,
+      "ordered_tree_signature": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "psl_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psl_name": "psl_16_GF2_d254",
+      "psl_toral_anisotropy_cert": [
+        14,
+        1,
+        14
+      ],
+      "psu_charpoly_lead_qform": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "psu_name": "psu_16_GF2_d254",
+      "psu_toral_anisotropy_cert": [
+        14,
+        0,
+        8
+      ],
+      "separation_or_collapse_witness": "toral_anisotropy_cert chev_split: psl=1 (max_isoT=14) vs psu=0 (max_isoT=8)",
+      "stage_dims": [
+        3,
+        35,
+        74,
+        116,
+        160,
+        207,
+        254
+      ],
+      "two_closure_dim": 254
     }
   ]
 }

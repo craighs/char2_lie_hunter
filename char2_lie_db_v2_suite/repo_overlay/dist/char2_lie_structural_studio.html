@@ -572,7 +572,7 @@
     </button>
 
     <button id="btnToggleSplitCompare" type="button" title="Toggle Side-by-Side 3D Fold + Contact Map Comparator">
-      Twin 3D/Map Compare
+      Twin 3D + Weisfeiler Compare
     </button>
 
     <button id="btnStress255" type="button" title="Generate live d=255 Kap_2(8) tensor to test d > 128 stratum auto-clustering">
@@ -4407,6 +4407,7 @@
   function renderView5DNA() {
     var algA = getAlgA();
     var algB = getAlgB();
+    if (window.renderView5InvariantGenome) { window.renderView5InvariantGenome(algA, algB); return; }
     var diff = LFV.compareLieDNA(algA, algB);
     var distLabel = diff.phylogeneticDistance === 4294967295
       ? "u32::MAX (d_A != d_B)"
@@ -4473,16 +4474,93 @@
     LFV.renderRamachandranPhasePlot(cvRama, algA, algB, state, viewRamaHits);
     renderView5DNA();
 
-    if (state.splitCompare) {
+    ["panelView1", "panelView2", "panelView3"].forEach(function(pid) { var el = document.getElementById(pid); if (el) el.style.display = state.splitCompare ? "none" : ""; });
+    if (elTwinBox) { elTwinBox.classList.toggle("visible", Boolean(state.splitCompare)); }
+        if (state.splitCompare) {
       document.getElementById("twinTitleA").textContent = "A: " + algA.name;
       document.getElementById("twinMetaA").textContent =
-        "d=" + algA.dim + " | Der=" + algA.der_dim + " | 2Cl=" + algA.twocl_dim + " | nil2=" + algA.frob8.sandwich2NilCount;
+        "d=" + algA.dim + " | Der=" + algA.der_dim + " | 2Cl=" + algA.twocl_dim + " | nil2=" + algA.frob8.sandwich2NilCount +
+        (state.selectedShell !== null ? " | Shell g_" + state.selectedShell : "");
       document.getElementById("twinTitleB").textContent = "B: " + algB.name;
       document.getElementById("twinMetaB").textContent =
-        "d=" + algB.dim + " | Der=" + algB.der_dim + " | 2Cl=" + algB.twocl_dim + " | nil2=" + algB.frob8.sandwich2NilCount;
-      var neutralMapState = { contactMetric: state.contactMetric, contactZoom: 1, contactPanI: 0, contactPanJ: 0, contactHoverI: -1, contactHoverJ: -1, selectedBasisIdx: -1 };
-      LFV.renderView3ContactMap(cvTwinMapA, algA, neutralMapState, null);
-      LFV.renderView3ContactMap(cvTwinMapB, algB, neutralMapState, null);
+        "d=" + algB.dim + " | Der=" + algB.der_dim + " | 2Cl=" + algB.twocl_dim + " | nil2=" + algB.frob8.sandwich2NilCount +
+        (state.selectedShell !== null ? " | Shell g_" + state.selectedShell : "");
+      var neutralMapState = { contactMetric: state.contactMetric, contactZoom: 1, contactPanI: 0, contactPanJ: 0, contactHoverI: state.contactHoverI, contactHoverJ: state.contactHoverJ, selectedBasisIdx: state.selectedBasisIdx };
+      var cvTwinRibA = document.getElementById("canvasTwinRibbonA");
+      var cvTwinRibB = document.getElementById("canvasTwinRibbonB");
+      window.TWIN_RIBBON_HITS_A = [];
+      window.TWIN_RIBBON_HITS_B = [];
+      window.TWIN_MAP_META_A = {};
+      window.TWIN_MAP_META_B = {};
+      if (cvTwinRibA) LFV.renderView2RibbonShells(cvTwinRibA, algA, state, window.TWIN_RIBBON_HITS_A);
+      if (cvTwinRibB) LFV.renderView2RibbonShells(cvTwinRibB, algB, state, window.TWIN_RIBBON_HITS_B);
+      if (cvTwinMapA) LFV.renderView3ContactMap(cvTwinMapA, algA, neutralMapState, window.TWIN_MAP_META_A);
+      if (cvTwinMapB) LFV.renderView3ContactMap(cvTwinMapB, algB, neutralMapState, window.TWIN_MAP_META_B);
+
+      if (cvTwinRibA && !cvTwinRibA._boundClick) {
+        cvTwinRibA._boundClick = true;
+        cvTwinRibA.addEventListener("click", function(ev) {
+          var r = cvTwinRibA.getBoundingClientRect();
+          var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+          var hit = null;
+          (window.TWIN_RIBBON_HITS_A || []).forEach(function(h) {
+            if (mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) hit = h;
+          });
+          state.selectedShell = (hit && state.selectedShell !== hit.grade) ? hit.grade : null;
+          renderStaticViews();
+        });
+        var btnResA = document.getElementById("btnTwinResetShellA");
+        if (btnResA) btnResA.addEventListener("click", function() { state.selectedShell = null; renderStaticViews(); });
+      }
+      if (cvTwinRibB && !cvTwinRibB._boundClick) {
+        cvTwinRibB._boundClick = true;
+        cvTwinRibB.addEventListener("click", function(ev) {
+          var r = cvTwinRibB.getBoundingClientRect();
+          var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+          var hit = null;
+          (window.TWIN_RIBBON_HITS_B || []).forEach(function(h) {
+            if (mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h) hit = h;
+          });
+          state.selectedShell = (hit && state.selectedShell !== hit.grade) ? hit.grade : null;
+          renderStaticViews();
+        });
+        var btnResB = document.getElementById("btnTwinResetShellB");
+        if (btnResB) btnResB.addEventListener("click", function() { state.selectedShell = null; renderStaticViews(); });
+      }
+      if (cvTwinMapA && !cvTwinMapA._boundClick) {
+        cvTwinMapA._boundClick = true;
+        cvTwinMapA.addEventListener("click", function(ev) {
+          var r = cvTwinMapA.getBoundingClientRect();
+          var d = getAlgA().dim || 1;
+          var ci = Math.floor(((ev.clientY - r.top) / Math.max(1, r.height)) * d);
+          var cj = Math.floor(((ev.clientX - r.left) / Math.max(1, r.width)) * d);
+          if (ci >= 0 && ci < d && cj >= 0 && cj < d) {
+            state.selectedBasisIdx = cj;
+            state.contactHoverI = ci;
+            state.contactHoverJ = cj;
+            var rdA = document.getElementById("twinMapReadoutA");
+            if (rdA) rdA.textContent = "[e_" + (ci+1) + ", e_" + (cj+1) + "] selected";
+            renderStaticViews();
+          }
+        });
+      }
+      if (cvTwinMapB && !cvTwinMapB._boundClick) {
+        cvTwinMapB._boundClick = true;
+        cvTwinMapB.addEventListener("click", function(ev) {
+          var r = cvTwinMapB.getBoundingClientRect();
+          var d = getAlgB().dim || 1;
+          var ci = Math.floor(((ev.clientY - r.top) / Math.max(1, r.height)) * d);
+          var cj = Math.floor(((ev.clientX - r.left) / Math.max(1, r.width)) * d);
+          if (ci >= 0 && ci < d && cj >= 0 && cj < d) {
+            state.selectedBasisIdx = cj;
+            state.contactHoverI = ci;
+            state.contactHoverJ = cj;
+            var rdB = document.getElementById("twinMapReadoutB");
+            if (rdB) rdB.textContent = "[e_" + (ci+1) + ", e_" + (cj+1) + "] selected";
+            renderStaticViews();
+          }
+        });
+      }
     }
   }
 
@@ -4533,20 +4611,7 @@
 
     LFV.renderView1Fold3D(cv1, getAlgA(), state, view1Hits);
     if (state.splitCompare) {
-      var twinState = {
-        rotY: state.rotY,
-        rotX: state.rotX,
-        zoom3D: state.zoom3D,
-        backboneMode: state.backboneMode,
-        colorScheme: state.colorScheme,
-        bondFilter: state.bondFilter,
-        projection: "perspective",
-        clusterMode: state.clusterMode,
-        showLabels: false,
-        selectedBasisIdx: -1,
-        hoveredBasisIdx: -1,
-        selectedShellDeg: null,
-      };
+      var twinState = { rotX: state.rotX, rotY: state.rotY, zoom3D: state.zoom3D, autoSpin: state.autoSpin, showLabels3D: state.showLabels3D, selectedShell: state.selectedShell, selectedBasisIdx: state.selectedBasisIdx, contactHoverI: state.contactHoverI, contactHoverJ: state.contactHoverJ, fluxFilter: state.fluxFilter };
       LFV.renderView1Fold3D(cvTwinFoldA, getAlgA(), twinState, null);
       LFV.renderView1Fold3D(cvTwinFoldB, getAlgB(), twinState, null);
     }
@@ -4771,7 +4836,7 @@
     state.activeId = "shen_gs2_d14";
     state.compareId = "kap1_4_d14";
     state.splitCompare = true;
-    elTwinBox.classList.add("visible");
+    elTwinBox.classList.add("visible"); ["panelView1","panelView2","panelView3"].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display="none";});
     document.getElementById("btnToggleSplitCompare").classList.add("active");
     populateSelectors();
     refreshAllUI();
@@ -4781,7 +4846,7 @@
   document.getElementById("btnToggleSplitCompare").addEventListener("click", function (ev) {
     state.splitCompare = !state.splitCompare;
     ev.currentTarget.classList.toggle("active", state.splitCompare);
-    elTwinBox.classList.toggle("visible", state.splitCompare);
+    elTwinBox.classList.toggle("visible", state.splitCompare); ["panelView1","panelView2","panelView3"].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display=state.splitCompare?"none":"";});
     renderStaticViews();
   });
 
@@ -5104,5 +5169,6 @@
   rafId = window.requestAnimationFrame(tick);
 })();
 </script>
+  <script src="assets/unified_4paper_studio_bridge.js"></script>
 </body>
 </html>

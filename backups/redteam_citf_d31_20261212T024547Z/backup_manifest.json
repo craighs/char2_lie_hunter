@@ -1,0 +1,20 @@
+{
+  "files": {
+    "/home/stevec/rust_projects/char2_lie_hunter/discoveries/anabelian_la2_d31_certified_catalog.json": {
+      "backup": "/home/stevec/rust_projects/char2_lie_hunter/backups/redteam_citf_d31_20261212T024547Z/01_anabelian_la2_d31_certified_catalog.json",
+      "existed": true,
+      "sha256": "fbe2a49ddef75cf8b97650bb58f78ba1b43af97045e1303a54d7bc56435efe5e"
+    },
+    "/home/stevec/rust_projects/char2_lie_hunter/discoveries/canonical_16_strata_d31.json": {
+      "backup": "/home/stevec/rust_projects/char2_lie_hunter/backups/redteam_citf_d31_20261212T024547Z/00_canonical_16_strata_d31.json",
+      "existed": true,
+      "sha256": "a514bdb02a3add72c176f6381f6ac9509d45ab9e00f66a0e2eb619a9e85cc447"
+    },
+    "/home/stevec/rust_projects/char2_lie_hunter/discoveries/inbox/stage19_citf_d31_skryabin_strata.json": {
+      "backup": null,
+      "existed": false,
+      "sha256": null
+    }
+  },
+  "timestamp_utc": "20261212T024547Z"
+}

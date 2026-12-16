@@ -1,0 +1,43 @@
+root agent idle; waiting for 1 background task(s) to finish
+I have created the transactional backup in `backups/wave2_task_d_20261213T043206Z/` (with verified `sha256sums.txt`) and implemented the changes across [lib.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/lib.rs), [wasm_verifier.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/wasm_verifier.rs), [extensible_catalog_v2.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/extensible_catalog_v2.rs), and [pack_catalog.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/bin/pack_catalog.rs). Waiting for the release test compilation to finish before running the verification gates.
+Rebuilding `pack_catalog` after updating the batch JSON parser in [extensible_catalog_v2.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/extensible_catalog_v2.rs) to treat telemetry floats like `elapsed_ms` as opaque string tokens while preserving the strict zero-float guard in `parse_json_str`. Waiting for the unit test run to finish.
+All 6 library tests and 13 `pack_catalog` tests passed (with RSS at 5.52 MiB). Now running the clean inbox sync (`--ingest-inbox --dry-run`) and full catalog pack + round-trip audit (`--verify-packs`).
+`--ingest-inbox --dry-run` certified all 8 Stage-19 inbox records with `0` lines in [inbox_quarantine.jsonl](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/inbox_quarantine.jsonl), `pack_catalog --verify-packs` passed all 5,435 explicit tensor audits + 42 matrix-free procedural audits, and `cargo check --lib --target wasm32-unknown-unknown` succeeded cleanly. Waiting for the full `cargo test --release` suite to finish.
+`cargo test --release` is progressing smoothly with zero failures so far (`lib`: 6/6, `build_cloudflare_site`: 3/3, `char2_lie_db_cli`: 11/11, and ~70/187 tests in `char2_lie_hunter` passed). Waiting for the remaining `char2_lie_hunter` and `pack_catalog` tests to complete.
+Verifying Stage-19 catalog records via `char2_lie_db_cli --stage 19`. Waiting for the build and summary output to complete.
+Completed **TASK-D** (Transactional Inbox Schema Fix + Catalog & Wasm Verifier Integration).
+
+### 1. Transactional Backup
+- Created verified pre-edit backup at `backups/wave2_task_d_20261213T043206Z/` containing exact copies of [wasm_verifier.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/wasm_verifier.rs), [pack_catalog.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/bin/pack_catalog.rs), [extensible_catalog_v2.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/extensible_catalog_v2.rs), [inbox_quarantine.jsonl](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/inbox_quarantine.jsonl), [catalog_index.bin](file:///home/stevec/rust_projects/char2_lie_hunter/assets/catalog_index.bin), `assets/tensors/stage_*.bin`, a note recording that `src/lib.rs` did not previously exist, and `sha256sums.txt` (verified with `sha256sum -c`).
+
+### 2. Engineering Changes
+- **`Gate1_Schema` Wrapper Envelope Unwrapping & Procedural Support** ([extensible_catalog_v2.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/extensible_catalog_v2.rs)):
+  - Added `extract_wrapper_children`, `gate1_parse_candidate_value`, `gate1_parse_candidate_batch_json`, and `certify_and_ingest_candidate_batch_json` so top-level `"records"` / `"strata"` wrapper envelopes unwrap cleanly into their child records, inherit envelope-level integer `"stage"`, `"dim"`/`"d"`/`"dimension"`, `"family"`, and `"format"`/`"encoding"` defaults, and accept `"format": "procedural"` / `"encoding": "ProceduralOnly"`.
+  - Updated `gate2_verify_axioms` and `gate3_analyze_structure` to run $O(d)$-space matrix-free audits via `procedural_d64_catalog_dispatch::resolve_procedural_d64` on zero-tensor procedural descriptors.
+  - Updated `ingest_inbox_directory` and `cli_inspect_candidate_file` to use batch unwrapping, and preserved the strict zero-float guard in `parse_json_str` while allowing diagnostic telemetry floats (e.g., `"elapsed_ms"`) as non-numeric tokens during batch ingestion.
+- **Library Root & `wasm32` Compatibility** ([lib.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/lib.rs)):
+  - Created [lib.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/lib.rs) exporting `pub mod catalog_schema;`, `pub mod procedural_d64_catalog_dispatch;`, and `pub mod wasm_verifier;` (with `extern crate self as char2_lie_hunter;` so both lib and `src/bin/*` targets resolve the dispatcher cleanly without modifying untouched binaries).
+  - Verified `cargo check --lib --target wasm32-unknown-unknown` exits `0`.
+- **Matrix-Free Procedural Live Audit** ([wasm_verifier.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/wasm_verifier.rs)):
+  - Added `run_procedural_live_audit` and wired it into `run_live_audit` for `TensorEncoding::ProceduralOnly` / `DecodedTensor::ProceduralOnly` records, running matrix-free alternation, symmetry, generator + Freivalds Jacobi, exact `derived_dim`, exact `center_dim`, and single-component ideal transitivity in $O(d)$ space (`5.52 MiB` RSS observed across 44 algebras up to `d = 2048`).
+- **Catalog Packing & Round-Trip Verification** ([pack_catalog.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/bin/pack_catalog.rs)):
+  - Updated `pack_catalog` to support Stage `1..=19` metadata (routing tensor payloads to `stage_chunk_id = stage.clamp(1, 17)` for full compatibility with `build_cloudflare_site` and `char2_lie_db_cli`), propagate envelope `"format": "procedural"` / `"dimension"`, skip `stage19_citf_gl_f2_novelty_cert.json` (audit certificate), and preserve `TensorEncoding::ProceduralOnly` (`byte_len = 0`) for Stage-19 procedural strata (`d = 63..2047`) without chopping them into `<= 63` Witt blocks.
+  - Wired `run_roundtrip_pack_audit` (`--verify-packs`) to live-audit both explicit tensors and `ProceduralOnly` records, and added `--dry-run` + batch `--add` + clean quarantine regeneration on `--ingest-inbox`.
+
+### 3. Verification Results
+- **Inbox Sync & Quarantine Check:**
+  - `cargo run --release --bin pack_catalog -- --ingest-inbox --dry-run` certified all **8/8** child records across `discoveries/inbox/stage19_citf_d31_d63_contact_galois_strata.json` (5 records) and `discoveries/inbox/stage19_citf_d31_skryabin_strata.json` (3 records).
+  - [inbox_quarantine.jsonl](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/inbox_quarantine.jsonl): **0 lines / 0 bytes** (`0` quarantine errors).
+- **Catalog Pack & Round-Trip Audit:**
+  - `cargo run --release --bin pack_catalog -- --verify-packs` exited `0`:
+    - **5,479** total records indexed (including **24** Stage-19 procedural records `d = 63..2047` with `TensorEncoding::ProceduralOnly`, verified via `char2_lie_db_cli --stage 19`).
+    - **5,435/5,435** explicit bit-packed tensors Jacobi-clean (`21,729,040` triples checked).
+    - **42/42** procedural $O(d)$-space records clean (`10,284` matrix-free Jacobi checks).
+- **Wasm32 Check:** `cargo check --lib --target wasm32-unknown-unknown` exited `0`.
+- **Release Unit Tests:**
+  - `cargo test --release --lib`: **6/6 passed** (`5.52 MiB` RSS).
+  - `cargo test --release --bin pack_catalog`: **13/13 passed**.
+  - `cargo test --release --bin char2_lie_db_cli`: **11/11 passed**.
+  - `cargo test --release --bin build_cloudflare_site`: **3/3 passed**.
+  - `cargo test --release --bin char2_lie_hunter extensible_catalog_v2`: **10/10 passed**.
+  - **Pre-existing failure note on full `cargo test --release`:** In `src/main.rs` (`char2_lie_hunter`), **185/187** tests passed, and the pre-existing legacy test `deform_driver::tests::test_verify_discoveries` (in untouched [deform_driver.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/deform_driver.rs#L627-L685), outside Allowed Write Targets) aborted with `memory allocation of 136911109896 bytes failed` (~136.9 GB = `1023^2 × 130,824 B`) because it blindly runs dense `derivation_algebra(false)` on every `discoveries/*.json` file, including the pre-existing `discoveries/stage18_mersenne_d1023_d2048_presieve.json` (`"dimension": 1023`, dated Dec 1). No regressions were introduced by TASK-D; if you want `cargo test --release` to pass end-to-end without `--skip test_verify_discoveries`, a tiny guard (`if dim > 32 { continue; }`) in [deform_driver.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/deform_driver.rs#L660-L664) would fix that pre-existing OOM.

@@ -2071,8 +2071,47 @@
   /**
    * VIEW 1 RENDERER: 3D Molecular Fold (Ball-and-Stick + Carry-Bridges + Odd Squaring Loops)
    */
+  var _mil26View1Registry = [];
+  if (typeof window !== "undefined" && !window.__char2Mil26Wired) {
+    window.__char2Mil26Wired = true;
+    window.addEventListener("char2:treeTimestampStage", function (ev) {
+      window.__char2Mil26Stage = ev && ev.detail ? ev.detail : null;
+      for (var ri = 0; ri < _mil26View1Registry.length; ri++) {
+        var entry = _mil26View1Registry[ri];
+        if (entry && entry.canvas && entry.canvas.isConnected && entry.alg) {
+          renderView1Fold3D(entry.canvas, entry.alg, entry.state, entry.hitOut);
+        }
+      }
+    });
+  }
+
   function renderView1Fold3D(canvas, alg, state, hitOut) {
     if (!canvas || !alg) return;
+    var _regFound = false;
+    for (var _ri = 0; _ri < _mil26View1Registry.length; _ri++) {
+      if (_mil26View1Registry[_ri].canvas === canvas) {
+        _mil26View1Registry[_ri].alg = alg;
+        _mil26View1Registry[_ri].state = state;
+        _mil26View1Registry[_ri].hitOut = hitOut;
+        _regFound = true;
+        break;
+      }
+    }
+    if (!_regFound) {
+      _mil26View1Registry.push({ canvas: canvas, alg: alg, state: state, hitOut: hitOut });
+    }
+    var mil26Det = (typeof window !== "undefined") ? window.__char2Mil26Stage : null;
+    var mil26Limit = alg.dim;
+    var mil26Active = false;
+    if (mil26Det && typeof mil26Det.stage === "number" && typeof mil26Det.maxStage === "number" && mil26Det.stage < mil26Det.maxStage) {
+      var cid = String(canvas.id || "").toLowerCase();
+      var useB = (cid.indexOf("compare") >= 0 || cid.indexOf("slotb") >= 0 || cid.indexOf("-b") >= 0 || cid.indexOf("_b") >= 0);
+      var ratio = (useB && typeof mil26Det.activeRatioB === "number")
+        ? mil26Det.activeRatioB
+        : (typeof mil26Det.activeRatioA === "number" ? mil26Det.activeRatioA : 1.0);
+      mil26Limit = Math.max(1, Math.min(alg.dim, Math.round(alg.dim * ratio)));
+      mil26Active = true;
+    }
     var ctx = canvas.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var cssW = canvas.clientWidth || 480;
@@ -2279,6 +2318,7 @@
 
         for (var bi = 0; bi < bonds.length; bi += bondStride) {
           var bnd = bonds[bi];
+          if (mil26Active && (bnd.i >= mil26Limit || bnd.j >= mil26Limit)) continue;
           if (state.bondFilter === "cartan" && !bnd.isCartanAction) continue;
           if (state.bondFilter === "backbone" && bnd.isCocycleJump) continue;
           if (state.bondFilter === "cocycle" && !bnd.isCocycleJump) continue;
@@ -2374,11 +2414,13 @@
           var radAtom = baseR * pn.persp;
 
           var isSelected = node === focusIdx;
+          var outOfStage = mil26Active && (node >= mil26Limit);
           var dimAtom =
+            outOfStage ||
             (neighborMask !== null && neighborMask[node] === 0) ||
             (activeShell !== null && alg.shell_deg[node] !== activeShell);
 
-          ctx.globalAlpha = dimAtom ? 0.16 : 1.0;
+          ctx.globalAlpha = outOfStage ? 0.07 : (dimAtom ? 0.16 : 1.0);
           if (alg.isSandwich[node]) {
             /* Highlight Sandwich Pocket locus (ad_x^2 = 0) with crisp emerald-cyan catalytic ring */
             ctx.save();
@@ -2421,6 +2463,22 @@
       ctx.restore();
     }
 
+    if (mil26Active) {
+      ctx.save();
+      var badgeTxt = "[Mil26] F_" + mil26Det.stage + ": " + mil26Limit + "/" + alg.dim + "D (t=" + mil26Det.stage + "/" + mil26Det.maxStage + ")";
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      var tw = ctx.measureText(badgeTxt).width;
+      ctx.fillStyle = "rgba(18, 20, 28, 0.86)";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1;
+      ctx.fillRect(10, cssH - 30, tw + 16, 20);
+      ctx.strokeRect(10, cssH - 30, tw + 16, 20);
+      ctx.fillStyle = "#38bdf8";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(badgeTxt, 18, cssH - 20);
+      ctx.restore();
+    }
     /* Overlay compact structural HUD inside View 1 corner */
     ctx.fillStyle = "rgba(15, 23, 42, 0.76)";
     ctx.fillRect(8, cssH - 26, Math.min(cssW - 16, 390), 20);

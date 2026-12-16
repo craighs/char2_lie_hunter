@@ -1,0 +1,28 @@
+{
+  "BGLLS-BASE-059": {
+    "json_sources": [
+      "discoveries/gl_global_canonical_orbit_ledger_2535.json"
+    ],
+    "status": "tensor_in_binary_pack_only"
+  },
+  "BGLLS-BASE-132": {
+    "json_sources": [
+      "discoveries/gl_global_canonical_orbit_ledger_2535.json"
+    ],
+    "status": "tensor_in_binary_pack_only"
+  },
+  "O2(2,2)_PoissonShell_d16": {
+    "json_sources": [
+      "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+      "discoveries/phase1_hasse_rational_sieve_audit.json"
+    ],
+    "status": "tensor_in_binary_pack_only"
+  },
+  "W(1;4)_FullShell_d16": {
+    "json_sources": [
+      "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+      "discoveries/phase1_hasse_rational_sieve_audit.json"
+    ],
+    "status": "tensor_in_binary_pack_only"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "char2_lie_db_unified_schema_v3",
+  "supersedes_compatibly": "inbox_5gate_schema_v2",
+  "float_tokens_permitted": false,
+  "encoding": "7-bit-ascii-strict",
+  "stages_covered": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+  "single_index_endpoint": "/api/v1/index.json",
+  "required_record_fields": [
+    "id", "name", "stage", "sub_stage", "family", "mechanism",
+    "is_superalgebra", "is_simple", "is_central_simple",
+    "d", "dim", "even_dim", "odd_dim", "center_dim", "derived_dim",
+    "centroid_dim", "der_dim", "two_closure_dim", "is_restricted",
+    "pack_file", "stage_byte", "byte_offset", "byte_len", "nnz_brackets",
+    "sha256", "future_8paper"
+  ],
+  "genome_allele_spec": {
+    "digit_alphabet": "0123",
+    "glyph_alphabet": ".:+#",
+    "octal_stratum": "0..7",
+    "forbidden_tokens": ["ACGT", "ACDEFGHIKLMNPQRSTVWY"]
+  }
+}

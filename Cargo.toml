@@ -1,5 +1,6 @@
 [package]
 name = "char2_lie_hunter"
+default-run = "char2_lie_hunter"
 version = "0.2.0"
 edition = "2021"
 

@@ -5,6 +5,7 @@
 use std::io::{self, Read, Write};
 
 pub const CATALOG_MAGIC: &[u8; 8] = b"C2LIEDB1";
+pub const ALIAS_SECTION_MAGIC: &[u8; 8] = b"C2ALIAS1";
 pub const TENSOR_MAGIC: &[u8; 8] = b"C2TNSR01";
 pub const SCHEMA_VERSION: u32 = 1;
 
@@ -61,6 +62,7 @@ pub struct AlgebraMeta {
     pub byte_len: u32,
     pub encoding: TensorEncoding,
     pub nnz_brackets: u32,
+    pub aliases: Vec<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -186,6 +188,16 @@ impl CatalogIndex {
             write_u8(w, rec.encoding as u8)?;
             write_u32(w, rec.nnz_brackets)?;
         }
+
+        // Backward-compatible trailing alias section within the unified catalog_index.bin
+        w.write_all(ALIAS_SECTION_MAGIC)?;
+        for rec in &self.records {
+            let count = rec.aliases.len().min(u16::MAX as usize) as u16;
+            write_u16(w, count)?;
+            for alias in rec.aliases.iter().take(count as usize) {
+                write_str(w, alias)?;
+            }
+        }
         Ok(())
     }
 
@@ -263,7 +275,21 @@ impl CatalogIndex {
                 byte_len,
                 encoding,
                 nnz_brackets,
+                aliases: Vec::new(),
             });
+        }
+
+        // Read optional trailing C2ALIAS1 section if present
+        if slice.len() >= 8 && &slice[..8] == ALIAS_SECTION_MAGIC {
+            slice = &slice[8..];
+            for rec in &mut records {
+                let alias_count = read_u16(&mut slice)? as usize;
+                let mut aliases = Vec::with_capacity(alias_count);
+                for _ in 0..alias_count {
+                    aliases.push(read_str(&mut slice)?);
+                }
+                rec.aliases = aliases;
+            }
         }
 
         Ok(CatalogIndex {

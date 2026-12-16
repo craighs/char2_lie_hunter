@@ -1,0 +1,7871 @@
+{
+  "schema_version": "stage15d_desuperized_simple_lie_census_v1",
+  "stage": "Stage 15D -- Forgetful Z/2Z-Desuperization 27-Invariant Census & Ordinary GF(2)-Lie Cross-Deduplication (d = 15..511)",
+  "certified_date": "2026-11-28",
+  "characteristic": 2,
+  "base_field": "GF(2)",
+  "bitboard_width_bits": 512,
+  "rss_budget_mb": 64,
+  "references": [
+    {
+      "citation": "Sofiane Bouarroudj, Alexei Lebedev, Dimitry Leites, Irina Shchepochkina (2018), Classification of simple Lie superalgebras in characteristic 2",
+      "url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "citation": "Sofiane Bouarroudj, Pavel Grozman, Alexei Lebedev, Dimitry Leites, Irina Shchepochkina (2020), Simple vectorial Lie algebras in characteristic 2 and their superizations, SIGMA 16:089",
+      "url": "https://sigma-journal.com/2020/089/"
+    },
+    {
+      "citation": "Sofiane Bouarroudj, Pavel Grozman, Alexei Lebedev, Dimitry Leites, Appendix by Andrey Krutov (2023), Derivations and central extensions of symmetric modular Lie algebras and superalgebras",
+      "url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "citation": "Andrey Krutov, Alexei Lebedev, Dimitry Leites, Irina Shchepochkina (2022), Nondegenerate invariant symmetric bilinear forms on simple Lie superalgebras in characteristic 2",
+      "url": "https://arxiv.org/pdf/2102.11653"
+    },
+    {
+      "citation": "Sofiane Bouarroudj, Alexei Lebedev, Dimitry Leites, Irina Shchepochkina (2015), Lie algebra deformations in characteristic 2",
+      "url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "citation": "Alexei Lebedev (2010), Analogs of the orthogonal, Hamiltonian, Poisson, and contact Lie superalgebras in characteristic 2, J. Nonlinear Math. Phys. 17",
+      "url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "citation": "Tara Brough, Bettina Eick (2015), Graded Lie algebras of Cartan type in characteristic 2",
+      "url": "https://arxiv.org/html/1510.02289v1"
+    },
+    {
+      "citation": "Serge Skryabin (2019), The normal shapes of symplectic and contact forms over algebras of divided powers",
+      "url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "citation": "Irving Kaplansky (1982), Some simple Lie algebras of characteristic 2, Lecture Notes in Math. 933",
+      "url": "https://celebratio.org/Kaplansky_I/article/211/"
+    },
+    {
+      "citation": "Kotaro Kawasumi (2026), Weakly pointed fusion Pi-supercategories over fields of characteristic not two",
+      "url": "https://arxiv.org/html/2611.34896v1"
+    },
+    {
+      "citation": "Alfonso Di Bartolo, Francesco Paolo Di Fatta, Gianmarco La Rosa (2026), Galois scalar extension of simple Lie algebras",
+      "url": "https://arxiv.org/html/2611.34409v1"
+    }
+  ],
+  "summary_counts": {
+    "total_superalgebras_audited_stages_13_14b_15a": 38,
+    "stage13_superalgebras_count": 10,
+    "stage14b_superalgebras_count": 11,
+    "stage15a_superalgebras_count": 17,
+    "non_queer_simple_desuperizations_count": 30,
+    "stage13_simple_desuperizations_count": 6,
+    "stage14b_simple_desuperizations_count": 9,
+    "stage15a_simple_desuperizations_count": 15,
+    "quarantined_non_simple_desuperizations_count": 8,
+    "total_jacobi_triples_verified_zero_errors": 144616826,
+    "simple_desup_jacobi_triples_verified": 100513800,
+    "quarantined_desup_jacobi_triples_verified": 44103026,
+    "distinct_gl_classes_among_30_simple_desuperizations": 18,
+    "internal_multi_superization_collapses": 12,
+    "matched_in_prior_258_char2_lie_hunter_census": 6,
+    "net_new_classes_added_to_prior_258_census": 12,
+    "updated_char2_lie_hunter_ordinary_simple_census_total": 270,
+    "classes_outside_chevalley_cartan_kaplansky_blls_universe": 0,
+    "ordinary_even_dim_comparison_classes_certified": 91
+  },
+  "headline_theorems_verified": {
+    "kapls2_to_kap1_bijection": "KapLS_2(2s)^u =~ Kap_1(2s+1) for all s in {2, 3, 4} (d = 30, 126, 510) via explicit Hamming-parity coset decomposition on (Z/2Z)^{2s+1} \\ {0, 1^{2s+1}}.",
+    "contact_k5_1_to_h6_pi_bijection": "K'(5|1;(1,1,1,1,m|1))^u =~ H''_Pi(6;1^5,m) for all m in {1, 2, 3, 4} (d = 62, 126, 254, 510), unifying with H''_Pi(2a|2b)^u at d = 62, 126, 254 and adding central-simple H''_Pi(6;1^5,4)_d510 beyond Stage 14A's 9 d=510 classes.",
+    "classical_sl_and_periplectic_bijections": "sl(2^k|1)^u =~ sl_{2^k+1}(GF(2)) (d = 24, 80, 288; Der = 2Cl = d) and ppe'(2^k)^u =~ pso_{2^{k+1}}(GF(2)) (d = 26, 118, 494; Der/2Cl = 52/26, 136/118, 528/494).",
+    "even_contact_k7_separation_from_skryabin": "K(5|2)^u =~ K(3|4)^u =~ K(1|6)^u =~ Contact_K(7; h) at d = 128 (h = 1^7, Der/2Cl = 128/128 vs Skryabin_H4 132/132) and d = 256 (h = 1^6,2, Der/2Cl = 257/257 with WP8[1..2] = [248,249] != Skryabin_H8(1^8) [242,243] and != Contact_K(7;1^5,2,1) [244,245]).",
+    "blls_method2_completeness": "All 18 distinct simple desuperization classes match explicit Classical Chevalley, Cartan (H''_Pi, Contact K), or Kaplansky (Kap_1) simple GF(2)-Lie algebras (0 exotic classes outside Method 2), while queerifications q(L)^u ~= L (x) GF(2)[eps]/(eps^2) are centerless perfect with End_g(g) = 2 and d_0-dim abelian diagonal ideals."
+  },
+  "deduplicated_desuperization_classes_18": [
+    {
+      "class_id": 1,
+      "canonical_class_label": "Classical_sl_5(F_2)_d24",
+      "dimension": 24,
+      "desuperization_members": [
+        {
+          "name": "sl(4|1)^u",
+          "origin_stage": "Stage13",
+          "superdimension": "16|8",
+          "family": "Desup_Classical_SL",
+          "jacobi_triples_checked": 2024,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_sl_5(F_2)_d24"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 24,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 24,
+      "two_closure_dim": 24,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "wp8": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "series8": [
+        24,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "In char 2, supertrace Tr(A)+d=0 on M_{4|1}(GF(2)) coincides with ordinary trace Tr(diag(A,d))=0 and odd anticommutator X_1 X_2 + X_2 X_1 equals ordinary commutator; since 4+1=5 is odd, I_{5} has trace 1 != 0, so sl(4|1)^u =~ sl_{5}(GF(2)) (central-simple Chevalley Type A_{4}).",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 2,
+      "canonical_class_label": "Classical_pso_8(F_2)_d26",
+      "dimension": 26,
+      "desuperization_members": [
+        {
+          "name": "ppe'(4)^u",
+          "origin_stage": "Stage13",
+          "superdimension": "14|12",
+          "family": "Desup_Periplectic_PPE",
+          "jacobi_triples_checked": 2600,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_pso_8(F_2)_d26"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 26,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 52,
+      "two_closure_dim": 26,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "wp8": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "series8": [
+        26,
+        26,
+        26,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Block matrices [[A, B], [C, A^T]] in M_{8}(GF(2)) with A in psl_{4}(GF(2)) and zero-diagonal symmetric B, C in ZD_{4} preserve the split quadratic form of type D_{4}, proving ppe'(4)^u =~ pso_{8}(GF(2)).",
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "class_id": 3,
+      "canonical_class_label": "Kap_1(5)_d30",
+      "dimension": 30,
+      "desuperization_members": [
+        {
+          "name": "KapLS_2(4)^u",
+          "origin_stage": "Stage13",
+          "superdimension": "15|15",
+          "family": "Desup_KapLS2",
+          "jacobi_triples_checked": 4060,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Kap_1(5)_d30"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 30,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 36,
+      "two_closure_dim": 34,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weisfeiler_core": [
+        26,
+        10,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        26,
+        10,
+        16,
+        29,
+        16,
+        16,
+        16,
+        16
+      ],
+      "series8": [
+        4,
+        13,
+        20,
+        24,
+        0,
+        5,
+        1,
+        0
+      ],
+      "isomorphism_mechanism": "Exact GL(30, GF(2)) Hamming-parity coset bijection on (Z/2Z)^5 \\ {0, 1^5}: even-weight punctured hyperplane V_0 \\ {0} realizes Kap_2(4) and odd-weight coset V_0 ^ 1^5 realizes [F_g, F_h] = (1 ^ symp(g,h)) E_{g^h}, proving KapLS_2(4)^u =~ Kap_1(5)_d30.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 4,
+      "canonical_class_label": "H''_Pi(4;1,1,1,2)_d30",
+      "dimension": 30,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(2|2;(1,2|1,1))^u",
+          "origin_stage": "Stage13",
+          "superdimension": "14|16",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 4060,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "H''_Pi(4;1,1,1,2)_d30"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 30,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 38,
+      "two_closure_dim": 31,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        29,
+        24,
+        25,
+        25,
+        25
+      ],
+      "wp8": [
+        29,
+        24,
+        25,
+        30,
+        25,
+        25,
+        25,
+        25
+      ],
+      "series8": [
+        21,
+        24,
+        29,
+        29,
+        0,
+        1,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Method-2 Grassmann parity gradings on H''_Pi(4;1,1,1,2)_d30 with (ad_{f_i})^2 = 0 on all height-1 odd monomials desuperize canonically to H''_Pi(4;1,1,1,2)_d30.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 5,
+      "canonical_class_label": "H''_Pi(6;1^6)_d62",
+      "dimension": 62,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(4|2;1^6)^u",
+          "origin_stage": "Stage13",
+          "superdimension": "30|32",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 37820,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K'(5|1;1^5)^u",
+          "origin_stage": "Stage13",
+          "superdimension": "31|31",
+          "family": "Desup_Contact_K5_1",
+          "jacobi_triples_checked": 37820,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 2,
+      "matched_ordinary_families": [
+        "H''_Pi(6;1^6)_d62"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 62,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 71,
+      "two_closure_dim": 62,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Characteristic-2 Contact-Hamiltonian Method-2 superization: K'(5|1;(1,1,1,1,1|1))^u (31|31) realizes the derived 6-variable symplectic algebra H''_Pi(6;1^5,1)_d62, unifying with Z/2Z-graded Hamiltonian superizations [\"K'(5|1;1^5)^u\"].",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 6,
+      "canonical_class_label": "Classical_sl_9(F_2)_d80",
+      "dimension": 80,
+      "desuperization_members": [
+        {
+          "name": "sl(8|1)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "64|16",
+          "family": "Desup_Classical_SL",
+          "jacobi_triples_checked": 82160,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_sl_9(F_2)_d80"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 80,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 80,
+      "two_closure_dim": 80,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "wp8": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "series8": [
+        80,
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "In char 2, supertrace Tr(A)+d=0 on M_{8|1}(GF(2)) coincides with ordinary trace Tr(diag(A,d))=0 and odd anticommutator X_1 X_2 + X_2 X_1 equals ordinary commutator; since 8+1=9 is odd, I_{9} has trace 1 != 0, so sl(8|1)^u =~ sl_{9}(GF(2)) (central-simple Chevalley Type A_{8}).",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 7,
+      "canonical_class_label": "Classical_pso_16(F_2)_d118",
+      "dimension": 118,
+      "desuperization_members": [
+        {
+          "name": "ppe'(8)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "62|56",
+          "family": "Desup_Periplectic_PPE",
+          "jacobi_triples_checked": 266916,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_pso_16(F_2)_d118"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 118,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 118,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "wp8": [
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "series8": [
+        118,
+        118,
+        118,
+        118,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Block matrices [[A, B], [C, A^T]] in M_{16}(GF(2)) with A in psl_{8}(GF(2)) and zero-diagonal symmetric B, C in ZD_{8} preserve the split quadratic form of type D_{8}, proving ppe'(8)^u =~ pso_{16}(GF(2)).",
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "class_id": 8,
+      "canonical_class_label": "Kap_1(7)_d126",
+      "dimension": 126,
+      "desuperization_members": [
+        {
+          "name": "KapLS_2(6)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "63|63",
+          "family": "Desup_KapLS2",
+          "jacobi_triples_checked": 325500,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Kap_1(7)_d126"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "Kap_1(7)_d126",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 134,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "weisfeiler_core": [
+        120,
+        84,
+        99,
+        99,
+        99
+      ],
+      "wp8": [
+        120,
+        84,
+        99,
+        125,
+        99,
+        99,
+        99,
+        99
+      ],
+      "series8": [
+        63,
+        97,
+        113,
+        119,
+        0,
+        7,
+        1,
+        0
+      ],
+      "isomorphism_mechanism": "Exact GL(126, GF(2)) Hamming-parity coset bijection on (Z/2Z)^7 \\ {0, 1^7}: even-weight punctured hyperplane V_0 \\ {0} realizes Kap_2(6) and odd-weight coset V_0 ^ 1^7 realizes [F_g, F_h] = (1 ^ symp(g,h)) E_{g^h}, proving KapLS_2(6)^u =~ Kap_1(7)_d126.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 9,
+      "canonical_class_label": "H''_Pi(6;1^5,2)_d126",
+      "dimension": 126,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(2|4;(1,2|1,1,1,1))^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "62|64",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 325500,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "H''_Pi(4|2;(1,1,1,2|1,1))^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "62|64",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 325500,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K'(5|1;(1,1,1,1,2|1))^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "63|63",
+          "family": "Desup_Contact_K5_1",
+          "jacobi_triples_checked": 325500,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 3,
+      "matched_ordinary_families": [
+        "H''_Pi(6;1^5,2)_d126"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "H''_Pi(6;1^5,2)_d126",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 127,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        125,
+        116,
+        117,
+        117,
+        117
+      ],
+      "wp8": [
+        125,
+        116,
+        117,
+        126,
+        117,
+        117,
+        117,
+        117
+      ],
+      "series8": [
+        113,
+        116,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Characteristic-2 Contact-Hamiltonian Method-2 superization: K'(5|1;(1,1,1,1,2|1))^u (63|63) realizes the derived 6-variable symplectic algebra H''_Pi(6;1^5,2)_d126, unifying with Z/2Z-graded Hamiltonian superizations [\"H''_Pi(4|2;(1,1,1,2|1,1))^u\", \"K'(5|1;(1,1,1,1,2|1))^u\"].",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 10,
+      "canonical_class_label": "Contact_K(7;1^7)_d128",
+      "dimension": 128,
+      "desuperization_members": [
+        {
+          "name": "K(1|6;1^7)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "64|64",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 341376,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K(3|4;1^7)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "64|64",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 341376,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K(5|2;1^7)^u",
+          "origin_stage": "Stage14B",
+          "superdimension": "64|64",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 341376,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 3,
+      "matched_ordinary_families": [
+        "Contact_K(7;1^7)_d128"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 128,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 128,
+      "two_closure_dim": 128,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "wp8": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "series8": [
+        128,
+        128,
+        128,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "All 3 odd-Darboux parity gradings (5|2, 3|4, 1|6) of the even-dimensional simple Contact Lie algebra K(7;1^7)_d128 carry (ad_{f_i})^2 = 0 on odd monomials and desuperize back to K(7;1^7)_d128 (strictly separated from Skryabin Type-I even cores at d=128).",
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "class_id": 11,
+      "canonical_class_label": "H''_Pi(6;1^4,2,2)_d254",
+      "dimension": 254,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(2|4;(2,2|1,1,1,1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "H''_Pi(4|2;(1,1,2,2|1,1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 2,
+      "matched_ordinary_families": [
+        "H''_Pi(6;1^4,2,2)_d254"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "H''_Pi(6;1^4,2,2)_d254",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 264,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        252,
+        237,
+        240,
+        240,
+        240
+      ],
+      "wp8": [
+        252,
+        237,
+        240,
+        254,
+        240,
+        240,
+        240,
+        240
+      ],
+      "series8": [
+        230,
+        237,
+        252,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Method-2 Grassmann parity gradings on H''_Pi(6;1^4,2,2)_d254 with (ad_{f_i})^2 = 0 on all height-1 odd monomials desuperize canonically to H''_Pi(6;1^4,2,2)_d254.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 12,
+      "canonical_class_label": "H''_Pi(8;1^8)_d254",
+      "dimension": 254,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(2|6;1^8)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "H''_Pi(4|4;1^8)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "H''_Pi(6|2;1^8)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 3,
+      "matched_ordinary_families": [
+        "H''_Pi(8;1^8)_d254"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "H''_Pi(8;1^8)_d254",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 254,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Method-2 Grassmann parity gradings on H''_Pi(8;1^8)_d254 with (ad_{f_i})^2 = 0 on all height-1 odd monomials desuperize canonically to H''_Pi(8;1^8)_d254.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 13,
+      "canonical_class_label": "H''_Pi(6;1^5,3)_d254",
+      "dimension": 254,
+      "desuperization_members": [
+        {
+          "name": "H''_Pi(2|4;(1,3|1,1,1,1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "H''_Pi(4|2;(1,1,1,3|1,1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "126|128",
+          "family": "Desup_Hamiltonian_H_Pi",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K'(5|1;(1,1,1,1,3|1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "127|127",
+          "family": "Desup_Contact_K5_1",
+          "jacobi_triples_checked": 2699004,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 3,
+      "matched_ordinary_families": [
+        "H''_Pi(6;1^5,3)_d254"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "H''_Pi(6;1^5,3)_d254",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        253,
+        244,
+        245,
+        245,
+        245
+      ],
+      "wp8": [
+        253,
+        244,
+        245,
+        254,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        240,
+        244,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Characteristic-2 Contact-Hamiltonian Method-2 superization: K'(5|1;(1,1,1,1,3|1))^u (127|127) realizes the derived 6-variable symplectic algebra H''_Pi(6;1^5,3)_d254, unifying with Z/2Z-graded Hamiltonian superizations [\"H''_Pi(4|2;(1,1,1,3|1,1))^u\", \"K'(5|1;(1,1,1,1,3|1))^u\"].",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 14,
+      "canonical_class_label": "Contact_K(7;1^6,2)_d256",
+      "dimension": 256,
+      "desuperization_members": [
+        {
+          "name": "K(1|6;1^6,2)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "128|128",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 2763520,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K(3|4;1^6,2)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "128|128",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 2763520,
+          "jacobi_error_count": 0
+        },
+        {
+          "name": "K(5|2;1^6,2)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "128|128",
+          "family": "Desup_Contact_Z2",
+          "jacobi_triples_checked": 2763520,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 3,
+      "matched_ordinary_families": [
+        "Contact_K(7;1^6,2)_d256"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 256,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        255,
+        248,
+        249,
+        249,
+        249
+      ],
+      "wp8": [
+        255,
+        248,
+        249,
+        256,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        246,
+        247,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "All 3 odd-Darboux parity gradings (5|2, 3|4, 1|6) of the even-dimensional simple Contact Lie algebra K(7;1^6,2)_d256 carry (ad_{f_i})^2 = 0 on odd monomials and desuperize back to K(7;1^6,2)_d256 (strictly separated from Skryabin Type-I even cores at d=256).",
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "class_id": 15,
+      "canonical_class_label": "Classical_sl_17(F_2)_d288",
+      "dimension": 288,
+      "desuperization_members": [
+        {
+          "name": "sl(16|1)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "256|32",
+          "family": "Desup_Classical_SL",
+          "jacobi_triples_checked": 3939936,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_sl_17(F_2)_d288"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 288,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 288,
+      "two_closure_dim": 288,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "wp8": [
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "series8": [
+        288,
+        288,
+        288,
+        288,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "In char 2, supertrace Tr(A)+d=0 on M_{16|1}(GF(2)) coincides with ordinary trace Tr(diag(A,d))=0 and odd anticommutator X_1 X_2 + X_2 X_1 equals ordinary commutator; since 16+1=17 is odd, I_{17} has trace 1 != 0, so sl(16|1)^u =~ sl_{17}(GF(2)) (central-simple Chevalley Type A_{16}).",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 16,
+      "canonical_class_label": "Classical_pso_32(F_2)_d494",
+      "dimension": 494,
+      "desuperization_members": [
+        {
+          "name": "ppe'(16)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "254|240",
+          "family": "Desup_Periplectic_PPE",
+          "jacobi_triples_checked": 19970444,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Classical_pso_32(F_2)_d494"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 494,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 528,
+      "two_closure_dim": 494,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        494,
+        494,
+        494,
+        494,
+        494
+      ],
+      "wp8": [
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494
+      ],
+      "series8": [
+        494,
+        494,
+        494,
+        494,
+        0,
+        0,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Block matrices [[A, B], [C, A^T]] in M_{32}(GF(2)) with A in psl_{16}(GF(2)) and zero-diagonal symmetric B, C in ZD_{16} preserve the split quadratic form of type D_{16}, proving ppe'(16)^u =~ pso_{32}(GF(2)).",
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "class_id": 17,
+      "canonical_class_label": "Kap_1(9)_d510",
+      "dimension": 510,
+      "desuperization_members": [
+        {
+          "name": "KapLS_2(8)^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "255|255",
+          "family": "Desup_KapLS2",
+          "jacobi_triples_checked": 21978620,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "Kap_1(9)_d510"
+      ],
+      "in_prior_258_char2_lie_hunter_census": true,
+      "prior_census_match_name": "Kap_1(9)_d510",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 510,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 520,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "weisfeiler_core": [
+        502,
+        438,
+        466,
+        466,
+        466
+      ],
+      "wp8": [
+        502,
+        438,
+        466,
+        509,
+        466,
+        466,
+        466,
+        466
+      ],
+      "series8": [
+        381,
+        464,
+        493,
+        501,
+        0,
+        9,
+        1,
+        0
+      ],
+      "isomorphism_mechanism": "Exact GL(510, GF(2)) Hamming-parity coset bijection on (Z/2Z)^9 \\ {0, 1^9}: even-weight punctured hyperplane V_0 \\ {0} realizes Kap_2(8) and odd-weight coset V_0 ^ 1^9 realizes [F_g, F_h] = (1 ^ symp(g,h)) E_{g^h}, proving KapLS_2(8)^u =~ Kap_1(9)_d510.",
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "class_id": 18,
+      "canonical_class_label": "H''_Pi(6;1^5,4)_d510",
+      "dimension": 510,
+      "desuperization_members": [
+        {
+          "name": "K'(5|1;(1,1,1,1,4|1))^u",
+          "origin_stage": "Stage15A",
+          "superdimension": "255|255",
+          "family": "Desup_Contact_K5_1",
+          "jacobi_triples_checked": 21978620,
+          "jacobi_error_count": 0
+        }
+      ],
+      "multiplicity_from_superalgebras": 1,
+      "matched_ordinary_families": [
+        "H''_Pi(6;1^5,4)_d510"
+      ],
+      "in_prior_258_char2_lie_hunter_census": false,
+      "prior_census_match_name": "NEW_TO_CHAR2_LIE_HUNTER_CENSUS",
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 510,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 522,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weisfeiler_core": [
+        509,
+        500,
+        501,
+        501,
+        501
+      ],
+      "wp8": [
+        509,
+        500,
+        501,
+        510,
+        501,
+        501,
+        501,
+        501
+      ],
+      "series8": [
+        495,
+        500,
+        509,
+        509,
+        0,
+        1,
+        0,
+        0
+      ],
+      "isomorphism_mechanism": "Characteristic-2 Contact-Hamiltonian Method-2 superization: K'(5|1;(1,1,1,1,4|1))^u (255|255) realizes the derived 6-variable symplectic algebra H''_Pi(6;1^5,4)_d510 and adding a new central-simple d=510 class beyond Stage 14A's 9 d=510 classes.",
+      "source_url": "https://sigma-journal.com/2020/089/"
+    }
+  ],
+  "all_30_simple_desuperizations": [
+    {
+      "name": "sl(4|1)^u",
+      "origin_stage": "Stage13",
+      "superdimension": "16|8",
+      "d0": 16,
+      "d1": 8,
+      "dimension": 24,
+      "family": "Desup_Classical_SL",
+      "dedup_class_id": 1,
+      "matched_ordinary_model": "Classical_sl_5(F_2)_d24",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2024,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 24,
+      "min_ideal_dim": 24,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 24,
+      "two_closure_dim": 24,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "wp8": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "series8": [
+        24,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "ppe'(4)^u",
+      "origin_stage": "Stage13",
+      "superdimension": "14|12",
+      "d0": 14,
+      "d1": 12,
+      "dimension": 26,
+      "family": "Desup_Periplectic_PPE",
+      "dedup_class_id": 2,
+      "matched_ordinary_model": "Classical_pso_8(F_2)_d26",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2600,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 26,
+      "min_ideal_dim": 26,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 52,
+      "two_closure_dim": 26,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "wp8": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "series8": [
+        26,
+        26,
+        26,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "name": "H''_Pi(2|2;(1,2|1,1))^u",
+      "origin_stage": "Stage13",
+      "superdimension": "14|16",
+      "d0": 14,
+      "d1": 16,
+      "dimension": 30,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 4,
+      "matched_ordinary_model": "H''_Pi(4;1,1,1,2)_d30",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 4060,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 30,
+      "min_ideal_dim": 30,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 38,
+      "two_closure_dim": 31,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        29,
+        24,
+        25,
+        25,
+        25
+      ],
+      "wp8": [
+        29,
+        24,
+        25,
+        30,
+        25,
+        25,
+        25,
+        25
+      ],
+      "series8": [
+        21,
+        24,
+        29,
+        29,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "KapLS_2(4)^u",
+      "origin_stage": "Stage13",
+      "superdimension": "15|15",
+      "d0": 15,
+      "d1": 15,
+      "dimension": 30,
+      "family": "Desup_KapLS2",
+      "dedup_class_id": 3,
+      "matched_ordinary_model": "Kap_1(5)_d30",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 4060,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 30,
+      "min_ideal_dim": 30,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 36,
+      "two_closure_dim": 34,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weisfeiler_core": [
+        26,
+        10,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        26,
+        10,
+        16,
+        29,
+        16,
+        16,
+        16,
+        16
+      ],
+      "series8": [
+        4,
+        13,
+        20,
+        24,
+        0,
+        5,
+        1,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(4|2;1^6)^u",
+      "origin_stage": "Stage13",
+      "superdimension": "30|32",
+      "d0": 30,
+      "d1": 32,
+      "dimension": 62,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 5,
+      "matched_ordinary_model": "H''_Pi(6;1^6)_d62",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 37820,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 62,
+      "min_ideal_dim": 62,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 71,
+      "two_closure_dim": 62,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "K'(5|1;1^5)^u",
+      "origin_stage": "Stage13",
+      "superdimension": "31|31",
+      "d0": 31,
+      "d1": 31,
+      "dimension": 62,
+      "family": "Desup_Contact_K5_1",
+      "dedup_class_id": 5,
+      "matched_ordinary_model": "H''_Pi(6;1^6)_d62",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 37820,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 62,
+      "min_ideal_dim": 62,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 71,
+      "two_closure_dim": 62,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://sigma-journal.com/2020/089/"
+    },
+    {
+      "name": "sl(8|1)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "64|16",
+      "d0": 64,
+      "d1": 16,
+      "dimension": 80,
+      "family": "Desup_Classical_SL",
+      "dedup_class_id": 6,
+      "matched_ordinary_model": "Classical_sl_9(F_2)_d80",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 82160,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 80,
+      "min_ideal_dim": 80,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 80,
+      "two_closure_dim": 80,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "wp8": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "series8": [
+        80,
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "ppe'(8)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "62|56",
+      "d0": 62,
+      "d1": 56,
+      "dimension": 118,
+      "family": "Desup_Periplectic_PPE",
+      "dedup_class_id": 7,
+      "matched_ordinary_model": "Classical_pso_16(F_2)_d118",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 266916,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 118,
+      "min_ideal_dim": 118,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 118,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "wp8": [
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "series8": [
+        118,
+        118,
+        118,
+        118,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "name": "H''_Pi(2|4;(1,2|1,1,1,1))^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "62|64",
+      "d0": 62,
+      "d1": 64,
+      "dimension": 126,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 9,
+      "matched_ordinary_model": "H''_Pi(6;1^5,2)_d126",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 325500,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "min_ideal_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 127,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        125,
+        116,
+        117,
+        117,
+        117
+      ],
+      "wp8": [
+        125,
+        116,
+        117,
+        126,
+        117,
+        117,
+        117,
+        117
+      ],
+      "series8": [
+        113,
+        116,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(4|2;(1,1,1,2|1,1))^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "62|64",
+      "d0": 62,
+      "d1": 64,
+      "dimension": 126,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 9,
+      "matched_ordinary_model": "H''_Pi(6;1^5,2)_d126",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 325500,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "min_ideal_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 127,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        125,
+        116,
+        117,
+        117,
+        117
+      ],
+      "wp8": [
+        125,
+        116,
+        117,
+        126,
+        117,
+        117,
+        117,
+        117
+      ],
+      "series8": [
+        113,
+        116,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "K'(5|1;(1,1,1,1,2|1))^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "63|63",
+      "d0": 63,
+      "d1": 63,
+      "dimension": 126,
+      "family": "Desup_Contact_K5_1",
+      "dedup_class_id": 9,
+      "matched_ordinary_model": "H''_Pi(6;1^5,2)_d126",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 325500,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "min_ideal_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 136,
+      "two_closure_dim": 127,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        125,
+        116,
+        117,
+        117,
+        117
+      ],
+      "wp8": [
+        125,
+        116,
+        117,
+        126,
+        117,
+        117,
+        117,
+        117
+      ],
+      "series8": [
+        113,
+        116,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://sigma-journal.com/2020/089/"
+    },
+    {
+      "name": "KapLS_2(6)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "63|63",
+      "d0": 63,
+      "d1": 63,
+      "dimension": 126,
+      "family": "Desup_KapLS2",
+      "dedup_class_id": 8,
+      "matched_ordinary_model": "Kap_1(7)_d126",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 325500,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 126,
+      "min_ideal_dim": 126,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 134,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "weisfeiler_core": [
+        120,
+        84,
+        99,
+        99,
+        99
+      ],
+      "wp8": [
+        120,
+        84,
+        99,
+        125,
+        99,
+        99,
+        99,
+        99
+      ],
+      "series8": [
+        63,
+        97,
+        113,
+        119,
+        0,
+        7,
+        1,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "K(1|6;1^7)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "64|64",
+      "d0": 64,
+      "d1": 64,
+      "dimension": 128,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 10,
+      "matched_ordinary_model": "Contact_K(7;1^7)_d128",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 341376,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 128,
+      "min_ideal_dim": 128,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 128,
+      "two_closure_dim": 128,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "wp8": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "series8": [
+        128,
+        128,
+        128,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "K(3|4;1^7)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "64|64",
+      "d0": 64,
+      "d1": 64,
+      "dimension": 128,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 10,
+      "matched_ordinary_model": "Contact_K(7;1^7)_d128",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 341376,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 128,
+      "min_ideal_dim": 128,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 128,
+      "two_closure_dim": 128,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "wp8": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "series8": [
+        128,
+        128,
+        128,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "K(5|2;1^7)^u",
+      "origin_stage": "Stage14B",
+      "superdimension": "64|64",
+      "d0": 64,
+      "d1": 64,
+      "dimension": 128,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 10,
+      "matched_ordinary_model": "Contact_K(7;1^7)_d128",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 341376,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 128,
+      "min_ideal_dim": 128,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 128,
+      "two_closure_dim": 128,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "wp8": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "series8": [
+        128,
+        128,
+        128,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "H''_Pi(2|4;(1,3|1,1,1,1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 13,
+      "matched_ordinary_model": "H''_Pi(6;1^5,3)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        253,
+        244,
+        245,
+        245,
+        245
+      ],
+      "wp8": [
+        253,
+        244,
+        245,
+        254,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        240,
+        244,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(2|4;(2,2|1,1,1,1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 11,
+      "matched_ordinary_model": "H''_Pi(6;1^4,2,2)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 264,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        252,
+        237,
+        240,
+        240,
+        240
+      ],
+      "wp8": [
+        252,
+        237,
+        240,
+        254,
+        240,
+        240,
+        240,
+        240
+      ],
+      "series8": [
+        230,
+        237,
+        252,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(2|6;1^8)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 12,
+      "matched_ordinary_model": "H''_Pi(8;1^8)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 254,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(4|2;(1,1,1,3|1,1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 13,
+      "matched_ordinary_model": "H''_Pi(6;1^5,3)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        253,
+        244,
+        245,
+        245,
+        245
+      ],
+      "wp8": [
+        253,
+        244,
+        245,
+        254,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        240,
+        244,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(4|2;(1,1,2,2|1,1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 11,
+      "matched_ordinary_model": "H''_Pi(6;1^4,2,2)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 264,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        252,
+        237,
+        240,
+        240,
+        240
+      ],
+      "wp8": [
+        252,
+        237,
+        240,
+        254,
+        240,
+        240,
+        240,
+        240
+      ],
+      "series8": [
+        230,
+        237,
+        252,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(4|4;1^8)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 12,
+      "matched_ordinary_model": "H''_Pi(8;1^8)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 254,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "H''_Pi(6|2;1^8)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "126|128",
+      "d0": 126,
+      "d1": 128,
+      "dimension": 254,
+      "family": "Desup_Hamiltonian_H_Pi",
+      "dedup_class_id": 12,
+      "matched_ordinary_model": "H''_Pi(8;1^8)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 254,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "K'(5|1;(1,1,1,1,3|1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "127|127",
+      "d0": 127,
+      "d1": 127,
+      "dimension": 254,
+      "family": "Desup_Contact_K5_1",
+      "dedup_class_id": 13,
+      "matched_ordinary_model": "H''_Pi(6;1^5,3)_d254",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2699004,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 254,
+      "min_ideal_dim": 254,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weisfeiler_core": [
+        253,
+        244,
+        245,
+        245,
+        245
+      ],
+      "wp8": [
+        253,
+        244,
+        245,
+        254,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        240,
+        244,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://sigma-journal.com/2020/089/"
+    },
+    {
+      "name": "K(1|6;1^6,2)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "128|128",
+      "d0": 128,
+      "d1": 128,
+      "dimension": 256,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 14,
+      "matched_ordinary_model": "Contact_K(7;1^6,2)_d256",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2763520,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 256,
+      "min_ideal_dim": 256,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        255,
+        248,
+        249,
+        249,
+        249
+      ],
+      "wp8": [
+        255,
+        248,
+        249,
+        256,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        246,
+        247,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "K(3|4;1^6,2)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "128|128",
+      "d0": 128,
+      "d1": 128,
+      "dimension": 256,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 14,
+      "matched_ordinary_model": "Contact_K(7;1^6,2)_d256",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2763520,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 256,
+      "min_ideal_dim": 256,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        255,
+        248,
+        249,
+        249,
+        249
+      ],
+      "wp8": [
+        255,
+        248,
+        249,
+        256,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        246,
+        247,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "K(5|2;1^6,2)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "128|128",
+      "d0": 128,
+      "d1": 128,
+      "dimension": 256,
+      "family": "Desup_Contact_Z2",
+      "dedup_class_id": 14,
+      "matched_ordinary_model": "Contact_K(7;1^6,2)_d256",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 2763520,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 256,
+      "min_ideal_dim": 256,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "weisfeiler_core": [
+        255,
+        248,
+        249,
+        249,
+        249
+      ],
+      "wp8": [
+        255,
+        248,
+        249,
+        256,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        246,
+        247,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "name": "sl(16|1)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "256|32",
+      "d0": 256,
+      "d1": 32,
+      "dimension": 288,
+      "family": "Desup_Classical_SL",
+      "dedup_class_id": 15,
+      "matched_ordinary_model": "Classical_sl_17(F_2)_d288",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 3939936,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 288,
+      "min_ideal_dim": 288,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 288,
+      "two_closure_dim": 288,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "wp8": [
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "series8": [
+        288,
+        288,
+        288,
+        288,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "name": "ppe'(16)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "254|240",
+      "d0": 254,
+      "d1": 240,
+      "dimension": 494,
+      "family": "Desup_Periplectic_PPE",
+      "dedup_class_id": 16,
+      "matched_ordinary_model": "Classical_pso_32(F_2)_d494",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 19970444,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 494,
+      "min_ideal_dim": 494,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 528,
+      "two_closure_dim": 494,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weisfeiler_core": [
+        494,
+        494,
+        494,
+        494,
+        494
+      ],
+      "wp8": [
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494
+      ],
+      "series8": [
+        494,
+        494,
+        494,
+        494,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "name": "K'(5|1;(1,1,1,1,4|1))^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "255|255",
+      "d0": 255,
+      "d1": 255,
+      "dimension": 510,
+      "family": "Desup_Contact_K5_1",
+      "dedup_class_id": 18,
+      "matched_ordinary_model": "H''_Pi(6;1^5,4)_d510",
+      "in_prior_258_census": false,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 21978620,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 510,
+      "min_ideal_dim": 510,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 522,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weisfeiler_core": [
+        509,
+        500,
+        501,
+        501,
+        501
+      ],
+      "wp8": [
+        509,
+        500,
+        501,
+        510,
+        501,
+        501,
+        501,
+        501
+      ],
+      "series8": [
+        495,
+        500,
+        509,
+        509,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_url": "https://sigma-journal.com/2020/089/"
+    },
+    {
+      "name": "KapLS_2(8)^u",
+      "origin_stage": "Stage15A",
+      "superdimension": "255|255",
+      "d0": 255,
+      "d1": 255,
+      "dimension": 510,
+      "family": "Desup_KapLS2",
+      "dedup_class_id": 17,
+      "matched_ordinary_model": "Kap_1(9)_d510",
+      "in_prior_258_census": true,
+      "alt_errors": 0,
+      "sym_errors": 0,
+      "jacobi_triples_checked": 21978620,
+      "jacobi_error_count": 0,
+      "is_simple": true,
+      "center_dim": 0,
+      "derived_dim": 510,
+      "min_ideal_dim": 510,
+      "centroid_dim": 1,
+      "is_central_simple": true,
+      "der_dim": 520,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "weisfeiler_core": [
+        502,
+        438,
+        466,
+        466,
+        466
+      ],
+      "wp8": [
+        502,
+        438,
+        466,
+        509,
+        466,
+        466,
+        466,
+        466
+      ],
+      "series8": [
+        381,
+        464,
+        493,
+        501,
+        0,
+        9,
+        1,
+        0
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    }
+  ],
+  "ordinary_even_dimension_comparison_catalog": [
+    {
+      "representative_name": "Classical_sl_5(F_2)_d24",
+      "all_realizations_tested": [
+        "Classical_sl_5(F_2)_d24"
+      ],
+      "dimension": 24,
+      "family": "Classical_Chevalley_A",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 24,
+      "two_closure_dim": 24,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "series8": [
+        24,
+        24,
+        24,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "sl(4|1)^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Classical_pso_8(F_2)_d26",
+      "all_realizations_tested": [
+        "Classical_pso_8(F_2)_d26"
+      ],
+      "dimension": 26,
+      "family": "Classical_Chevalley_D",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 52,
+      "two_closure_dim": 26,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "series8": [
+        26,
+        26,
+        26,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "ppe'(4)^u"
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "representative_name": "Kap_1(5)_d30",
+      "all_realizations_tested": [
+        "Kap_1(5)_d30"
+      ],
+      "dimension": 30,
+      "family": "Kaplansky_Kap1",
+      "origin_tier": "Ordinary_Expanded_d30",
+      "centroid_dim": 1,
+      "der_dim": 36,
+      "two_closure_dim": 34,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        26,
+        10,
+        16,
+        29,
+        16,
+        16,
+        16,
+        16
+      ],
+      "series8": [
+        4,
+        13,
+        20,
+        24,
+        0,
+        5,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "KapLS_2(4)^u"
+      ],
+      "source_url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "representative_name": "H''_Pi(2;2,3)_d30",
+      "all_realizations_tested": [
+        "H''_Pi(2;2,3)_d30"
+      ],
+      "dimension": 30,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d30",
+      "centroid_dim": 1,
+      "der_dim": 37,
+      "two_closure_dim": 34,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        27,
+        18,
+        23,
+        25,
+        23,
+        23,
+        23,
+        23
+      ],
+      "series8": [
+        7,
+        17,
+        18,
+        23,
+        0,
+        6,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,1,2)_d30",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,1,2)_d30"
+      ],
+      "dimension": 30,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d30",
+      "centroid_dim": 1,
+      "der_dim": 38,
+      "two_closure_dim": 31,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        29,
+        24,
+        25,
+        30,
+        25,
+        25,
+        25,
+        25
+      ],
+      "series8": [
+        21,
+        24,
+        29,
+        29,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(2|2;(1,2|1,1))^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Kap_1(6)_d62",
+      "all_realizations_tested": [
+        "Kap_1(6)_d62"
+      ],
+      "dimension": 62,
+      "family": "Kaplansky_Kap1",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 69,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        57,
+        32,
+        42,
+        61,
+        42,
+        42,
+        42,
+        42
+      ],
+      "series8": [
+        20,
+        39,
+        51,
+        56,
+        0,
+        6,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,2,2)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,2,2)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 70,
+      "two_closure_dim": 64,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        60,
+        51,
+        54,
+        62,
+        54,
+        54,
+        54,
+        54
+      ],
+      "series8": [
+        44,
+        51,
+        59,
+        59,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;2,4)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(2;2,4)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d62",
+      "centroid_dim": 1,
+      "der_dim": 70,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        59,
+        50,
+        55,
+        56,
+        55,
+        55,
+        55,
+        55
+      ],
+      "series8": [
+        31,
+        46,
+        49,
+        54,
+        0,
+        6,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;3,3)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(2;3,3)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d62",
+      "centroid_dim": 1,
+      "der_dim": 70,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        59,
+        50,
+        55,
+        56,
+        55,
+        55,
+        55,
+        55
+      ],
+      "series8": [
+        36,
+        47,
+        50,
+        55,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^6)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^6)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d62",
+      "centroid_dim": 1,
+      "der_dim": 71,
+      "two_closure_dim": 62,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "series8": [
+        62,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(4|2;1^6)^u",
+        "K'(5|1;1^5)^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,1,2)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,1,2)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 71,
+      "two_closure_dim": 64,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        60,
+        53,
+        57,
+        62,
+        57,
+        57,
+        57,
+        57
+      ],
+      "series8": [
+        44,
+        54,
+        57,
+        60,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,1,3)_d62",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,1,3)_d62"
+      ],
+      "dimension": 62,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 71,
+      "two_closure_dim": 64,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        61,
+        56,
+        57,
+        62,
+        57,
+        57,
+        57,
+        57
+      ],
+      "series8": [
+        52,
+        56,
+        61,
+        61,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;2,2)_v0_d64",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;2,2)_v0_d64",
+        "Skryabin_H4_TypeI(1,2;1,2)_v0_d64"
+      ],
+      "dimension": 64,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        61,
+        52,
+        58,
+        62,
+        58,
+        58,
+        58,
+        58
+      ],
+      "series8": [
+        42,
+        54,
+        56,
+        60,
+        0,
+        4,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;2,2,2)_d64",
+      "all_realizations_tested": [
+        "Contact_K(3;2,2,2)_d64"
+      ],
+      "dimension": 64,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d64",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        61,
+        55,
+        61,
+        60,
+        61,
+        61,
+        61,
+        61
+      ],
+      "series8": [
+        44,
+        60,
+        55,
+        60,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;2,2)_v2_d64",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;2,2)_v2_d64",
+        "Skryabin_H4_TypeI(1,1;1,3)_v2_d64"
+      ],
+      "dimension": 64,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        62,
+        53,
+        56,
+        64,
+        56,
+        56,
+        56,
+        56
+      ],
+      "series8": [
+        45,
+        52,
+        60,
+        60,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,3)_v0_d64",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,3)_v0_d64",
+        "Skryabin_H4_TypeI(1,2;1,2)_v1_d64"
+      ],
+      "dimension": 64,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d64",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        62,
+        55,
+        59,
+        63,
+        59,
+        59,
+        59,
+        59
+      ],
+      "series8": [
+        45,
+        55,
+        58,
+        61,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;1,2,3)_d64",
+      "all_realizations_tested": [
+        "Contact_K(3;1,2,3)_d64"
+      ],
+      "dimension": 64,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d64",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        62,
+        58,
+        62,
+        61,
+        62,
+        62,
+        62,
+        62
+      ],
+      "series8": [
+        50,
+        61,
+        58,
+        61,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,3)_v3_d64",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,3)_v3_d64"
+      ],
+      "dimension": 64,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d64",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        63,
+        58,
+        59,
+        64,
+        59,
+        59,
+        59,
+        59
+      ],
+      "series8": [
+        52,
+        56,
+        61,
+        61,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;1,1,4)_d64",
+      "all_realizations_tested": [
+        "Contact_K(3;1,1,4)_d64"
+      ],
+      "dimension": 64,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d64",
+      "centroid_dim": 1,
+      "der_dim": 67,
+      "two_closure_dim": 67,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        63,
+        60,
+        61,
+        64,
+        61,
+        61,
+        61,
+        61
+      ],
+      "series8": [
+        56,
+        59,
+        63,
+        63,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Classical_sl_9(F_2)_d80",
+      "all_realizations_tested": [
+        "Classical_sl_9(F_2)_d80"
+      ],
+      "dimension": 80,
+      "family": "Classical_Chevalley_A",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 80,
+      "two_closure_dim": 80,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "series8": [
+        80,
+        80,
+        80,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "sl(8|1)^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Classical_pso_16(F_2)_d118",
+      "all_realizations_tested": [
+        "Classical_pso_16(F_2)_d118"
+      ],
+      "dimension": 118,
+      "family": "Classical_Chevalley_D",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 136,
+      "two_closure_dim": 118,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "series8": [
+        118,
+        118,
+        118,
+        118,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "ppe'(8)^u"
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "representative_name": "Kap_1(7)_d126",
+      "all_realizations_tested": [
+        "Kap_1(7)_d126"
+      ],
+      "dimension": 126,
+      "family": "Kaplansky_Kap1",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 134,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "wp8": [
+        120,
+        84,
+        99,
+        125,
+        99,
+        99,
+        99,
+        99
+      ],
+      "series8": [
+        63,
+        97,
+        113,
+        119,
+        0,
+        7,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "KapLS_2(6)^u"
+      ],
+      "source_url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,2,2)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,2,2)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 135,
+      "two_closure_dim": 129,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        123,
+        114,
+        120,
+        125,
+        120,
+        120,
+        120,
+        120
+      ],
+      "series8": [
+        101,
+        116,
+        119,
+        123,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,2,3)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,2,3)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 135,
+      "two_closure_dim": 129,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        124,
+        115,
+        118,
+        126,
+        118,
+        118,
+        118,
+        118
+      ],
+      "series8": [
+        105,
+        114,
+        123,
+        123,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;2,5)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(2;2,5)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 135,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "wp8": [
+        123,
+        114,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119
+      ],
+      "series8": [
+        87,
+        107,
+        112,
+        117,
+        0,
+        6,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;3,4)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(2;3,4)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 135,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "wp8": [
+        123,
+        114,
+        119,
+        119,
+        119,
+        119,
+        119,
+        119
+      ],
+      "series8": [
+        94,
+        108,
+        113,
+        118,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^5,2)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^5,2)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 136,
+      "two_closure_dim": 127,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        125,
+        116,
+        117,
+        126,
+        117,
+        117,
+        117,
+        117
+      ],
+      "series8": [
+        113,
+        116,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(2|4;(1,2|1,1,1,1))^u",
+        "H''_Pi(4|2;(1,1,1,2|1,1))^u",
+        "K'(5|1;(1,1,1,1,2|1))^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,1,3)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,1,3)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 136,
+      "two_closure_dim": 129,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        124,
+        117,
+        121,
+        126,
+        121,
+        121,
+        121,
+        121
+      ],
+      "series8": [
+        105,
+        117,
+        121,
+        124,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,1,4)_d126",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,1,4)_d126"
+      ],
+      "dimension": 126,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d126",
+      "centroid_dim": 1,
+      "der_dim": 136,
+      "two_closure_dim": 129,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        125,
+        120,
+        121,
+        126,
+        121,
+        121,
+        121,
+        121
+      ],
+      "series8": [
+        115,
+        120,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Contact_K(7;1^7)_d128",
+      "all_realizations_tested": [
+        "Contact_K(7;1^7)_d128"
+      ],
+      "dimension": 128,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 128,
+      "two_closure_dim": 128,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "series8": [
+        128,
+        128,
+        128,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "K(1|6;1^7)^u",
+        "K(3|4;1^7)^u",
+        "K(5|2;1^7)^u"
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,2;2,2)_v0_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,2;2,2)_v0_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        124,
+        114,
+        124,
+        120,
+        124,
+        124,
+        124,
+        124
+      ],
+      "series8": [
+        98,
+        120,
+        114,
+        120,
+        1,
+        5,
+        1,
+        1
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;2,3)_v0_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;2,3)_v0_d128",
+        "Skryabin_H4_TypeI(1,2;1,3)_v0_d128",
+        "Skryabin_H4_TypeI(1,2;1,3)_v2_d128",
+        "Skryabin_H4_TypeI(1,2;2,2)_v1_d128",
+        "Skryabin_H4_TypeI(1,2;2,2)_v2_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        125,
+        116,
+        122,
+        126,
+        122,
+        122,
+        122,
+        122
+      ],
+      "series8": [
+        102,
+        117,
+        120,
+        124,
+        0,
+        4,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;2,2,3)_d128",
+      "all_realizations_tested": [
+        "Contact_K(3;2,2,3)_d128"
+      ],
+      "dimension": 128,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        125,
+        119,
+        125,
+        124,
+        125,
+        125,
+        125,
+        125
+      ],
+      "series8": [
+        105,
+        124,
+        119,
+        124,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,4)_v2_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,4)_v2_d128",
+        "Skryabin_H4_TypeI(1,1;2,3)_v3_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        117,
+        120,
+        128,
+        120,
+        120,
+        120,
+        120
+      ],
+      "series8": [
+        106,
+        115,
+        124,
+        124,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;2,3)_v2_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;2,3)_v2_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        117,
+        120,
+        128,
+        120,
+        120,
+        120,
+        120
+      ],
+      "series8": [
+        106,
+        115,
+        124,
+        124,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,4)_v0_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,4)_v0_d128",
+        "Skryabin_H4_TypeI(1,2;1,3)_v3_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        119,
+        123,
+        127,
+        123,
+        123,
+        123,
+        123
+      ],
+      "series8": [
+        106,
+        118,
+        122,
+        125,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,2;1,3)_v1_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,2;1,3)_v1_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        119,
+        123,
+        127,
+        123,
+        123,
+        123,
+        123
+      ],
+      "series8": [
+        106,
+        118,
+        122,
+        125,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;1,2,4)_d128",
+      "all_realizations_tested": [
+        "Contact_K(3;1,2,4)_d128"
+      ],
+      "dimension": 128,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        122,
+        126,
+        125,
+        126,
+        126,
+        126,
+        126
+      ],
+      "series8": [
+        112,
+        125,
+        122,
+        125,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Contact_K(3;1,3,3)_d128",
+      "all_realizations_tested": [
+        "Contact_K(3;1,3,3)_d128"
+      ],
+      "dimension": 128,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        126,
+        122,
+        126,
+        125,
+        126,
+        126,
+        126,
+        126
+      ],
+      "series8": [
+        112,
+        125,
+        122,
+        125,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,4)_v3_d128",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,4)_v3_d128"
+      ],
+      "dimension": 128,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        127,
+        122,
+        123,
+        128,
+        123,
+        123,
+        123,
+        123
+      ],
+      "series8": [
+        115,
+        120,
+        125,
+        125,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;1,1,5)_d128",
+      "all_realizations_tested": [
+        "Contact_K(3;1,1,5)_d128"
+      ],
+      "dimension": 128,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d128",
+      "centroid_dim": 1,
+      "der_dim": 132,
+      "two_closure_dim": 132,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        127,
+        124,
+        125,
+        128,
+        125,
+        125,
+        125,
+        125
+      ],
+      "series8": [
+        119,
+        123,
+        127,
+        127,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Kap_1(8)_d254",
+      "all_realizations_tested": [
+        "Kap_1(8)_d254"
+      ],
+      "dimension": 254,
+      "family": "Kaplansky_Kap1",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 263,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "wp8": [
+        247,
+        198,
+        219,
+        253,
+        219,
+        219,
+        219,
+        219
+      ],
+      "series8": [
+        162,
+        217,
+        239,
+        246,
+        0,
+        8,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^4,2,2)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^4,2,2)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        252,
+        237,
+        240,
+        254,
+        240,
+        240,
+        240,
+        240
+      ],
+      "series8": [
+        230,
+        237,
+        252,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(2|4;(2,2|1,1,1,1))^u",
+        "H''_Pi(4|2;(1,1,2,2|1,1))^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;2,2,2,2)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;2,2,2,2)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        250,
+        240,
+        250,
+        246,
+        250,
+        250,
+        250,
+        250
+      ],
+      "series8": [
+        220,
+        246,
+        240,
+        246,
+        0,
+        4,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,2,3)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,2,3)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        251,
+        242,
+        248,
+        253,
+        248,
+        248,
+        248,
+        248
+      ],
+      "series8": [
+        225,
+        243,
+        247,
+        251,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,2,4)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,2,4)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        252,
+        243,
+        246,
+        254,
+        246,
+        246,
+        246,
+        246
+      ],
+      "series8": [
+        230,
+        241,
+        251,
+        251,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,3,3)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,3,3)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        252,
+        243,
+        246,
+        254,
+        246,
+        246,
+        246,
+        246
+      ],
+      "series8": [
+        230,
+        241,
+        251,
+        251,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;2,6)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(2;2,6)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7,
+        7
+      ],
+      "wp8": [
+        251,
+        242,
+        247,
+        246,
+        247,
+        247,
+        247,
+        247
+      ],
+      "series8": [
+        207,
+        232,
+        239,
+        244,
+        0,
+        6,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;3,5)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(2;3,5)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "wp8": [
+        251,
+        242,
+        247,
+        246,
+        247,
+        247,
+        247,
+        247
+      ],
+      "series8": [
+        216,
+        233,
+        240,
+        245,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;4,4)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(2;4,4)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 264,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "wp8": [
+        251,
+        242,
+        247,
+        246,
+        247,
+        247,
+        247,
+        247
+      ],
+      "series8": [
+        216,
+        233,
+        240,
+        245,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(8;1^8)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(8;1^8)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 254,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "series8": [
+        254,
+        254,
+        254,
+        254,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(2|6;1^8)^u",
+        "H''_Pi(4|4;1^8)^u",
+        "H''_Pi(6|2;1^8)^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1,1,1,2,1,2)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(6;1,1,1,2,1,2)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        252,
+        239,
+        243,
+        254,
+        243,
+        243,
+        243,
+        243
+      ],
+      "series8": [
+        230,
+        239,
+        252,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^5,3)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^5,3)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 256,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "wp8": [
+        253,
+        244,
+        245,
+        254,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        240,
+        244,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "H''_Pi(2|4;(1,3|1,1,1,1))^u",
+        "H''_Pi(4|2;(1,1,1,3|1,1))^u",
+        "K'(5|1;(1,1,1,1,3|1))^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,1,4)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,1,4)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        252,
+        245,
+        249,
+        254,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        230,
+        244,
+        249,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,3,1,3)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,3,1,3)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        252,
+        245,
+        249,
+        254,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        230,
+        244,
+        249,
+        252,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,1,5)_d254",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,1,5)_d254"
+      ],
+      "dimension": 254,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d254",
+      "centroid_dim": 1,
+      "der_dim": 265,
+      "two_closure_dim": 258,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wp8": [
+        253,
+        248,
+        249,
+        254,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        242,
+        248,
+        253,
+        253,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Skryabin_H8_TypeI(1^8)_d256",
+      "all_realizations_tested": [
+        "Skryabin_H8_TypeI(1^8)_d256"
+      ],
+      "dimension": 256,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Census_Stage13F",
+      "centroid_dim": 1,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        255,
+        242,
+        243,
+        256,
+        243,
+        243,
+        243,
+        243
+      ],
+      "series8": [
+        239,
+        241,
+        254,
+        254,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(7;1^5,2,1)_d256",
+      "all_realizations_tested": [
+        "Contact_K(7;1^5,2,1)_d256"
+      ],
+      "dimension": 256,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        255,
+        244,
+        245,
+        256,
+        245,
+        245,
+        245,
+        245
+      ],
+      "series8": [
+        242,
+        243,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Contact_K(7;1^6,2)_d256",
+      "all_realizations_tested": [
+        "Contact_K(7;1^6,2)_d256"
+      ],
+      "dimension": 256,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 257,
+      "two_closure_dim": 257,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        255,
+        248,
+        249,
+        256,
+        249,
+        249,
+        249,
+        249
+      ],
+      "series8": [
+        246,
+        247,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "K(1|6;1^6,2)^u",
+        "K(3|4;1^6,2)^u",
+        "K(5|2;1^6,2)^u"
+      ],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,2;2,3)_v0_d256",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,2;2,3)_v0_d256",
+        "Skryabin_H4_TypeI(2,2;2,2)_v0_d256"
+      ],
+      "dimension": 256,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 261,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        252,
+        242,
+        252,
+        247,
+        252,
+        252,
+        252,
+        252
+      ],
+      "series8": [
+        221,
+        247,
+        241,
+        247,
+        1,
+        5,
+        1,
+        1
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;2,4)_v0_d256",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;2,4)_v0_d256",
+        "Skryabin_H4_TypeI(1,2;1,4)_v0_d256"
+      ],
+      "dimension": 256,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 261,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        253,
+        244,
+        250,
+        254,
+        250,
+        250,
+        250,
+        250
+      ],
+      "series8": [
+        226,
+        244,
+        248,
+        252,
+        0,
+        4,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;3,3)_v0_d256",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;3,3)_v0_d256"
+      ],
+      "dimension": 256,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 261,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        253,
+        244,
+        250,
+        254,
+        250,
+        250,
+        250,
+        250
+      ],
+      "series8": [
+        226,
+        244,
+        248,
+        252,
+        0,
+        4,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Skryabin_H4_TypeI(1,1;1,5)_v0_d256",
+      "all_realizations_tested": [
+        "Skryabin_H4_TypeI(1,1;1,5)_v0_d256"
+      ],
+      "dimension": 256,
+      "family": "Skryabin_TypeI",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 261,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        254,
+        247,
+        251,
+        255,
+        251,
+        251,
+        251,
+        251
+      ],
+      "series8": [
+        231,
+        245,
+        250,
+        253,
+        0,
+        3,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/abs/1906.11496"
+    },
+    {
+      "representative_name": "Contact_K(3;1,1,6)_d256",
+      "all_realizations_tested": [
+        "Contact_K(3;1,1,6)_d256"
+      ],
+      "dimension": 256,
+      "family": "Contact_K_Even",
+      "origin_tier": "Ordinary_Expanded_d256",
+      "centroid_dim": 1,
+      "der_dim": 261,
+      "two_closure_dim": 261,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        255,
+        252,
+        253,
+        256,
+        253,
+        253,
+        253,
+        253
+      ],
+      "series8": [
+        246,
+        251,
+        255,
+        255,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://www.worldscientific.com/doi/10.1142/S1402925110000854"
+    },
+    {
+      "representative_name": "Classical_sl_17(F_2)_d288",
+      "all_realizations_tested": [
+        "Classical_sl_17(F_2)_d288"
+      ],
+      "dimension": 288,
+      "family": "Classical_Chevalley_A",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 288,
+      "two_closure_dim": 288,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "series8": [
+        288,
+        288,
+        288,
+        288,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "sl(16|1)^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Classical_pso_32(F_2)_d494",
+      "all_realizations_tested": [
+        "Classical_pso_32(F_2)_d494"
+      ],
+      "dimension": 494,
+      "family": "Classical_Chevalley_D",
+      "origin_tier": "Ordinary_Classical_Chevalley",
+      "centroid_dim": 1,
+      "der_dim": 528,
+      "two_closure_dim": 494,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wp8": [
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494,
+        494
+      ],
+      "series8": [
+        494,
+        494,
+        494,
+        494,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "ppe'(16)^u"
+      ],
+      "source_url": "https://arxiv.org/abs/1307.1858"
+    },
+    {
+      "representative_name": "Kap_1(9)_d510",
+      "all_realizations_tested": [
+        "Kap_1(9)_d510"
+      ],
+      "dimension": 510,
+      "family": "Kaplansky_Kap1",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 1,
+      "der_dim": 520,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "wp8": [
+        502,
+        438,
+        466,
+        509,
+        466,
+        466,
+        466,
+        466
+      ],
+      "series8": [
+        381,
+        464,
+        493,
+        501,
+        0,
+        9,
+        1,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "KapLS_2(8)^u"
+      ],
+      "source_url": "https://arxiv.org/html/1301.2781v4"
+    },
+    {
+      "representative_name": "H''_Pi(6;1,1,1,2,2,2)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(6;1,1,1,2,2,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        507,
+        490,
+        496,
+        510,
+        496,
+        496,
+        496,
+        496
+      ],
+      "series8": [
+        475,
+        491,
+        507,
+        507,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^4,2,3)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^4,2,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        508,
+        493,
+        496,
+        510,
+        496,
+        496,
+        496,
+        496
+      ],
+      "series8": [
+        483,
+        492,
+        508,
+        508,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;2,2,2,3)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;2,2,2,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        506,
+        496,
+        506,
+        501,
+        506,
+        506,
+        506,
+        506
+      ],
+      "series8": [
+        471,
+        501,
+        495,
+        501,
+        0,
+        4,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,2,4)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,2,4)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        507,
+        498,
+        504,
+        509,
+        504,
+        504,
+        504,
+        504
+      ],
+      "series8": [
+        477,
+        498,
+        503,
+        507,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,3,3)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,3,3)_d510",
+        "H''_Pi(4;1,3,2,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        507,
+        498,
+        504,
+        509,
+        504,
+        504,
+        504,
+        504
+      ],
+      "series8": [
+        477,
+        498,
+        503,
+        507,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,2,5)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,2,5)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        508,
+        499,
+        502,
+        510,
+        502,
+        502,
+        502,
+        502
+      ],
+      "series8": [
+        483,
+        496,
+        507,
+        507,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,3,4)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,3,4)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        508,
+        499,
+        502,
+        510,
+        502,
+        502,
+        502,
+        502
+      ],
+      "series8": [
+        483,
+        496,
+        507,
+        507,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;2,7)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(2;2,7)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8
+      ],
+      "wp8": [
+        507,
+        498,
+        503,
+        501,
+        503,
+        503,
+        503,
+        503
+      ],
+      "series8": [
+        455,
+        485,
+        494,
+        499,
+        0,
+        6,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;3,6)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(2;3,6)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8
+      ],
+      "wp8": [
+        507,
+        498,
+        503,
+        501,
+        503,
+        503,
+        503,
+        503
+      ],
+      "series8": [
+        466,
+        486,
+        495,
+        500,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(2;4,5)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(2;4,5)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 521,
+      "two_closure_dim": 518,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        5,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "wp8": [
+        507,
+        498,
+        503,
+        501,
+        503,
+        503,
+        503,
+        503
+      ],
+      "series8": [
+        466,
+        486,
+        495,
+        500,
+        0,
+        5,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(8;1^7,2)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(8;1^7,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 511,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wp8": [
+        509,
+        496,
+        497,
+        510,
+        497,
+        497,
+        497,
+        497
+      ],
+      "series8": [
+        493,
+        496,
+        509,
+        509,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1,2,1,2,1,2)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(6;1,2,1,2,1,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        507,
+        492,
+        501,
+        510,
+        501,
+        501,
+        501,
+        501
+      ],
+      "series8": [
+        473,
+        497,
+        504,
+        507,
+        0,
+        3,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1,1,1,2,1,3)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(6;1,1,1,2,1,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        508,
+        495,
+        499,
+        510,
+        499,
+        499,
+        499,
+        499
+      ],
+      "series8": [
+        483,
+        494,
+        508,
+        508,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(6;1^5,4)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(6;1^5,4)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 513,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "wp8": [
+        509,
+        500,
+        501,
+        510,
+        501,
+        501,
+        501,
+        501
+      ],
+      "series8": [
+        495,
+        500,
+        509,
+        509,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [
+        "K'(5|1;(1,1,1,1,4|1))^u"
+      ],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,2,1,5)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,2,1,5)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        508,
+        501,
+        505,
+        510,
+        505,
+        505,
+        505,
+        505
+      ],
+      "series8": [
+        483,
+        499,
+        505,
+        508,
+        0,
+        2,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "H''_Pi(4;1,1,1,6)_d510",
+      "all_realizations_tested": [
+        "H''_Pi(4;1,1,1,6)_d510"
+      ],
+      "dimension": 510,
+      "family": "Hamiltonian_H_DoublePrime",
+      "origin_tier": "Ordinary_Expanded_d510",
+      "centroid_dim": 1,
+      "der_dim": 522,
+      "two_closure_dim": 515,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "wp8": [
+        509,
+        504,
+        505,
+        510,
+        505,
+        505,
+        505,
+        505
+      ],
+      "series8": [
+        497,
+        504,
+        509,
+        509,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/pdf/1407.1695"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;2,2)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;2,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        494,
+        406,
+        450,
+        508,
+        446,
+        446,
+        446,
+        446
+      ],
+      "series8": [
+        300,
+        430,
+        478,
+        492,
+        0,
+        24,
+        4,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;2,2)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;2,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        494,
+        406,
+        450,
+        508,
+        450,
+        450,
+        450,
+        450
+      ],
+      "series8": [
+        300,
+        430,
+        478,
+        492,
+        0,
+        24,
+        4,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag0(1,1;1,2;1,2)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag0(1,1;1,2;1,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        494,
+        412,
+        458,
+        508,
+        456,
+        456,
+        456,
+        456
+      ],
+      "series8": [
+        336,
+        444,
+        476,
+        488,
+        0,
+        20,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag2(1,1;1,2;1,2)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag2(1,1;1,2;1,2)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        14,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        496,
+        416,
+        462,
+        508,
+        462,
+        462,
+        462,
+        462
+      ],
+      "series8": [
+        342,
+        454,
+        482,
+        496,
+        0,
+        16,
+        0,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;1,3)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag02(1,1;1,1;1,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        14,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        496,
+        428,
+        462,
+        508,
+        458,
+        458,
+        458,
+        458
+      ],
+      "series8": [
+        346,
+        452,
+        484,
+        496,
+        0,
+        22,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;1,3)_d510",
+      "all_realizations_tested": [
+        "Res_GF4_CarryDiag_H6_Diag0(1,1;1,1;1,3)_d510"
+      ],
+      "dimension": 510,
+      "family": "Galois_F4_CarryDiag_Double",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        14,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        496,
+        428,
+        462,
+        508,
+        460,
+        460,
+        460,
+        460
+      ],
+      "series8": [
+        346,
+        452,
+        484,
+        496,
+        0,
+        22,
+        2,
+        0
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Leavitt_F4_Double_W1_prime(8)_d510",
+      "all_realizations_tested": [
+        "Leavitt_F4_Double_W1_prime(8)_d510"
+      ],
+      "dimension": 510,
+      "family": "Leavitt_F4_Doubled",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 526,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        16
+      ],
+      "wp8": [
+        506,
+        502,
+        506,
+        480,
+        506,
+        506,
+        506,
+        506
+      ],
+      "series8": [
+        456,
+        480,
+        480,
+        480,
+        2,
+        6,
+        2,
+        2
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    },
+    {
+      "representative_name": "Leavitt_F4_Double_Kap2(8)_d510",
+      "all_realizations_tested": [
+        "Leavitt_F4_Double_Kap2(8)_d510"
+      ],
+      "dimension": 510,
+      "family": "Leavitt_F4_Doubled",
+      "origin_tier": "Ordinary_Census_Stage14A",
+      "centroid_dim": 2,
+      "der_dim": 528,
+      "two_closure_dim": 526,
+      "kill_rk": 0,
+      "minor2_rk": 0,
+      "q2_rad0": true,
+      "e4_rk": 0,
+      "frob8": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "wp8": [
+        494,
+        438,
+        494,
+        490,
+        494,
+        494,
+        494,
+        494
+      ],
+      "series8": [
+        324,
+        490,
+        436,
+        490,
+        2,
+        18,
+        2,
+        2
+      ],
+      "hit_by_desuperizations": [],
+      "source_url": "https://arxiv.org/html/2611.34409v1"
+    }
+  ]
+}

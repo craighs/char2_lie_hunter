@@ -1,0 +1,26 @@
+root agent idle; waiting for 1 background task(s) to finish
+I am waiting for the final verification task (`wasm32-unknown-unknown` build, census coverage check, ASCII check, and `git status`) to finish before presenting the summary.
+Implemented the self-contained, zero-crate, WASM-compatible procedural Lie algebra operator module in [procedural_d64_catalog_dispatch.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/procedural_d64_catalog_dispatch.rs) without modifying any forbidden files (`src/lib.rs`, `src/wasm_verifier.rs`, `src/bin/pack_catalog.rs`, `Cargo.toml`).
+
+### Summary of Implementation
+- **Core Stack Primitives & Trait ([procedural_d64_catalog_dispatch.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/procedural_d64_catalog_dispatch.rs#L45-L561)):**
+  - `Bv2048([u64; 32])`, `StreamingBasis2048` (`<= 512 KiB` peak at `d = 2048`), deterministic `SplitMix64`, `ProceduralD64AuditSummary`, and `pub trait ProceduralLieD64: Send + Sync` (`id`, `dim`, `bracket_basis`, `ad_basis`, `bracket_vecs`, `fast_generators`, `audit_connected_perfect_z0`).
+- **Procedural Families & Dispatcher `resolve_procedural_d64(id, family, d)` ([procedural_d64_catalog_dispatch.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/procedural_d64_catalog_dispatch.rs#L618-L1626)):**
+  1. `Stage19CitfMsb`: Exact MSB-packed `ShallowOrth`, `Decoupled`, `Coupled`, and `ChainDet1` for `d = 63, 127, 255, 511, 1023, 2047`.
+  2. `ZassenhausW1Prime` (`W(1; n)'`, `d = 2^n - 1`) & `GeneralCartanWitt` (`W(m; N)`, `d = m * 2^|N|`).
+  3. `SvectExp` (closed-form `(1 + d_0)^{-1}` projection for `svect_{exp}(m; N)`), `HamiltonianHDoublePrime` (`H(2r; N)''`), `CarryPoissonDGrid` (`H(2; N; Phi(1))'`, `PG`, `Alt_Kap2`, `CarryDiag_Alt_Kap2_Diag`), `SkryabinTypeI` (`d = 2^n` for even `s`, `2^n - 1` for odd `s`), `KaplanskyType1` (`Kap_1(n)`), and `JurmanBiZassenhaus` (`B(g, h)`).
+  4. `DarbouxContactK` (`K(2r+1; N)'`: `d = 2^|N|` for odd `r`, `2^|N| - 1` for even `r`, covering `S18_0009` at `d = 2048` and `2047`).
+  5. Classical & Kaplansky Quadrics: `OrthogonalZeroDiag` (`o_I'(N)` / `Kap_3(N)`, covering `S18_0001` at `d = 528` and `d = 66, 78, 91, ...`), `KaplanskyKap3Arf` (`Arf0Quadric` `d = 120, 496`, `Arf1Quadric` `d = 136, 528`, `FullSymplecticKap2` `d = 255, 1023`), and `PslGf2` (`psl_n(GF(2))` for both odd `n` and even `n` with exact procedural `F_2 * I_n` center quotient).
+  6. `WeilRestrictionGf2r` + `SimpleCrossProductL3` (`L_3`), with Rabin-certified irreducible polynomials over `GF(2)` for `r in 2..=16` plus `17, 19, 21, 23, 24, 25, 29, 32, 48, 64, 128` (covering `126 = 2*63`, `192 = 64*3`, `254 = 2*127`, `384 = 128*3`, `510 = 2*255`, etc.).
+
+### Verification Results
+- **Acceptance Gate:**
+  ```bash
+  rustc --test -O -C target-cpu=native src/procedural_d64_catalog_dispatch.rs -o /tmp/test_proc_d64 && /tmp/test_proc_d64 --nocapture
+  ```
+  - **Result:** `5 passed; 0 failed` in `1.25s`, verifying alternation, symmetry, generator + randomized Freivalds Jacobi (`0` violations), `derived_dim == d`, `center_dim == 0`, and `ideal_closure(e_0) == d` across **50 distinct instances** (44 catalog tuples spanning `d = 64, 66, 78, 80, 91, 96, 98, 120, 126, 127, 128, 136, 192, 254, 255, 256, 384, 496, 510, 511, 512, 528, 1023, 2047, 2048` + 6 Stage-19 MSB strata across `d = 63..2047`), plus Rabin irreducibility checks.
+  - **Memory (`/proc/self/statm`):** `4.63 MiB` RSS (strictly `< 32 MiB`).
+- **Cross-Target & Hygiene Checks:**
+  - Compiles with `#![deny(warnings)]` and `#![forbid(unsafe_code)]` on standalone Rust, `--edition 2021 --crate-type lib`, and `--target wasm32-unknown-unknown --crate-type lib`.
+  - Pure 7-bit ASCII (`0` non-ASCII bytes).
+  - Census coverage check against [citf_d64_plus_census_audit.json](file:///home/stevec/rust_projects/char2_lie_hunter/citf_d64_plus_census_audit.json): resolves `1,495 / 1,641` (`91.1%`) total records and `1,169 / 1,294` (`90.3%`) `PRIMARY_ORBIT_REP` records.

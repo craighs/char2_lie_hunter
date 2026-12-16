@@ -1,0 +1,1708 @@
+{
+  "total": 107,
+  "records": [
+    {
+      "d": 34,
+      "id": "Chev_A5_prime_psl6_d34",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 123,
+      "der_dim": 34,
+      "z_dim": 0,
+      "comps": [
+        31,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 34,
+      "id": "psl_6_GF2_d34",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 123,
+      "der_dim": 34,
+      "z_dim": 0,
+      "comps": [
+        31,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 34,
+      "id": "psu_6_GF2_d34",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 123,
+      "der_dim": 34,
+      "z_dim": 0,
+      "comps": [
+        31,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 36,
+      "id": "Kap_4_1(6)_d36",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 123,
+      "der_dim": 34,
+      "z_dim": 2,
+      "comps": [
+        31,
+        5
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 36,
+      "id": "o_I_prime(9)_d36",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 123,
+      "der_dim": 34,
+      "z_dim": 2,
+      "comps": [
+        31,
+        5
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 42,
+      "id": "BGLLS-GAL-046",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 135,
+      "der_dim": 41,
+      "z_dim": 1,
+      "comps": [
+        31,
+        7,
+        3,
+        1
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 42,
+      "id": "Res_GF8_Jurman_B(2,1)_d42",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 135,
+      "der_dim": 41,
+      "z_dim": 1,
+      "comps": [
+        31,
+        7,
+        3,
+        1
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 44,
+      "id": "Chev_D5_prime_d44",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 102,
+      "der_dim": 44,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 45,
+      "id": "BGLLS-BASE-095",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 117,
+      "der_dim": 45,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 45,
+      "id": "BGLLS-BASE-120",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 45,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 45,
+      "id": "o_I_prime(10)_d45",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 117,
+      "der_dim": 45,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "BGLLS-BASE-075",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 147,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "BGLLS-BASE-156",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 147,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "BGLLS-GAL-120",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 120,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "BGLLS-GAL-206",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 120,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "BGLLS-GAL-340",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 120,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "Chev_A6_prime_psl7_d48",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 147,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "Res_GF8_wk3_alpha_d48",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 120,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "psl_7_GF2_d48",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 147,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 48,
+      "id": "psu_7_GF2_d48",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 147,
+      "der_dim": 48,
+      "z_dim": 0,
+      "comps": [
+        31,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 55,
+      "id": "Kap_3(11)_oI_prime_d55",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 168,
+      "der_dim": 55,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        3,
+        3,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 56,
+      "id": "BGLLS-GAL-047",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 174,
+      "der_dim": 56,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 58,
+      "id": "BGLLS-BASE-036",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 174,
+      "der_dim": 56,
+      "z_dim": 2,
+      "comps": [
+        31,
+        15,
+        7,
+        5
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 59,
+      "id": "BGLLS-BASE-011",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 141,
+      "der_dim": 59,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 60,
+      "id": "BGLLS-GAL-080",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 183,
+      "der_dim": 60,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 60,
+      "id": "BGLLS-GAL-276",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 183,
+      "der_dim": 60,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 60,
+      "id": "Res_GF4_Jurman_B(2,2)_d60",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 183,
+      "der_dim": 60,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Alt_H6_prime_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "BGLLS-BASE-049",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "BGLLS-BASE-050",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "BGLLS-BASE-106",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Chev_A7_prime_psl8_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "H''_Pi(4|2;1^6)^u",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "H4_Pi4_Derived(1,1;1,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "H4_Pi4_Derived(1,1;2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "H4_Pi4_Derived(1,2;1,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Jurman_B(2,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Jurman_B(3,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "K'(5|1;1^5)^u",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Kaplansky_Kap1(6)_DerivedCore_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Kaplansky_Kap1(6)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Res_GF4_K_prime_5_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Res_GF4_W1_prime_5_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_Baseline_Undeformed_H_prime(1,1,2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,1,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_DegCoupled_c01_c02_c13_c23(1,1,2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,1,1,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,1,2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_NilpA2_c02(1,2,1,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeIII_NilpA2_c03(1,1,1,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,1,2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeII_PartialRk2_Pair0_c01(1,2,1,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,1,3)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H4_TypeII_PartialRk2_Pair1_c23(1,1,2,2)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H6_TypeIII_DegFrobRk4_c02_c14_c35_c05_c23(1,1,1,1,1,1)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H6_TypeIII_NilpA2_c02(1,1,1,1,1,1)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H6_TypeIII_NilpA3_c04_c12(1,1,1,1,1,1)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "Skryabin_H6_TypeII_PartialRk4_Pairs01(1,1,1,1,1,1)_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "psl_8_GF2_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "psu_8_GF2_d62",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "s15_d62_stage15d_desuperized_simple_lie_census_055",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 240,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        31,
+        31
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 62,
+      "id": "s15_d62_stage15d_desuperized_simple_lie_census_056",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 144,
+      "der_dim": 62,
+      "z_dim": 0,
+      "comps": [
+        15,
+        15,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "CarryDiag_Alt_H4_Kap2_Diag0(1,2;1,2)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "CarryDiag_Alt_H4_Kap2_Diag2(1,1;1,3)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Fano_H4_I4(1,1,1,3)_PG22_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_BiW(+0,+12)_r11_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_BiW(+4,-2)_r0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_BiW(+4,-4)_r0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_BiW(-2,+16)_r0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_Cross(+0,+12)x(+4,-2)_11_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_Cross(+1,-1)x(+2,+0)_0_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_Cross(+1,-1)x(+4,-8)_0_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(2,4)_Cross(-2,+16)x(-1,+1)_0_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_BiW(+0,+6)_r11_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_BiW(-1,+1)_r0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_BiW(-4,+8)_r0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_Cross(+1,-1)x(+4,+0)_0_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_Cross(-4,+8)x(+0,+6)_0_11_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H2(3,3)_Cross(-4,+8)x(-2,+8)_0_0_Der69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H3I(1,1,4)_W+16_g0_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H3I(1,2,3)_W+10_g0_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H3I(1,2,3)_W+6_g0_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H3Pi(1,2,3)_W+10_g0_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H3Pi(1,3,2)_W+6_g1_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H3Pi(1,4,1)_W+16_g0_Der69_2Cl69",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H4_I4(1,1,2,2)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "H4_Pi2I2(1,1;2,2)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "H4_Pi2I2(1,2;1,2)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "K(3;(1,2,3)_prime)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "KK_H3_Pi12I3(1,4;1)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Lebedev_Mixed_Pi4_I1_h[1,1,1,1,2]",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Lebedev_PureOrth_I3_h[1, 1, 4]",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Lebedev_PureOrth_I4_h[1, 1, 1, 3]",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Lebedev_PureOrth_I5_h[1, 1, 1, 1, 2]",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "S18_0005",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "ScalarExt_W1_prime(2)_tensor_F2pow21_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H2(1,5)_Phi1_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H2(2,4)_Phi1_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H2(3,3)_Phi1_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H3_I3(1,1,4)_Klein4_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H3_I3(1,1,4)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H3_Pi12I3(1,2,3)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Simple_H3_Pi12I3(1,3,2)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "Skryabin_H6_TypeI(1^6)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 186,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        31,
+        15,
+        7,
+        7,
+        3
+      ],
+      "status": "REDUCIBLE_DIRECT_SUM"
+    },
+    {
+      "d": 63,
+      "id": "Skryabin_TypeII_Vol_H2_h[2, 4]",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "Triality_d63_Asymmetric_Wings",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    },
+    {
+      "d": 63,
+      "id": "W(1;6_prime)_d63",
+      "stage": "1",
+      "family": "Char2SimpleClass",
+      "der_hdr": 0,
+      "tri": 363,
+      "der_dim": 63,
+      "z_dim": 0,
+      "comps": [
+        63
+      ],
+      "status": "CONNECTED_PERFECT_Z0"
+    }
+  ]
+}

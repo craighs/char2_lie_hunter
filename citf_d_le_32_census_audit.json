@@ -1,0 +1,3824 @@
+{
+  "catalog_index_bin": {
+    "exists": false
+  },
+  "ordinary_la2_by_dim": {
+    "10": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "o_I_prime(5)_d10(-;-)",
+        "Kap_3(5)_oI_prime_d10(-;-)",
+        "unnamed(-;-)",
+        "Kap_4_1(4)_d10(Kaplansky_Kap4_Arf1;Der=14)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/gl_unique_tensor_certificates_d10_d14_d15.ckpt.json",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 5,
+      "unique_labels": 4
+    },
+    "14": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "H2(2,2)_Derived_d14(-;-)",
+        "Kap1(4)_Derived_d14(-;-)",
+        "Jurman_B(2,1)_d14(-;-)",
+        "psl_4_GF2_d14(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/gl_unique_tensor_certificates_d10_d14_d15.ckpt.json",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl",
+        "discoveries/stage18_unified_master_registry.json",
+        "dist/api/v1/index.json"
+      ],
+      "status": "CITF-AUDIT",
+      "total_records": 24,
+      "unique_labels": 17
+    },
+    "15": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "Base_W1_4(-;-)",
+        "Deform_Class_1(-;-)",
+        "Deform_Class_2(-;-)",
+        "Deform_Class_3(-;-)"
+      ],
+      "sources": [
+        "discoveries/Base_W1_4_trial_1036_dim_15.json",
+        "discoveries/Base_W1_4_trial_1043_dim_15.json",
+        "discoveries/Base_W1_4_trial_1141_dim_15.json",
+        "discoveries/Base_W1_4_trial_1169_dim_15.json",
+        "discoveries/Base_W1_4_trial_123_dim_15.json",
+        "discoveries/Base_W1_4_trial_1367_dim_15.json",
+        "discoveries/Base_W1_4_trial_140_dim_15.json",
+        "discoveries/Base_W1_4_trial_1515_dim_15.json",
+        "discoveries/Base_W1_4_trial_1519_dim_15.json",
+        "discoveries/Base_W1_4_trial_1558_dim_15.json",
+        "discoveries/Base_W1_4_trial_1639_dim_15.json",
+        "discoveries/Base_W1_4_trial_17056_dim_15.json",
+        "discoveries/Base_W1_4_trial_174_dim_15.json",
+        "discoveries/Base_W1_4_trial_1921_dim_15.json",
+        "discoveries/Base_W1_4_trial_1926_dim_15.json",
+        "discoveries/Base_W1_4_trial_2059_dim_15.json",
+        "discoveries/Base_W1_4_trial_2304_dim_15.json",
+        "discoveries/Base_W1_4_trial_2309_dim_15.json",
+        "discoveries/Base_W1_4_trial_2315_dim_15.json",
+        "discoveries/Base_W1_4_trial_24007_dim_15.json",
+        "discoveries/Base_W1_4_trial_2653_dim_15.json",
+        "discoveries/Base_W1_4_trial_2826_dim_15.json",
+        "discoveries/Base_W1_4_trial_2886_dim_15.json",
+        "discoveries/Base_W1_4_trial_292_dim_15.json",
+        "discoveries/Base_W1_4_trial_3011_dim_15.json",
+        "discoveries/Base_W1_4_trial_3178_dim_15.json",
+        "discoveries/Base_W1_4_trial_3479_dim_15.json",
+        "discoveries/Base_W1_4_trial_348_dim_15.json",
+        "discoveries/Base_W1_4_trial_3596_dim_15.json",
+        "discoveries/Base_W1_4_trial_3605_dim_15.json",
+        "discoveries/Base_W1_4_trial_3640_dim_15.json",
+        "discoveries/Base_W1_4_trial_3_dim_15.json",
+        "discoveries/Base_W1_4_trial_4035_dim_15.json",
+        "discoveries/Base_W1_4_trial_4232_dim_15.json",
+        "discoveries/Base_W1_4_trial_46_dim_15.json",
+        "discoveries/Base_W1_4_trial_4938_dim_15.json",
+        "discoveries/Base_W1_4_trial_5007_dim_15.json",
+        "discoveries/Base_W1_4_trial_517_dim_15.json",
+        "discoveries/Base_W1_4_trial_5247_dim_15.json",
+        "discoveries/Base_W1_4_trial_5794_dim_15.json",
+        "discoveries/Base_W1_4_trial_6019_dim_15.json",
+        "discoveries/Base_W1_4_trial_6141_dim_15.json",
+        "discoveries/Base_W1_4_trial_6460_dim_15.json",
+        "discoveries/Base_W1_4_trial_7058_dim_15.json",
+        "discoveries/Base_W1_4_trial_7878_dim_15.json",
+        "discoveries/Base_W1_4_trial_849_dim_15.json",
+        "discoveries/Base_W1_4_trial_8979_dim_15.json",
+        "discoveries/Base_W1_4_trial_961_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1018_dim_15.json",
+        "discoveries/Deform_Class_1_trial_103_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1048_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1112_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1303_dim_15.json",
+        "discoveries/Deform_Class_1_trial_133_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1375_dim_15.json",
+        "discoveries/Deform_Class_1_trial_138_dim_15.json",
+        "discoveries/Deform_Class_1_trial_13_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1747_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1894_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1899_dim_15.json",
+        "discoveries/Deform_Class_1_trial_194_dim_15.json",
+        "discoveries/Deform_Class_1_trial_1_dim_15.json",
+        "discoveries/Deform_Class_1_trial_2453_dim_15.json",
+        "discoveries/Deform_Class_1_trial_334_dim_15.json",
+        "discoveries/Deform_Class_1_trial_358_dim_15.json",
+        "discoveries/Deform_Class_1_trial_4455_dim_15.json",
+        "discoveries/Deform_Class_1_trial_485_dim_15.json",
+        "discoveries/Deform_Class_1_trial_489_dim_15.json",
+        "discoveries/Deform_Class_1_trial_497_dim_15.json",
+        "discoveries/Deform_Class_1_trial_513_dim_15.json",
+        "discoveries/Deform_Class_1_trial_51_dim_15.json",
+        "discoveries/Deform_Class_1_trial_546_dim_15.json",
+        "discoveries/Deform_Class_1_trial_575_dim_15.json",
+        "discoveries/Deform_Class_1_trial_601_dim_15.json",
+        "discoveries/Deform_Class_1_trial_627_dim_15.json",
+        "discoveries/Deform_Class_1_trial_62_dim_15.json",
+        "discoveries/Deform_Class_1_trial_685_dim_15.json",
+        "discoveries/Deform_Class_1_trial_6_dim_15.json",
+        "discoveries/Deform_Class_1_trial_737_dim_15.json",
+        "discoveries/Deform_Class_1_trial_775_dim_15.json",
+        "discoveries/Deform_Class_1_trial_805_dim_15.json",
+        "discoveries/Deform_Class_1_trial_812_dim_15.json",
+        "discoveries/Deform_Class_1_trial_843_dim_15.json",
+        "discoveries/Deform_Class_1_trial_98_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1006_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1044_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1051_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1054_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1153_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1197_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1241_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1600_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1841_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1870_dim_15.json",
+        "discoveries/Deform_Class_2_trial_1895_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2133_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2265_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2349_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2369_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2512_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2566_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2685_dim_15.json",
+        "discoveries/Deform_Class_2_trial_272_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2743_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2794_dim_15.json",
+        "discoveries/Deform_Class_2_trial_2886_dim_15.json",
+        "discoveries/Deform_Class_2_trial_3289_dim_15.json",
+        "discoveries/Deform_Class_2_trial_4056_dim_15.json",
+        "discoveries/Deform_Class_2_trial_405_dim_15.json",
+        "discoveries/Deform_Class_2_trial_4661_dim_15.json",
+        "discoveries/Deform_Class_2_trial_508_dim_15.json",
+        "discoveries/Deform_Class_2_trial_572_dim_15.json",
+        "discoveries/Deform_Class_2_trial_611_dim_15.json",
+        "discoveries/Deform_Class_2_trial_629_dim_15.json",
+        "discoveries/Deform_Class_2_trial_675_dim_15.json",
+        "discoveries/Deform_Class_2_trial_721_dim_15.json",
+        "discoveries/Deform_Class_2_trial_746_dim_15.json",
+        "discoveries/Deform_Class_2_trial_772_dim_15.json",
+        "discoveries/Deform_Class_2_trial_844_dim_15.json",
+        "discoveries/Deform_Class_2_trial_880_dim_15.json",
+        "discoveries/Deform_Class_2_trial_892_dim_15.json",
+        "discoveries/Deform_Class_2_trial_902_dim_15.json",
+        "discoveries/Deform_Class_2_trial_908_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1047_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1052_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1110_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1116_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1368_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1580_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1686_dim_15.json",
+        "discoveries/Deform_Class_3_trial_1909_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2164_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2301_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2318_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2333_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2461_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2524_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2587_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2731_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2766_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2801_dim_15.json",
+        "discoveries/Deform_Class_3_trial_2967_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3109_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3231_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3329_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3337_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3416_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3705_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3865_dim_15.json",
+        "discoveries/Deform_Class_3_trial_3870_dim_15.json",
+        "discoveries/Deform_Class_3_trial_4939_dim_15.json",
+        "discoveries/Deform_Class_3_trial_5071_dim_15.json",
+        "discoveries/Deform_Class_3_trial_509_dim_15.json",
+        "discoveries/Deform_Class_3_trial_6467_dim_15.json",
+        "discoveries/Deform_Class_3_trial_781_dim_15.json",
+        "discoveries/Deform_Class_3_trial_8778_dim_15.json",
+        "discoveries/Deform_Class_3_trial_970_dim_15.json",
+        "discoveries/Deform_Class_4_trial_13135_dim_15.json",
+        "discoveries/Deform_Class_4_trial_1451_dim_15.json",
+        "discoveries/Deform_Class_4_trial_1554_dim_15.json",
+        "discoveries/Deform_Class_4_trial_1681_dim_15.json",
+        "discoveries/Deform_Class_4_trial_1954_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2038_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2204_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2401_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2450_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2488_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2578_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2660_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2749_dim_15.json",
+        "discoveries/Deform_Class_4_trial_2934_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3042_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3099_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3129_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3256_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3308_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3382_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3676_dim_15.json",
+        "discoveries/Deform_Class_4_trial_3691_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4202_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4314_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4454_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4476_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4511_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4678_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4885_dim_15.json",
+        "discoveries/Deform_Class_4_trial_4961_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5056_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5202_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5327_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5337_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5599_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5628_dim_15.json",
+        "discoveries/Deform_Class_4_trial_5659_dim_15.json",
+        "discoveries/Deform_Class_4_trial_6503_dim_15.json",
+        "discoveries/Deform_Class_4_trial_7083_dim_15.json",
+        "discoveries/Deform_Class_4_trial_7147_dim_15.json",
+        "discoveries/Deform_Class_4_trial_7436_dim_15.json",
+        "discoveries/Deform_Class_4_trial_7507_dim_15.json",
+        "discoveries/Deform_Class_4_trial_8052_dim_15.json",
+        "discoveries/Deform_Class_4_trial_9348_dim_15.json",
+        "discoveries/Deform_Class_5_trial_105659_dim_15.json",
+        "discoveries/Deform_Class_5_trial_107156_dim_15.json",
+        "discoveries/Deform_Class_5_trial_10781_dim_15.json",
+        "discoveries/Deform_Class_5_trial_13442_dim_15.json",
+        "discoveries/Deform_Class_5_trial_13801_dim_15.json",
+        "discoveries/Deform_Class_5_trial_178138_dim_15.json",
+        "discoveries/Deform_Class_5_trial_2401_dim_15.json",
+        "discoveries/Deform_Class_5_trial_2894_dim_15.json",
+        "discoveries/Deform_Class_5_trial_2963_dim_15.json",
+        "discoveries/Deform_Class_5_trial_3181_dim_15.json",
+        "discoveries/Deform_Class_5_trial_3199_dim_15.json",
+        "discoveries/Deform_Class_5_trial_3321_dim_15.json",
+        "discoveries/Deform_Class_5_trial_3822_dim_15.json",
+        "discoveries/Deform_Class_5_trial_4340_dim_15.json",
+        "discoveries/Deform_Class_5_trial_456944_dim_15.json",
+        "discoveries/Deform_Class_5_trial_4725_dim_15.json",
+        "discoveries/Deform_Class_5_trial_4754_dim_15.json",
+        "discoveries/Deform_Class_5_trial_4820_dim_15.json",
+        "discoveries/Deform_Class_5_trial_4998_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5002_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5528_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5599_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5797_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5854_dim_15.json",
+        "discoveries/Deform_Class_5_trial_5972_dim_15.json",
+        "discoveries/Deform_Class_5_trial_6479_dim_15.json",
+        "discoveries/Deform_Class_5_trial_7163_dim_15.json",
+        "discoveries/Deform_Class_5_trial_7297_dim_15.json",
+        "discoveries/Deform_Class_5_trial_7375_dim_15.json",
+        "discoveries/Deform_Class_5_trial_7395_dim_15.json",
+        "discoveries/Deform_Class_5_trial_7527_dim_15.json",
+        "discoveries/Deform_Class_5_trial_8068_dim_15.json",
+        "discoveries/Deform_Class_5_trial_8098_dim_15.json",
+        "discoveries/Deform_Class_5_trial_8471_dim_15.json",
+        "discoveries/Deform_Class_5_trial_8595_dim_15.json",
+        "discoveries/Deform_Class_5_trial_8687_dim_15.json",
+        "discoveries/Deform_Class_6_trial_10679_dim_15.json",
+        "discoveries/Deform_Class_6_trial_10807_dim_15.json",
+        "discoveries/Deform_Class_6_trial_11324_dim_15.json",
+        "discoveries/Deform_Class_6_trial_11375_dim_15.json",
+        "discoveries/Deform_Class_6_trial_12424_dim_15.json",
+        "discoveries/Deform_Class_6_trial_13514_dim_15.json",
+        "discoveries/Deform_Class_6_trial_13789_dim_15.json",
+        "discoveries/Deform_Class_6_trial_13889_dim_15.json",
+        "discoveries/Deform_Class_6_trial_16012_dim_15.json",
+        "discoveries/Deform_Class_6_trial_16031_dim_15.json",
+        "discoveries/Deform_Class_6_trial_16470_dim_15.json",
+        "discoveries/Deform_Class_6_trial_17242_dim_15.json",
+        "discoveries/Deform_Class_6_trial_34299_dim_15.json",
+        "discoveries/Deform_Class_6_trial_3532_dim_15.json",
+        "discoveries/Deform_Class_6_trial_3588_dim_15.json",
+        "discoveries/Deform_Class_6_trial_4496_dim_15.json",
+        "discoveries/Deform_Class_6_trial_5094_dim_15.json",
+        "discoveries/Deform_Class_6_trial_5498_dim_15.json",
+        "discoveries/Deform_Class_6_trial_5752_dim_15.json",
+        "discoveries/Deform_Class_6_trial_5813_dim_15.json",
+        "discoveries/Deform_Class_6_trial_5945_dim_15.json",
+        "discoveries/Deform_Class_6_trial_6149_dim_15.json",
+        "discoveries/Deform_Class_6_trial_6183_dim_15.json",
+        "discoveries/Deform_Class_6_trial_6219_dim_15.json",
+        "discoveries/Deform_Class_6_trial_6312_dim_15.json",
+        "discoveries/Deform_Class_6_trial_7399_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8055_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8134_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8232_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8322_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8833_dim_15.json",
+        "discoveries/Deform_Class_6_trial_8968_dim_15.json",
+        "discoveries/Deform_Class_6_trial_9154_dim_15.json",
+        "discoveries/Deform_Class_6_trial_9310_dim_15.json",
+        "discoveries/Deform_Class_6_trial_9324_dim_15.json",
+        "discoveries/Deform_Class_6_trial_9343_dim_15.json",
+        "discoveries/Deform_Class_6_trial_9857_dim_15.json",
+        "discoveries/Deform_Class_7_trial_105659_dim_15.json",
+        "discoveries/Deform_Class_7_trial_107156_dim_15.json",
+        "discoveries/Deform_Class_7_trial_125028_dim_15.json",
+        "discoveries/Deform_Class_7_trial_12689_dim_15.json",
+        "discoveries/Deform_Class_7_trial_168996_dim_15.json",
+        "discoveries/Deform_Class_7_trial_190029_dim_15.json",
+        "discoveries/Deform_Class_7_trial_190120_dim_15.json",
+        "discoveries/Deform_Class_7_trial_248602_dim_15.json",
+        "discoveries/Deform_Class_7_trial_255585_dim_15.json",
+        "discoveries/Deform_Class_7_trial_25907_dim_15.json",
+        "discoveries/Deform_Class_7_trial_278368_dim_15.json",
+        "discoveries/Deform_Class_7_trial_375840_dim_15.json",
+        "discoveries/Deform_Class_7_trial_42488_dim_15.json",
+        "discoveries/Deform_Class_7_trial_443694_dim_15.json",
+        "discoveries/Deform_Class_7_trial_496760_dim_15.json",
+        "discoveries/Deform_Class_7_trial_50742_dim_15.json",
+        "discoveries/Deform_Class_7_trial_59154_dim_15.json",
+        "discoveries/Deform_Class_7_trial_75454_dim_15.json",
+        "discoveries/Deform_Class_7_trial_98501_dim_15.json",
+        "discoveries/Deform_Class_8_trial_233194_dim_15.json",
+        "discoveries/Deform_Class_8_trial_280702_dim_15.json",
+        "discoveries/Deform_Class_8_trial_319193_dim_15.json",
+        "discoveries/Deform_Class_8_trial_324709_dim_15.json",
+        "discoveries/Deform_Class_8_trial_414236_dim_15.json",
+        "discoveries/Deform_Class_9_trial_326684_dim_15.json",
+        "discoveries/LDS_Deform_Class_1_trial_46_dim_15.json",
+        "discoveries/LDS_Deform_Class_2_trial_240_dim_15.json",
+        "discoveries/LDS_Deform_Class_3_trial_206718_dim_15.json",
+        "discoveries/LDS_d15_NonLinShear_Class_1_trial_46_dim_15.json",
+        "discoveries/LDS_d15_NonLinShear_Class_2_trial_108_dim_15.json",
+        "discoveries/LDS_d15_NonLinShear_Class_2_trial_46_dim_15.json",
+        "discoveries/LDS_d15_NonLinShear_Class_3_trial_108_dim_15.json",
+        "discoveries/LDS_d15_TrueCohomology_Class_4_trial_165972_dim_15.json",
+        "discoveries/LDS_d31_Deform_Class_1_trial_46_dim_15.json",
+        "discoveries/LDS_d31_Deform_Class_2_trial_240_dim_15.json",
+        "discoveries/LDS_d31_Deform_Class_3_trial_206718_dim_15.json",
+        "discoveries/SecondOrder_Class_1_trial_304_dim_15.json",
+        "discoveries/SecondOrder_Class_3_trial_2069_dim_15.json",
+        "discoveries/SecondOrder_Class_4_trial_2403_dim_15.json",
+        "discoveries/SecondOrder_Class_5_trial_5315_dim_15.json",
+        "discoveries/SecondOrder_Class_6_trial_5433_dim_15.json",
+        "discoveries/anabelian_la2_d15_certified_catalog.json",
+        "discoveries/canonical_10_strata_d15.json",
+        "discoveries/d15_isomorphism_certificates.json",
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/gl_unique_tensor_certificates_d10_d14_d15.ckpt.json",
+        "discoveries/la2_anabelian_signatures.jsonl",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage18_future_8paper_checkpoint.jsonl",
+        "discoveries/verified_h2_simple_d15.json"
+      ],
+      "status": "CITF-AUDIT",
+      "total_records": 759,
+      "unique_labels": 364
+    },
+    "16": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "O2(2,2)_PoissonShell_d16(-;-)",
+        "W(1;4)_FullShell_d16(-;-)",
+        "BGLLS-BASE-059(-;-)",
+        "BGLLS-BASE-132(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 8,
+      "unique_labels": 8
+    },
+    "21": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "o_I_prime(7)_d21(-;-)",
+        "Kap_3(7)_oI_prime_d21(-;-)",
+        "Trap_Chev_B3_sc_raw_d21(Chevalley_Classical_B;-)",
+        "Trap_Chev_C3_sc_raw_d21(Chevalley_Classical_C;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 4,
+      "unique_labels": 4
+    },
+    "24": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "sl(4|1)^u(-;-)",
+        "psl_5_GF2_d24(-;-)",
+        "psu_5_GF2_d24(-;-)",
+        "Chev_A4_prime_psl5_d24(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 6,
+      "unique_labels": 6
+    },
+    "26": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "ppe'(4)^u(-;-)",
+        "pso_plus_8_GF2_d26(-;-)",
+        "Chev_F4_prime_short_d26(-;-)",
+        "2D4_core_GF2_d26(Steinberg_2D4_Core;Der=52)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl",
+        "discoveries/stage16c_mb38_svect5_quarantine.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 12,
+      "unique_labels": 12
+    },
+    "28": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "Res_GF4_Jurman_B(2,1)_d28(-;-)",
+        "o_I_prime(8)_d28(-;-)",
+        "Kap_4_0(6)_d28(-;-)",
+        "BGLLS-GAL-045(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl",
+        "discoveries/stage16c_mb38_svect5_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 12,
+      "unique_labels": 11
+    },
+    "29": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "W_pencil_t0_V1_subalgebra_d29(BGLLS_Sec14_2_PartialProlong;-)"
+      ],
+      "sources": [
+        "discoveries/stage16c_mb38_svect5_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 1,
+      "unique_labels": 1
+    },
+    "3": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "LA2_001_Simple_Kaplansky3(-;-)",
+        "LA2_002_Classical_sl2_F2(-;-)",
+        "LA2_003_Jordan_Borel3_F2(-;-)",
+        "LA2_004_CORRUPTED_JACOBI(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/la2_anabelian_signatures.jsonl",
+        "discoveries/la2_quarantine.jsonl",
+        "discoveries/stage18_future_8paper_checkpoint.jsonl",
+        "discoveries/stage18_future_8paper_quarantine.jsonl",
+        "la2_anabelian_results.jsonl",
+        "la2_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 14,
+      "unique_labels": 11
+    },
+    "30": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "Jurman_B(2,2)_d30(-;-)",
+        "H''_Pi(2|2;(1,2|1,1))^u(-;-)",
+        "KapLS_2(4)^u(-;-)",
+        "Kap_1(5)_d30(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 11,
+      "unique_labels": 11
+    },
+    "31": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "LDS_d31_Deform_Class_1(-;-)",
+        "LDS_d31_Deform_Class_2(-;-)",
+        "LDS_d31_NonLinShear_Class_1(-;-)",
+        "LDS_d31_NonLinShear_Class_2(-;-)"
+      ],
+      "sources": [
+        "discoveries/LDS_d31_Deform_Class_1_trial_126_dim_31.json",
+        "discoveries/LDS_d31_Deform_Class_2_trial_282_dim_31.json",
+        "discoveries/LDS_d31_NonLinShear_Class_1_trial_126_dim_31.json",
+        "discoveries/LDS_d31_NonLinShear_Class_2_trial_282_dim_31.json",
+        "discoveries/anabelian_la2_d31_audit_report.json",
+        "discoveries/anabelian_la2_d31_certified_catalog.json",
+        "discoveries/canonical_16_strata_d31.json",
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+        "discoveries/stage16b_carrydiag_normal_form_audit.json",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl",
+        "discoveries/stage18_future_8paper_checkpoint.jsonl",
+        "discoveries/theorem_miner_v021/d31_complete_canonical_census_v022.json",
+        "discoveries/theorem_miner_v021/d31_phase2_gl31_isomorphism_certs.json",
+        "discoveries/verified_h2_simple_d31.json"
+      ],
+      "status": "CITF-AUDIT",
+      "total_records": 169,
+      "unique_labels": 132
+    },
+    "32": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "Res_GF4_wk3_omega_d32(-;-)",
+        "stage16a_prolong_skryabin_type23_census::Res_GF4_wk3_omega_d32(-;-)",
+        "BGLLS-GAL-119(-;-)",
+        "BGLLS-GAL-339(-;-)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 10,
+      "unique_labels": 10
+    },
+    "5": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "oo'_{I Pi}(1|2)^u(-;-)"
+      ],
+      "sources": [
+        "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 1,
+      "unique_labels": 1
+    },
+    "6": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "o_I_prime(4)_d6(Indigenous_Orthogonal_Kap3;-)",
+        "Kap_3(4)_oI_prime_d6(Kaplansky_Kap3;-)",
+        "Kap_4_0(4)_d6(Kaplansky_Kap4_Arf0;-)"
+      ],
+      "sources": [
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage15c_bizass_chevalley_quarantine.jsonl"
+      ],
+      "status": "TARGET",
+      "total_records": 3,
+      "unique_labels": 3
+    },
+    "7": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "W(1;3)_prime_d7(-;-)",
+        "S18_004_Chiral7_Semidirect(-;-)",
+        "stage02_w1_3_derived_d7(zassenhaus_witt;Der=10)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage18_future_8paper_checkpoint.jsonl",
+        "discoveries/stage18_unified_master_registry.json",
+        "dist/api/v1/index.json"
+      ],
+      "status": "TARGET",
+      "total_records": 4,
+      "unique_labels": 3
+    },
+    "8": {
+      "primary_orbit_reps": 0,
+      "samples": [
+        "psl_3_GF2_d8(-;-)",
+        "psu_3_GF2_d8(-;-)",
+        "psu_3_GramJ_GF2_d8(Steinberg_Unitary_GramJ;Der=8)",
+        "Collapse_W(2;1,1)_to_psl3_d8(W(2;1,1);Der=8)"
+      ],
+      "sources": [
+        "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+        "discoveries/stage15b_wk_outer_quarantine.jsonl",
+        "discoveries/stage17b_bglls_indigenous_quarantine.jsonl",
+        "discoveries/stage18_future_8paper_checkpoint.jsonl",
+        "discoveries/stage18_unified_master_registry.json",
+        "dist/api/v1/index.json"
+      ],
+      "status": "TARGET",
+      "total_records": 8,
+      "unique_labels": 7
+    }
+  },
+  "rust_loader_refs": [
+    "src/bin/build_cloudflare_site.rs:1: //! Phase C & D Builder: Compiles `assets/catalog_index.bin` and `assets/tensors/stage_01..18.bin`",
+    "src/bin/build_cloudflare_site.rs:32: // 1. Copy binary catalog_index.bin and stage_01..18.bin into dist/assets/",
+    "src/bin/build_cloudflare_site.rs:33: let index_bytes = fs::read(\"assets/catalog_index.bin\")",
+    "src/bin/build_cloudflare_site.rs:34: .expect(\"Missing assets/catalog_index.bin - run `cargo run --release --bin pack_catalog` first\");",
+    "src/bin/build_cloudflare_site.rs:35: fs::write(dist_assets.join(\"catalog_index.bin\"), &index_bytes)",
+    "src/bin/build_cloudflare_site.rs:36: .expect(\"Failed to copy catalog_index.bin to dist/assets\");",
+    "src/bin/build_cloudflare_site.rs:38: let catalog = CatalogIndex::read_from_slice(&index_bytes).expect(\"Failed to decode catalog_index.bin\");",
+    "src/bin/build_cloudflare_site.rs:172: println!(\"  [OK] Copied assets/catalog_index.bin + 18 stage tensor packs to dist/assets/\");",
+    "src/bin/build_cloudflare_site.rs:490: <p>This database packs <strong>2,535 discovery records across Stages 1-18</strong> into a two-tier static binary catalog (<code>catalog_index.bin</code> + <code>stage_01..18.bin</code>). Every explicit structure tensor (<code>d &le; 31</code>) is bit-packed as <code>C(d,2)</code> 32-bit words.</p>",
+    "src/bin/char2_lie_db_cli.rs:1: //! Native Terminal Explorer & CAS Exporter for `assets/catalog_index.bin`",
+    "src/bin/char2_lie_db_cli.rs:33: let idx_path = root.join(\"assets\").join(\"catalog_index.bin\");",
+    "src/bin/char2_lie_db_cli.rs:59: let index_bytes = fs::read(\"assets/catalog_index.bin\")",
+    "src/bin/char2_lie_db_cli.rs:60: .expect(\"Missing assets/catalog_index.bin - run pack_catalog first\");",
+    "src/bin/char2_lie_db_cli.rs:61: let catalog = CatalogIndex::read_from_slice(&index_bytes).expect(\"Invalid catalog_index.bin\");",
+    "src/bin/pack_catalog.rs:4: //! `assets/catalog_index.bin` + `assets/tensors/stage_01.bin..stage_17.bin`.",
+    "src/bin/pack_catalog.rs:372: let idx_path = root.join(\"assets\").join(\"catalog_index.bin\");",
+    "src/bin/pack_catalog.rs:518: let index_path = out_assets_dir.join(\"catalog_index.bin\");",
+    "src/bin/pack_catalog.rs:519: let mut index_file = File::create(&index_path).expect(\"Failed to create assets/catalog_index.bin\");",
+    "src/bin/pack_catalog.rs:522: .expect(\"Failed to serialize catalog_index.bin\");",
+    "src/bin/pack_catalog.rs:562: println!(\" Phase B Round-Trip Binary Audit (`catalog_index.bin` + 17 Packs)\");"
+  ],
+  "sources_scanned": [
+    {
+      "dims": [
+        3
+      ],
+      "file": "la2_anabelian_results.jsonl",
+      "ord_d_le_32": 3,
+      "super_d_le_32": 0,
+      "total_records": 3
+    },
+    {
+      "dims": [
+        3
+      ],
+      "file": "la2_quarantine.jsonl",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1036_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1043_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1141_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1169_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_123_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1367_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_140_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1515_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1519_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1558_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1639_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_17056_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_174_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1921_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_1926_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2059_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2304_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2309_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2315_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_24007_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2653_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2826_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_2886_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_292_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3011_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3178_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3479_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_348_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3596_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3605_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3640_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_3_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_4035_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_4232_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_46_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_4938_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_5007_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_517_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_5247_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_5794_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_6019_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_6141_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_6460_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_7058_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_7878_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_849_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_8979_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Base_W1_4_trial_961_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1018_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_103_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1048_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1112_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1303_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_133_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1375_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_138_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_13_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1747_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1894_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1899_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_194_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_1_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_2453_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_334_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_358_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_4455_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_485_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_489_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_497_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_513_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_51_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_546_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_575_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_601_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_627_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_62_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_685_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_6_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_737_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_775_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_805_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_812_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_843_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_1_trial_98_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1006_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1044_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1051_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1054_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1153_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1197_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1241_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1600_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1841_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1870_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_1895_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2133_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2265_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2349_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2369_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2512_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2566_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2685_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_272_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2743_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2794_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_2886_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_3289_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_4056_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_405_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_4661_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_508_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_572_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_611_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_629_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_675_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_721_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_746_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_772_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_844_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_880_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_892_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_902_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_2_trial_908_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1047_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1052_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1110_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1116_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1368_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1580_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1686_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_1909_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2164_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2301_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2318_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2333_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2461_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2524_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2587_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2731_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2766_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2801_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_2967_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3109_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3231_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3329_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3337_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3416_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3705_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3865_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_3870_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_4939_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_5071_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_509_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_6467_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_781_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_8778_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_3_trial_970_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_13135_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_1451_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_1554_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_1681_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_1954_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2038_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2204_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2401_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2450_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2488_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2578_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2660_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2749_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_2934_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3042_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3099_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3129_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3256_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3308_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3382_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3676_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_3691_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4202_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4314_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4454_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4476_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4511_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4678_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4885_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_4961_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5056_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5202_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5327_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5337_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5599_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5628_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_5659_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_6503_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_7083_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_7147_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_7436_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_7507_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_8052_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_4_trial_9348_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_105659_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_107156_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_10781_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_13442_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_13801_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_178138_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_2401_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_2894_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_2963_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_3181_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_3199_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_3321_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_3822_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_4340_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_456944_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_4725_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_4754_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_4820_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_4998_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5002_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5528_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5599_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5797_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5854_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_5972_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_6479_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_7163_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_7297_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_7375_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_7395_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_7527_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_8068_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_8098_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_8471_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_8595_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_5_trial_8687_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_10679_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_10807_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_11324_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_11375_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_12424_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_13514_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_13789_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_13889_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_16012_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_16031_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_16470_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_17242_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_34299_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_3532_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_3588_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_4496_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_5094_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_5498_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_5752_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_5813_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_5945_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_6149_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_6183_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_6219_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_6312_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_7399_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8055_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8134_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8232_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8322_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8833_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_8968_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_9154_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_9310_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_9324_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_9343_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_6_trial_9857_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_105659_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_107156_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_125028_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_12689_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_168996_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_190029_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_190120_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_248602_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_255585_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_25907_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_278368_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_375840_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_42488_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_443694_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_496760_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_50742_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_59154_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_75454_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_7_trial_98501_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_8_trial_233194_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_8_trial_280702_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_8_trial_319193_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_8_trial_324709_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_8_trial_414236_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/Deform_Class_9_trial_326684_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_Deform_Class_1_trial_46_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_Deform_Class_2_trial_240_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_Deform_Class_3_trial_206718_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d15_NonLinShear_Class_1_trial_46_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d15_NonLinShear_Class_2_trial_108_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d15_NonLinShear_Class_2_trial_46_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d15_NonLinShear_Class_3_trial_108_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d15_TrueCohomology_Class_4_trial_165972_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/LDS_d31_Deform_Class_1_trial_126_dim_31.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d31_Deform_Class_1_trial_46_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d31_Deform_Class_2_trial_240_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/LDS_d31_Deform_Class_2_trial_282_dim_31.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/LDS_d31_Deform_Class_3_trial_206718_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/LDS_d31_NonLinShear_Class_1_trial_126_dim_31.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/LDS_d31_NonLinShear_Class_2_trial_282_dim_31.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/SecondOrder_Class_1_trial_304_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/SecondOrder_Class_3_trial_2069_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/SecondOrder_Class_4_trial_2403_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/SecondOrder_Class_5_trial_5315_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/SecondOrder_Class_6_trial_5433_dim_15.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/anabelian_la2_d15_certified_catalog.json",
+      "ord_d_le_32": 14,
+      "super_d_le_32": 0,
+      "total_records": 14
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/anabelian_la2_d31_audit_report.json",
+      "ord_d_le_32": 20,
+      "super_d_le_32": 0,
+      "total_records": 20
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "ord_d_le_32": 16,
+      "super_d_le_32": 0,
+      "total_records": 16
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/canonical_10_strata_d15.json",
+      "ord_d_le_32": 10,
+      "super_d_le_32": 0,
+      "total_records": 10
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/canonical_16_strata_d31.json",
+      "ord_d_le_32": 23,
+      "super_d_le_32": 0,
+      "total_records": 23
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/d15_isomorphism_certificates.json",
+      "ord_d_le_32": 2,
+      "super_d_le_32": 0,
+      "total_records": 2
+    },
+    {
+      "dims": [
+        3,
+        7,
+        8,
+        10,
+        14,
+        15,
+        16,
+        21,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32
+      ],
+      "file": "discoveries/gl_global_canonical_orbit_ledger_2535.json",
+      "ord_d_le_32": 458,
+      "super_d_le_32": 9,
+      "total_records": 2535
+    },
+    {
+      "dims": [
+        10,
+        14,
+        15
+      ],
+      "file": "discoveries/gl_unique_tensor_certificates_d10_d14_d15.ckpt.json",
+      "ord_d_le_32": 50,
+      "super_d_le_32": 0,
+      "total_records": 50
+    },
+    {
+      "dims": [
+        3,
+        15
+      ],
+      "file": "discoveries/la2_anabelian_signatures.jsonl",
+      "ord_d_le_32": 17,
+      "super_d_le_32": 0,
+      "total_records": 17
+    },
+    {
+      "dims": [
+        3
+      ],
+      "file": "discoveries/la2_quarantine.jsonl",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        6,
+        8,
+        14,
+        15,
+        26,
+        28,
+        32
+      ],
+      "file": "discoveries/stage15b_wk_outer_quarantine.jsonl",
+      "ord_d_le_32": 12,
+      "super_d_le_32": 0,
+      "total_records": 16
+    },
+    {
+      "dims": [
+        6,
+        10,
+        14,
+        15,
+        16,
+        21,
+        26,
+        28,
+        30,
+        31
+      ],
+      "file": "discoveries/stage15c_bizass_chevalley_quarantine.jsonl",
+      "ord_d_le_32": 19,
+      "super_d_le_32": 0,
+      "total_records": 53
+    },
+    {
+      "dims": [
+        5,
+        16,
+        24,
+        26,
+        28,
+        30
+      ],
+      "file": "discoveries/stage15d_desuperized_quarantine_and_isomorphisms.jsonl",
+      "ord_d_le_32": 8,
+      "super_d_le_32": 0,
+      "total_records": 31
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/stage16b_carrydiag_normal_form_audit.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 4
+    },
+    {
+      "dims": [
+        26,
+        28,
+        29
+      ],
+      "file": "discoveries/stage16c_mb38_svect5_quarantine.jsonl",
+      "ord_d_le_32": 3,
+      "super_d_le_32": 0,
+      "total_records": 9
+    },
+    {
+      "dims": [
+        8,
+        14,
+        16,
+        26,
+        30,
+        31,
+        32
+      ],
+      "file": "discoveries/stage17b_bglls_indigenous_quarantine.jsonl",
+      "ord_d_le_32": 10,
+      "super_d_le_32": 0,
+      "total_records": 53
+    },
+    {
+      "dims": [
+        3,
+        7,
+        8,
+        15,
+        31
+      ],
+      "file": "discoveries/stage18_future_8paper_checkpoint.jsonl",
+      "ord_d_le_32": 21,
+      "super_d_le_32": 0,
+      "total_records": 22
+    },
+    {
+      "dims": [
+        3
+      ],
+      "file": "discoveries/stage18_future_8paper_quarantine.jsonl",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        5,
+        7,
+        8,
+        14
+      ],
+      "file": "discoveries/stage18_unified_master_registry.json",
+      "ord_d_le_32": 5,
+      "super_d_le_32": 2,
+      "total_records": 16
+    },
+    {
+      "dims": [
+        15
+      ],
+      "file": "discoveries/verified_h2_simple_d15.json",
+      "ord_d_le_32": 13,
+      "super_d_le_32": 0,
+      "total_records": 13
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/verified_h2_simple_d31.json",
+      "ord_d_le_32": 17,
+      "super_d_le_32": 0,
+      "total_records": 17
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/theorem_miner_v021/d31_complete_canonical_census_v022.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        31
+      ],
+      "file": "discoveries/theorem_miner_v021/d31_phase2_gl31_isomorphism_certs.json",
+      "ord_d_le_32": 1,
+      "super_d_le_32": 0,
+      "total_records": 1
+    },
+    {
+      "dims": [
+        5,
+        7,
+        8,
+        14
+      ],
+      "file": "dist/api/v1/index.json",
+      "ord_d_le_32": 5,
+      "super_d_le_32": 2,
+      "total_records": 16
+    }
+  ],
+  "super_counts_by_dim": {
+    "14": 2,
+    "24": 2,
+    "26": 2,
+    "30": 5,
+    "5": 2
+  }
+}

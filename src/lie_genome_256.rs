@@ -2099,3 +2099,244 @@ mod tests {
         assert!(nwk.ends_with(';'));
     }
 }
+
+// BEGIN_ANABELIAN_LA2_GENOME_PHASE2
+/// Phase-2 Anabelian LA2 & Witt-2 Bockstein Operon Bridge for `LieGenome256`.
+/// Encodes strictly in F4-dyadic digits (`0, 1, 2, 3`), intensity glyphs (`. : + #`),
+/// and octal strata (`oct:0..7`) across Operons `O06` (Cohomology/Slimness/Witt-2)
+/// and `O07` (2-Nilpotent Sandwich & Full Nilpotent Cone), with 0 floats and 0
+/// external crates, without altering existing `LieGenome256` constructors.
+pub mod anabelian_genome_ext {
+    use super::LieGenome256;
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    pub struct AnabelianOperonReadout {
+        pub certified_flag: bool,
+        pub is_slim: bool,
+        pub witt2_bockstein_rank: u8,
+        pub nr_cup_bucket4: u8,
+        pub o06_preserved_low9: u16,
+        pub ad_sq_zero_count: u16,
+        pub nil_density_bucket5: u8,
+        pub o06_raw: u16,
+        pub o07_raw: u16,
+        pub o06_octal: u8,
+        pub o07_octal: u8,
+    }
+
+    #[inline]
+    pub fn u16_to_f4_digits_ascii(val: u16) -> [u8; 8] {
+        let mut out = [b'0'; 8];
+        for pos in 0..8 {
+            let shift = 14 - (pos * 2);
+            let d = ((val >> shift) & 0x3) as u8;
+            out[pos] = b'0' + d;
+        }
+        out
+    }
+
+    #[inline]
+    pub fn u16_to_intensity_glyphs_ascii(val: u16) -> [u8; 8] {
+        const GLYPHS: [u8; 4] = [b'.', b':', b'+', b'#'];
+        let mut out = [b'.'; 8];
+        for pos in 0..8 {
+            let shift = 14 - (pos * 2);
+            let d = ((val >> shift) & 0x3) as usize;
+            out[pos] = GLYPHS[d];
+        }
+        out
+    }
+
+    #[inline]
+    pub fn u16_to_octal_stratum(val: u16) -> u8 {
+        ((val >> 13) & 0x7) as u8
+    }
+
+    #[inline]
+    fn fnv1a_crc16_operons(ops: &[u16; 15]) -> u16 {
+        let mut h: u32 = 0x811c_9dc5;
+        for &w in ops {
+            h ^= (w & 0xff) as u32;
+            h = h.wrapping_mul(0x0100_0193);
+            h ^= (w >> 8) as u32;
+            h = h.wrapping_mul(0x0100_0193);
+        }
+        ((h >> 16) as u16) ^ (h as u16)
+    }
+
+    impl LieGenome256 {
+        #[inline]
+        pub fn anabelian_operon_u16(&self, idx: usize) -> u16 {
+            assert!(idx < 16, "Operon index O00..O15 out of bounds");
+            ((self.loci[idx >> 2] >> ((3 - (idx & 3)) * 16)) & 0xffff) as u16
+        }
+
+        #[inline]
+        pub fn set_anabelian_operon_u16(&mut self, idx: usize, val: u16) {
+            assert!(idx < 16, "Operon index O00..O15 out of bounds");
+            let sh = (3 - (idx & 3)) * 16;
+            let mask = !(0xffffu64 << sh);
+            self.loci[idx >> 2] = (self.loci[idx >> 2] & mask) | ((val as u64) << sh);
+        }
+
+        /// Non-destructively overlays Anabelian pro-2 slimness, Witt-2 Z/4Z Bockstein
+        /// obstruction rank (`W2` in {0,1}), Nijenhuis-Richardson cup rank bucket, and
+        /// nilpotent-cone counts onto `O06` and `O07`, refreshing `O15` allele checksum.
+        pub fn with_anabelian_la2(
+            &self,
+            witt2_bockstein_rank: u8,
+            is_slim: bool,
+            nr_cup_rank: u16,
+            ad_sq_zero_count: u16,
+            nil_cone_count: u32,
+            nil_probe_total: u32,
+        ) -> Self {
+            let mut next = *self;
+            let base_o06 = next.anabelian_operon_u16(6) & 0x01ff; // preserve low 9 bits
+            let cert_bit: u16 = 1u16 << 15;
+            let slim_bit: u16 = if is_slim { 1u16 << 14 } else { 0 };
+            let w2_bit: u16 = if witt2_bockstein_rank != 0 { 1u16 << 13 } else { 0 };
+            let nr_bits: u16 = (nr_cup_rank.min(15) & 0x000f) << 9;
+            let new_o06 = cert_bit | slim_bit | w2_bit | nr_bits | base_o06;
+
+            let sq0_clamped: u16 = ad_sq_zero_count.min(2047) & 0x07ff;
+            let denom = (nil_probe_total.max(1)) as u64;
+            let density5 = (((nil_cone_count as u64) * 31) / denom).min(31) as u16;
+            let new_o07 = (density5 << 11) | sq0_clamped;
+
+            next.set_anabelian_operon_u16(6, new_o06);
+            next.set_anabelian_operon_u16(7, new_o07);
+
+            let mut first_15 = [0u16; 15];
+            for (k, slot) in first_15.iter_mut().enumerate() {
+                *slot = next.anabelian_operon_u16(k);
+            }
+            let crc = fnv1a_crc16_operons(&first_15);
+            next.set_anabelian_operon_u16(15, crc);
+            next
+        }
+
+        pub fn with_anabelian_d31_certificate(
+            &self,
+            cert: &crate::anabelian_la2_sieve::AnabelianD31Certificate,
+        ) -> Self {
+            self.with_anabelian_la2(
+                cert.witt2_bockstein_rank,
+                cert.is_slim,
+                cert.nr_cup_rank.min(u16::MAX as usize) as u16,
+                cert.nil_cone.sq0_count.min(u16::MAX as usize) as u16,
+                cert.nil_cone.nil_count.min(u32::MAX as usize) as u32,
+                cert.nil_cone.probed_nonzero_vectors.min(u32::MAX as usize) as u32,
+            )
+        }
+
+        pub fn decode_anabelian_la2(&self) -> AnabelianOperonReadout {
+            let o06 = self.anabelian_operon_u16(6);
+            let o07 = self.anabelian_operon_u16(7);
+            AnabelianOperonReadout {
+                certified_flag: ((o06 >> 15) & 1) != 0,
+                is_slim: ((o06 >> 14) & 1) != 0,
+                witt2_bockstein_rank: ((o06 >> 13) & 1) as u8,
+                nr_cup_bucket4: ((o06 >> 9) & 0xf) as u8,
+                o06_preserved_low9: o06 & 0x01ff,
+                ad_sq_zero_count: o07 & 0x07ff,
+                nil_density_bucket5: ((o07 >> 11) & 0x1f) as u8,
+                o06_raw: o06,
+                o07_raw: o07,
+                o06_octal: u16_to_octal_stratum(o06),
+                o07_octal: u16_to_octal_stratum(o07),
+            }
+        }
+
+        pub fn format_anabelian_view5_line(&self) -> String {
+            let r = self.decode_anabelian_la2();
+            let d6 = u16_to_f4_digits_ascii(r.o06_raw);
+            let g6 = u16_to_intensity_glyphs_ascii(r.o06_raw);
+            let d7 = u16_to_f4_digits_ascii(r.o07_raw);
+            let g7 = u16_to_intensity_glyphs_ascii(r.o07_raw);
+            let d6_s = std::str::from_utf8(&d6).unwrap_or("00000000");
+            let g6_s = std::str::from_utf8(&g6).unwrap_or("........");
+            let d7_s = std::str::from_utf8(&d7).unwrap_or("00000000");
+            let g7_s = std::str::from_utf8(&g7).unwrap_or("........");
+            format!(
+                "O06={} ({} oct:{}) | O07={} ({} oct:{}) | W2={} | Slim={} | NR4={} | Sq0={}",
+                d6_s,
+                g6_s,
+                r.o06_octal,
+                d7_s,
+                g7_s,
+                r.o07_octal,
+                r.witt2_bockstein_rank,
+                if r.is_slim { 1 } else { 0 },
+                r.nr_cup_bucket4,
+                r.ad_sq_zero_count
+            )
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        fn zero_genome() -> LieGenome256 {
+            // Safe zero-initialized 32-byte value for #[repr(C)] integer array struct
+            unsafe { std::mem::zeroed() }
+        }
+
+        #[test]
+        fn test_anabelian_o06_o07_roundtrip_and_octal_strata() {
+            let mut base = zero_genome();
+            base.set_anabelian_operon_u16(6, 0x015a);
+            let w1_5_gen = base.with_anabelian_la2(1, true, 77, 7, 7, 7);
+            let dec = w1_5_gen.decode_anabelian_la2();
+            assert!(dec.certified_flag);
+            assert!(dec.is_slim);
+            assert_eq!(dec.witt2_bockstein_rank, 1);
+            assert_eq!(dec.nr_cup_bucket4, 15);
+            assert_eq!(dec.o06_preserved_low9, 0x015a);
+            assert_eq!(dec.ad_sq_zero_count, 7);
+            assert_eq!(dec.nil_density_bucket5, 31);
+            assert_eq!(dec.o06_octal, 7); // 0b111 = certified + slim + W2=1
+
+            let kap_gen = base.with_anabelian_la2(0, true, 0, 151, 8191, 32767);
+            let kap_dec = kap_gen.decode_anabelian_la2();
+            assert_eq!(kap_dec.witt2_bockstein_rank, 0);
+            assert_eq!(kap_dec.o06_octal, 6); // 0b110 = certified + slim + W2=0
+            assert_ne!(
+                w1_5_gen.anabelian_operon_u16(15),
+                kap_gen.anabelian_operon_u16(15),
+                "O15 FNV-1a checksum must separate W2=1 from W2=0"
+            );
+        }
+
+        #[test]
+        fn test_anabelian_f4_dyadic_and_glyph_nomenclature_purity() {
+            let g = zero_genome().with_anabelian_la2(1, true, 10, 575, 10239, 32767);
+            let line = g.format_anabelian_view5_line();
+            assert!(line.is_ascii());
+            assert!(line.contains("oct:7"));
+            assert!(line.contains("W2=1"));
+            assert!(line.contains("Sq0=575"));
+            for ch in g.decode_anabelian_la2().o06_raw.to_be_bytes() {
+                let _ = ch;
+            }
+            let f4 = u16_to_f4_digits_ascii(0xe4b1);
+            assert!(f4.iter().all(|b| matches!(b, b'0'..=b'3')));
+            let gl = u16_to_intensity_glyphs_ascii(0xe4b1);
+            assert!(gl.iter().all(|b| matches!(b, b'.' | b':' | b'+' | b'#')));
+        }
+
+        #[test]
+        fn test_anabelian_d31_certificate_to_genome_bridge() {
+            let w1_5 = crate::anabelian_la2_sieve::build_d31_w1_5_zassenhaus();
+            let cert = crate::anabelian_la2_sieve::audit_d31_algebra_sparse(&w1_5).unwrap();
+            let g = zero_genome().with_anabelian_d31_certificate(&cert);
+            let dec = g.decode_anabelian_la2();
+            assert!(dec.is_slim);
+            assert_eq!(dec.witt2_bockstein_rank, 1);
+            assert_eq!(dec.nr_cup_bucket4, 15);
+            assert_eq!(dec.ad_sq_zero_count, 7);
+        }
+    }
+}
+// END_ANABELIAN_LA2_GENOME_PHASE2

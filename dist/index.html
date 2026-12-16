@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>char2_lie_hunter :: Characteristic-2 Simple Lie Algebras & Superalgebras Database (Stages 1–17)</title>
+<title>char2_lie_hunter :: Characteristic-2 Simple Lie Algebras & Superalgebras Database (Stages 1–19)</title>
 <style>
   :root {
     --bg-obsidian: rgb(18, 20, 28);
@@ -271,13 +271,16 @@
   .tier-content a { color: var(--accent-cyan); text-decoration: none; }
   .tier-content a:hover { text-decoration: underline; }
 </style>
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json" />
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_croissant.json" />
+<link rel="alternate" type="text/html" href="https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html" title="W_2 Liftability Scholar Metadata" />
 </head>
 <body>
 
 <header>
   <div class="brand-title">
     <span class="brand-badge">GF(2) LIE STUDIO v1.0</span>
-    <h1>Characteristic-2 Simple Lie Algebras &amp; Superalgebras Database (Stages 1–17)</h1>
+    <h1>Characteristic-2 Simple Lie Algebras &amp; Superalgebras Database (Stages 1–19)</h1>
   </div>
   <div class="stats-pill-bar">
     <div class="stat-pill" title="Total records loaded in memory">Total: <strong id="stat-total">0</strong></div>
@@ -292,7 +295,7 @@
   <div class="tier-tabs">
     <button class="btn btn-gold" onclick="showDocTier('eli10')">Tier 1: ELI10 (Intuitive Symmetry)</button>
     <button class="btn" onclick="showDocTier('eli20')">Tier 2: ELI20 (Computational Sieves &amp; CAS Recipes)</button>
-    <button class="btn" onclick="showDocTier('eli25')">Tier 3: ELI25+ (Graduate Monograph: Stages 1–17)</button>
+    <button class="btn" onclick="showDocTier('eli25')">Tier 3: ELI25+ (Graduate Monograph: Stages 1–19)</button>
     <button class="btn" style="margin-left:auto" onclick="toggleDocsDrawer()">Close [X]</button>
   </div>
   <div id="doc-eli10" class="tier-content">
@@ -302,13 +305,13 @@
   </div>
   <div id="doc-eli20" class="tier-content" style="display:none">
     <h3>ELI20: Bitboard Verification &amp; Multi-CAS Export Recipes</h3>
-    <p>This database packs <strong>2,260 discovery records across Stages 1–17</strong> into a two-tier static binary catalog (<code>catalog_index.bin</code> + <code>stage_01..17.bin</code>). Every explicit structure tensor (<code>d &le; 31</code>) is bit-packed as <code>C(d,2)</code> 32-bit words.</p>
+    <p>This database packs <strong>4,093 canonical discovery records across Stages 1–19</strong> into a two-tier static binary catalog (<code>catalog_index.bin</code> + <code>stage_01..19.bin</code>). Every explicit structure tensor (<code>d &le; 31</code>) is bit-packed as <code>C(d,2)</code> 32-bit words.</p>
     <p><strong>Live In-Browser Audit:</strong> Clicking any row unpacks its 32-bit adjoint rows in JavaScript/Wasm and verifies all <code>C(d,3)</code> Jacobi triples <code>[[e_i,e_j],e_k] ^ [[e_j,e_k],e_i] ^ [[e_k,e_i],e_j] == 0</code> directly in your browser in under 1 millisecond, then generates ready-to-run <strong>SageMath</strong>, <strong>GAP4 MeatAxe</strong>, <strong>Lean 4</strong>, <strong>LaTeX</strong>, and <strong>Zenodo JSON</strong> files.</p>
     <p>Explore related lectures: <a href="https://www.youtube.com/results?search_query=modular+Lie+algebras+characteristic+2+finite+fields" target="_blank" rel="noopener">YouTube Search: Modular Lie Algebras &amp; Characteristic 2</a></p>
   </div>
   <div id="doc-eli25" class="tier-content" style="display:none">
-    <h3>ELI25+: Graduate Monograph Overview — Stages 1 through 17 Classification</h3>
-    <p>Over a field of characteristic $p=2$, the classical Killing-Cartan-Premet-Strade classification diverges sharply from $p \ge 5$. This census spans dimensions $d \in [3, 511]$ across 17 algorithmic stages:</p>
+    <h3>ELI25+: Graduate Monograph Overview — Stages 1 through 19 Classification</h3>
+    <p>Over a field of characteristic $p=2$, the classical Killing-Cartan-Premet-Strade classification diverges sharply from $p \ge 5$. This census spans dimensions $d \in [3, 4096]$ across 19 algorithmic stages:</p>
     <p>• <strong>Stages 1–10 ($d=15, 31$):</strong> Exhaustive Maurer-Cartan $H^2(L,L)$ cocycle sweeps, Hasse-Schmidt rational sieves, coordinate-shear quotients, and Weisfeiler-$p$ filtration strata over Zassenhaus $W_1'(n)$, Hamiltonian, and Contact seeds.<br>
     • <strong>Stage 11 ($d=31$):</strong> Filtered Zappa-Szép bicrossed extensions matching deformed $\mathfrak{h}_{15}$ subalgebras in Strata 6, 8, and 10.<br>
     • <strong>Stages 12–13G ($d=63, 127, 255, 510$):</strong> Triality-Fano octonionic towers, $GL(d,\mathbb{F}_2)$ isomorphism certificates, `CarryDiag` normal forms, and Galois 510D doubles.<br>
@@ -324,7 +327,7 @@
   <div class="filter-group">
     <label for="f-view">Catalog Scope:</label>
     <select id="f-view" onchange="applyFilters()">
-      <option value="all">All 2,260 Discovery Records (Stages 1–17)</option>
+      <option value="all">All Canonical Discovery Records (Stages 1–19)</option>
       <option value="canonical">Canonical Registries &amp; Master Census (Exclude Raw Stage 1 Trial Runs)</option>
       <option value="tensors">Explicit Bit-Packed Structure Tensors Only (403 Algebras)</option>
     </select>
@@ -332,7 +335,7 @@
   <div class="filter-group">
     <label for="f-stage">Stage:</label>
     <select id="f-stage" onchange="applyFilters()">
-      <option value="all">All Stages (1–17)</option>
+      <option value="all">All Stages (1–19)</option>
     </select>
   </div>
   <div class="filter-group">
@@ -349,6 +352,30 @@
       <option value="sup">Z2-Graded Superalgebra</option>
     </select>
   </div>
+  <div class="filter-group">
+    <label for="f-w2">W_2 Lift:</label>
+    <select id="f-w2" onchange="applyFilters()">
+      <option value="all">All W_2 Regimes</option>
+      <option value="evaluated">Evaluated (Real Tensors)</option>
+      <option value="CHEVALLEY_LIFTABLE">Chevalley Liftable</option>
+      <option value="NON_RESTRICTED_LIFTABLE">Non-Restricted Liftable</option>
+      <option value="OBSTRUCTED_W2_JACOBI">Obstructed W_2 Jacobi</option>
+      <option value="SKIPPED_DIM_CAP">Skipped (d &gt; 63 Cap)</option>
+      <option value="SKIPPED_NO_TENSOR">Skipped (No Tensor)</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="f-w3">W_3 (Z/8Z):</label>
+    <select id="f-w3" onchange="applyFilters()">
+      <option value="all">All W_3 Regimes</option>
+      <option value="evaluated">Evaluated (24 W_2 Survivors)</option>
+      <option value="CHEVALLEY_W3_LIFTABLE">Chevalley W_3 Liftable (8)</option>
+      <option value="NON_RESTRICTED_W3_LIFTABLE">Non-Restricted W_3 Liftable (15)</option>
+      <option value="CHEVALLEY_W3_OBSTRUCTED">Chevalley W_3 Obstructed (1)</option>
+      <option value="ORTHOGONAL_FORM_INTEGRAL_LATTICE">Non-Restr: Orthogonal Form (11)</option>
+      <option value="ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE">Non-Restr: Alternating/Octonion (4)</option>
+    </select>
+  </div>
   <button class="btn" onclick="resetFilters()">Reset Filters</button>
 </div>
 
@@ -358,7 +385,7 @@
       <table>
         <thead>
           <tr>
-            <th onclick="setSort('stage')" title="Discovery Stage (1..17)">Stage</th>
+            <th onclick="setSort('stage')" title="Discovery Stage (1..19)">Stage</th>
             <th onclick="setSort('id')" title="Canonical Algebra Identifier">Canonical ID</th>
             <th onclick="setSort('d')" title="Total Dimension d (even | odd)">Dim d</th>
             <th onclick="setSort('family')" title="Algebraic Construction Family">Family</th>
@@ -438,7 +465,37 @@ function initStudio() {
   });
 
   const dims = [...new Set(RECORDS.map(r => r.d))].sort((a,b) => a - b);
+  const minStage = stages.length ? stages[0] : 1;
+  const maxStage = stages.length ? stages[stages.length - 1] : 19;
+  const minDim = dims.length ? dims[0] : 3;
+  const maxDim = dims.length ? dims[dims.length - 1] : 4096;
+  const viewAllOpt = document.querySelector('#f-view option[value="all"]');
+  if (viewAllOpt) viewAllOpt.textContent = `All ${RECORDS.length.toLocaleString()} Canonical Records (Stages ${minStage}-${maxStage}, d=${minDim}..${maxDim})`;
+  const viewTenOpt = document.querySelector('#f-view option[value="tensors"]');
+  if (viewTenOpt) viewTenOpt.textContent = `Explicit Bit-Packed Structure Tensors Only (${tensorCount.toLocaleString()} Algebras)`;
+  const stageAllOpt = document.querySelector('#f-stage option[value="all"]');
+  if (stageAllOpt) stageAllOpt.textContent = `All Stages (${minStage}-${maxStage})`;
   const dimSel = document.getElementById('f-dim');
+  const dimRanges = [
+    [3, 20, '3 <= d <= 20'],
+    [21, 31, '21 <= d <= 31 (Bit-Packed)'],
+    [32, 63, '32 <= d <= 63'],
+    [64, 512, '64 <= d <= 512'],
+    [513, 2048, '513 <= d <= 2048'],
+    [2049, 4096, '2049 <= d <= 4096 (Band 4)']
+  ];
+  const rangeGroup = document.createElement('optgroup');
+  rangeGroup.label = 'Dimension Ranges';
+  dimRanges.forEach(([lo, hi, label]) => {
+    const cnt = RECORDS.filter(r => r.d >= lo && r.d <= hi).length;
+    if (cnt > 0) {
+      const opt = document.createElement('option');
+      opt.value = `range:${lo}-${hi}`;
+      opt.textContent = `${label} (${cnt})`;
+      rangeGroup.appendChild(opt);
+    }
+  });
+  dimSel.appendChild(rangeGroup);
   dims.forEach(d => {
     const opt = document.createElement('option');
     opt.value = String(d);
@@ -468,9 +525,34 @@ function applyFilters() {
     if (view === 'canonical' && isRawTrialFile(r)) return false;
     if (view === 'tensors' && r.enc === 0) return false;
     if (stageVal !== 'all' && String(r.stage) !== stageVal) return false;
-    if (dimVal !== 'all' && String(r.d) !== dimVal) return false;
+    if (dimVal !== 'all') {
+      if (dimVal.startsWith('range:')) {
+        const [lo, hi] = dimVal.slice(6).split('-').map(Number);
+        if (r.d < lo || r.d > hi) return false;
+      } else if (String(r.d) !== dimVal) {
+        return false;
+      }
+    }
     if (supVal === 'ord' && r.isSuper) return false;
     if (supVal === 'sup' && !r.isSuper) return false;
+    const w2Val = document.getElementById('f-w2').value;
+    if (w2Val !== 'all') {
+      if (w2Val === 'evaluated') {
+        if (r.w2Regime !== 'CHEVALLEY_LIFTABLE' && r.w2Regime !== 'NON_RESTRICTED_LIFTABLE' && r.w2Regime !== 'OBSTRUCTED_W2_JACOBI') return false;
+      } else if (r.w2Regime !== w2Val) {
+        return false;
+      }
+    }
+    const w3Val = document.getElementById('f-w3').value;
+    if (w3Val !== 'all') {
+      if (w3Val === 'evaluated') {
+        if (!r.w3Regime) return false;
+      } else if (w3Val === 'ORTHOGONAL_FORM_INTEGRAL_LATTICE' || w3Val === 'ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE') {
+        if (r.w3Mechanism !== w3Val) return false;
+      } else if (r.w3Regime !== w3Val) {
+        return false;
+      }
+    }
     if (q) {
       const hay = (r.id + ' ' + r.family + ' ' + r.src + ' ' + r.sha256).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -505,6 +587,8 @@ function resetFilters() {
   document.getElementById('f-stage').value = 'all';
   document.getElementById('f-dim').value = 'all';
   document.getElementById('f-super').value = 'all';
+  document.getElementById('f-w2').value = 'all';
+  document.getElementById('f-w3').value = 'all';
   applyFilters();
 }
 
@@ -531,7 +615,7 @@ function renderTable() {
       <td>${r.stratum}</td>
       <td>${r.der}</td>
       <td>${r.h2}</td>
-      <td>${tensorTag}</td>
+      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}${r.w3Regime === 'CHEVALLEY_W3_LIFTABLE' ? ` <span class="tag tag-dense" title="W_3(F_2)=Z/8Z Chevalley Liftable (${r.w3LiftBranches}/${r.w3TestedBranches} branches, mod-8 witness verified)">W3:Chev</span>` : (r.w3Regime === 'NON_RESTRICTED_W3_LIFTABLE' ? ` <span class="tag tag-ord" title="W_3(F_2)=Z/8Z Non-Restricted Liftable (${r.w3LiftBranches}/${r.w3TestedBranches}, Delta_restr=${r.w3FailureDim}, ${r.w3Mechanism})">W3:Lift</span>` : (r.w3Regime === 'CHEVALLEY_W3_OBSTRUCTED' ? ` <span class="tag tag-proc" title="W_3(F_2)=Z/8Z Mod-8 Obstructed (${r.w3LiftBranches}/${r.w3TestedBranches}, H3=${r.w3H3Rank})">W3:Obs</span>` : ''))}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -564,6 +648,15 @@ function selectAlgebra(r) {
     ['Non-Zero F_2 Brackets', r.nnz],
     ['SHA-256 Certificate', r.sha256.slice(0, 24) + '...']
   ];
+  if (r.w2Regime) {
+    kv.push(['W_2 (Z/4Z) Regime', `${r.w2Regime} (lift=${r.w2Lift}, H3=${r.w2H3Rank}, restr=${r.w2Restr})`]);
+  }
+  if (r.w3Regime) {
+    kv.push(['W_3 (Z/8Z) Regime', `${r.w3Regime} (${r.w3LiftBranches}/${r.w3TestedBranches} branches, ver8=${r.w3WitnessMod8})`]);
+  }
+  if (r.w3Mechanism) {
+    kv.push(['Non-Restr Diagnostic', `Delta_restr=${r.w3FailureDim} | ${r.w3Mechanism}`]);
+  }
 
   document.getElementById('insp-kv-grid').innerHTML = kv.map(([k,v]) =>
     `<div class="kv-item"><span class="kv-label">${escapeHtml(String(k))}</span><span class="kv-val">${escapeHtml(String(v))}</span></div>`
@@ -869,5 +962,7 @@ window.addEventListener('DOMContentLoaded', initStudio);
 </script>
 <!-- CHAR2_LIE_FOLD_BRIDGE_END -->
 
+<script src="assets/studio_catalog_manifest.js"></script>
+  <script src="assets/char2_index_studio_linker.js"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+{
+  "family": "zassenhaus_witt",
+  "title": "Divided-Power Witt & Zassenhaus Algebras W(1; m)^(1)",
+  "dimension_formula": "d = 2^m - 1 (m >= 2)",
+  "summary": "Derived subalgebra of special derivations of the height-m divided-power algebra O(1; m) over GF(2), with [x^(a) d, x^(b) d] = (binom(a+b-1,a) + binom(a+b-1,b)) mod 2 * x^(a+b-1) d. Non-restricted for m >= 2 with two_closure_dim = 2^m + m - 1.",
+  "theorem_reference": "Zassenhaus (1939); Strade (2004), Simple Lie Algebras over Fields of Positive Characteristic, Vol. I.",
+  "pdf_url": "/assets/proofs/zassenhaus_witt.pdf"
+}

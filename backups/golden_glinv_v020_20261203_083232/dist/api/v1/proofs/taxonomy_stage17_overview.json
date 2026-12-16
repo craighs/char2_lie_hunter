@@ -1,0 +1,8 @@
+{
+  "family": "taxonomy_stage17_overview",
+  "title": "Stage 1-17B Complete 1,370-Class Characteristic-2 Simple Taxonomy",
+  "dimension_formula": "Waterfall: [159, 249, 337, 343, 362, 657, 674, 718, 906, 1370] (d <= 512)",
+  "summary": "Consolidates 2,526 Jacobi-certified binary tensors across 17 stages into 1,326 ordinary simple GF(2)-Lie classes and 44 simple Lie superalgebra classes.",
+  "theorem_reference": "discoveries/stage17_master_1370_registry.json & stage17_cross_stage_audit_report.json.",
+  "pdf_url": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+}

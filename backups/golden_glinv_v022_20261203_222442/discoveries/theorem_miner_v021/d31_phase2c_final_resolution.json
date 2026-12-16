@@ -1,0 +1,491 @@
+{
+  "certified_gl31_merges": 9,
+  "elapsed_sec": 613.46,
+  "group_reports": [
+    {
+      "certified_merges": [
+        {
+          "duplicate": "W1_5_H2_Simple_Class_15",
+          "intertwiner_rows_u32": [
+            65537,
+            65536,
+            2,
+            131072,
+            262148,
+            262144,
+            8,
+            655362,
+            1310740,
+            1310720,
+            40,
+            2097160,
+            4194368,
+            4194304,
+            128,
+            11010088,
+            22020432,
+            22020096,
+            672,
+            35651712,
+            71304256,
+            71303168,
+            2176,
+            169869984,
+            339743808,
+            339738624,
+            10368,
+            536873088,
+            1073758208,
+            1073741824,
+            32768
+          ],
+          "leaves_checked": 1,
+          "nodes": 22,
+          "post_1d_nullity": 530,
+          "rep": "H2_14_Simple_Class_19"
+        },
+        {
+          "duplicate": "W1_5_H2_Simple_Class_7",
+          "intertwiner_rows_u32": [
+            1,
+            65536,
+            2,
+            131072,
+            4,
+            262144,
+            8,
+            524288,
+            16,
+            1048576,
+            32,
+            2097152,
+            64,
+            4194304,
+            128,
+            8388608,
+            256,
+            16777216,
+            512,
+            33554432,
+            1024,
+            67108864,
+            2048,
+            134217728,
+            4096,
+            268435456,
+            8192,
+            536870912,
+            16384,
+            1073741824,
+            32768
+          ],
+          "leaves_checked": 1,
+          "nodes": 22,
+          "post_1d_nullity": 530,
+          "rep": "H2_14_Simple_Class_19"
+        }
+      ],
+      "final_representatives": [
+        "H2_14_Simple_Class_19"
+      ],
+      "initial_members": [
+        "H2_14_Simple_Class_19",
+        "W1_5_H2_Simple_Class_15",
+        "W1_5_H2_Simple_Class_7"
+      ],
+      "non_isomorphic_proofs": [],
+      "parent_sig": "7fb61733099678b5",
+      "unresolved": []
+    },
+    {
+      "certified_merges": [
+        {
+          "duplicate": "W1_5_H2_Simple_Class_9",
+          "intertwiner_rows_u32": [
+            65536,
+            2,
+            262144,
+            8,
+            1310720,
+            40,
+            4194304,
+            128,
+            22282240,
+            680,
+            71303168,
+            2176,
+            335544320,
+            10240,
+            1073741824,
+            32768,
+            1,
+            131072,
+            4,
+            655360,
+            20,
+            2097152,
+            64,
+            11141120,
+            340,
+            35651584,
+            1088,
+            167772160,
+            5120,
+            536870912,
+            16384
+          ],
+          "leaves_checked": 1,
+          "nodes": 20,
+          "post_1d_nullity": 530,
+          "rep": "W1_5_H2_Simple_Class_17"
+        }
+      ],
+      "final_representatives": [
+        "W1_5_H2_Simple_Class_17"
+      ],
+      "initial_members": [
+        "W1_5_H2_Simple_Class_17",
+        "W1_5_H2_Simple_Class_9"
+      ],
+      "non_isomorphic_proofs": [],
+      "parent_sig": "7fb61733099678b5",
+      "unresolved": []
+    },
+    {
+      "certified_merges": [
+        {
+          "duplicate": "W1_5_H2_Simple_Class_19",
+          "intertwiner_rows_u32": [
+            131073,
+            262146,
+            4,
+            8,
+            2097168,
+            4194336,
+            64,
+            128,
+            33554688,
+            67109376,
+            1024,
+            2048,
+            536875016,
+            1073750016,
+            16384,
+            32768,
+            65536,
+            131072,
+            262144,
+            525312,
+            1050624,
+            2097152,
+            4194304,
+            8388608,
+            16777216,
+            33554432,
+            67108864,
+            134217728,
+            268435456,
+            536870912,
+            1073741824
+          ],
+          "leaves_checked": 1,
+          "nodes": 592,
+          "post_1d_nullity": 508,
+          "rep": "H2_14_BFS2_Simple_Class_45"
+        }
+      ],
+      "final_representatives": [
+        "H2_14_BFS2_Simple_Class_45"
+      ],
+      "initial_members": [
+        "H2_14_BFS2_Simple_Class_45",
+        "W1_5_H2_Simple_Class_19"
+      ],
+      "non_isomorphic_proofs": [],
+      "parent_sig": "dcf70f092dd576c1",
+      "unresolved": []
+    },
+    {
+      "certified_merges": [],
+      "final_representatives": [
+        "W1_5_H2_Simple_Class_21",
+        "W1_5_H2_Simple_Class_23"
+      ],
+      "initial_members": [
+        "W1_5_H2_Simple_Class_21",
+        "W1_5_H2_Simple_Class_23"
+      ],
+      "non_isomorphic_proofs": [
+        {
+          "a": "W1_5_H2_Simple_Class_21",
+          "b": "W1_5_H2_Simple_Class_23",
+          "detail": {
+            "leaves_checked": 4000,
+            "nodes": 622,
+            "post_1d_nullity": 508,
+            "status": "PROVED_NON_ISOMORPHIC_EXHAUSTED_ALL"
+          }
+        }
+      ],
+      "parent_sig": "dcf70f092dd576c1",
+      "unresolved": []
+    },
+    {
+      "certified_merges": [
+        {
+          "duplicate": "LDS_d31_Deform_Class_1",
+          "intertwiner_rows_u32": [
+            32769,
+            65536,
+            65538,
+            131072,
+            131076,
+            262144,
+            262152,
+            524288,
+            524304,
+            1048576,
+            1048608,
+            2097152,
+            2097216,
+            4194304,
+            4194432,
+            8388608,
+            8388864,
+            16777216,
+            16777728,
+            33554432,
+            33555456,
+            67108864,
+            67110912,
+            134217728,
+            134221824,
+            268435456,
+            268443648,
+            536870912,
+            536887296,
+            1073741824,
+            1073774592
+          ],
+          "leaves_checked": 1,
+          "nodes": 27,
+          "post_1d_nullity": 399,
+          "rep": "H2_14_Simple_Class_18"
+        },
+        {
+          "duplicate": "LDS_d31_NonLinShear_Class_2",
+          "intertwiner_rows_u32": [
+            1,
+            2,
+            1073741828,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096,
+            8192,
+            16384,
+            32768,
+            65536,
+            131072,
+            262144,
+            524288,
+            1048576,
+            2097152,
+            4194304,
+            8388608,
+            16777216,
+            33554432,
+            67108864,
+            134217728,
+            268435456,
+            536870912,
+            1073741824
+          ],
+          "leaves_checked": 1,
+          "nodes": 26,
+          "post_1d_nullity": 399,
+          "rep": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2"
+        },
+        {
+          "duplicate": "W(1;5)_prime_d31",
+          "intertwiner_rows_u32": [
+            1048576,
+            64,
+            4194304,
+            128,
+            8388608,
+            256,
+            16777216,
+            512,
+            33554432,
+            1024,
+            67108864,
+            2048,
+            134217728,
+            4096,
+            268435456,
+            8192,
+            536870912,
+            16384,
+            1073741824,
+            32768,
+            1,
+            65536,
+            2,
+            131072,
+            4,
+            262144,
+            8,
+            524288,
+            16,
+            2097152,
+            32
+          ],
+          "leaves_checked": 1,
+          "nodes": 27,
+          "post_1d_nullity": 399,
+          "rep": "H2_14_Simple_Class_18"
+        },
+        {
+          "duplicate": "W1_5_H2_Simple_Class_1",
+          "intertwiner_rows_u32": [
+            1,
+            65536,
+            2,
+            131072,
+            4,
+            262144,
+            8,
+            524288,
+            16,
+            1048576,
+            32,
+            2097152,
+            64,
+            4194304,
+            128,
+            8388608,
+            256,
+            16777216,
+            512,
+            33554432,
+            1024,
+            67108864,
+            2048,
+            134217728,
+            4096,
+            268435456,
+            8192,
+            536870912,
+            16384,
+            1073741824,
+            32768
+          ],
+          "leaves_checked": 1,
+          "nodes": 27,
+          "post_1d_nullity": 399,
+          "rep": "H2_14_Simple_Class_18"
+        }
+      ],
+      "final_representatives": [
+        "H2_14_Simple_Class_18",
+        "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2"
+      ],
+      "initial_members": [
+        "H2_14_Simple_Class_18",
+        "LDS_d31_Deform_Class_1",
+        "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+        "LDS_d31_NonLinShear_Class_2",
+        "W(1;5)_prime_d31",
+        "W1_5_H2_Simple_Class_1"
+      ],
+      "non_isomorphic_proofs": [],
+      "parent_sig": "2348a7918c9d31d9",
+      "unresolved": [
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "detail": {
+            "leaves_checked": 0,
+            "nodes": 617,
+            "post_1d_nullity": 399,
+            "status": "INCONCLUSIVE"
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "LDS_d31_NonLinShear_Class_2",
+          "detail": {
+            "leaves_checked": 0,
+            "nodes": 617,
+            "post_1d_nullity": 399,
+            "status": "INCONCLUSIVE"
+          }
+        }
+      ]
+    },
+    {
+      "certified_merges": [
+        {
+          "duplicate": "W1_5_H2_Simple_Class_8",
+          "intertwiner_rows_u32": [
+            8462336,
+            33816834,
+            135267336,
+            541069344,
+            16793728,
+            67109376,
+            268437504,
+            1073750016,
+            33816576,
+            1032,
+            541065216,
+            16512,
+            67108864,
+            2048,
+            1073741824,
+            2141880320,
+            857898965,
+            1009280580,
+            807434320,
+            1786798144,
+            570447104,
+            671106048,
+            536891392,
+            857882624,
+            26180,
+            807403520,
+            24640,
+            570425344,
+            17408,
+            536870912,
+            16384
+          ],
+          "leaves_checked": 1,
+          "nodes": 24,
+          "post_1d_nullity": 519,
+          "rep": "W1_5_H2_Simple_Class_12"
+        }
+      ],
+      "final_representatives": [
+        "W1_5_H2_Simple_Class_12"
+      ],
+      "initial_members": [
+        "W1_5_H2_Simple_Class_12",
+        "W1_5_H2_Simple_Class_8"
+      ],
+      "non_isomorphic_proofs": [],
+      "parent_sig": "81687381bcc796c5",
+      "unresolved": []
+    }
+  ],
+  "proved_non_isomorphic_pairs": 1,
+  "red_team_self_gate": "PASSED",
+  "surviving_groups_processed": 6
+}

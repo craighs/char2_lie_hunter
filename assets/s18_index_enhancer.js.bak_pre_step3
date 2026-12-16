@@ -1,0 +1,188 @@
+// s18_index_enhancer.js :: Flexible Dimension Filter (d=, d>, d>=, d<, d<=, d!=, range) & Exact Single-Row [A]/[B] Compare
+(function() {
+  const style = document.createElement("style");
+  style.textContent = [
+    ".flex-dim-wrap { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }",
+    ".flex-dim-op, .flex-dim-val { background: #141824; color: #dce4ff; border: 1px solid #3c4663; border-radius: 4px; padding: 4px 6px; font-family: monospace; font-size: 12px; }",
+    ".flex-dim-val { width: 92px; }",
+    "tr.s18-exact-sel-a { outline: 2px solid #4de2c2 !important; background: rgba(77, 226, 194, 0.14) !important; }",
+    "tr.s18-exact-sel-b { outline: 2px solid #ffb84d !important; background: rgba(255, 184, 77, 0.14) !important; }"
+  ].join("\n");
+  document.head.appendChild(style);
+
+  function initIndexEnhancer() {
+    const catalog = window.CATALOG_DATA || window.CATALOG || window.records || window.ALGEBRAS || [];
+    if (Array.isArray(catalog)) {
+      catalog.forEach((r, idx) => {
+        if (!r) return;
+        r._row_idx = idx;
+        const baseId = String(r.id || r.canonical_id || ("S" + (r.stage || 0)));
+        const slug = String(r.name || r.family || "").replace(/[^A-Za-z0-9_]/g, "_").slice(0, 24);
+        if (/^S\d+[A-Z]?$/.test(baseId)) {
+          r.subfamily_code = baseId;
+          r.id = baseId + "_" + String(idx).padStart(4, "0") + "_" + slug;
+        }
+        r._uid = idx + "::" + r.id;
+      });
+    }
+
+    const selects = Array.from(document.querySelectorAll("select"));
+    const dimSelect = selects.find(s =>
+      (s.id && s.id.toLowerCase().includes("dim")) ||
+      Array.from(s.options || []).some(o => o.textContent && o.textContent.includes("All Dimensions"))
+    );
+
+    if (dimSelect && !document.getElementById("s18-dim-op")) {
+      const wrap = document.createElement("span");
+      wrap.className = "flex-dim-wrap";
+      wrap.innerHTML =
+        '<select id="s18-dim-op" class="flex-dim-op" title="Dimension relational operator">' +
+          '<option value="dropdown">Preset d</option>' +
+          '<option value="eq">d =</option>' +
+          '<option value="gt">d &gt;</option>' +
+          '<option value="ge">d &gt;=</option>' +
+          '<option value="lt">d &lt;</option>' +
+          '<option value="le">d &lt;=</option>' +
+          '<option value="ne">d !=</option>' +
+          '<option value="range">d in [a..b]</option>' +
+        '</select>' +
+        '<input id="s18-dim-input" class="flex-dim-val" type="text" placeholder="e.g. 15 or 8..64" title="Enter dimension d or range min..max" />';
+      dimSelect.parentNode.insertBefore(wrap, dimSelect.nextSibling);
+
+      const opEl = document.getElementById("s18-dim-op");
+      const inEl = document.getElementById("s18-dim-input");
+
+      function testDimPredicate(dVal) {
+        const op = opEl.value;
+        const raw = (inEl.value || "").trim();
+        if (op === "dropdown" || raw === "") return true;
+        if (op === "range" || raw.includes("..") || raw.includes("-")) {
+          const parts = raw.split(/\.\.|-/).map(s => parseInt(s.trim(), 10));
+          const lo = isNaN(parts[0]) ? -Infinity : parts[0];
+          const hi = isNaN(parts[1]) ? Infinity : parts[1];
+          return dVal >= lo && dVal <= hi;
+        }
+        const target = parseInt(raw, 10);
+        if (isNaN(target)) return true;
+        if (op === "eq") return dVal === target;
+        if (op === "gt") return dVal > target;
+        if (op === "ge") return dVal >= target;
+        if (op === "lt") return dVal < target;
+        if (op === "le") return dVal <= target;
+        if (op === "ne") return dVal !== target;
+        return true;
+      }
+
+      function applyDOMRowDimFilter() {
+        const op = opEl.value;
+        const raw = (inEl.value || "").trim();
+        if (op !== "dropdown" && raw !== "" && dimSelect.selectedIndex > 0) {
+          dimSelect.selectedIndex = 0;
+          dimSelect.dispatchEvent(new Event("change"));
+        }
+        const tbody = document.querySelector("table tbody");
+        if (!tbody) return;
+        let visibleCount = 0;
+        Array.from(tbody.querySelectorAll("tr")).forEach(tr => {
+          const cells = tr.querySelectorAll("td");
+          if (cells.length < 3) return;
+          const dVal = parseInt((tr.getAttribute("data-dim") || cells[2].textContent || "").replace(/[^0-9]/g, ""), 10);
+          if (isNaN(dVal)) return;
+          const pass = testDimPredicate(dVal);
+          tr.style.display = pass ? "" : "none";
+          if (pass) visibleCount++;
+        });
+        const filtEl = document.getElementById("stat-filtered");
+        if (filtEl && op !== "dropdown" && raw !== "") {
+          filtEl.textContent = visibleCount.toLocaleString();
+        }
+      }
+
+      inEl.addEventListener("input", () => {
+        if (opEl.value === "dropdown" && inEl.value.trim() !== "") {
+          opEl.value = (inEl.value.includes("..") || inEl.value.includes("-")) ? "range" : "gt";
+        }
+        applyDOMRowDimFilter();
+      });
+      opEl.addEventListener("change", applyDOMRowDimFilter);
+      dimSelect.addEventListener("change", () => {
+        if (dimSelect.selectedIndex > 0) {
+          opEl.value = "dropdown";
+          inEl.value = "";
+        }
+        setTimeout(applyDOMRowDimFilter, 30);
+      });
+
+      const tbody = document.querySelector("table tbody");
+      if (tbody && window.MutationObserver) {
+        let busy = false;
+        const obs = new MutationObserver(() => {
+          if (busy) return;
+          busy = true;
+          applyDOMRowDimFilter();
+          enforceExactCompareRowHighlights();
+          busy = false;
+        });
+        obs.observe(tbody, { childList: true });
+      }
+    }
+
+    window.S18_EXACT_ROW_A = null;
+    window.S18_EXACT_ROW_B = null;
+
+    function getRowSignature(tr) {
+      if (!tr) return "";
+      const link = tr.querySelector('a[href*="lie_fold_studio"]');
+      if (link) return link.getAttribute("href");
+      return Array.from(tr.querySelectorAll("td")).slice(0, 5).map(c => c.textContent.trim()).join("||");
+    }
+
+    function enforceExactCompareRowHighlights() {
+      const tbody = document.querySelector("table tbody");
+      if (!tbody) return;
+      Array.from(tbody.querySelectorAll("tr")).forEach(tr => {
+        const sig = getRowSignature(tr);
+        const isA = Boolean(window.S18_EXACT_ROW_A && sig === window.S18_EXACT_ROW_A);
+        const isB = Boolean(window.S18_EXACT_ROW_B && sig === window.S18_EXACT_ROW_B);
+        tr.classList.toggle("s18-exact-sel-a", isA);
+        tr.classList.toggle("s18-exact-sel-b", isB);
+        Array.from(tr.querySelectorAll("button, a")).forEach(btn => {
+          const txt = (btn.textContent || "").trim();
+          if (txt === "A" || txt === "[A]" || txt === "LA A") {
+            btn.classList.toggle("active", isA);
+            btn.classList.toggle("selected", isA);
+            btn.style.background = isA ? "#4de2c2" : "";
+            btn.style.color = isA ? "#0d111a" : "";
+          }
+          if (txt === "B" || txt === "[B]" || txt === "LA B") {
+            btn.classList.toggle("active", isB);
+            btn.classList.toggle("selected", isB);
+            btn.style.background = isB ? "#ffb84d" : "";
+            btn.style.color = isB ? "#0d111a" : "";
+          }
+        });
+      });
+    }
+
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button, a");
+      if (!btn) return;
+      const tr = btn.closest("tr");
+      if (!tr) return;
+      const txt = (btn.textContent || "").trim();
+      if (txt === "A" || txt === "[A]" || txt === "LA A") {
+        window.S18_EXACT_ROW_A = getRowSignature(tr);
+        setTimeout(enforceExactCompareRowHighlights, 10);
+      } else if (txt === "B" || txt === "[B]" || txt === "LA B") {
+        window.S18_EXACT_ROW_B = getRowSignature(tr);
+        setTimeout(enforceExactCompareRowHighlights, 10);
+      }
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initIndexEnhancer, 40));
+  } else {
+    setTimeout(initIndexEnhancer, 40);
+  }
+})();

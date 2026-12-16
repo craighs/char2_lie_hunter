@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "Dataset",
+  "name": "Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven Lane Craighead"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "@misc{Craighead2026Char2LieDB,\n  author    = {Craighead, Steven Lane},\n  title     = {{Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras}},\n  year      = {2026},\n  url       = {https://char2-lie-db.pages.dev},\n  note      = {Open-access mathematical monograph / dataset (CC BY 4.0 attribution required)}\n}",
+  "url": "https://char2-lie-db.pages.dev"
+}

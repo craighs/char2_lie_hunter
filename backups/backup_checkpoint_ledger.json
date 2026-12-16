@@ -1,0 +1,13 @@
+{
+  "snapshots": [
+    {
+      "snapshot": "golden_glinv_v024_20261205_011117",
+      "timestamp": "20261205_011117",
+      "tar_file": "/home/stevec/rust_projects/char2_lie_hunter/backups/golden_glinv_v024_20261205_011117/golden_glinv_v024_20261205_011117.tar.gz",
+      "bytes": 26274664,
+      "sha256": "82cfd755a4d2f97fd753d6acae0d0beeb572c9729f7abffe1d5c102eef301571",
+      "file_count": 650,
+      "rclone_synced": true
+    }
+  ]
+}

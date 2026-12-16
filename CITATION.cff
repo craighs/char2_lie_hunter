@@ -1,38 +1,9 @@
 cff-version: 1.2.0
-message: "If you use char2_lie_hunter or the accompanying F_2 simple Lie algebra catalogs in your research, please cite both the software and the companion monograph below."
-title: "char2_lie_hunter: Exhaustive Cohomological Maurer-Cartan, Weisfeiler-p, and Zappa-Szep Classification of Simple Lie Algebras of Dimensions 15 and 31 over F_2"
-version: "1.0.0"
-date-released: "2026-11-11"
-license: "MIT OR Apache-2.0"
-type: software
+message: "If you use or reference these mathematical results, please cite as below."
+title: "Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras"
 authors:
-
-family-names: "Craighead"
-given-names: "Steven L."
-keywords:
-
-"modular Lie algebras"
-
-"characteristic 2"
-
-"Chevalley-Eilenberg cohomology"
-
-"Maurer-Cartan deformations"
-
-"Weisfeiler filtration"
-
-"Zappa-Szep product"
-
-"Mersenne dimensions"
-
-"Rust"
-preferred-citation:
-type: article
-authors:
-
-family-names: "Craighead"
-given-names: "Steven L."
-title: "Cohomological Maurer--Cartan Funnels and Linearized Weisfeiler-p Classification of Simple Lie Algebras of Dimensions 15 and 31 over F_2"
-year: 2026
-month: 11
-notes: "Includes the char2_lie_hunter Rust codebase and verified JSON structure-constant catalogs at dimensions d=15 and d=31."
+  - family-names: Craighead
+    given-names: Steven Lane
+date-released: 2026-12-13
+url: "https://char2-lie-db.pages.dev"
+license: CC-BY-4.0

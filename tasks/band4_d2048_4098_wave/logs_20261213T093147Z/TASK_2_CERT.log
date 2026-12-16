@@ -1,0 +1,24 @@
+I implemented [band4_d2048_to_4098_cert.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/band4_d2048_to_4098_cert.rs) and started compiling it with `rustc -O -C target-cpu=native`; waiting for the build to complete.
+root agent idle; waiting for 1 background task(s) to finish
+The certifier compiled cleanly with zero warnings and is now running across all 613 entries (353 covered dimensions) in [band4_d2048_to_4098_manifest.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/band4_d2048_to_4098_manifest.json), already certifying initial `d=2048` algebras at 13.58 MiB peak RSS; waiting for completion.
+The certifier is past the halfway mark (350/613 entries certified, peak RSS 16.44 MiB) and progressing cleanly; waiting for the run to finish.
+The first run certified 558/613 entries with zero violations at 17.68 MiB peak RSS before hitting a 512-bit cap on the 516D ambient space of one of the BGLLS Weil bases. I widened the small-base bitvector to 640 bits (`[u64; 10]`) and added a faster 3-tier exact BFS pass in [band4_d2048_to_4098_cert.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/band4_d2048_to_4098_cert.rs), and launched the recompiled full run.
+Progress is at 550/613 entries certified with 17.70 MiB peak RSS; waiting for the remaining 63 entries (including the BGLLS/exceptional Weil restrictions) to finish.
+Completed **TASK_2_CERT**: implemented and verified the pure-`std` Band 4 matrix-free certifier using stack-resident `Bv4160([u64; 65])` (`520` bytes/vector, `4,160` bits, zero dense tensors).
+
+### Exclusive Write Targets Produced
+1. [band4_d2048_to_4098_cert.rs](file:///home/stevec/rust_projects/char2_lie_hunter/tools/band4_d2048_to_4098_cert.rs) — Pure-`std` (`#![deny(warnings)]`, `#![forbid(unsafe_code)]`) certifier covering all 17 engine types in [band4_d2048_to_4098_manifest.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/band4_d2048_to_4098_manifest.json), including matrix-free `Stage19CitfMsb`, `ZassenhausW1Prime`, `GeneralCartanWitt`, `SvectExp`, O(1) matrix-free `SvectDerived`, `HamiltonianHDoublePrime`, `CarryPoissonDGrid`, `SkryabinTypeI`, `KaplanskyType1`, `JurmanBiZassenhaus`, `DarbouxContactK`, `OrthogonalZeroDiag`, `KaplanskyKap3Arf`, `PslGf2`, `ChevalleyClassicalD`, Rabin-verified `WeilRestrictionGf2r` (`r in 2..=16`), and compact sparse CSR bases for `E7'`, `E8`, and the 8 BGLLS bases (`d0 <= 507`, at most 1 alive at a time).
+2. [band4_d2048_to_4098_certified_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/band4_d2048_to_4098_certified_strata.json) — Persisted atomically via `.tmp` + `flush()` + `sync_all()` + `fs::rename`.
+
+### Verification Gate Results
+- **Build:** `rustc -O -C target-cpu=native tools/band4_d2048_to_4098_cert.rs -o /tmp/band4_d2048_to_4098_cert` succeeded with exit code `0` and zero warnings.
+- **Execution:** `/tmp/band4_d2048_to_4098_cert` exited with code `0` (`392.99s`).
+- **Coverage:** **613 / 613** manifest entries across **353 / 353** covered dimensions in `2048..=4098` (exact 1-to-1 match with manifest `entries` and `covered_dimensions`), plus all `15/15` GF(2) irreducible polynomials (`r in 2..=16`) independently Rabin-verified.
+- **Axioms & Structure:**
+  - `0` alternation violations (`[e_i, e_i] == 0` for all `i`)
+  - `0` symmetry violations (`[e_i, e_j] == [e_j, e_i]`)
+  - `0` Jacobi violations across `137,925` checked triples (`225` generator + sparse/dense Freivalds triples per instance)
+  - `derived_dim == dim`, `center_dim == 0`, and `ideal_closure_e0_dim == dim` (`connected_single_component == true`) on all `613 / 613` records
+  - **34** unconditional nilpotent-kernel simplicity proofs with `kb.len() <= 8` (`PROVEN_SIMPLE_KER_1`: 2, `_2`: 4, `_3`: 2, `_4`: 7, `_5`: 2, `_6`: 4, `_7`: 2, `_8`: 11; including all 4 `Stage19_CITF_d4095` strata, `W(1;12)'_d4095`, `Simple_H2(1,11)_Phi1_d4095`, `Jurman_B(6,5)_d4094`, `H(4;(1,1,1,9))''_d4094`, `K(5;(1,1,1,1,8))'_d4095`, `Skryabin_H4_TypeI`, `W(m;N)`, and low-degree Weil restrictions); remaining `579` certified `CONNECTED_PERFECT_Z0`.
+- **Memory Cap:** Live `/proc/self/statm` RSS and `VmHWM` peak across all 613 records was **`29,114,368` bytes (`27.77 MiB`)**, strictly `< 67,108,864` bytes (`< 64 MiB`).
+- **File Ownership:** No files in `src/`, `Cargo.toml`, `assets/`, or Wave 1–3 / `d=4095` artifacts were modified.

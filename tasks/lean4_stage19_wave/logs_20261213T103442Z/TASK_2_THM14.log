@@ -1,0 +1,22 @@
+root agent idle; waiting for 1 background task(s) to finish
+Preparing the cached Mathlib Lie algebra ideal/simplicity modules (`Mathlib.Algebra.Lie.Semisimple.Defs`) so Theorem 1.4 can use Mathlib's native `LieIdeal`, `LieAlgebra.IsSimple`, `LieAlgebra.center`, and `LieAlgebra.derivedSeries`.
+Wrote `Lean4Stage19/Theorem1_4.lean` covering Steps 1–5 of Theorem 1.4 (`stage19_isSimple`, `stage19_center_eq_bot`, `stage19_derivedSeries_one_eq_top`, `theorem_1_4_simplicity`) and Corollary 1.5 for the four infinite families; building it now.
+Applied the 7 small fixes and cleaned up the two unused simp argument warnings; rebuilding `Lean4Stage19.Theorem1_4`.
+`Lean4Stage19/Theorem1_4.lean` typechecked cleanly with zero errors or warnings. Added it to `Lean4Stage19.lean` and created `Lean4Stage19/AxiomAudit.lean`; running full `lake build` now.
+Formalized and proved **Theorem 1.4** (`thm:stage19_simplicity_general`) and **Corollary 1.5** (`cor:stage19_four_families`) in Lean 4 with zero `sorry`s, strictly within `lean4_stage19/`.
+
+### Deliverables
+- [Theorem1_4.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/Theorem1_4.lean):
+  - **Step 1 (Inner realization of $D_s$):** `innerDerivGen`, `biderivBracket_innerDerivGen`, `innerDeriv_bracket_eq`, `partialDeriv_mem_ideal`, `iterate_ad_innerDerivGen` — proves $[v_s, f]_B = D_s(f)$ for $v_s = \sum_i C_{si} x_i^{(1)}$ whenever $C \cdot B = 1$.
+  - **Step 2 (Degree descent):** `totalDeg`, `quotSupport`, `quotDeg`, `degree_descent_step`, `exists_linear_mem_ideal` — descends any nonzero ideal $I \trianglelefteq \mathfrak{L}(\mathbf{n}; B)$ to a nonzero linear form $u = \sum_s \lambda_s x_s^{(1)} \in I$.
+  - **Step 3 (Quadratic capture):** `vecMul_ne_zero_of_left_inv`, `quad_mem_ideal` — proves $\mu = \lambda B \neq 0$ and captures $x_k^{(2)} \in I$ in both Case 3a ($\mu_k = 1$ via $x_k^{(3)}$) and Case 3b ($\mu_k = 0$ via $x_k^{(2)} x_t^{(1)}$).
+  - **Step 4 (Top-monomial capture):** `biderivBracket_quad_top`, `top_mem_ideal` — proves $[x_k^{(2)}, x^{(\boldsymbol{\tau})}]_B = x^{(\boldsymbol{\tau})} \in I$ via Lucas bitwise disjointness (`1 &&& (2^m - 1) = 1`, `1 &&& (2^m - 2) = 0`).
+  - **Step 5 (Full basis generation & simplicity):** `basis_mem_ideal_of_top_mem`, `ideal_eq_top_of_ne_bot`, `not_isLieAbelian`, `stage19_isSimple` (`LieAlgebra.IsSimple`), `stage19_center_eq_bot` (`LieAlgebra.center = ⊥`), `stage19_derivedSeries_one_eq_top` (`LieAlgebra.derivedSeries 1 = ⊤`), and bundled `theorem_1_4_simplicity`.
+  - **Corollary 1.5:** `shallowOrth_isSimple`, `decoupled_isSimple`, `coupled_isSimple`, `chainDet1_isSimple`.
+- [Lean4Stage19.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19.lean): Added `import Lean4Stage19.Theorem1_4`.
+- [AxiomAudit.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/AxiomAudit.lean): `#print axioms` audit for Theorem 1.4, Corollary 1.5, and Theorem 1.6 declarations.
+
+### Verification Gate Results
+1. `cd lean4_stage19 && lake build`: exited with code `0` (`Build completed successfully (1742 jobs)`), zero errors/warnings.
+2. `grep -rn "sorry\|admit\|axiom " lean4_stage19/Lean4Stage19/`: **0 matches**.
+3. `cd lean4_stage19 && lake env lean Lean4Stage19/AxiomAudit.lean`: exited with code `0`; every audited Theorem 1.4, Corollary 1.5, and Theorem 1.6 declaration depends solely on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`, or `[propext]` for the arithmetic recurrences).

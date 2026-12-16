@@ -1,0 +1,951 @@
+{
+  "schema_version": "1.0.0",
+  "project": "char2_lie_hunter / CF-WASM-DB-STAGE17",
+  "catalog_scope": {
+    "indexed_records": 2526,
+    "distinct_simple_classes": 1370,
+    "ordinary_simple_classes": 1326,
+    "simple_superalgebra_classes": 44,
+    "max_dimension": 512,
+    "stages": "1..17B"
+  },
+  "aliases": {
+    "dim": "d",
+    "dimension": "d",
+    "even_dim": "even_dim|odd_dim",
+    "odd_dim": "even_dim|odd_dim",
+    "super_split": "even_dim|odd_dim",
+    "grading": "even_dim|odd_dim",
+    "centroid": "centroid_dim",
+    "is_central_simple": "centroid_dim",
+    "derivations": "der_dim",
+    "min_der_dim": "der_dim",
+    "max_der_dim": "der_dim",
+    "two_closure": "two_closure_dim",
+    "p_envelope": "two_closure_dim",
+    "killing_rank": "kill_rk",
+    "killing": "kill_rk",
+    "q2": "q2_rad0",
+    "q2_radical_zero": "q2_rad0",
+    "e4": "e4_rk",
+    "exterior4_rank": "e4_rk",
+    "frobenius8": "frob8",
+    "weight_profile8": "wp8",
+    "filtration8": "series8",
+    "toral_cert": "ToralCert",
+    "toral": "ToralCert",
+    "dna": "lie_genome_256_barcode",
+    "c2dna": "C2DNA",
+    "carry_diag": "CarryDiag",
+    "carrydiag": "CarryDiag",
+    "F(g)": "desuperization_Fg",
+    "desuperization": "desuperization_Fg",
+    "fg": "desuperization_Fg",
+    "stage": "filter_stage_family",
+    "sub_stage": "filter_stage_family",
+    "family": "filter_stage_family",
+    "mechanism": "filter_stage_family",
+    "is_superalgebra": "even_dim|odd_dim",
+    "c2liedb": "binary_vault_format",
+    "c2tnsr": "binary_vault_format",
+    "backbone": "viz_canonical_backbone",
+    "laplacian": "viz_canonical_backbone",
+    "spine": "viz_canonical_backbone",
+    "helix": "viz_secondary_helices_sheets",
+    "sheet": "viz_secondary_helices_sheets",
+    "motifs": "viz_secondary_helices_sheets",
+    "subunits": "viz_tertiary_subunits_wings",
+    "zappa_szep": "viz_tertiary_subunits_wings",
+    "fano_wings": "viz_tertiary_subunits_wings",
+    "sandwich": "sandwich_loci_and_cocycles",
+    "cocycles": "sandwich_loci_and_cocycles",
+    "ramachandran": "viz_ramachandran_phase_plot",
+    "phase_plot": "viz_ramachandran_phase_plot",
+    "thermal_rank": "viz_ramachandran_phase_plot",
+    "stages_1_12f": "engine_pipeline_stages1_12f",
+    "hasse_schmidt": "engine_pipeline_stages1_12f",
+    "fermat_apn": "engine_pipeline_stages1_12f",
+    "lie_genome_256": "lie_genome_256_barcode",
+    "genome256": "lie_genome_256_barcode",
+    "dyadic_codons": "non_amino_dyadic_notation",
+    "f4_codons": "non_amino_dyadic_notation",
+    "phylogeny": "phylogenetic_clade_newick",
+    "newick": "phylogenetic_clade_newick",
+    "mutations": "jacobi_closed_mutations",
+    "engel_dedup": "cryptic_species_engel_dedup"
+  },
+  "entries": {
+    "panel_catalog_browser": {
+      "key": "panel_catalog_browser",
+      "category": "ui_panel",
+      "title": "Characteristic-2 Lie & Superalgebra Catalog Browser",
+      "badge_label": "Catalog Panel",
+      "intuitive_explanation": "Imagine building shapes out of Lego bricks where every switch only has two positions: 0 (off) and 1 (on), and flipping the same switch twice brings you right back to 0 (so 1 + 1 = 0). A 'simple' algebra in this two-state world is an unbreakable symmetry machine: you cannot split it into smaller independent pieces without breaking how all the parts connect. This browser lets you explore 2,526 verified symmetry machines across Stages 1 through 17B, grouped into 1,370 genuinely different unbreakable designs up to 512 building blocks wide.",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "At d = 8, psl_3(F_2) consists of 3-by-3 grids of 0s and 1s whose main diagonal adds up to 0 (modulo 2). Multiplying two grids A and B in both orders and adding them (A*B + B*A mod 2) always lands back inside those same 8 building blocks, and no smaller subset is trapped on its own.",
+        "filter_url": "/api/v1/algebras?name=psl_3&dim=8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "char(F) = 2,  [x, x] = 0,  [[x, y], z] + [[y, z], x] + [[z, x], y] = 0  over F_2",
+        "details": "Indexes 2,526 verified finite-dimensional GF(2)-Lie algebras and Lie superalgebras across Stages 1-17B (2,387 ordinary + 139 superalgebras), deduplicated via canonical invariant certificates and explicit isomorphism solvers into the 10-milestone waterfall [159, 249, 337, 343, 362, 657, 674, 718, 906, 1370] (1,326 ordinary simple GF(2)-Lie classes + 44 simple Lie superalgebras up to d <= 512).",
+        "references": [
+          "Strade (2004-2013), Simple Lie Algebras over Fields of Positive Characteristic, Vols. I-III.",
+          "Bouarroudj, Grozman, Lebedev, Leites, Shchepochkina (2015-2020), Simple Vectorial Lie Algebras in Characteristic 2 and their Superizations, arXiv:1510.07255.",
+          "char2_lie_hunter Stage 17B Master Taxonomy Report (stage17b_bglls_desuperization_and_1370_taxonomy.tex)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "panel_filter_bar": {
+      "key": "panel_filter_bar",
+      "category": "ui_panel",
+      "title": "Multi-Invariant Filter & DNA Search Controls",
+      "badge_label": "Filter Controls",
+      "intuitive_explanation": "With 2,526 symmetry machines in the vault, scrolling row by row would be like hunting for one trading card in a giant shoebox. These filter boxes let you narrow the list instantly by size (how many building blocks d it uses), which discovery stage found it, how many extra symmetries it allows, or its unique barcode string (Lie DNA). Every filter works both on the live edge API and offline right inside your browser.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Setting max_dim = 32, is_central_simple = true, and q2_rad0 = true immediately narrows small self-dual candidates and highlights both psl_4(F_2) (der_dim = 21) and Shen's exceptional gs(2) (der_dim = 20) at d = 14.",
+        "filter_url": "/api/v1/algebras?max_dim=32&is_central_simple=true&q2_rad0=true",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=sage"
+      },
+      "researcher_math": {
+        "formula_ascii": "S(Q) = { g in Catalog : pred_dim(g) & pred_inv(g) & prefix(C2DNA(g), q_dna) }",
+        "details": "Conjunctive predicate evaluation over Tier-1 fixed-stride metadata records (C2LIEDB1/C2LIEDB2) and /api/v1/index.json. Supports exact and range bounds on d, der_dim, centroid_dim, two_closure_dim, boolean flags (is_superalgebra, is_central_simple, q2_rad0), taxonomy facets (stage, sub_stage, family, mechanism), and prefix matching on C2DNA.",
+        "references": [
+          "CF-WASM-DB-STAGE17 API_V1_SPEC.md, Dual-Mode Edge & Static Range Query Specification."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "shen_gs",
+        "api_json": "/api/v1/proofs/shen_gs",
+        "static_json": "/api/v1/proofs/shen_gs.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "panel_tensor_inspector": {
+      "key": "panel_tensor_inspector",
+      "category": "ui_panel",
+      "title": "GF(2) Structure-Constant Tensor & Byte-Range Inspector",
+      "badge_label": "Tensor Inspector",
+      "intuitive_explanation": "A multiplication table tells you what happens when any two basic pieces meet. Because our numbers are only 0 and 1, we only need to list the pairs (i, j) whose combination produces a 1 in slot k. Instead of downloading a huge 18-megabyte vault, the inspector fetches just the exact slice of bytes for the one algebra you clicked and checks all three-way domino rules (the Jacobi check) right on the spot.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Clicking gs(2) fetches just its compact byte slice from stage_17.bin via an HTTP Range header, unpacks the nonzero [e_i, e_j] = sum c_{ij}^k e_k rules, and verifies all binom(14, 3) = 364 triples have 0 Jacobi errors.",
+        "filter_url": "/api/v1/algebras?id=stage17b_shen_gs2_d14",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=c2tnsr"
+      },
+      "researcher_math": {
+        "formula_ascii": "[e_i, e_j] = sum_{k=0}^{d-1} c_{ij}^k e_k (0 <= i < j < d, c_{ij}^k in GF(2));  s(e_m) in g_0 for odd e_m",
+        "details": "Reads C2TNSR01 slices via HTTP 206 Partial Content Range: bytes=byte_offset-(byte_offset+byte_len-1). Supports SparseTriplesU8 (3 bytes/triple for d <= 255), SparseTriplesU16 (6 bytes/triple for 256 <= d <= 512), and DenseBitPacked (ceil(d/64) u64 words per upper-triangular column), plus trailing quadratic squaring entries s(e_m) when odd_dim > 0.",
+        "references": [
+          "CF-WASM-DB-STAGE17 C2TNSR01 Binary Vault Specification (max pack <= 6.09 MiB <= 25.00 MiB Cloudflare Pages limit)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "shen_gs",
+        "api_json": "/api/v1/proofs/shen_gs",
+        "static_json": "/api/v1/proofs/shen_gs.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "d": {
+      "key": "d",
+      "category": "invariant_column",
+      "title": "Total Dimension (d)",
+      "badge_label": "d",
+      "intuitive_explanation": "Think of d as the number of independent directional arrows (or independent switches) inside the algebra. Because every switch in characteristic 2 can only be 0 or 1, an algebra of size d contains exactly 2^d total points, including the all-zero starting point. Smaller d means a compact symmetry puzzle; at d = 512, there are 2^512 states, so computers store only the interaction rules among the d main building blocks.",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "In psl_3(F_2), d = 8: there are 6 off-diagonal switches (one for each non-diagonal spot in a 3x3 grid) plus 2 independent zero-sum diagonal switches, giving 2^8 = 256 elements in total.",
+        "filter_url": "/api/v1/algebras?dim=8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=gap"
+      },
+      "researcher_math": {
+        "formula_ascii": "d = dim_{F_2}(g) = d_0 + d_1,   |g| = 2^d,   #Jacobi_triples = binom(d, 3) = d(d-1)(d-2)/6",
+        "details": "Vector-space dimension over GF(2). Over GF(2), Vaughan-Lee (2006) established that simple Lie algebras of dimension d <= 15 occur only at d in {3, 7, 8, 14, 15} (specifically W(1;2)^(1) at d=3, W(1;3)^(1) at d=7, psl_3(F_2) at d=8, psl_4(F_2) and gs(2) at d=14, and W(1;4)^(1) plus Skryabin/Hamiltonian classes at d=15).",
+        "references": [
+          "Vaughan-Lee (2006), Simple Lie algebras of low dimension over GF(2), LMS J. Comput. Math. 9, 174-192."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "chevalley_psl",
+        "api_json": "/api/v1/proofs/chevalley_psl",
+        "static_json": "/api/v1/proofs/chevalley_psl.json",
+        "static_pdf": "/assets/proofs/chevalley_psl.pdf"
+      }
+    },
+    "even_dim|odd_dim": {
+      "key": "even_dim|odd_dim",
+      "category": "invariant_column",
+      "title": "Superalgebra Parity Split (even_dim | odd_dim)",
+      "badge_label": "d0|d1",
+      "intuitive_explanation": "In a Lie superalgebra, the building blocks are sorted into two teams: Team Even (d_0 blocks) and Team Odd (d_1 blocks). Two Even blocks combine into an Even block, an Even and an Odd block combine into an Odd block, and two Odd blocks team up to land back in Team Even! Even better, in characteristic 2, each Odd block also has its own 'self-square' button s(v) that jumps straight into Team Even.",
+      "concrete_example": {
+        "algebra_id": "stage17_osp1_2_d5",
+        "algebra_name": "osp(1|2)",
+        "dimension": 5,
+        "walkthrough": "In osp(1|2) over GF(2), the split is 3|2 (d = 5): 3 Even blocks and 2 Odd blocks (v_1, v_2). Pressing the self-square button on v_1 gives the first Even block s(v_1) = e_0, squaring v_2 gives s(v_2) = e_1, and combining v_1 with v_2 gives the third Even block e_2.",
+        "filter_url": "/api/v1/algebras?is_superalgebra=true",
+        "tensor_url": "/api/v1/algebras/stage17_osp1_2_d5/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "g = g_0 (+) g_1,  d = d_0 + d_1;  s: g_1 -> g_0,  s(a*x) = a^2 s(x),  s(x+y) = s(x) + s(y) + [x,y],  [s(x), z] = [x, [x, z]]",
+        "details": "Over a field of characteristic 2, a Lie superalgebra cannot be defined solely via a bilinear bracket because (-1)^{p(x)p(y)} === +1 (mod 2) collapses graded skew-symmetry! Instead (Lebedev-Leites / BGLLS), g = g_0 (+) g_1 carries an ordinary Lie algebra g_0, a g_0-module g_1, and a quadratic squaring map s: g_1 -> g_0 whose polarization [x, y] := s(x+y) + s(x) + s(y) satisfies ad_{s(x)} = (ad_x)^2 on all of g.",
+        "references": [
+          "Bouarroudj, Lebedev, Leites, Shchepochkina (2015), Classifications of simple Lie superalgebras in characteristic 2, IMRN / arXiv:1407.1695."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "bglls_desuperization",
+        "api_json": "/api/v1/proofs/bglls_desuperization",
+        "static_json": "/api/v1/proofs/bglls_desuperization.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "centroid_dim": {
+      "key": "centroid_dim",
+      "category": "invariant_column",
+      "title": "Centroid Dimension (centroid_dim & Central Simplicity)",
+      "badge_label": "centroid_dim",
+      "intuitive_explanation": "Suppose a symmetry machine looks like it uses 14 switches, but secretly it is just a 7-switch machine running on larger 2-bit 'super-numbers' (the four-element field F_4 instead of F_2). The centroid measures how big that hidden number system is. When centroid_dim equals 1, there is no hidden larger number system: the algebra is genuinely built over F_2 itself (called 'central-simple') and stays unbreakable even if you upgrade your number system.",
+      "concrete_example": {
+        "algebra_id": "stage04_h2_1_3_d14",
+        "algebra_name": "H(2;(1,3))^(2)",
+        "dimension": 14,
+        "walkthrough": "Compare two 14-dimensional algebras: Shen's gs(2) has centroid_dim = 1 (truly 14-dimensional and central-simple), whereas H(2;(1,3))^(2) has centroid_dim = 2 because it is secretly the 7-dimensional Zassenhaus algebra W(1;3)^(1) tensored with F_4!",
+        "filter_url": "/api/v1/algebras?dim=14&is_central_simple=true",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "C(g) = { T in End_{F_2}(g) : T([x, y]) = [T(x), y] = [x, T(y)] for all x, y in g }",
+        "details": "By Schur's Lemma for simple non-abelian Lie algebras ([g, g] = g), the centroid C(g) is a finite field extension F_{2^k} of F_2 with k = centroid_dim dividing d, and g is central-simple over F_{2^k} of dimension d/k. Central simplicity over F_2 (meaning g tensor_{F_2} K remains simple over the algebraic closure K = bar{F}_2) holds if and only if g is simple and centroid_dim == 1.",
+        "references": [
+          "Jacobson (1962), Lie Algebras, Ch. X (Centroid and Central Simplicity).",
+          "Strade (2004), Simple Lie Algebras over Fields of Positive Characteristic, Vol. I, Sec. 1.2."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "zassenhaus_witt",
+        "api_json": "/api/v1/proofs/zassenhaus_witt",
+        "static_json": "/api/v1/proofs/zassenhaus_witt.json",
+        "static_pdf": "/assets/proofs/zassenhaus_witt.pdf"
+      }
+    },
+    "der_dim": {
+      "key": "der_dim",
+      "category": "invariant_column",
+      "title": "Derivation Algebra Dimension (der_dim)",
+      "badge_label": "der_dim",
+      "intuitive_explanation": "Every piece x inside an algebra creates an 'internal nudge' on all other pieces by combining with them. Sometimes there are ALSO 'outside nudges' (outer derivations) that obey the exact same product rule without coming from any single piece inside the algebra. der_dim counts the total number of valid nudges (inside plus outside). Comparing der_dim against d tells you immediately how many extra outside symmetries the algebra has!",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "At d = 14, psl_4(F_2) and Shen's gs(2) have the exact same size (d = 14), the same centroid (1), and the same Killing rank (0) -- yet der_dim tells them apart instantly: psl_4(F_2) has der_dim = 21 (7 outer derivations), while gs(2) has der_dim = 20 (6 outer derivations)!",
+        "filter_url": "/api/v1/algebras?dim=14&min_der_dim=20&max_der_dim=21",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "Der(g) = { D in gl(g) : D([x, y]) = [D(x), y] + [x, D(y)] };   Out(g) = Der(g) / ad(g),  dim Out(g) = der_dim - d (when Z(g) = 0)",
+        "details": "Computed as the nullity over GF(2) of the linear Leibniz constraint matrix of size (binom(d,2)*d) x d^2. Because Z(g) = 0 for every simple non-abelian Lie algebra, ad(g) ~= g embeds of dimension d inside Der(g), so der_dim >= d and (der_dim - d) equals dim H^1(g; g), a primary isomorphism invariant separating Cartan-type deforms from classical quotients.",
+        "references": [
+          "Farnsteiner (1988), Derivations and central extensions of finitely generated graded Lie algebras, J. Algebra 118.",
+          "Bouarroudj et al. (2015), arXiv:1301.2781 (Cohomology and derivations in char 2)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "shen_gs",
+        "api_json": "/api/v1/proofs/shen_gs",
+        "static_json": "/api/v1/proofs/shen_gs.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "two_closure_dim": {
+      "key": "two_closure_dim",
+      "category": "invariant_column",
+      "title": "Restricted 2-Closure Dimension (two_closure_dim)",
+      "badge_label": "two_closure_dim",
+      "intuitive_explanation": "In characteristic-2 arithmetic, doing the exact same internal nudge TWICE in a row (nudging, then nudging again by the same piece) magically still obeys the algebra's product rule! Sometimes that double-nudge matches a single nudge already inside the algebra; when that always happens, two_closure_dim equals d. When double-nudges create brand-new operations outside the algebra, two_closure_dim grows larger than d and measures how many extra double-nudge layers are needed to close the loop.",
+      "concrete_example": {
+        "algebra_id": "stage02_w1_3_derived_d7",
+        "algebra_name": "W(1;3)^(1)",
+        "dimension": 7,
+        "walkthrough": "For psl_3(F_2) (d = 8), every double-nudge stays inside the original 8 operations, so two_closure_dim = 8 (it is 'restricted'). For the 7-dimensional Zassenhaus algebra W(1;3)^(1), repeatedly squaring the shift operator creates 3 new outer operations, raising two_closure_dim to 10!",
+        "filter_url": "/api/v1/algebras?two_closure_dim=10",
+        "tensor_url": "/api/v1/algebras/stage02_w1_3_derived_d7/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "g_[2] = Span_{F_2}{ (ad_x)^{2^r} : x in g, r >= 0 } subset Der(g);   g is restricted iff two_closure_dim == d",
+        "details": "In characteristic p = 2, (ad_x)^2([y, z]) = [x, [x, [y, z]]] = [[x,[x,y]], z] + 2[[x,y],[x,z]] + [y, [x,[x,z]]] === [(ad_x)^2 y, z] + [y, (ad_x)^2 z] (mod 2), so (ad_x)^{2^r} is always a derivation of g! The minimal p-envelope g_[2] inside Der(g) has dimension d <= two_closure_dim <= der_dim.",
+        "references": [
+          "Strade & Farnsteiner (1988), Modular Lie Algebras and Their Representations, Ch. 2 (Restricted Lie Algebras and p-Envelopes)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "zassenhaus_witt",
+        "api_json": "/api/v1/proofs/zassenhaus_witt",
+        "static_json": "/api/v1/proofs/zassenhaus_witt.json",
+        "static_pdf": "/assets/proofs/zassenhaus_witt.pdf"
+      }
+    },
+    "kill_rk": {
+      "key": "kill_rk",
+      "category": "invariant_column",
+      "title": "Killing Form Rank (kill_rk)",
+      "badge_label": "kill_rk",
+      "intuitive_explanation": "In ordinary school numbers, mathematicians test if an algebra is unbreakable by bouncing signals around a loop (nudge by x, nudge by y, and add up which pieces land back on themselves) -- called the Killing form. In our 0-and-1 world, whenever a loop bounces back an EVEN number of times, those pairs cancel out to 0! That means truly unbreakable characteristic-2 algebras routinely have kill_rk = 0, breaking the classic textbook test completely.",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "In sl_3, the classical trace formula multiplies by 2*n = 6. Modulo 2, 6 is 0! As a result, psl_3(F_2) (d = 8), psl_4(F_2) (d = 14), and Shen's gs(2) (d = 14) are all 100% simple yet have kill_rk = 0!",
+        "filter_url": "/api/v1/algebras?dim=8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "B_Kill(x, y) = Tr_{F_2}(ad_x o ad_y),   kill_rk = rank_{F_2}(B_Kill(e_i, e_j))_{0 <= i,j < d}",
+        "details": "Cartan's criterion (g semisimple <=> B_Kill non-degenerate) fails dramatically in characteristic 2: dual Coxeter numbers h^v that are even mod 2 annihilate B_Kill identically on Chevalley quotients (e.g., A_{n-1} has 2n === 0 mod 2 for all n), and vectorial/Cartan-type families have nilpotent top filtrations forcing kill_rk = 0 or strictly degenerate even ranks.",
+        "references": [
+          "Seligman (1967), Modular Lie Algebras, Ergebnisse der Mathematik Vol. 40.",
+          "Garibaldi, Premet, Vavilov (char 2 Killing & trace form degeneracy phenomena)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "chevalley_psl",
+        "api_json": "/api/v1/proofs/chevalley_psl",
+        "static_json": "/api/v1/proofs/chevalley_psl.json",
+        "static_pdf": "/assets/proofs/chevalley_psl.pdf"
+      }
+    },
+    "q2_rad0": {
+      "key": "q2_rad0",
+      "category": "invariant_column",
+      "title": "Non-Degenerate Invariant Symmetric Form Flag (q2_rad0)",
+      "badge_label": "q2_rad0",
+      "intuitive_explanation": "Even when the standard echo test (kill_rk) collapses to zero because pairs cancel out, an algebra can still own a hidden 'balanced mirror' -- a custom dot-product pairing between pieces that respects every combination rule and never goes blind on any nonzero piece. When q2_rad0 is true, such a zero-blind-spot mirror exists (the algebra is self-dual as a module over itself); when false, no balanced mirror can exist.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Even though kill_rk = 0 on both psl_3(F_2) (d = 8) and Shen's gs(2) (d = 14), solving the linear invariance equations reveals a unique full-rank (rank 8 and rank 14) symmetric invariant form on each, so q2_rad0 = true -- whereas W(1;3)^(1) (d = 7) has q2_rad0 = false!",
+        "filter_url": "/api/v1/algebras?max_dim=32&is_central_simple=true&q2_rad0=true",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "q2_rad0 == true  <=>  exists B in Sym^2(g*) : B([x, z], y) + B(x, [z, y]) = 0  and  Rad(B) = {x : B(x, g) = 0} = {0}",
+        "details": "For a simple GF(2)-Lie algebra g, any nonzero ad-invariant symmetric bilinear form B has Rad(B) an ideal of g, hence Rad(B) = 0 (so g ~= g* as an ad(g)-module!). Equivalently, the space InvSym^2(g*) solved over GF(2) is non-trivial (of dimension centroid_dim when central-simple). Notice that on alternating forms (B(x,x)=0), non-degeneracy requires d even, whereas non-alternating symmetric forms (such as Tr(X*Y) on psl_3(F_2) at d=8) can also have full rank!",
+        "references": [
+          "Bouarroudj, Krutov, Leites, Shchepochkina (2018), Non-degenerate invariant (super)symmetric bilinear forms on simple Lie (super)algebras, Algebras Represent. Theory 21."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "shen_gs",
+        "api_json": "/api/v1/proofs/shen_gs",
+        "static_json": "/api/v1/proofs/shen_gs.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "e4_rk": {
+      "key": "e4_rk",
+      "category": "invariant_column",
+      "title": "Degree-4 Exterior / Multilinear Invariant Rank (e4_rk)",
+      "badge_label": "e4_rk",
+      "intuitive_explanation": "Sometimes two algebras tie on simple two-piece measurements, so we test how groups of FOUR pieces interlock at the same time. Think of checking how many independent four-cornered tetrahedron patterns lock together cleanly inside the algebra's rules. That count is e4_rk, and it stays completely unchanged no matter how someone scrambles or relabels the switches.",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "On psl_3(F_2) (d = 8), contracting the invariant symmetric form with the bracket tensor produces a non-trivial alternating 3-cocycle omega(x,y,z) = B([x,y], z) whose coboundary/4-form rank profile distinguishes classical matrix families from filtered Cartan prolongs of matching dimension.",
+        "filter_url": "/api/v1/algebras?dim=8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "e4_rk = rank_{F_2}( Phi_4 : Lambda^2(g) -> Lambda^2(g)* / Koszul degree-4 ad-invariant contraction )",
+        "details": "Basis-independent rank invariant extracted from degree-4 multilinear contractions of the structure tensor c_{ij}^k (and ad-invariant 4-cochain coboundary kernels in C^4(g; F_2)), providing polynomial-time isomorphism separation when (d, der_dim, two_closure_dim, kill_rk) collide on large Stage 13-17 strata.",
+        "references": [
+          "char2_lie_hunter Canonical Invariant Pipeline (Stages 13F-17B Deduplication Specification)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "frob8": {
+      "key": "frob8",
+      "category": "invariant_column",
+      "title": "8-Component Adjoint Frobenius Spectrum Profile (frob8)",
+      "badge_label": "frob8",
+      "intuitive_explanation": "If you tap a bell, the sound frequencies it rings at depend only on the bell's true shape, not on which direction you hold it. Similarly, we sample elements of the algebra and measure how their internal nudge matrices behave under repeated squaring (1, 2, 4, 8 steps). Summarizing those ring-patterns into an 8-slot tally gives frob8 -- an instant acoustic signature of the algebra!",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Even if someone scrambles the 14 basis vectors of gs(2) by an arbitrary invertible 14x14 GF(2) matrix, the distribution of ranks of (ad_x)^{2^r} across elements remains identical, giving a basis-invariant 8-slot fingerprint.",
+        "filter_url": "/api/v1/algebras?id=stage17b_shen_gs2_d14",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "frob8(g) = [ h_0, h_1, ..., h_7 ],  aggregating rank((ad_x)^{2^r}) & charpoly(ad_x) invariants (r = 0..7)",
+        "details": "8-component basis-invariant spectral summary of the adjoint Frobenius powers (ad_x)^{2^r} and nilpotency/semisimple Jordan heights over GF(2). Note from Stage 15D reconciliation: 7 legacy Stage 13F records at d = 126 (2) and d = 254 (5) originally omitted frob8 and were certified via Stage 15D isomorphism audit.",
+        "references": [
+          "char2_lie_hunter Stage 15D & Stage 17B Cross-Stage Audit Report (stage17_cross_stage_audit_report.json)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "wp8": {
+      "key": "wp8",
+      "category": "invariant_column",
+      "title": "8-Slot Bracket Weight & Centralizer Profile (wp8)",
+      "badge_label": "wp8",
+      "intuitive_explanation": "Some pieces inside an algebra commute quietly with lots of neighbors, while others spark reactions with almost everything they touch. wp8 counts how 'chatty' or 'quiet' the elements and subspaces are across 8 canonical buckets, creating a quick neighborhood map of who reacts with whom.",
+      "concrete_example": {
+        "algebra_id": "stage02_w1_3_derived_d7",
+        "algebra_name": "W(1;3)^(1)",
+        "dimension": 7,
+        "walkthrough": "In W(1;3)^(1) (d = 7), high divided-power monomials have wider centralizers (nilpotent ad-actions) than semisimple elements, producing a distinct wp8 centralizer-rank histogram compared to classical Chevalley algebras.",
+        "filter_url": "/api/v1/algebras?dim=7",
+        "tensor_url": "/api/v1/algebras/stage02_w1_3_derived_d7/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "wp8(g) = canonical 8-tuple of ad-rank / centralizer-dimension moments & Weisfeiler refinement invariants",
+        "details": "Captures the distribution of dim C_g(x) = d - rank(ad_x) and iterated 2-step bracket image dimensions across canonical subspace strata, refined to remain invariant under GL(d, F_2) basis changes.",
+        "references": [
+          "Eick (2010), Some new simple Lie algebras in characteristic 2, J. Symbolic Comput. 45 (centralizer rank invariants)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "zassenhaus_witt",
+        "api_json": "/api/v1/proofs/zassenhaus_witt",
+        "static_json": "/api/v1/proofs/zassenhaus_witt.json",
+        "static_pdf": "/assets/proofs/zassenhaus_witt.pdf"
+      }
+    },
+    "series8": {
+      "key": "series8",
+      "category": "invariant_column",
+      "title": "8-Step Derived, Lower-Central & Subalgebra Filtration Tuple (series8)",
+      "badge_label": "series8",
+      "intuitive_explanation": "If you repeatedly combine all pairs of pieces in an algebra, does the collection shrink step by step down to nothing, get stuck halfway, or regenerate the entire algebra every single time? series8 records 8 step-by-step size measurements of the algebra and its derivation/2-closure layers so you can see right away whether it is completely unbreakable (perfect) or has outer layers that peel off first.",
+      "concrete_example": {
+        "algebra_id": "stage02_w1_3_derived_d7",
+        "algebra_name": "W(1;3)^(1)",
+        "dimension": 7,
+        "walkthrough": "On W(1;3)^(1) itself, [g, g] = g stays at 7 forever ([7, 7, 7, ...]), whereas on its ambient 10-dimensional derivation algebra Der(W(1;3)^(1)), peeling derived layers drops 10 -> 8 -> 7 -> 7!",
+        "filter_url": "/api/v1/algebras?dim=7",
+        "tensor_url": "/api/v1/algebras/stage02_w1_3_derived_d7/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "series8(g) = (dim g^(0), dim g^(1), dim g^(2), dim g^3, dim Der(g)^(1), dim Der(g)^(2), dim g_[2]^(1), dim Z(Der(g)))",
+        "details": "8-integer structural filtration tuple combining the derived series g^(k+1) = [g^(k), g^(k)], lower central series g^{k+1} = [g, g^k], and the derived series of Der(g) and the restricted 2-closure g_[2]. Instantly diagnoses perfection (g^(1) == d) and solvable/abelian outer derivation towers Der(g)/g.",
+        "references": [
+          "Strade (2004), Simple Lie Algebras over Fields of Positive Characteristic, Vol. I (Derived & Weisfeiler filtrations)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "zassenhaus_witt",
+        "api_json": "/api/v1/proofs/zassenhaus_witt",
+        "static_json": "/api/v1/proofs/zassenhaus_witt.json",
+        "static_pdf": "/assets/proofs/zassenhaus_witt.pdf"
+      }
+    },
+    "ToralCert": {
+      "key": "ToralCert",
+      "category": "invariant_column",
+      "title": "Maximal Torus & Root-Space Certificate (ToralCert)",
+      "badge_label": "ToralCert",
+      "intuitive_explanation": "Inside every complex symmetry machine, researchers hunt for a set of 'steady compass needles' (a torus) -- special elements that commute peacefully with one another and sort the rest of the algebra into neat directional lanes (root spaces), without ever decaying to zero when squared. ToralCert records how many steady compass needles fit inside at once and the sizes of the lanes they organize.",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "In psl_3(F_2) (d = 8), the 2 diagonal trace-zero switches commute with each other and satisfy (ad_h)^2 = ad_h, forming a 2-dimensional split torus over GF(2) (or over F_4 for non-split maximal tori) that decomposes the 6 off-diagonal switches into root spaces.",
+        "filter_url": "/api/v1/algebras?id=stage01_psl3_f2_d8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "T subset g_[2] abelian with x^[2] in T non-nilpotent;  g = C_g(T) (+) bigoplus_{alpha != 0} g_alpha,  TR(g) = max_T dim T",
+        "details": "Records the certified toral rank, centralizer dimension dim C_g(T), and root-space multiplicity partition of a maximal torus T inside the 2-envelope g_[2]. Crucial in Premet-Strade and Skryabin theory (absolute toral rank TR(g)) for distinguishing non-alternating Hamiltonian, Melikyan/Frank, and Cartan-prolong deformations in characteristic 2.",
+        "references": [
+          "Skryabin (1998), Toral rank one simple Lie algebras in low characteristics, J. Algebra 200.",
+          "Premet & Strade (1997-2006), Classification of finite dimensional simple Lie algebras in prime characteristics."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "chevalley_psl",
+        "api_json": "/api/v1/proofs/chevalley_psl",
+        "static_json": "/api/v1/proofs/chevalley_psl.json",
+        "static_pdf": "/assets/proofs/chevalley_psl.pdf"
+      }
+    },
+    "C2DNA": {
+      "key": "C2DNA",
+      "category": "invariant_column",
+      "title": "256-Bit Algebraic Barcode (LieGenome256) & Non-Amino-Acid F4-Dyadic Operons",
+      "badge_label": "C2DNA",
+      "intuitive_explanation": "Two builders can wire the exact same characteristic-2 gearbox using completely scrambled wire numbers, making their multiplication tables look unrecognizable at first glance. LieGenome256 solves that by measuring four coordinate-free trait groups -- overall size and symmetry shell (Locus 0), squaring behavior and quiet sandwich pockets (Locus 1), pairing forms and flex capacity (Locus 2), and multi-step echo depths (Locus 3) -- and writing them in base-4 digits 0, 1, 2, 3 instead of biological amino-acid letters that would clash with algebra names like A_n, D_n, E_8, W, H, and K.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "At d = 14, psl_4(F_2) carries prefix C2DNA:D014-S00-C01-DER021-TC014-K00-Q1, whereas Shen's gs(2) carries prefix C2DNA:D014-S00-C01-DER020-TC017-K00-Q1 -- proving in microseconds they cannot be isomorphic!",
+        "filter_url": "/api/v1/algebras?dna=C2DNA:D014-S00-C01",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "C2DNA(g) = 'C2DNA:D{d:03d}-S{odd:02d}-C{cent:02d}-DER{der:03d}-TC{tc:03d}-K{kill:02d}-Q{q2}-{hash16}'",
+        "details": "Hierarchical GL(d, F_2)-invariant canonical key. Prefix filtering (?dna=C2DNA:D014-S00-C01) enables rapid stratum queries by invariant prefix, while matching C2DNA buckets trigger exact constructive Hom/Iso backtracking in char2_lie_hunter (--audit-stage17-all) to certify the exact 1,370 isomorphism classes (resolving 9 W5 merges and 31 cross-stage merges).",
+        "references": [
+          "char2_lie_hunter Stage 17 Cross-Stage Deduplication Engine (discoveries/stage17_cross_stage_audit_report.json)."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "CarryDiag": {
+      "key": "CarryDiag",
+      "category": "invariant_column",
+      "title": "Stage 16 Binary Carry-Diagonal Cohomology Twist (CarryDiag)",
+      "badge_label": "CarryDiag",
+      "intuitive_explanation": "Think about adding two numbers in binary, like 011 + 001 = 100: when two 1s meet in the same column, they write down a 0 and kick a 'carry' 1 over to the next column! In characteristic-2 polynomial algebras, regular exponents get stuck whenever binary carries happen, so mathematicians use 'divided powers' sorted by binary bit-patterns. CarryDiag tracks special diagonal carry-twists that bend the bracket rules just enough to create brand-new unbreakable algebras without breaking the three-way domino rule.",
+      "concrete_example": {
+        "algebra_id": "stage16_wk4_carry_d30",
+        "algebra_name": "wk(4;a)_carry",
+        "dimension": 30,
+        "walkthrough": "In Stage 16, tracking CarryDiag cocycles unlocked the identification linking Weisfeiler-Kac wk(4) deformations directly to the derived desuperization F(mb(3;1^5|8))^(1)!",
+        "filter_url": "/api/v1/algebras?mechanism=CarryDiag",
+        "tensor_url": "/api/v1/proofs/stage16_carrydiag"
+      },
+      "researcher_math": {
+        "formula_ascii": "x^{(a)} * x^{(b)} = binom(a+b, a) mod 2 * x^{(a+b)},   binom(a+b, a) === 1 (mod 2) <=> (a & b) == 0 (Lucas's Theorem)",
+        "details": "By Lucas's Theorem mod 2, divided-power multiplication in O(m; N) vanishes precisely when binary addition of multi-indices a and b produces a carry bit ((a & b) != 0). Stage 16 CarryDiag formalizes diagonal 2-cocycles concentrated along carry-boundary strata in H^2(g; g) and establishes the structural bridge wk(4) -> F(mb(3; 1^5|8))^(1).",
+        "references": [
+          "char2_lie_hunter Companion Manuscript: stage16_carrydiag_and_wk4_mb38_theorems.tex.",
+          "Weisfeiler & Kac (1971), Exponentials in Lie algebras of characteristic p, Izv. Akad. Nauk SSSR."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "stage16_carrydiag",
+        "api_json": "/api/v1/proofs/stage16_carrydiag",
+        "static_json": "/api/v1/proofs/stage16_carrydiag.json",
+        "static_pdf": "/assets/proofs/stage16_carrydiag_and_wk4_mb38_theorems.pdf"
+      }
+    },
+    "desuperization_Fg": {
+      "key": "desuperization_Fg",
+      "category": "invariant_column",
+      "title": "BGLLS Desuperization Functor F(g) & F(g)^(1)",
+      "badge_label": "F(g)",
+      "intuitive_explanation": "Here is one of the coolest magic tricks in characteristic-2 math! In normal arithmetic, you can never erase the team badges (Even vs. Odd) on a superalgebra because Odd pieces obey opposite plus/minus sign rules from Even pieces. Because +1 and -1 are THE EXACT SAME NUMBER when 1 + 1 = 0, you CAN peel off the Even/Odd team badges in characteristic 2! That badge-erasing machine is called F(g): it turns Lie superalgebras directly into brand-new ordinary Lie algebras that could never exist in any other number system!",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Take the (6|8)-dimensional Z/2Z-graded superalgebra bgl_gs2(6|8) and apply F(g) to forget the Even/Odd labels while setting [x, x] = 0: out pops the 14-dimensional simple ordinary Lie algebra gs(2)! Across Stage 17B, applying F(g) and passing to derived subalgebras F(g)^(1) adds 652 verified ordinary simple classes to the 1,370-class taxonomy.",
+        "filter_url": "/api/v1/algebras?stage=17",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "F: LieSuperAlg_{F_2} -> LieAlg_{F_2},  F(g_0 (+) g_1) = g_0 (+) g_1  with  [x, y]_{F(g)} = s(x+y) + s(x) + s(y) for x,y in g_1, [z, z]_{F(g)} = 0",
+        "details": "In characteristic 2, forgetting the Z/2Z-grading of a Lie superalgebra (g_0 (+) g_1, s) and retaining only the polarized alternating bracket [x, y] (discarding the diagonal squaring values s(x) while keeping [x, y] = s(x+y)+s(x)+s(y)) automatically satisfies [z, z] = 0 and the ordinary Jacobi identity! Passing to the derived subalgebra F(g)^(k) yields hundreds of non-classical simple GF(2)-Lie algebras (652 distinct Stage 17B BGLLS classes up to d <= 512).",
+        "references": [
+          "Bouarroudj, Grozman, Lebedev, Leites, Shchepochkina (2020), Simple Vectorial Lie Algebras in Characteristic 2 and their Superizations, SIGMA / arXiv:1510.07255.",
+          "char2_lie_hunter Companion Manuscript: stage17b_bglls_desuperization_and_1370_taxonomy.tex."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "bglls_desuperization",
+        "api_json": "/api/v1/proofs/bglls_desuperization",
+        "static_json": "/api/v1/proofs/bglls_desuperization.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "filter_stage_family": {
+      "key": "filter_stage_family",
+      "category": "filter_control",
+      "title": "Stage (1-17B), Family & Construction Mechanism Filters",
+      "badge_label": "Stage / Family",
+      "intuitive_explanation": "The 2,526 algebras were discovered and verified in 17 organized expeditions (Stages 1 through 17B): starting with classic grid algebras (Stage 1), polynomial shift algebras (Stages 2-8), subtle carry-bit deformations (Stages 9-16), and badge-erased superalgebras (Stage 17B). Filtering by Stage, Family, or Mechanism lets you zoom straight into one expedition or compare how two different construction recipes land on the exact same algebra.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Filtering stage=17 isolates the 652 explicit Stage 17B BGLLS bit-packed desuperization tensors; filtering family=chevalley_psl isolates classical projective special linear quotients.",
+        "filter_url": "/api/v1/algebras?stage=17&limit=25",
+        "tensor_url": "/api/v1/proofs/taxonomy_stage17_overview"
+      },
+      "researcher_math": {
+        "formula_ascii": "10-Milestone Deduplicated Waterfall: [159, 249, 337, 343, 362, 657, 674, 718, 906, 1370]",
+        "details": "Stages 1-16C yield 674 distinct ordinary simple GF(2)-Lie classes; Stage 17B BGLLS constructors add 652 distinct ordinary simple classes (total 1,326 ordinary) plus 44 simple Lie superalgebras = 1,370 strictly distinct simple structures up to d <= 512 (with 9 W5 merges and 31 cross-stage merges reconciled).",
+        "references": [
+          "discoveries/stage17_master_1370_registry.json & stage17_cross_stage_audit_report.json."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "viz_commutator_heatmap": {
+      "key": "viz_commutator_heatmap",
+      "category": "visualization_mode",
+      "title": "Visualization Mode: GF(2) Bracket Sparsity & Grading Heatmap",
+      "badge_label": "Bracket Heatmap",
+      "intuitive_explanation": "Picture a d-by-d checkerboard where row i and column j light up whenever combining switch i with switch j produces a nonzero result, colored by which output slots light up. Diagonal stripes reveal step-by-step polynomial gradings, while four neat corner rectangles jump right out whenever an algebra splits into Even and Odd super-teams!",
+      "concrete_example": {
+        "algebra_id": "stage17_psl3_1_super_d14",
+        "algebra_name": "psl(3|1)",
+        "dimension": 14,
+        "walkthrough": "Switching to Bracket Heatmap on psl(3|1) illuminates the 8x8 Even-Even top-left block, 6x6 Odd-Odd bottom-right block landing in indices 0..7, and 8x6 off-diagonal Even-Odd blocks.",
+        "filter_url": "/api/v1/algebras?id=stage17_psl3_1_super_d14",
+        "tensor_url": "/api/v1/algebras/stage17_psl3_1_super_d14/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "M_{i,j} = popcount(c_{ij}^*) = |{ k : c_{ij}^k = 1 }|,   density = nnz_brackets / (binom(d, 2) * d)",
+        "details": "Renders the upper/symmetric support and Hamming weight of [e_i, e_j] across 0 <= i, j < d directly from unpacked C2TNSR01 columns without materializing O(d^3) dense floats in browser RAM.",
+        "references": [
+          "CF-WASM-DB-STAGE17 Web Studio Low-RAM Canvas Renderer."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "bglls_desuperization",
+        "api_json": "/api/v1/proofs/bglls_desuperization",
+        "static_json": "/api/v1/proofs/bglls_desuperization.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "viz_ad_spectrum_graph": {
+      "key": "viz_ad_spectrum_graph",
+      "category": "visualization_mode",
+      "title": "Visualization Mode: Adjoint Action Directed Graph & Root Lanes",
+      "badge_label": "Adjoint Graph",
+      "intuitive_explanation": "Pick one favourite switch x and watch where it pushes every other switch in the algebra! Drawing an arrow from j to k whenever [x, e_j] turns on e_k shows chains that dead-end at zero (nilpotent chains) versus closed loops that cycle forever (toral compass lanes).",
+      "concrete_example": {
+        "algebra_id": "stage01_psl3_f2_d8",
+        "algebra_name": "psl_3(F_2)",
+        "dimension": 8,
+        "walkthrough": "Selecting diagonal basis element e_6 = E_{00} + E_{11} in psl_3(F_2) highlights the 4 root vectors fixed with eigenvalue 1 ((ad_{e_6})^2 = ad_{e_6}) and the 4 vectors in its centralizer kernel.",
+        "filter_url": "/api/v1/algebras?id=stage01_psl3_f2_d8",
+        "tensor_url": "/api/v1/algebras/stage01_psl3_f2_d8/download?format=json"
+      },
+      "researcher_math": {
+        "formula_ascii": "G(x) = (V = {0..d-1}, E = { (j -> k) : [x, e_j]_k = 1 }),   ad_x in End_{F_2}(g)",
+        "details": "Visualizes the sparse directed adjacency graph of ad_x for basis or user-selected bitmask vectors x in GF(2)^d, highlighting generalized root spaces and Jordan nilpotency chains.",
+        "references": [
+          "Strade & Farnsteiner (1988), Modular Lie Algebras and Their Representations, Ch. 1-2."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "chevalley_psl",
+        "api_json": "/api/v1/proofs/chevalley_psl",
+        "static_json": "/api/v1/proofs/chevalley_psl.json",
+        "static_pdf": "/assets/proofs/chevalley_psl.pdf"
+      }
+    },
+    "viz_stage_waterfall": {
+      "key": "viz_stage_waterfall",
+      "category": "visualization_mode",
+      "title": "Visualization Mode: Stage 1-17B 1,370-Class Taxonomy Waterfall",
+      "badge_label": "Stage Waterfall",
+      "intuitive_explanation": "When explorers map an island from different coastlines, two teams sometimes name the exact same mountain peak twice. The Waterfall chart shows how 2,526 raw algebra constructions across 17 stages merge together after checking C2DNA barcodes and exact disguises, climbing cleanly through 10 verified milestones up to 1,370 truly distinct simple algebras.",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "Follows the exact certified 10-step cumulative curve 159 -> 249 -> 337 -> 343 -> 362 -> 657 -> 674 -> 718 -> 906 -> 1370 after removing 9 W5 duplicates and 31 cross-stage duplicates.",
+        "filter_url": "/api/v1/algebras?sort=stage",
+        "tensor_url": "/api/v1/proofs/taxonomy_stage17_overview"
+      },
+      "researcher_math": {
+        "formula_ascii": "1,370 = 674 (Stage 1-16C ordinary) + 652 (Stage 17B BGLLS ordinary) + 44 (simple superalgebras)",
+        "details": "Plots cumulative isomorphism classes across the 10-milestone audit (--audit-stage17-all), separating raw tensor count (2,526 Jacobi-clean binary slices across 10,877,809 verified Jacobi triples) from strictly distinct simple classes up to d <= 512.",
+        "references": [
+          "discoveries/stage17_master_1370_registry.json & stage17b_bglls_spot_audit.json."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "binary_vault_format": {
+      "key": "binary_vault_format",
+      "category": "ui_panel",
+      "title": "Two-Tier Static Binary Vault (C2LIEDB2 + C2TNSR01) & CAS Exports",
+      "badge_label": "Binary & Export",
+      "intuitive_explanation": "Sending huge text files over the internet is like mailing a giant dictionary full of blank pages. Instead, we pack the catalog summary into one tiny half-megabyte lookup book (catalog_index.bin) and pack the 2,526 rule tables into 17 tight binary vaults (stage_01.bin to stage_17.bin), each well under 25 megabytes. Whenever you want one algebra in Python, Rust, JavaScript, SageMath, GAP, or Magma, your computer grabs just the exact byte-bookmark it needs!",
+      "concrete_example": {
+        "algebra_id": "stage17b_shen_gs2_d14",
+        "algebra_name": "gs(2)",
+        "dimension": 14,
+        "walkthrough": "You can download gs(2) ready-to-run as ?format=sage, ?format=gap, ?format=magma, ?format=rust, ?format=json, or slice its exact raw C2TNSR01 bytes from stage_17.bin via HTTP Range.",
+        "filter_url": "/api/v1/algebras?id=stage17b_shen_gs2_d14",
+        "tensor_url": "/api/v1/algebras/stage17b_shen_gs2_d14/download?format=sage"
+      },
+      "researcher_math": {
+        "formula_ascii": "Tier 1: C2LIEDB1/C2LIEDB2 (LE) | Tier 2: C2TNSR01 + stage_u8, Range: bytes=byte_offset-(byte_offset+byte_len-1)",
+        "details": "Zero Cloudflare D1/R2 dependencies. All 17 stage packs fit comfortably below the 25.00 MiB Cloudflare Pages static asset limit (max file stage_16.bin = 6.09 MiB, total vault = 17.39 MB across 2,526 tensors: 2,071 SparseTriples + 455 DenseBitPacked).",
+        "references": [
+          "CF-WASM-DB-STAGE17 API_V1_SPEC.md & dist/SHA256SUMS.txt."
+        ]
+      },
+      "proof_links": {
+        "family_slug": "taxonomy_stage17_overview",
+        "api_json": "/api/v1/proofs/taxonomy_stage17_overview",
+        "static_json": "/api/v1/proofs/taxonomy_stage17_overview.json",
+        "static_pdf": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+      }
+    },
+    "viz_canonical_backbone": {
+      "key": "viz_canonical_backbone",
+      "category": "visualization_mode",
+      "title": "Primary Canonical Spine: Weisfeiler Filtration & Contact Laplacian",
+      "badge_label": "3D Spine",
+      "intuitive_explanation": "Imagine stringing numbered beads along a wire so that beads that talk to each other most strongly sit next to one another, no matter what order someone originally dumped them out of the box. In structural biology, the alpha-carbon chain traces the main spine of a folded macromolecule; in Char2 Lie Structural Studio, the Primary Spine orders basis generators either by their intrinsic Weisfeiler filtration layer or by the slowest vibration waves of the Symmetrized Contact Laplacian, giving the same 3D shape even after scrambling the basis.",
+      "concrete_example": {
+        "algebra_id": "zassenhaus_w1_4_d15",
+        "algebra_name": "W(1;4)'_d15",
+        "dimension": 15,
+        "walkthrough": "In 15-dimensional Zassenhaus W(1;4)', the 15 divided-power generators line up from degree -1 up to degree 13 along the primary spine, with Laplacian degree weights peaking on the degree-0 torus generator x^(1)d_x."
+      },
+      "exact_formula": {
+        "latex": "A_{ij} = \\mathrm{popcount}([e_i, e_j]), \\quad D_{ii} = \\sum_{j=0}^{d-1} A_{ij}, \\quad L = D - A, \\quad \\mathcal{L}_{-q} \\supset \\cdots \\supset \\mathcal{L}_0 \\supset \\cdots \\supset \\mathcal{L}_r",
+        "notes": "Spectral coordinates use the top three non-trivial eigenvectors of I + D^{-1/2} A D^{-1/2} orthogonal to sqrt(diag(D)), paired with Weisfeiler filtration strata L_m.",
+        "reference": "Weisfeiler (1968); Master Execution State Summary Sec. 3 (Primary Backbone)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/structural_laplacian_ramachandran"
+      }
+    },
+    "viz_secondary_helices_sheets": {
+      "key": "viz_secondary_helices_sheets",
+      "category": "visualization_mode",
+      "title": "Secondary Motifs: Divided-Power Helices vs. Commuting Sheets",
+      "badge_label": "Helix / Sheet",
+      "intuitive_explanation": "Inside a large 3D structure, repeating step-by-step rules wind into regular spirals (helices), while quiet groups of parts that commute without triggering new changes lie flat side-by-side like parallel ribbons (sheets). Whenever Lie brackets step steadily across divided-power heights via Lucas's binary binomial rule, generators coil into periodic helices; isotropic or abelian subblocks where brackets vanish flatten into parallel sheets.",
+      "concrete_example": {
+        "algebra_id": "zassenhaus_w1_5_d31",
+        "algebra_name": "W(1;5)'_d31",
+        "dimension": 31,
+        "walkthrough": "Across d = 31 Zassenhaus W(1;5)', [e_a, e_b] steps to e_{a+b-1} whenever (a+b-1 choose a) + (a+b-1 choose b) is odd, forming a 31-step binary shift helix whose top layer flattens into a commuting sheet."
+      },
+      "exact_formula": {
+        "latex": "[e_i, e_j] = \\left(\\binom{i+j-1}{i} + \\binom{i+j-1}{j} \\bmod 2\\right) e_{i+j-1} \\quad (\\text{helix}) \\quad \\text{vs.} \\quad [I, I] = 0 \\quad (\\text{isotropic sheet})",
+        "notes": "Motif classifier separates high-rank shift operators from low-rank / sandwich / abelian sheet subspaces.",
+        "reference": "Brough & Eick (arXiv:1510.02289v1); Master Execution State Summary Sec. 3 (Secondary Motifs)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/structural_laplacian_ramachandran"
+      }
+    },
+    "viz_tertiary_subunits_wings": {
+      "key": "viz_tertiary_subunits_wings",
+      "category": "visualization_mode",
+      "title": "Tertiary Subunits: Zappa-Szep Factors, Z2 Lobes & Fano Wings",
+      "badge_label": "Subunits",
+      "intuitive_explanation": "Some unbreakable machines are built by docking two or more sturdy sub-assemblies together so each piece pushes and steers the other. In Stages 10 through 12F and 13 through 15A, 31-dimensional Zappa-Szep extensions, Z2-graded superalgebras (even core plus odd module), and 63- or 127-dimensional Fano triality wings appear in 3D and ribbon views as distinct docked subunits connected by cross-interface brackets and squaring bridges.",
+      "concrete_example": {
+        "algebra_id": "kapls2_4_d30_super",
+        "algebra_name": "KapLS_2(4)_d30 (14|16)",
+        "dimension": 30,
+        "walkthrough": "KapLS_2(4) docks a 14D even core g_0 = Kap_1(4) on the left with a 16D odd module g_1 on the right, linked by quadratic squaring arches s(v) = v^2 landing inside g_0."
+      },
+      "exact_formula": {
+        "latex": "\\mathfrak{g}_{31} = \\mathfrak{h}_{15} \\bowtie V_{16} \\; (\\text{Stages 10--11}), \\quad \\mathfrak{g} = \\mathfrak{g}_{\\bar 0} \\oplus \\mathfrak{g}_{\\bar 1} \\; (\\text{Z}_2\\text{-super}), \\quad \\mathfrak{g}_{63,127} = \\bigoplus_{\\ell \\in \\mathrm{PG}(2,2)} W_\\ell \\; (\\text{Stage 12 Fano wings})",
+        "notes": "Includes deformed Hamiltonian Fano-tower strata Simple_H2(1,5)_u0_v1_Der69, Simple_H2(2,4)_u0_v3_Der69, and Simple_H2(3,3)_u0_v7_Der69.",
+        "reference": "BLLS (2023); Master Execution State Summary Sec. 2 & Sec. 3 (Tertiary Domains)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/stages_10_12f_zappa_fano"
+      }
+    },
+    "sandwich_loci_and_cocycles": {
+      "key": "sandwich_loci_and_cocycles",
+      "category": "invariant_column",
+      "title": "2-Cocycle Cross-Links & Kostrikin Sandwich Pockets (ad_x^2 = 0)",
+      "badge_label": "Cocycles & Sandwiches",
+      "intuitive_explanation": "Two special features lock a characteristic-2 Lie algebra's shape in place. First, long-range 2-cocycle links jump across distant filtration layers like staples holding distant folds together. Second, a 'sandwich element' is a nonzero element x whose double bracket [x, [x, y]] vanishes for every y in the algebra -- acting like a quiet pocket that absorbs two-step echoes. Counting sandwich elements immediately tells apart algebras that share the same dimension and derivation count.",
+      "concrete_example": {
+        "algebra_id": "shen_gs2_d14",
+        "algebra_name": "Shen gs(2) vs Kap_1(4) (d=14)",
+        "dimension": 14,
+        "walkthrough": "At d = 14, both Shen's gs(2) and Kap_1(4) have Der = 20 and 2Cl = 17, yet full-space sandwich / 2-nilpotent auditing counts 91 solutions to ad_x^2 = 0 in gs(2) versus 99 in Kap_1(4), proving non-isomorphism."
+      },
+      "exact_formula": {
+        "latex": "\\mathcal{S}(\\mathfrak{g}) = \\{x \\in \\mathfrak{g} \\setminus \\{0\\} : \\mathrm{ad}_x^2 = 0\\}, \\qquad [x, y]_\\omega = [x, y]_0 + \\omega(x, y), \\; \\omega \\in Z^2(\\mathfrak{g}, \\mathfrak{g})",
+        "notes": "In View 1, cocycle jumps render as curved magenta cross-links and basis sandwich elements carry dashed teal pocket rings.",
+        "reference": "Kostrikin (1990); Kawasumi (arXiv:2611.34896v1); BGLLS (2020)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/structural_laplacian_ramachandran"
+      }
+    },
+    "viz_ramachandran_phase_plot": {
+      "key": "viz_ramachandran_phase_plot",
+      "category": "visualization_mode",
+      "title": "Thermal Rank Coloring & Ramachandran 2D Invariant Phase Plot",
+      "badge_label": "Phase Plot",
+      "intuitive_explanation": "In structural chemistry, a Ramachandran plot maps pairs of angles for every building block onto a 2D chart so allowed vs. forbidden zones jump right out at a glance. Here, each generator x is plotted by how many independent directions a single bracket [x, -] reaches on the horizontal axis versus how many survive a double bracket [x, [x, -]] (or triple Engel-3 bracket) on the vertical axis. Points on the flat floor y = 0 are sandwich pockets; points on the diagonal y = x are steady toral elements that never shrink under repeated brackets.",
+      "concrete_example": {
+        "algebra_id": "carrydiag_h4_d63",
+        "algebra_name": "CarryDiag_Alt_H4_Kap2_Diag0(1,1;2,2)_d63",
+        "dimension": 63,
+        "walkthrough": "Plotting rk(ad_x) against rk(ad_x^2) across d = 63 CarryDiag separates the 2-nilpotent floor (y = 0) from high-rank carry-coupled basins below the forbidden triangle y > x."
+      },
+      "exact_formula": {
+        "latex": "\\mathcal{R}_{1,k}(\\mathfrak{g})(r_1, r_k) = \\#\\{x \\in \\mathfrak{g} : \\mathrm{rank}(\\mathrm{ad}_x) = r_1,\\; \\mathrm{rank}(\\mathrm{ad}_x^k) = r_k\\} \\quad (k \\in \\{2, 3\\},\\; 0 \\le r_k \\le r_1 < d)",
+        "notes": "Strictly invariant under all basis changes g in GL(d, F_2) since ad_{g(x)}^k = g ad_x^k g^{-1}.",
+        "reference": "Master Execution State Summary Sec. 3 (B-Factor Thermal Coloring & Ramachandran Phase Plot)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/structural_laplacian_ramachandran"
+      }
+    },
+    "engine_pipeline_stages1_12f": {
+      "key": "engine_pipeline_stages1_12f",
+      "category": "architecture",
+      "title": "Stages 1-12F Bit-Packed Discovery Pipeline (BitLie64/128/256 & QMC Cohomology)",
+      "badge_label": "Stages 1-12F",
+      "intuitive_explanation": "Before scaling to d = 512, char2_lie_hunter built a fast foundation in Stages 1 through 12F by packing 64, 128, or 256 zero-or-one switches into single CPU words. That let the engine test millions of candidate bracket deformations using evenly spread Fermat-APN quasi-Monte Carlo probes, check with MeatAxe ideal tests that no hidden sub-pieces break off, and verify genuine newness regardless of coordinate labeling.",
+      "concrete_example": {
+        "algebra_id": "carrydiag_h4_d63",
+        "algebra_name": "Stages 1-12F Fano & Deformed H(2;n) Tower (d=15, 31, 63, 127)",
+        "dimension": 63,
+        "walkthrough": "Stages 1-12F certified the 12 Eick classes at d=15, Z2 and Zappa-Szep extensions at d=31, and deformed Hamiltonian classes Simple_H2(1,5)_u0_v1_Der69, Simple_H2(2,4)_u0_v3_Der69, and Simple_H2(3,3)_u0_v7_Der69 at d=63."
+      },
+      "exact_formula": {
+        "latex": "Z^2(\\mathfrak{g},\\mathfrak{g}) \\xrightarrow{\\text{Sq}_\\smile + \\text{Hasse--Schmidt}} \\mathrm{MC}(\\mathfrak{g}) / \\mathrm{GL}(d, \\mathbb{F}_2), \\qquad \\dim \\Gamma(\\mathfrak{g}) = \\dim \\mathrm{End}_{\\mathrm{ad}}(\\mathfrak{g}) = 1",
+        "notes": "Bit-packed kernels BitLie64, BitLie128, BitVec256, and bit_matrix_dyn.rs underpin Stages 1-17B.",
+        "reference": "Master Execution State Summary Sec. 1 & Sec. 2 (Stages 1-12F)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.11",
+        "json_endpoint": "/api/v1/proofs/stages_10_12f_zappa_fano"
+      }
+    },
+    "lie_genome_256_barcode": {
+      "key": "lie_genome_256_barcode",
+      "category": "invariant_column",
+      "title": "LieGenome256: Basis-Free 4-Locus [u64; 4] Barcode",
+      "badge_label": "LieGenome256",
+      "intuitive_explanation": "Even if you relabel every switch inside a Lie algebra in a brand-new coordinate system, its true internal wiring never changes. LieGenome256 packs 256 bits across four 64-bit chapters -- Locus 0 (size, center, outer derivations, and field scale), Locus 1 (whether squaring stays inside the box plus quiet sandwich counts), Locus 2 (pairing radical, Arf twist, and deformation room), and Locus 3 (four-step bracket echo quartiles and polynomial splitting) -- so scrambled copies always land in the exact same 256-bit slot.",
+      "concrete_example": {
+        "algebra_id": "shen_gs2_d14",
+        "algebra_name": "Shen gs(2) vs Kap_1(4) (d=14)",
+        "dimension": 14,
+        "walkthrough": "Scrambling Shen's gs(2) by any invertible 14x14 binary matrix leaves all four 64-bit words [0x000158000600000E, 0x0002BF3A03013022, 0x0E5700000002000E, 0xCBE8061F9191B6DA] unchanged, while separating gs(2) from Kap_1(4) in Locus 1 and Locus 2 at phylogenetic distance 40."
+      },
+      "exact_formula": {
+        "latex": "\\mathrm{LieGenome256}(L) = (\\Lambda_0, \\Lambda_1, \\Lambda_2, \\Lambda_3) \\in (\\mathbb{Z}/2^{64}\\mathbb{Z})^4, \\qquad \\mathrm{LieGenome256}(P L P^{-1}) = \\mathrm{LieGenome256}(L) \\;\\; \\forall P \\in \\mathrm{GL}(d, \\mathbb{F}_2)",
+        "notes": "Evaluates full nonzero span L \\ {0} for d <= 15 and Fermat-APN z -> z^3 QMC orbits + Weisfeiler-20 anchoring for d >= 16.",
+        "reference": "Genomic / Phylogenetic Invariant Architecture Sec. 1-3; Compendium Sec. 12 (Theorem 12.1)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.12",
+        "json_endpoint": "/api/v1/proofs/lie_genome_256_phylogeny"
+      }
+    },
+    "non_amino_dyadic_notation": {
+      "key": "non_amino_dyadic_notation",
+      "category": "invariant_column",
+      "title": "Why Base-4 F4-Dyadic Digits (0,1,2,3) & Operon Tokens Replace Amino-Acid Symbols",
+      "badge_label": "0/1/2/3 Codons",
+      "intuitive_explanation": "Biology translates triplets of letters into 20 single-letter amino-acid codes like A, C, D, E, F, G, H, K, M, S, V, and W. In Lie algebra, almost every one of those capital letters is already taken as the name of an important family! Even worse, squeezing 64 triplet combinations down to 20 letters throws away more than two-thirds of the mathematical detail. Instead, Char2 Lie Structural Studio writes every two-bit pair using the four clean digits 0, 1, 2, 3 (matching the four elements of the finite field GF(4)) alongside visual density marks (., :, +, #) and clear labeled tags like d014 and o06.",
+      "concrete_example": {
+        "algebra_id": "psl4_d14",
+        "algebra_name": "psl_4(F_2) ~= H''_Pi(4; 1^4) (d=14)",
+        "dimension": 14,
+        "walkthrough": "Constructed either from 4x4 binary matrices or from 4-variable divided-power polynomials, both models emit the exact same letter-free F4-dyadic tail 0013000000000032 | 0000001000000131 without colliding with Cartan labels A_3 or G_2."
+      },
+      "exact_formula": {
+        "latex": "\\psi_2: \\{0,1\\}^2 \\xrightarrow{\\sim} \\mathbb{F}_4 = \\{0, 1, \\omega, \\omega^2\\} \\leftrightarrow \\{\\mathtt{0}, \\mathtt{1}, \\mathtt{2}, \\mathtt{3}\\} \\leftrightarrow \\{\\mathtt{.}, \\mathtt{:}, \\mathtt{+}, \\mathtt{\\#}\\}",
+        "notes": "Bijective 2-bit radix-4 representation preserves all 256 bits of entropy (versus 64 -> 20 amino-acid loss of 44/64 = 68.75% per 6-bit block).",
+        "reference": "Compendium Sec. 12.2 (Proposition 12.2)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.12",
+        "json_endpoint": "/api/v1/proofs/lie_genome_256_phylogeny"
+      }
+    },
+    "phylogenetic_clade_newick": {
+      "key": "phylogenetic_clade_newick",
+      "category": "visualization_mode",
+      "title": "Locus-Weighted Phylogenetic Distance & Newick Family Trees",
+      "badge_label": "Phylogeny",
+      "intuitive_explanation": "Once every algebra has a coordinate-free 256-bit barcode, we can measure how closely two algebras of the same size are related and group them into a family tree. Big differences in overall structure or pairing rules count heavily, while tiny shifts in echo depths fine-tune nearby cousins onto neighboring branches. Algebras of different dimensions get an infinite same-tier distance so dimensions never muddle together, while a companion tower distance tracks step-up families across powers of two.",
+      "concrete_example": {
+        "algebra_id": "shen_gs2_d14",
+        "algebra_name": "d = 14 Clade Tree (gs(2), Kap_1(4), psl_4(F_2), Res_GF4(W(1;3)'))",
+        "dimension": 14,
+        "walkthrough": "At d = 14, UPGMA clustering pairs Shen's gs(2) and Kap_1(4) first at distance 40 (branch 20.00), joins classical psl_4(F_2) next at 225, and places the GF(4) scalar extension Res_GF4(W(1;3)') on the outer root branch."
+      },
+      "exact_formula": {
+        "latex": "d_{\\mathrm{phylo}}(A, B) = \\begin{cases} \\infty \\; (\\mathtt{u32::MAX}) & \\dim A \\ne \\dim B, \\\\ 16 w_H(\\Lambda_0^A \\oplus \\Lambda_0^B) + 12 w_H(\\Lambda_2^A \\oplus \\Lambda_2^B) + \\Delta_1 + \\Delta_3 & \\dim A = \\dim B. \\end{cases}",
+        "notes": "CLI flag --audit-genome-phylogeny exports Newick trees and CSV/JSON matrices in read-only checkpoint mode.",
+        "reference": "Compendium Sec. 12.3 (Theorem 12.3)"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.12",
+        "json_endpoint": "/api/v1/proofs/lie_genome_256_phylogeny"
+      }
+    },
+    "jacobi_closed_mutations": {
+      "key": "jacobi_closed_mutations",
+      "category": "architecture",
+      "title": "Jacobi-Closed Mutations (2-Cocycle SNPs, Flag Shifts & Chimeras) & Cryptic Species Check",
+      "badge_label": "Mutations",
+      "intuitive_explanation": "Flipping random 0-or-1 switches in a bracket table breaks the three-way Jacobi balance rule almost every time. Real algebraic 'mutations' only move along legal steps that keep the gearbox balanced: adding a balanced 2-cocycle twist (a single-step deformation), stretching a divided-power conveyor belt to the next power of two (a repeat expansion), or docking two compatible pieces together (a chimera or desuperization). And whenever two algebras tie on all 256 barcode bits, the engine hands them to the exact canonical orbit checker so look-alike twins are never merged by mistake.",
+      "concrete_example": {
+        "algebra_id": "zassenhaus_w1_4_d15",
+        "algebra_name": "W(1;4)'_d15 -> W(1;5)'_d31 & H(2;(1,4)) Cocycles",
+        "dimension": 15,
+        "walkthrough": "Stepping from W(1;4)' (d=15) to W(1;5)' (d=31) classifies as REPEAT_EXPANSION_FLAG_SHIFT, whereas adding a Maurer-Cartan cocycle on H(2;(1,4)) classifies as SNP_MAURER_CARTAN_2COCYCLE."
+      },
+      "exact_formula": {
+        "latex": "[x, y]_\\omega = [x, y] + \\omega(x, y), \\quad d\\omega = 0, \\quad [\\omega, \\omega]_{\\mathrm{NR}} = 0; \\qquad \\mathrm{LieGenome256}(A) = \\mathrm{LieGenome256}(B) \\implies \\text{route to } \\mathtt{char2\\_engel\\_dedup}",
+        "notes": "Guarantees zero broken-Jacobi noise and zero false-positive isospectral collapses.",
+        "reference": "Genomic / Phylogenetic Invariant Architecture Sec. 3"
+      },
+      "proof_links": {
+        "pdf_section": "/assets/proofs/char2_lie_database_family_proofs_compendium.pdf#section.12",
+        "json_endpoint": "/api/v1/proofs/lie_genome_256_phylogeny"
+      }
+    }
+  }
+}

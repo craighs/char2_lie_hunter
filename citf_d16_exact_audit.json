@@ -1,0 +1,14 @@
+{
+  "BGLLS-BASE-059": {
+    "status": "parse_failed"
+  },
+  "BGLLS-BASE-132": {
+    "status": "parse_failed"
+  },
+  "O2(2,2)_PoissonShell_d16": {
+    "status": "parse_failed"
+  },
+  "W(1;4)_FullShell_d16": {
+    "status": "parse_failed"
+  }
+}

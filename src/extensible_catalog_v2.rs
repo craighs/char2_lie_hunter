@@ -315,6 +315,7 @@ impl JsonValue {
 struct JsonParser<'a> {
     src: &'a [u8],
     pos: usize,
+    allow_telemetry_floats: bool,
 }
 
 impl<'a> JsonParser<'a> {
@@ -322,6 +323,15 @@ impl<'a> JsonParser<'a> {
         Self {
             src: input.as_bytes(),
             pos: 0,
+            allow_telemetry_floats: false,
+        }
+    }
+
+    fn new_allow_telemetry_floats(input: &'a str) -> Self {
+        Self {
+            src: input.as_bytes(),
+            pos: 0,
+            allow_telemetry_floats: true,
         }
     }
 
@@ -381,10 +391,33 @@ impl<'a> JsonParser<'a> {
             self.pos += 1;
         }
         if self.pos < self.src.len() && (self.src[self.pos] == b'.' || self.src[self.pos] == b'e' || self.src[self.pos] == b'E') {
-            return Err(CatalogError::SchemaGate(format!(
-                "floating-point JSON numbers are strictly forbidden in zero-float catalog at offset {}",
-                start
-            )));
+            if !self.allow_telemetry_floats {
+                return Err(CatalogError::SchemaGate(format!(
+                    "floating-point JSON numbers are strictly forbidden in zero-float catalog at offset {}",
+                    start
+                )));
+            }
+            // Consume fractional/exponent digits into an opaque non-numeric string token so
+            // telemetry fields like `"elapsed_ms": 6.78` never trigger float arithmetic or
+            // satisfy integer schema fields (`as_u32()` returns `None`).
+            if self.pos < self.src.len() && self.src[self.pos] == b'.' {
+                self.pos += 1;
+                while self.pos < self.src.len() && self.src[self.pos].is_ascii_digit() {
+                    self.pos += 1;
+                }
+            }
+            if self.pos < self.src.len() && (self.src[self.pos] == b'e' || self.src[self.pos] == b'E') {
+                self.pos += 1;
+                if self.pos < self.src.len() && (self.src[self.pos] == b'+' || self.src[self.pos] == b'-') {
+                    self.pos += 1;
+                }
+                while self.pos < self.src.len() && self.src[self.pos].is_ascii_digit() {
+                    self.pos += 1;
+                }
+            }
+            let s = std::str::from_utf8(&self.src[start..self.pos])
+                .map_err(|_| CatalogError::SchemaGate("non-ASCII numeric token".to_string()))?;
+            return Ok(JsonValue::Str(s.to_string()));
         }
         let s = std::str::from_utf8(&self.src[start..self.pos])
             .map_err(|_| CatalogError::SchemaGate("non-ASCII integer token".to_string()))?;
@@ -541,6 +574,27 @@ pub fn parse_json_str(input: &str) -> Result<JsonValue, CatalogError> {
         }
     }
     let mut parser = JsonParser::new(input);
+    let val = parser.parse_value()?;
+    parser.skip_ws();
+    if parser.pos != parser.src.len() {
+        return Err(CatalogError::SchemaGate(format!(
+            "trailing garbage at JSON byte offset {}",
+            parser.pos
+        )));
+    }
+    Ok(val)
+}
+
+fn parse_json_str_allow_telemetry_floats(input: &str) -> Result<JsonValue, CatalogError> {
+    for (idx, b) in input.bytes().enumerate() {
+        if b > 0x7F {
+            return Err(CatalogError::SchemaGate(format!(
+                "non-7-bit-ASCII byte 0x{:02X} at byte offset {}",
+                b, idx
+            )));
+        }
+    }
+    let mut parser = JsonParser::new_allow_telemetry_floats(input);
     let val = parser.parse_value()?;
     parser.skip_ws();
     if parser.pos != parser.src.len() {
@@ -784,6 +838,7 @@ impl Gf2Basis {
 pub struct CandidateAlgebra {
     pub record_id_hint: Option<String>,
     pub name: String,
+    pub family: String,
     pub stage_hint: u8,
     pub kingdom: LieKingdom,
     pub d: usize,
@@ -983,23 +1038,60 @@ impl CandidateAlgebra {
     }
 }
 
-/// Gate 1: Parses a candidate JSON file (sparse `[i, j, k]` triples, dense bit-packed rows,
-/// or procedural descriptor, for both `C2L` ordinary and `C2S` `Z_2`-graded superalgebras).
-pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, CatalogError> {
-    let root = parse_json_str(json_text)?;
-    let name = root
-        .get("name")
-        .and_then(|v| v.as_str())
-        .unwrap_or("unnamed_candidate")
-        .to_string();
+/// Returns `true` when `root` is a top-level wrapper envelope containing a
+/// `"records"` or `"strata"` array rather than a single candidate algebra record.
+fn extract_wrapper_children(root: &JsonValue) -> Option<&[JsonValue]> {
+    if let Some(arr) = root.as_array() {
+        return Some(arr);
+    }
+    let has_direct_tensor = root.get("brackets").is_some()
+        || root.get("triples").is_some()
+        || root.get("dense_u64_upper").is_some();
+    if has_direct_tensor {
+        return None;
+    }
+    if let Some(arr) = root.get("records").and_then(|v| v.as_array()) {
+        return Some(arr);
+    }
+    if let Some(arr) = root.get("strata").and_then(|v| v.as_array()) {
+        return Some(arr);
+    }
+    None
+}
+
+fn gate1_parse_candidate_value(
+    root: &JsonValue,
+    parent_envelope: Option<&JsonValue>,
+) -> Result<CandidateAlgebra, CatalogError> {
     let record_id_hint = root
         .get("id")
         .or_else(|| root.get("record_id"))
         .and_then(|v| v.as_str())
         .map(|s| s.to_string());
+    let name = root
+        .get("name")
+        .or_else(|| root.get("id"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("unnamed_candidate")
+        .to_string();
+    let family = root
+        .get("family")
+        .or_else(|| root.get("algebra_family"))
+        .or_else(|| root.get("type"))
+        .or_else(|| {
+            parent_envelope.and_then(|p| {
+                p.get("family")
+                    .or_else(|| p.get("algebra_family"))
+                    .or_else(|| p.get("type"))
+            })
+        })
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
     let stage_hint = root
         .get("stage")
         .and_then(|v| v.as_u32())
+        .or_else(|| parent_envelope.and_then(|p| p.get("stage").and_then(|v| v.as_u32())))
         .unwrap_or(18)
         .clamp(1, 250) as u8;
 
@@ -1007,9 +1099,17 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
         .get("dim")
         .or_else(|| root.get("d"))
         .or_else(|| root.get("dimension"))
+        .or_else(|| {
+            parent_envelope.and_then(|p| {
+                p.get("dim")
+                    .or_else(|| p.get("d"))
+                    .or_else(|| p.get("dimension"))
+            })
+        })
         .and_then(|v| v.as_u32())
-        .ok_or_else(|| CatalogError::SchemaGate("missing integer 'dim' or 'd' field".to_string()))?
-        as usize;
+        .ok_or_else(|| {
+            CatalogError::SchemaGate("missing integer 'dim', 'd', or 'dimension' field".to_string())
+        })? as usize;
 
     if d == 0 || d > 4096 {
         return Err(CatalogError::SchemaGate(format!(
@@ -1020,6 +1120,7 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
 
     let is_super_flag = root
         .get("is_super")
+        .or_else(|| root.get("is_superalgebra"))
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
     let d1 = root
@@ -1057,17 +1158,31 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
     let mut first_parse_alt_triple: Option<(u32, u32, u32)> = None;
     let mut encoding_preferred = TensorEncodingKind::SparseTriples;
     let mut procedural_tag: Option<String> = None;
+    let explicit_generator = root
+        .get("generator")
+        .and_then(|v| v.as_str())
+        .map(|s| s.to_string());
 
-    if let Some(fmt_str) = root.get("format").or_else(|| root.get("encoding")).and_then(|v| v.as_str()) {
-        if fmt_str.eq_ignore_ascii_case("dense") || fmt_str.eq_ignore_ascii_case("dense_bit_packed") {
+    let fmt_opt = root
+        .get("format")
+        .or_else(|| root.get("encoding"))
+        .or_else(|| {
+            parent_envelope.and_then(|p| p.get("format").or_else(|| p.get("encoding")))
+        })
+        .and_then(|v| v.as_str());
+    if let Some(fmt_str) = fmt_opt {
+        if fmt_str.eq_ignore_ascii_case("dense") || fmt_str.eq_ignore_ascii_case("dense_bit_packed")
+        {
             encoding_preferred = TensorEncodingKind::DenseBitPacked;
-        } else if fmt_str.eq_ignore_ascii_case("procedural") {
+        } else if fmt_str.eq_ignore_ascii_case("procedural")
+            || fmt_str.eq_ignore_ascii_case("proceduralonly")
+            || fmt_str.eq_ignore_ascii_case("procedural_only")
+        {
             encoding_preferred = TensorEncodingKind::ProceduralDescriptor;
             procedural_tag = Some(
-                root.get("generator")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("procedural_v2")
-                    .to_string(),
+                explicit_generator
+                    .clone()
+                    .unwrap_or_else(|| "procedural_v2".to_string()),
             );
         }
     }
@@ -1157,9 +1272,27 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
             }
         }
     } else if procedural_tag.is_some() {
-        // Materialize built-in procedural family if `"generator": "kap1_2n"` or `"toral_chain"`
+        // Materialize legacy built-in procedural generators if explicitly requested;
+        // otherwise accept matrix-free ProceduralDescriptor records resolved by
+        // `procedural_d64_catalog_dispatch::resolve_procedural_d64` (e.g. Stage-19 d=63..2047).
         if let Some(gen_name) = procedural_tag.as_deref() {
-            materialize_procedural_brackets(gen_name, d, &mut upper_map)?;
+            if gen_name == "kap1_power2_minus_2" || gen_name == "cross_kap3_blocks" {
+                materialize_procedural_brackets(gen_name, d, &mut upper_map)?;
+            } else {
+                let lookup_id = record_id_hint.as_deref().unwrap_or(&name);
+                let resolved =
+                    char2_lie_hunter::procedural_d64_catalog_dispatch::resolve_procedural_d64(
+                        lookup_id, &family, d,
+                    )
+                    .or_else(|| {
+                        char2_lie_hunter::procedural_d64_catalog_dispatch::resolve_procedural_d64(
+                            &name, &family, d,
+                        )
+                    });
+                if resolved.is_none() && explicit_generator.is_some() {
+                    materialize_procedural_brackets(gen_name, d, &mut upper_map)?;
+                }
+            }
         }
     } else {
         return Err(CatalogError::SchemaGate(
@@ -1262,8 +1395,14 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
         }
     }
 
-    let certified_der_dim = root.get("der_dim").and_then(|v| v.as_u32());
-    let certified_cl2_dim = root.get("cl2_dim").and_then(|v| v.as_u32());
+    let certified_der_dim = root
+        .get("der_dim")
+        .or_else(|| root.get("derivation_dim"))
+        .and_then(|v| v.as_u32());
+    let certified_cl2_dim = root
+        .get("cl2_dim")
+        .or_else(|| root.get("two_closure_dim"))
+        .and_then(|v| v.as_u32());
     let certified_centroid_dim = root.get("centroid_dim").and_then(|v| v.as_u32());
     let certified_steinberg = root
         .get("steinberg_twist")
@@ -1271,12 +1410,14 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
         .and_then(parse_steinberg_name);
     let certified_mechanism = root
         .get("mechanism")
+        .or_else(|| root.get("citf_mechanism"))
         .and_then(|v| v.as_str())
         .and_then(parse_mechanism_name);
 
     Ok(CandidateAlgebra {
         record_id_hint,
         name,
+        family,
         stage_hint,
         kingdom,
         d,
@@ -1294,6 +1435,42 @@ pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, C
         certified_steinberg,
         certified_mechanism,
     })
+}
+
+/// Gate 1: Parses a candidate JSON file (single record, or a single-item wrapper envelope).
+pub fn gate1_parse_candidate_json(json_text: &str) -> Result<CandidateAlgebra, CatalogError> {
+    let root = parse_json_str(json_text)?;
+    if let Some(children) = extract_wrapper_children(&root) {
+        if children.len() == 1 {
+            return gate1_parse_candidate_value(&children[0], Some(&root));
+        }
+        return Err(CatalogError::SchemaGate(format!(
+            "wrapper envelope contains {} records; use batch ingestion",
+            children.len()
+        )));
+    }
+    gate1_parse_candidate_value(&root, None)
+}
+
+/// Gate 1 (batch): Unwraps top-level `"records"` / `"strata"` envelopes (or a top-level
+/// JSON array) into child `CandidateAlgebra` entries, or parses a single candidate object.
+pub fn gate1_parse_candidate_batch_json(
+    json_text: &str,
+) -> Result<Vec<CandidateAlgebra>, CatalogError> {
+    let root = parse_json_str_allow_telemetry_floats(json_text)?;
+    if let Some(children) = extract_wrapper_children(&root) {
+        if children.is_empty() {
+            return Err(CatalogError::SchemaGate(
+                "wrapper envelope 'records'/'strata' array is empty".to_string(),
+            ));
+        }
+        let mut out = Vec::with_capacity(children.len());
+        for child in children {
+            out.push(gate1_parse_candidate_value(child, Some(&root))?);
+        }
+        return Ok(out);
+    }
+    Ok(vec![gate1_parse_candidate_value(&root, None)?])
 }
 
 fn materialize_procedural_brackets(
@@ -1407,10 +1584,43 @@ pub struct AxiomGateReport {
     pub first_failing_triple: Option<(u32, u32, u32)>,
 }
 
+fn resolve_candidate_procedural(
+    cand: &CandidateAlgebra,
+) -> Option<Box<dyn char2_lie_hunter::procedural_d64_catalog_dispatch::ProceduralLieD64>> {
+    if cand.encoding_preferred != TensorEncodingKind::ProceduralDescriptor
+        || cand.count_nnz_triples() != 0
+    {
+        return None;
+    }
+    let lookup_id = cand.record_id_hint.as_deref().unwrap_or(&cand.name);
+    char2_lie_hunter::procedural_d64_catalog_dispatch::resolve_procedural_d64(
+        lookup_id,
+        &cand.family,
+        cand.d,
+    )
+    .or_else(|| {
+        char2_lie_hunter::procedural_d64_catalog_dispatch::resolve_procedural_d64(
+            &cand.name,
+            &cand.family,
+            cand.d,
+        )
+    })
+}
+
 /// Gate 2: Verifies alternating `[x, x] = 0` and bit-packed `O(nnz * d / 64)` `GF(2)` Jacobi
 /// (plus characteristic-2 super-Jacobi & squaring axioms `[x, s(u)] = [u, [x, u]]` and
 /// `[s(u), v] = [u, [u, v]]` when `kingdom == LieKingdom::SuperLie`).
 pub fn gate2_verify_axioms(cand: &CandidateAlgebra) -> AxiomGateReport {
+    if let Some(proc_alg) = resolve_candidate_procedural(cand) {
+        let sum = proc_alg.audit_connected_perfect_z0();
+        return AxiomGateReport {
+            alt_errors: cand.parse_alt_errors + sum.alt_violations + sum.sym_violations,
+            jacobi_errors: sum.jacobi_violations,
+            triples_checked: sum.jacobi_checked as u64,
+            first_failing_triple: cand.first_parse_alt_triple,
+        };
+    }
+
     let d = cand.d;
     let alt_errors = cand.parse_alt_errors;
     let mut first_failing_triple = cand.first_parse_alt_triple;
@@ -1573,6 +1783,16 @@ pub struct StructureGateReport {
 
 /// Gate 3: Computes `center_dim`, `derived_dim`, and Meat-axe / spun-ideal `is_simple`.
 pub fn gate3_analyze_structure(cand: &CandidateAlgebra) -> StructureGateReport {
+    if let Some(proc_alg) = resolve_candidate_procedural(cand) {
+        let sum = proc_alg.audit_connected_perfect_z0();
+        return StructureGateReport {
+            center_dim: sum.center_dim as u32,
+            derived_dim: sum.derived_dim as u32,
+            is_simple: sum.is_perfect_z0_connected,
+            min_nonzero_ideal_dim: sum.ideal_closure_e0_dim as u32,
+        };
+    }
+
     let d = cand.d;
 
     // 1. Derived subalgebra `[g, g]` (including `s(g_1)` for `C2S` superalgebras)
@@ -3218,43 +3438,18 @@ pub enum CertificationOutcome {
     },
 }
 
-/// Executes all 5 certification gates on a JSON candidate string against `project_root`.
-pub fn certify_and_ingest_candidate_json(
+/// Executes Gates 2..5 on an already Gate-1-parsed `CandidateAlgebra`.
+fn certify_and_ingest_parsed_candidate(
     catalog: &mut ExtensibleCatalogV2,
     project_root: &Path,
     source_label: &str,
-    json_text: &str,
+    mut cand: CandidateAlgebra,
     opts: IngestionOptions,
 ) -> Result<CertificationOutcome, CatalogError> {
     let quarantine_path = project_root
         .join("discoveries")
         .join("inbox_quarantine.jsonl");
 
-    // Gate 1: Schema & Basis Gate
-    let mut cand = match gate1_parse_candidate_json(json_text) {
-        Ok(c) => c,
-        Err(CatalogError::SchemaGate(reason)) => {
-            append_quarantine_jsonl(
-                &quarantine_path,
-                source_label,
-                "unparsed_candidate",
-                "Gate1_Schema",
-                &reason,
-                0,
-                0,
-                None,
-            )?;
-            return Ok(CertificationOutcome::Quarantined {
-                gate_failed: "Gate1_Schema",
-                reason,
-                alt_errors: 0,
-                jacobi_errors: 0,
-                first_failing_triple: None,
-                quarantine_log_path: quarantine_path,
-            });
-        }
-        Err(other) => return Err(other),
-    };
     if cand.stage_hint == 18 && opts.default_stage != 18 {
         cand.stage_hint = opts.default_stage;
     }
@@ -3404,7 +3599,186 @@ pub fn certify_and_ingest_candidate_json(
     })
 }
 
-/// Scans `discoveries/inbox/*.json` in deterministic lexicographic order and ingests every file.
+/// Executes all 5 certification gates on a single JSON candidate string against `project_root`.
+pub fn certify_and_ingest_candidate_json(
+    catalog: &mut ExtensibleCatalogV2,
+    project_root: &Path,
+    source_label: &str,
+    json_text: &str,
+    opts: IngestionOptions,
+) -> Result<CertificationOutcome, CatalogError> {
+    let quarantine_path = project_root
+        .join("discoveries")
+        .join("inbox_quarantine.jsonl");
+
+    let cand = match gate1_parse_candidate_json(json_text) {
+        Ok(c) => c,
+        Err(CatalogError::SchemaGate(reason)) => {
+            append_quarantine_jsonl(
+                &quarantine_path,
+                source_label,
+                "unparsed_candidate",
+                "Gate1_Schema",
+                &reason,
+                0,
+                0,
+                None,
+            )?;
+            return Ok(CertificationOutcome::Quarantined {
+                gate_failed: "Gate1_Schema",
+                reason,
+                alt_errors: 0,
+                jacobi_errors: 0,
+                first_failing_triple: None,
+                quarantine_log_path: quarantine_path,
+            });
+        }
+        Err(other) => return Err(other),
+    };
+    certify_and_ingest_parsed_candidate(catalog, project_root, source_label, cand, opts)
+}
+
+/// Executes all 5 certification gates on a JSON string that may be either a single
+/// candidate object or a top-level wrapper envelope containing `"records"` or `"strata"`
+/// arrays (or a top-level JSON array).
+pub fn certify_and_ingest_candidate_batch_json(
+    catalog: &mut ExtensibleCatalogV2,
+    project_root: &Path,
+    source_label: &str,
+    json_text: &str,
+    opts: IngestionOptions,
+) -> Result<Vec<CertificationOutcome>, CatalogError> {
+    let quarantine_path = project_root
+        .join("discoveries")
+        .join("inbox_quarantine.jsonl");
+
+    let root = match parse_json_str_allow_telemetry_floats(json_text) {
+        Ok(v) => v,
+        Err(CatalogError::SchemaGate(reason)) => {
+            append_quarantine_jsonl(
+                &quarantine_path,
+                source_label,
+                "unparsed_candidate",
+                "Gate1_Schema",
+                &reason,
+                0,
+                0,
+                None,
+            )?;
+            return Ok(vec![CertificationOutcome::Quarantined {
+                gate_failed: "Gate1_Schema",
+                reason,
+                alt_errors: 0,
+                jacobi_errors: 0,
+                first_failing_triple: None,
+                quarantine_log_path: quarantine_path,
+            }]);
+        }
+        Err(other) => return Err(other),
+    };
+
+    if let Some(children) = extract_wrapper_children(&root) {
+        if children.is_empty() {
+            let reason = "wrapper envelope 'records'/'strata' array is empty".to_string();
+            append_quarantine_jsonl(
+                &quarantine_path,
+                source_label,
+                "unparsed_candidate",
+                "Gate1_Schema",
+                &reason,
+                0,
+                0,
+                None,
+            )?;
+            return Ok(vec![CertificationOutcome::Quarantined {
+                gate_failed: "Gate1_Schema",
+                reason,
+                alt_errors: 0,
+                jacobi_errors: 0,
+                first_failing_triple: None,
+                quarantine_log_path: quarantine_path,
+            }]);
+        }
+        let mut outcomes = Vec::with_capacity(children.len());
+        for (idx, child) in children.iter().enumerate() {
+            let child_name = child
+                .get("name")
+                .or_else(|| child.get("id"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("unparsed_candidate");
+            let child_label = format!("{}[{}]", source_label, idx);
+            match gate1_parse_candidate_value(child, Some(&root)) {
+                Ok(cand) => {
+                    let out = certify_and_ingest_parsed_candidate(
+                        catalog,
+                        project_root,
+                        &child_label,
+                        cand,
+                        opts,
+                    )?;
+                    outcomes.push(out);
+                }
+                Err(CatalogError::SchemaGate(reason)) => {
+                    append_quarantine_jsonl(
+                        &quarantine_path,
+                        &child_label,
+                        child_name,
+                        "Gate1_Schema",
+                        &reason,
+                        0,
+                        0,
+                        None,
+                    )?;
+                    outcomes.push(CertificationOutcome::Quarantined {
+                        gate_failed: "Gate1_Schema",
+                        reason,
+                        alt_errors: 0,
+                        jacobi_errors: 0,
+                        first_failing_triple: None,
+                        quarantine_log_path: quarantine_path.clone(),
+                    });
+                }
+                Err(other) => return Err(other),
+            }
+        }
+        return Ok(outcomes);
+    }
+
+    let cand = match gate1_parse_candidate_value(&root, None) {
+        Ok(c) => c,
+        Err(CatalogError::SchemaGate(reason)) => {
+            append_quarantine_jsonl(
+                &quarantine_path,
+                source_label,
+                "unparsed_candidate",
+                "Gate1_Schema",
+                &reason,
+                0,
+                0,
+                None,
+            )?;
+            return Ok(vec![CertificationOutcome::Quarantined {
+                gate_failed: "Gate1_Schema",
+                reason,
+                alt_errors: 0,
+                jacobi_errors: 0,
+                first_failing_triple: None,
+                quarantine_log_path: quarantine_path,
+            }]);
+        }
+        Err(other) => return Err(other),
+    };
+    Ok(vec![certify_and_ingest_parsed_candidate(
+        catalog,
+        project_root,
+        source_label,
+        cand,
+        opts,
+    )?])
+}
+
+/// Scans `discoveries/inbox/*.json` in deterministic lexicographic order and ingests every file
+/// (automatically unwrapping top-level `"records"` / `"strata"` wrapper envelopes).
 pub fn ingest_inbox_directory(
     catalog: &mut ExtensibleCatalogV2,
     project_root: &Path,
@@ -3438,8 +3812,11 @@ pub fn ingest_inbox_directory(
             .file_name()
             .and_then(|s| s.to_str())
             .unwrap_or("inbox_item.json");
-        let outcome = certify_and_ingest_candidate_json(catalog, project_root, label, &text, opts)?;
-        results.push((p, outcome));
+        let outcomes =
+            certify_and_ingest_candidate_batch_json(catalog, project_root, label, &text, opts)?;
+        for outcome in outcomes {
+            results.push((p.clone(), outcome));
+        }
     }
     Ok(results)
 }
@@ -3856,8 +4233,13 @@ pub fn cli_inspect_candidate_file(
         default_stage: 18,
         dry_run_inspect_only: true,
     };
-    let outcome = certify_and_ingest_candidate_json(catalog, project_root, label, &text, opts)?;
-    Ok(format_certification_outcome(&outcome))
+    let outcomes =
+        certify_and_ingest_candidate_batch_json(catalog, project_root, label, &text, opts)?;
+    let mut out = String::new();
+    for outcome in &outcomes {
+        out.push_str(&format_certification_outcome(outcome));
+    }
+    Ok(out)
 }
 
 pub fn format_certification_outcome(outcome: &CertificationOutcome) -> String {
@@ -4430,6 +4812,86 @@ mod tests {
         assert!(sums_txt.contains("assets/tensors/stage_19_p01.bin"));
         assert!(sums_txt.contains("assets/tensors/stage_19_p02.bin"));
         verify_all_pack_shards(&catalog, &root).expect("all rolled shards must verify cleanly");
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_stage19_wrapped_envelopes_and_procedural_zero_quarantine() {
+        let root = make_temp_project_dir("stage19_envelope");
+        let inbox = root.join("discoveries").join("inbox");
+        fs::create_dir_all(&inbox).expect("create temp inbox");
+
+        // 1. Test synthetic `"strata"` wrapper with `"dimension"` and `"d"` interchangeably
+        let strata_wrapper = r#"{
+            "schema": "test_strata_wrapper_v1",
+            "stage": 19,
+            "strata": [
+                {"name": "L3_via_dimension", "dimension": 3, "brackets": [[0,1,2],[0,2,1],[1,2,0]]}
+            ]
+        }"#;
+        fs::write(inbox.join("00_strata_wrapper.json"), strata_wrapper).expect("write strata");
+
+        // 2. Copy the real Stage-19 inbox files if present in workspace
+        let ws_inbox = Path::new("discoveries").join("inbox");
+        let mut expected_min_records = 1usize;
+        for fname in [
+            "stage19_citf_d31_d63_contact_galois_strata.json",
+            "stage19_citf_d31_skryabin_strata.json",
+        ] {
+            let src = ws_inbox.join(fname);
+            if src.exists() {
+                fs::copy(&src, inbox.join(fname)).expect("copy real stage19 inbox json");
+                expected_min_records += 1;
+            }
+        }
+
+        let mut catalog = ExtensibleCatalogV2::new_empty();
+        let mut opts = IngestionOptions::default();
+        opts.dry_run_inspect_only = true;
+        let batch = ingest_inbox_directory(&mut catalog, &root, opts).expect("inbox batch");
+        assert!(
+            batch.len() >= expected_min_records,
+            "expected unwrapped child records >= {}, got {}",
+            expected_min_records,
+            batch.len()
+        );
+        for (p, out) in &batch {
+            assert!(
+                !matches!(out, CertificationOutcome::Quarantined { .. }),
+                "Stage-19 wrapped file {} was unexpectedly quarantined: {:?}",
+                p.display(),
+                out
+            );
+        }
+
+        // 3. Verify Stage-19 procedural strata (d=63..2047) pass Gate 1..3 cleanly via batch loader
+        let proc_path = Path::new("discoveries").join("stage19_citf_d63_to_2047_procedural_strata.json");
+        if proc_path.exists() {
+            let text = fs::read_to_string(&proc_path).expect("read stage19 procedural json");
+            let outcomes = certify_and_ingest_candidate_batch_json(
+                &mut catalog,
+                &root,
+                "stage19_citf_d63_to_2047_procedural_strata.json",
+                &text,
+                opts,
+            )
+            .expect("stage19 procedural batch");
+            assert_eq!(outcomes.len(), 24, "expected 24 Stage-19 procedural strata");
+            for out in &outcomes {
+                assert!(
+                    matches!(out, CertificationOutcome::Certified { is_simple: true, .. }),
+                    "expected Certified simple procedural record, got {:?}",
+                    out
+                );
+            }
+        }
+
+        let quarantine_path = root.join("discoveries").join("inbox_quarantine.jsonl");
+        assert!(
+            !quarantine_path.exists(),
+            "inbox_quarantine.jsonl should not be created when 0 errors occur"
+        );
 
         let _ = fs::remove_dir_all(&root);
     }

@@ -1,0 +1,8 @@
+{
+  "family": "bglls_desuperization",
+  "title": "BGLLS Desuperization Functor F(g) & Queer/Ortho-Symplectic Superizations",
+  "dimension_formula": "dim F(g_0 (+) g_1) = d_0 + d_1 (652 Stage 17B simple classes)",
+  "summary": "In characteristic 2, forgetting Z/2Z parity on a Lie superalgebra (g_0 (+) g_1, s) and replacing odd squaring s by its alternating polarization [x,y] = s(x+y)+s(x)+s(y) yields an ordinary GF(2)-Lie algebra F(g).",
+  "theorem_reference": "Bouarroudj, Grozman, Lebedev, Leites, Shchepochkina (arXiv:1407.1695, arXiv:1510.07255); Stage 17B manuscript.",
+  "pdf_url": "/assets/proofs/stage17b_bglls_desuperization_and_1370_taxonomy.pdf"
+}

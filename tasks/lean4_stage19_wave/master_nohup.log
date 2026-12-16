@@ -1,0 +1,17 @@
+nohup: ignoring input
+==================================================================
+ LEAN 4 STAGE-19 (THM 1.4 & 1.6) ANTIGRAVITY WAVE (20261213T103442Z)
+ Lean       : Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ Lake       : Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+ Logs       : tasks/lean4_stage19_wave/logs_20261213T103442Z
+ Checkpoint : tasks/lean4_stage19_wave/wave_checkpoint.log
+ Quarantine : tasks/lean4_stage19_wave/wave_quarantine.log
+==================================================================
+[10:34:42] [START] TASK_1_THM16 -> tasks/lean4_stage19_wave/logs_20261213T103442Z/TASK_1_THM16.log
+[11:49:47] [PASS]  TASK_1_THM16 (exit=0, checkpoint fsynced)
+[11:49:47] [START] TASK_2_THM14 -> tasks/lean4_stage19_wave/logs_20261213T103442Z/TASK_2_THM14.log
+[12:15:23] [PASS]  TASK_2_THM14 (exit=0, checkpoint fsynced)
+==================================================================
+ [LEAN 4 WAVE COMPLETE] 2026-12-13T12:15:23Z
+ Project : lean4_stage19/
+==================================================================

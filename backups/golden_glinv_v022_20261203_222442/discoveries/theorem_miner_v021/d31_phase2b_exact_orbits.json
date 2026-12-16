@@ -1,0 +1,359 @@
+{
+  "class_reports": [
+    {
+      "certified_merges": [],
+      "initial_size": 7,
+      "notes": [
+        {
+          "a": "W1_5_H2_Simple_Class_17",
+          "b": "W1_5_H2_Simple_Class_9",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 500,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_19",
+          "b": "W1_5_H2_Simple_Class_15",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 500,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_19",
+          "b": "W1_5_H2_Simple_Class_7",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 500,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "W1_5_H2_Simple_Class_15",
+          "b": "W1_5_H2_Simple_Class_7",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 500,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        }
+      ],
+      "representatives": [
+        "W1_5_H2_Simple_Class_13",
+        "W1_5_H2_Simple_Class_17",
+        "W1_5_H2_Simple_Class_9",
+        "H2_14_Simple_Class_19",
+        "W1_5_H2_Simple_Class_15",
+        "W1_5_H2_Simple_Class_7",
+        "W1_5_H2_Simple_Class_11"
+      ],
+      "sig_hash": "7fb61733099678b5",
+      "spectrum_subclasses": 4
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 7,
+      "notes": [
+        {
+          "a": "H2_14_BFS2_Simple_Class_45",
+          "b": "W1_5_H2_Simple_Class_19",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 519,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "W1_5_H2_Simple_Class_21",
+          "b": "W1_5_H2_Simple_Class_23",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 519,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        }
+      ],
+      "representatives": [
+        "W1_5_H2_Simple_Class_22",
+        "W1_5_H2_Simple_Class_24",
+        "H2_14_BFS2_Simple_Class_45",
+        "W1_5_H2_Simple_Class_19",
+        "W1_5_H2_Simple_Class_21",
+        "W1_5_H2_Simple_Class_23",
+        "W1_5_H2_Simple_Class_25"
+      ],
+      "sig_hash": "dcf70f092dd576c1",
+      "spectrum_subclasses": 5
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 6,
+      "notes": [
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "LDS_d31_Deform_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_1",
+          "b": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "LDS_d31_NonLinShear_Class_2",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_1",
+          "b": "LDS_d31_NonLinShear_Class_2",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "b": "LDS_d31_NonLinShear_Class_2",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "W(1;5)_prime_d31",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_1",
+          "b": "W(1;5)_prime_d31",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "b": "W(1;5)_prime_d31",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_NonLinShear_Class_2",
+          "b": "W(1;5)_prime_d31",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "H2_14_Simple_Class_18",
+          "b": "W1_5_H2_Simple_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_1",
+          "b": "W1_5_H2_Simple_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+          "b": "W1_5_H2_Simple_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "LDS_d31_NonLinShear_Class_2",
+          "b": "W1_5_H2_Simple_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        },
+        {
+          "a": "W(1;5)_prime_d31",
+          "b": "W1_5_H2_Simple_Class_1",
+          "res": {
+            "anchor_tag": "(Cg(K1)&Cg(K1_der1))",
+            "base_nullity": 401,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        }
+      ],
+      "representatives": [
+        "H2_14_Simple_Class_18",
+        "LDS_d31_Deform_Class_1",
+        "LDS_d31_Deform_Class_2_trial_282_dim_31::LDS_d31_Deform_Class_2",
+        "LDS_d31_NonLinShear_Class_2",
+        "W(1;5)_prime_d31",
+        "W1_5_H2_Simple_Class_1"
+      ],
+      "sig_hash": "2348a7918c9d31d9",
+      "spectrum_subclasses": 1
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 5,
+      "notes": [
+        {
+          "a": "W1_5_H2_Simple_Class_12",
+          "b": "W1_5_H2_Simple_Class_8",
+          "res": {
+            "anchor_tag": "(Cg(K1_der2)&Cg(K1_der3))",
+            "base_nullity": 481,
+            "status": "EXHAUSTED_OR_NEEDS_OUTER_ANCHOR",
+            "tested_leaves": 0
+          }
+        }
+      ],
+      "representatives": [
+        "W1_5_H2_Simple_Class_10",
+        "W1_5_H2_Simple_Class_14",
+        "H2_14_BFS2_Simple_Class_43",
+        "W1_5_H2_Simple_Class_12",
+        "W1_5_H2_Simple_Class_8"
+      ],
+      "sig_hash": "81687381bcc796c5",
+      "spectrum_subclasses": 4
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 3,
+      "notes": [],
+      "representatives": [
+        "W1_5_H2_Simple_Class_35",
+        "W1_5_H2_Simple_Class_38",
+        "W1_5_H2_Simple_Class_40"
+      ],
+      "sig_hash": "b04e6b8b8d76b6bd",
+      "spectrum_subclasses": 3
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 2,
+      "notes": [],
+      "representatives": [
+        "W1_5_H2_Simple_Class_28",
+        "W1_5_H2_Simple_Class_29"
+      ],
+      "sig_hash": "140ce485f6c3d7e6",
+      "spectrum_subclasses": 2
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 2,
+      "notes": [],
+      "representatives": [
+        "H2_14_BFS2_Simple_Class_42",
+        "W1_5_H2_Simple_Class_18"
+      ],
+      "sig_hash": "51720e33fd9f4747",
+      "spectrum_subclasses": 2
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 2,
+      "notes": [],
+      "representatives": [
+        "W1_5_H2_Simple_Class_34",
+        "W1_5_H2_Simple_Class_36"
+      ],
+      "sig_hash": "7f435bbaf8bf7a19",
+      "spectrum_subclasses": 2
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 2,
+      "notes": [],
+      "representatives": [
+        "W1_5_H2_Simple_Class_41",
+        "W1_5_H2_Simple_Class_39"
+      ],
+      "sig_hash": "8d1a437d9f013119",
+      "spectrum_subclasses": 2
+    },
+    {
+      "certified_merges": [],
+      "initial_size": 2,
+      "notes": [],
+      "representatives": [
+        "H2_14_BFS2_Simple_Class_46",
+        "W1_5_H2_Simple_Class_26"
+      ],
+      "sig_hash": "99a0d38e7b69bebd",
+      "spectrum_subclasses": 2
+    }
+  ],
+  "elapsed_sec": 400.07,
+  "total_certified_merges": 0,
+  "total_spectrum_splits": 17
+}

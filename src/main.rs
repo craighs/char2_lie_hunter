@@ -1,5 +1,17 @@
+pub mod theorem_e_d127;
+pub mod theorem_f_d255_d511;
+pub mod future_cloudflare_db_sync;
+pub mod future_adj_qrg_sieve;
+pub mod future_annulment_metabelian_sieve;
+pub mod future_transvection_fwht_yb_sieve;
+pub mod future_8paper_suite;
+
+pub mod lie_genome_256;
 
 
+pub mod anabelian_la2_sieve;
+#[allow(dead_code)]
+pub mod unified_lit_sieve;
 // --- Workstreams 5 & 6: Extensible Catalog v2 & Lie DNA Marker ---
 #[allow(dead_code)]
 pub mod extensible_catalog_v2;
@@ -52,6 +64,28 @@ pub mod bglls_indigenous_desup;
 use filtered_ext_d31::run_filtered_extension_audit;
 
 fn main() {
+    // BEGIN_ANABELIAN_D31_MAIN_HOOK
+    if std::env::args().any(|a| a == "--audit-anabelian-d31") {
+        let fresh = std::env::args()
+            .any(|a| a == "--anabelian-fresh" || a == "--anabelian-d31-fresh");
+        if let Err(err) = anabelian_la2_sieve::run_anabelian_d31_cli(fresh) {
+            eprintln!("[ANABELIAN-D31-ERROR] {}", err);
+            std::process::exit(1);
+        }
+        std::process::exit(0);
+    }
+    // END_ANABELIAN_D31_MAIN_HOOK
+
+    // [ANABELIAN-LA2-HOOK] Pure-Rust Witt-2 Bockstein & Pro-2 Slimness Audit
+    if std::env::args().any(|a| a == "--audit-anabelian") {
+        let cli_args: Vec<String> = std::env::args().collect();
+        if let Err(err) = anabelian_la2_sieve::run_cli_audit_from_args(&cli_args) {
+            eprintln!("[ANABELIAN-LA2-ERROR] {}", err);
+            std::process::exit(1);
+        }
+        return;
+    }
+
     if std::env::args().any(|a| a == "--audit-global-718") {
         global_718_master_audit::run_global_718_master_audit_cli();
         return;
@@ -215,12 +249,7 @@ fn main() {
                 Err(e) => { eprintln!("[ERROR --audit-carry-stacking] {}", e); std::process::exit(1); }
             }
         }
-        if stage13_args.iter().any(|a| a == "--audit-super") {
-            match crate::char2_lie_super_hunter::run_audit_super() {
-                Ok(_) => std::process::exit(0),
-                Err(e) => { eprintln!("[ERROR --audit-super] {}", e); std::process::exit(1); }
-            }
-        }
+        // [--audit-super handled in Stage 14B dispatch above]
         if stage13_args.iter().any(|a| a == "--audit-galois-centroid") {
             match crate::galois_scalar_centroid::run_audit_galois_centroid() {
                 Ok(_) => std::process::exit(0),
@@ -255,12 +284,61 @@ fn main() {
         return;
     }
 
+    if std::env::args().any(|a| a == "--audit-fano-cocycle-d127") {
+        if let Err(e) = theorem_e_d127::run_audit_fano_cocycle_d127() {
+            eprintln!("[NO_INV d=127 Audit] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    if std::env::args().any(|a| a == "--prove-theorem-f-d255-d511") {
+        if let Err(e) = theorem_f_d255_d511::run_theorem_f_d255_d511_prover() {
+            eprintln!("[Theorem F] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    if std::env::args().any(|a| a == "--prove-theorem-e3-d127") {
+        if let Err(e) = theorem_e_d127::run_theorem_e3_d127_prover() {
+            eprintln!("[Theorem E3 d=127] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    if std::env::args().any(|a| a == "--prove-theorem-e2-d127") {
+        if let Err(e) = theorem_e_d127::run_theorem_e2_d127_prover() {
+            eprintln!("[Theorem E2 d=127] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    if std::env::args().any(|a| a == "--prove-theorem-e-d127") {
+        if let Err(e) = theorem_e_d127::run_theorem_e_d127_prover() {
+            eprintln!("[Theorem E d=127] ERROR: {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
     if std::env::args().any(|a| a == "--audit-triality-fano") {
         triality_fano_d63_d127::run_triality_fano_audit();
         return;
     }
 
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--sync-future-cloudflare-db" || a == "--deploy-cloudflare-db") {
+        if let Err(e) = future_cloudflare_db_sync::run_cli_cloudflare_db_sync(&args) {
+            eprintln!("[STAGE18 CF SYNC ERROR] {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
+    if args.iter().any(|a| a == "--audit-future-8paper") {
+        if let Err(e) = future_8paper_suite::run_cli_future_8paper_audit(&args) {
+            eprintln!("[STAGE18 ERROR] {}", e);
+            std::process::exit(1);
+        }
+        return;
+    }
 
     if args.len() > 1 && args[1] == "--audit-filtered" {
         let results = run_filtered_extension_audit();

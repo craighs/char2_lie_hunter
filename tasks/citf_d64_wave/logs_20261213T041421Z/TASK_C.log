@@ -1,0 +1,1 @@
+[FATAL] No CLI sub-agent binary found in PATH (checked: claude, codex, gemini) and AGENT_CMD is unset.

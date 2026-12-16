@@ -1,0 +1,30 @@
+Checking the remaining Contact $K$ and $H(2; N; \Phi(1))'$ height cases before generating the Band 4 manifest.
+Completed **TASK_1_ENUM (Band 4 Dimension Census: $2047 < d \le 4098$)** and atomically wrote [band4_d2048_to_4098_manifest.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/band4_d2048_to_4098_manifest.json) (`.tmp` + `flush()` + `os.fsync()` + `os.replace()`). No other files in the workspace were modified.
+
+### Summary & Coverage (`2048..=4098`, 2,051 integers)
+
+| Metric | All Certified Families | Procedural-Dispatch Ready (`Bv4098` lift) |
+|---|---:|---:|
+| **Total manifest entries** | **613** | **421** |
+| **Covered dimensions** | **353 / 2,051** (17.21%) | **255 / 2,051** (12.43%) |
+| **Empty dimensions** | **1,698 / 2,051** | **1,796 / 2,051** |
+
+### Breakdown by Category
+1. **Classical Orthogonal $\mathfrak{o}_I'(N)$ (`OrthogonalZeroDiag`):** `27` entries (`27` distinct dims), $N \in \{65..91\}$, $d = N(N-1)/2 \in [2080, 4095]$.
+2. **Classical $\mathfrak{psl}_n(\mathbb{F}_2)$ (`PslGf2`):** `19` entries (`19` distinct dims), $n \in \{46..64\}$, $d \in [2114, 4094]$ ($n^2 - 1$ for odd $n$, $n^2 - 2$ for even $n$).
+3. **Cartan / Contact / Zassenhaus & Divided-Power Procedural (`procedural_dispatch_ready: true`):** `49` entries across `8` distinct dimensions ($2048, 2080, 2560, 3072, 3584, 4094, 4095, 4096$):
+   - $W(m; N)$ and $\operatorname{svect}_{\exp}(m; N)$ at $d \in \{2048, 2560, 3072, 3584, 4096\}$.
+   - $W(1; 12)'$ at $d = 4095$.
+   - $H(2r; N)''$ at $|N| = 12$ ($d = 4094$) for all $r \in \{1..6\}$ (enforcing $h_0, h_1 \ge 2$ at $r = 1$ since $h_0 = 1$ yields a proper $(2^{h_1}-1)$-D ideal).
+   - $K(2r+1; N)'$ at $d = 2048$ ($|N| = 11$, odd $r \in \{1, 3, 5\}$), $d = 4095$ ($|N| = 12$, even $r \in \{2, 4\}$), and $d = 4096$ ($|N| = 12$, odd $r \in \{1, 3, 5\}$).
+   - `SkryabinTypeI` ($2048, 4095, 4096$), `CarryPoissonDGrid` ($4095$), `Kap_4_1(12)` ($2080$), `Kap_1(12)` & `Jurman_B(6,5)` ($4094$), and `Kap_2(12)` ($4095$).
+4. **Stage-19C CITF (`Stage19CitfMsb`):** All `4` certified $m = 12$ ($d = 4095$) strata from [stage19_citf_d4095_procedural_strata.json](file:///home/stevec/rust_projects/char2_lie_hunter/discoveries/stage19_citf_d4095_procedural_strata.json) (`ShallowOrth`, `Decoupled`, `Coupled`, `ChainDet1`).
+5. **Weil Restrictions $\operatorname{Res}_{\mathbb{F}_{2^r}/\mathbb{F}_2}(B)$ ($r \in \{2..16\}$):** `494` unique valid $(r, d_0)$ pairs (`313` distinct dims; `322` procedural-dispatch ready + `172` extended certified central-simple bases), using Rabin-verified irreducible polynomials matching [procedural_d64_catalog_dispatch.rs](file:///home/stevec/rust_projects/char2_lie_hunter/src/procedural_d64_catalog_dispatch.rs#L2433-L2463).
+6. **Extended Certified Direct Families (`procedural_dispatch_ready: false`):** `13` Classical Chevalley $D_\ell'(\mathbb{F}_2)$ ($\ell \in \{33..45\}$, $d \in [2144, 4004]$) and `7` Special Derived $\operatorname{svect}^{(1)}(m; N)$ ($d \in \{2555, 3066, 3069, 3577, 4088, 4092, 4094\}$).
+
+### Upper Boundary Analysis ($d = 4098$ & $d = 4097$)
+- **$d = 4098 = 2 \times 3 \times 683$ (gap in $r \in \{2..16\}$):** Recorded with an explicit elimination proof in `upper_boundary_d4098_analysis`. Every direct family misses $4098$, and the only divisors in $\{2..16\}$ require central-simple bases at $d_0 \in \{2049, 1366, 683\}$, none of which exist. Outside the $r \in \{2..16\}$ window, $d = 4098$ is theoretically realized by $\operatorname{Res}_{\mathbb{F}_{2^{1366}}/\mathbb{F}_2}(L_3)$ ($r = 1366, d_0 = 3$).
+- **$d = 4097 = 2^{12} + 1 = 17 \times 241$:** Empty (no divisor in $\{2..16\}$ and missed by all direct families).
+
+### Verification Gate
+- Confirmed valid JSON (`701,412` bytes), deterministic `(dim, category, id)` ordering, unique IDs, all `613` entries strictly satisfy `2048 <= dim <= 4098`, all dimension formulas and Rabin irreducibility checks pass, and `353 + 1,698 = 2,051` (`255 + 1,796 = 2,051` for procedural-dispatch ready).

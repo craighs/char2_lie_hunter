@@ -1,0 +1,107 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "alternateName": "char2_lie_hunter_w3_mod8_lift_wave_v1",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Steven Lane Craighead",
+    "url": "https://char2-lie-db.pages.dev"
+  },
+  "dateCreated": "2026-12-15",
+  "datePublished": "2026-12-16",
+  "description": "Exact second-order Witt-3 (W_3(F_2) = Z/8Z) skew-symmetric Jacobi liftability sweep and quadratic Bockstein-Nijenhuis-Richardson obstruction analysis across all 24 W_2(F_2) survivors (8 CHEVALLEY_W3_LIFTABLE, 1 CHEVALLEY_W3_OBSTRUCTED [Chev_D5_prime_d44, 0/1024 exhaustive], 15 NON_RESTRICTED_W3_LIFTABLE with 23/23 explicit mod-8 witnesses verified), paired 1-to-1 with exact restrictedness-failure and invariant bilinear-form diagnostics (11 orthogonal non-alternating integral lattices + 4 alternating octonion-derivation lattices; 0 genuine Cartan/divided-power).",
+  "distribution": [
+    {
+      "@id": "results_04_w3_lift_sweep.json",
+      "@type": "cr:FileObject",
+      "contentSize": "23790",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/results_04_w3_lift_sweep.json",
+      "description": "Full W_3(F_2) = Z/8Z mod-8 skew-symmetric Jacobi lift sweep across all 24 W_2 survivors",
+      "encodingFormat": "application/json",
+      "name": "results_04_w3_lift_sweep.json",
+      "sha256": "51db9df7e99d140b513afa73a415e4b05bbec31e7583b6831b9584b11dcb42c7"
+    },
+    {
+      "@id": "nonrestr_mod4_diagnostic.json",
+      "@type": "cr:FileObject",
+      "contentSize": "38445",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/nonrestr_mod4_diagnostic.json",
+      "description": "Exact restrictedness-failure, bilinear-form, and lift-forcing diagnostic across all 15 non-restricted W_2/W_3 survivors",
+      "encodingFormat": "application/json",
+      "name": "nonrestr_mod4_diagnostic.json",
+      "sha256": "d48d62187e3141a0cb23012061ea70d1dfcc0923cf2c33868ec8ebd8478ae490"
+    },
+    {
+      "@id": "w3_lift_sidecar_clean.json",
+      "@type": "cr:FileObject",
+      "contentSize": "16970",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_sidecar_clean.json",
+      "description": "Validated 1-to-1 merged W_3 liftability and non-restricted diagnostic JSON sidecar keyed by canonical record ID",
+      "encodingFormat": "application/json",
+      "name": "w3_lift_sidecar_clean.json",
+      "sha256": "89731b634cea7851a5aa3f49ffdaf7c98dbf51e20b24486c995d60903ebfb6ee"
+    },
+    {
+      "@id": "w3_lift_sidecar_clean.tsv",
+      "@type": "cr:FileObject",
+      "contentSize": "3741",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv",
+      "description": "Pure-ASCII 11-column TSV sidecar left-joined by build_cloudflare_site.rs",
+      "encodingFormat": "text/tab-separated-values",
+      "name": "w3_lift_sidecar_clean.tsv",
+      "sha256": "8dce1d94356abdb966a19d5ea2169efd90b7aef1f0730b63e7329f0311def428"
+    },
+    {
+      "@id": "w3_summary.md",
+      "@type": "cr:FileObject",
+      "contentSize": "13971",
+      "contentUrl": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_summary.md",
+      "description": "Technical summary of Part A (W_3 mod-8 lift sweep) and Part B (15 non-restricted diagnostic)",
+      "encodingFormat": "text/markdown",
+      "name": "w3_summary.md",
+      "sha256": "796edacb37abd83a54ec4d67d50d67653871356827e260c71efc65a30b30b74b"
+    }
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "W_3(F_2) = Z/8Z Mod-8 Skew-Symmetric Jacobi Lift Sweep & Non-Restricted Diagnostic Dataset",
+  "summary": {
+    "matched_canonical_ids": 24,
+    "nonrestr_mechanism_counts": {
+      "ALTERNATING_FORM_OCTONION_DERIVATION_LATTICE": 4,
+      "ORTHOGONAL_FORM_INTEGRAL_LATTICE": 11
+    },
+    "total_rejected": 0,
+    "total_valid": 24,
+    "unmatched_ids": 0,
+    "w3_regime_counts": {
+      "CHEVALLEY_W3_LIFTABLE": 8,
+      "CHEVALLEY_W3_OBSTRUCTED": 1,
+      "NON_RESTRICTED_W3_LIFTABLE": 15
+    }
+  },
+  "url": "https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_croissant.json",
+  "variableMeasured": [
+    "w3_lift",
+    "w3_h3_rank",
+    "w3_regime",
+    "w3_branch_behavior",
+    "w3_liftable_branches",
+    "w3_tested_branches",
+    "w3_witness_verified_mod8",
+    "nonrestr_failure_dim",
+    "nonrestr_mechanism",
+    "nonrestr_form_type"
+  ],
+  "version": "1.0.0"
+}

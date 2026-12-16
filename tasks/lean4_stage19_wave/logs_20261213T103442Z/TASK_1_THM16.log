@@ -1,0 +1,46 @@
+root agent idle; waiting for 1 background task(s) to finish
+Initialized the `lean4_stage19/` Lake project pinned to `v4.33.1`; waiting for `lake update` to finish cloning Mathlib4 before fetching the precompiled `.olean` cache.
+Cloning `mathlib` (`v4.33.1`) locally and running `lake update` in `lean4_stage19/`. Waiting for `lake update` to finish before fetching the Mathlib cache.
+Pinned all 9 `v4.33.1` dependencies in `lean4_stage19/lake-manifest.json` using the locally present git commits; building the `cache` helper now before fetching precompiled Mathlib `.olean` files.
+Lake is downloading prebuilt barrels for `mathlib` and its dependencies (`v4.33.1`); waiting for the `cache` helper to finish initializing.
+Wrote the initial formalization of [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean). Waiting for `lake exe cache get` (99% complete) to finish before compiling it.
+Verifying the Mathlib cache and building [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean). Waiting for `lake build` to complete.
+Lake is finishing the remaining cached/rebuilt dependency modules and compiling [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean). Waiting for the build result.
+Running a quick compile of [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) to collect all error locations.
+Checking the full compiler diagnostics for [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean). Waiting for `lake env lean` to finish.
+Updated [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) to resolve all compiler diagnostics; waiting for `lake build Lean4Stage19.DividedPowerF2` to finish.
+`lake build` has reached the final target `[1358/1358] Lean4Stage19.DividedPowerF2`; waiting for compilation to finish.
+Applied the fixes to [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) and started typechecking with `lake env lean`. Waiting for completion.
+Fixed the remaining 5 diagnostics in [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) (including switching `jacobiU_eq_jacobiT` to a single `Fintype.sum_equiv`); waiting for `lake env lean` to finish.
+Fixed the final two lines in [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean); waiting for `lake env lean` to confirm clean compilation.
+[DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) compiled with exit code 0 and zero warnings. Wrote [Theorem1_6.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/Theorem1_6.lean) (universal recurrence closed form, all four Stage-19C family laws, and the full MSB dyadic-splitting proof) and launched `lake build`. Waiting for the build result.
+[Theorem1_6.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/Theorem1_6.lean) compiled with exit code 0 and zero warnings. Running the final `lake build` and `sorry`/`admit` verification gate across `lean4_stage19/`. Waiting for completion.
+Completed the Lean 4 + Mathlib4 scaffold and formalization in `lean4_stage19/` with zero `sorry`s and zero compiler warnings.
+
+### Project Scaffold (`lean4_stage19/`)
+- [lean-toolchain](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/lean-toolchain): pinned to `leanprover/lean4:v4.33.1`.
+- [lakefile.toml](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/lakefile.toml) & [lake-manifest.json](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/lake-manifest.json): pinned `mathlib` to `v4.33.1` with precompiled `.olean` cache fetched via `lake exe cache get`.
+- [Lean4Stage19.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19.lean): root library importing `Lean4Stage19.DividedPowerF2` and `Lean4Stage19.Theorem1_6`.
+
+### Formalized Deliverables
+1. [DividedPowerF2.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/DividedPowerF2.lean) (Theorem Block #1, `thm:stage19_quotient_well_defined`):
+   - Multi-indices `MultiIdx n`, MSB packing `msbPack`, Lucas's mod-2 binomial rule (`choose_add_cast_zmod2`), and the finite-dimensional divided-power `CommRing` `DPAlg n` over `ZMod 2` with bitwise-disjoint multiplication (`basis_mul`, `basis_mul_msbPack`, `basis_mul_binomial`).
+   - Partial derivations `partialDeriv s` ($D_s$), proving linearity, $D_s(1) = 0$ (`partialDeriv_one`), pairwise commutativity (`partialDeriv_comm`), and the Leibniz product rule (`partialDeriv_mul`).
+   - Square-zero vanishing: `basis_sq_eq_zero` ($(x^{(\mathbf{a})})^2 = 0$ for $\mathbf{a} \neq \mathbf{0}$), `mul_self_eq_const` ($w^2 = w_{\mathbf{0}} \cdot 1 \in \mathbb{F}_2 \cdot 1$), and `partialDeriv_sq_mem_const`.
+   - Symmetric biderivation bracket `biderivBracket B`, centrality of $\mathbb{F}_2 \cdot 1$ (`biderivBracket_one_left`, `biderivBracket_one_right`, `biderivBracket_const_left`, `biderivBracket_const_right`), diagonal collapse (`biderivBracket_self_eq_diag`, `biderivBracket_self_mem_const`), and Jacobi identity (`biderivBracket_jacobi`).
+   - Quotient Lie algebra `QuotLie n` / `Stage19Lie n B hB` with `quotBracket_self`, `quotBracket_jacobi`, full Mathlib `LieRing` and `LieAlgebra (ZMod 2)` instances, and exact dimension `finrank_quotLie` ($2^{\sum_s n_s} - 1$).
+
+2. [Theorem1_6.lean](file:///home/stevec/rust_projects/char2_lie_hunter/lean4_stage19/Lean4Stage19/Theorem1_6.lean) (Theorem 1.6, `thm:stage19_nnz_theorem`):
+   - Universal affine recurrence `nnzRec`, closed form `nnzRec_closed_form` (`2 * nnzRec a0 c k + c = (2 * a0 + c) * 3 ^ k`), parity divisibility `two_dvd_nnzRec_numerator`, and exact division `nnzRec_eq_div_two`.
+   - All four Stage-19C family laws (plus factored forms and $m=11$ table check):
+     - `nnzRec_shallowOrth`: `2 * nnzRec 249 15 k + 15 = 513 * 3 ^ k`
+     - `nnzRec_decoupled`: `2 * nnzRec 192 21 k + 21 = 405 * 3 ^ k`
+     - `nnzRec_coupled`: `2 * nnzRec 295 85 k + 85 = 675 * 3 ^ k`
+     - `nnzRec_chainDet1`: `2 * nnzRec 1145 275 k + 275 = 2565 * 3 ^ k`
+   - Full MSB dyadic-splitting proof directly on `DPAlg` and `biderivBracket`: `nnz`, `dyadicEquiv`, exact 3-stratum decomposition `nnz_succ_stratum_split` into `stratum00`, `stratum01`, and `stratum11`, borrowing rule `partialDeriv_zero_basis_lift1`, strict $n_0$-independence (`constDelta_indep`, `borrowDelta_indep`, `stratum11_indep`), master recurrence `nnz_msb_doubling_recurrence` / `nnz_msb_doubling_ge_two` ($\operatorname{nnz}_{m+1} = 3\,\operatorname{nnz}_m + c(B; \mathbf{n}')$), and end-to-end closed form `two_mul_nnz_closed_form`.
+
+### Verification Gate
+- `lake build` inside `lean4_stage19/`: **exit code `0`** (`Build completed successfully (1361 jobs)`), zero warnings.
+- `grep -rn "sorry\|admit" lean4_stage19/Lean4Stage19/`: **zero matches**.
+- `#print axioms` audit confirmed every main theorem depends only on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- No files outside `lean4_stage19/` were modified.
