@@ -1,4 +1,4 @@
-//! Phase C & D Builder: Compiles `assets/catalog_index.bin` and `assets/tensors/stage_01..17.bin`
+//! Phase C & D Builder: Compiles `assets/catalog_index.bin` and `assets/tensors/stage_01..19.bin`
 //! into a complete, self-contained Cloudflare Pages deployment bundle in `dist/`
 //! featuring the RGB(18,20,28) Obsidian Dark Studio, 60 FPS multi-facet filtering,
 //! live in-browser bit-packed F_2 Jacobi verification, 1-click Sage/GAP4/Lean4/LaTeX/JSON
@@ -29,7 +29,7 @@ fn orig_build_cloudflare_site_main() {
     let dist_tensors = Path::new("dist/assets/tensors");
     fs::create_dir_all(dist_tensors).expect("Failed to create dist/assets/tensors");
 
-    // 1. Copy binary catalog_index.bin and stage_01..17.bin into dist/assets/
+    // 1. Copy binary catalog_index.bin and stage_01..19.bin into dist/assets/
     let index_bytes = fs::read("assets/catalog_index.bin")
         .expect("Missing assets/catalog_index.bin - run `cargo run --release --bin pack_catalog` first");
     fs::write(dist_assets.join("catalog_index.bin"), &index_bytes)
@@ -38,12 +38,81 @@ fn orig_build_cloudflare_site_main() {
     let catalog = CatalogIndex::read_from_slice(&index_bytes).expect("Failed to decode catalog_index.bin");
 
     let mut stage_packs: BTreeMap<u8, Vec<u8>> = BTreeMap::new();
-    for s in 1..=17u8 {
+    for s in 1..=99u8 {
         let src_p = format!("assets/tensors/stage_{:02}.bin", s);
+        if !Path::new(&src_p).exists() { continue; }
         let dst_p = dist_tensors.join(format!("stage_{:02}.bin", s));
         let bytes = fs::read(&src_p).expect("Failed to read stage tensor pack");
         fs::write(&dst_p, &bytes).expect("Failed to copy stage tensor pack to dist");
         stage_packs.insert(s, bytes);
+    }
+
+    // 1b. Optional W_2 (Z/4Z) liftability sidecar left-join (never mutates canonical_master_catalog.json)
+    //     DEVIL'S ADVOCATE: Parsing a pre-validated 7-bit ASCII TSV avoids adding serde_json or
+    //     fragile ad-hoc JSON parsing to build_cloudflare_site.rs. Malformed rows are skipped with
+    //     a stderr warning instead of panicking, and a missing sidecar defaults all fields to null.
+    //     MATH: Records first-order Witt-2 Jacobi liftability (H^3(L, L) Bockstein obstruction)
+    //     and restricted [2]-mapping integrality keyed 1-to-1 by record ID.
+    let mut w2_sidecar: std::collections::HashMap<String, (String, String, String, String)> =
+        std::collections::HashMap::new();
+    let w2_tsv_path = std::path::Path::new("w2_lift_wave/w2_lift_sidecar_clean.tsv");
+    if w2_tsv_path.exists() {
+        match fs::read_to_string(w2_tsv_path) {
+            Ok(raw_tsv) => {
+                for (line_idx, line) in raw_tsv.lines().enumerate() {
+                    if line_idx == 0 || line.trim().is_empty() {
+                        continue;
+                    }
+                    let cols: Vec<&str> = line.split('\t').collect();
+                    if cols.len() != 5 {
+                        eprintln!("  [WARN] Skipping malformed w2_sidecar TSV line {}", line_idx + 1);
+                        continue;
+                    }
+                    let rid = cols[0].trim();
+                    let lift_js = match cols[1].trim() {
+                        "true" => "true".to_string(),
+                        "false" => "false".to_string(),
+                        "null" => "null".to_string(),
+                        _ => {
+                            eprintln!("  [WARN] Invalid w2Lift token on TSV line {}", line_idx + 1);
+                            continue;
+                        }
+                    };
+                    let h3_raw = cols[2].trim();
+                    let h3_js = if h3_raw == "null" || h3_raw.parse::<u32>().is_ok() {
+                        h3_raw.to_string()
+                    } else {
+                        eprintln!("  [WARN] Invalid w2H3Rank token on TSV line {}", line_idx + 1);
+                        continue;
+                    };
+                    let restr_js = match cols[3].trim() {
+                        "true" => "true".to_string(),
+                        "false" => "false".to_string(),
+                        "null" => "null".to_string(),
+                        _ => {
+                            eprintln!("  [WARN] Invalid w2Restr token on TSV line {}", line_idx + 1);
+                            continue;
+                        }
+                    };
+                    let reg_raw = cols[4].trim();
+                    let reg_js = if reg_raw == "null" {
+                        "null".to_string()
+                    } else if !reg_raw.is_empty()
+                        && reg_raw.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+                    {
+                        format!("\"{}\"", reg_raw)
+                    } else {
+                        eprintln!("  [WARN] Invalid w2Regime token on TSV line {}", line_idx + 1);
+                        continue;
+                    };
+                    w2_sidecar.insert(rid.to_string(), (lift_js, h3_js, restr_js, reg_js));
+                }
+                println!("  [OK] Loaded {} W_2 liftability sidecar records", w2_sidecar.len());
+            }
+            Err(e) => eprintln!("  [WARN] Failed to read w2_lift_sidecar_clean.tsv: {}", e),
+        }
+    } else {
+        println!("  [INFO] No w2_lift_sidecar_clean.tsv found; emitting null W_2 lift fields");
     }
 
     // 2. Build dist/assets/catalog_payload.js containing metadata + compact bit-packed tensors
@@ -94,6 +163,12 @@ fn orig_build_cloudflare_site_main() {
             DecodedTensor::ProceduralOnly => {}
         }
 
+        let (w2_lift_js, w2_h3_js, w2_restr_js, w2_regime_js) =
+            if let Some((l, h, r, reg)) = w2_sidecar.get(&rec.id) {
+                (l.as_str(), h.as_str(), r.as_str(), reg.as_str())
+            } else {
+                ("null", "null", "null", "null")
+            };
         let comma = if idx + 1 < catalog.records.len() { "," } else { "" };
         let _ = writeln!(
             js,
@@ -104,7 +179,8 @@ fn orig_build_cloudflare_site_main() {
                 "engelHash:\"{:016x}\",engel:{:?},parent:{:?},ext:{:?},",
                 "sha256:{:?},chunk:{},offset:{},len:{},enc:{},nnz:{},",
                 "jacobiChecked:{},jacobiViol:{},derivedDim:{},centerDim:{},",
-                "adMin:{},adMax:{},masks:{},sparse:{}}}{}"
+                "adMin:{},adMax:{},masks:{},sparse:{},",
+                "w2Lift:{},w2H3Rank:{},w2Restr:{},w2Regime:{}}}{}"
             ),
             idx,
             rec.id,
@@ -143,6 +219,10 @@ fn orig_build_cloudflare_site_main() {
             audit.ad_rank_max,
             pair_masks_js,
             sparse_js,
+            w2_lift_js,
+            w2_h3_js,
+            w2_restr_js,
+            w2_regime_js,
             comma
         );
     }
@@ -169,7 +249,17 @@ pages_build_output_dir = "dist"
         fs::write("wrangler.toml", wrangler_toml).expect("Failed to write wrangler.toml");
     }
 
-    println!("  [OK] Copied assets/catalog_index.bin + 17 stage tensor packs to dist/assets/");
+    println!("  [OK] Copied assets/catalog_index.bin + {} stage tensor packs to dist/assets/", stage_packs.len());
+    let dist_w2 = std::path::Path::new("dist/w2_lift_wave");
+    let _ = fs::create_dir_all(dist_w2);
+    let mut w2_copied = 0usize;
+    for fname in &["w2_lift_croissant.json", "scholar_meta_tags.html", "w2_lift_sidecar_clean.json", "w2_lift_sidecar_clean.tsv"] {
+        let src_p = std::path::Path::new("w2_lift_wave").join(fname);
+        if src_p.exists() {
+            if fs::copy(&src_p, dist_w2.join(fname)).is_ok() { w2_copied += 1; }
+        }
+    }
+    println!("  [OK] Copied {} W_2 SAO/Croissant artifacts to dist/w2_lift_wave/", w2_copied);
     println!(
         "  [OK] Generated dist/assets/catalog_payload.js ({:.1} KB)",
         js.len() as f64 / 1024.0
@@ -188,7 +278,7 @@ fn generate_studio_html() -> &'static str {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>char2_lie_hunter :: Characteristic-2 Simple Lie Algebras & Superalgebras Database (Stages 1–17)</title>
+<title>char2_lie_hunter :: Characteristic-2 Simple Lie Algebras & Superalgebras Database (Stages 1–19)</title>
 <style>
   :root {
     --bg-obsidian: rgb(18, 20, 28);
@@ -456,13 +546,15 @@ fn generate_studio_html() -> &'static str {
   .tier-content a { color: var(--accent-cyan); text-decoration: none; }
   .tier-content a:hover { text-decoration: underline; }
 </style>
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_croissant.json" />
+<link rel="alternate" type="text/html" href="https://char2-lie-db.pages.dev/w2_lift_wave/scholar_meta_tags.html" title="W_2 Liftability Scholar Metadata" />
 </head>
 <body>
 
 <header>
   <div class="brand-title">
     <span class="brand-badge">GF(2) LIE STUDIO v1.0</span>
-    <h1>Characteristic-2 Simple Lie Algebras &amp; Superalgebras Database (Stages 1–17)</h1>
+    <h1>Characteristic-2 Simple Lie Algebras &amp; Superalgebras Database (Stages 1–19)</h1>
   </div>
   <div class="stats-pill-bar">
     <div class="stat-pill" title="Total records loaded in memory">Total: <strong id="stat-total">0</strong></div>
@@ -477,7 +569,7 @@ fn generate_studio_html() -> &'static str {
   <div class="tier-tabs">
     <button class="btn btn-gold" onclick="showDocTier('eli10')">Tier 1: ELI10 (Intuitive Symmetry)</button>
     <button class="btn" onclick="showDocTier('eli20')">Tier 2: ELI20 (Computational Sieves &amp; CAS Recipes)</button>
-    <button class="btn" onclick="showDocTier('eli25')">Tier 3: ELI25+ (Graduate Monograph: Stages 1–17)</button>
+    <button class="btn" onclick="showDocTier('eli25')">Tier 3: ELI25+ (Graduate Monograph: Stages 1–19)</button>
     <button class="btn" style="margin-left:auto" onclick="toggleDocsDrawer()">Close [X]</button>
   </div>
   <div id="doc-eli10" class="tier-content">
@@ -487,13 +579,13 @@ fn generate_studio_html() -> &'static str {
   </div>
   <div id="doc-eli20" class="tier-content" style="display:none">
     <h3>ELI20: Bitboard Verification &amp; Multi-CAS Export Recipes</h3>
-    <p>This database packs <strong>2,260 discovery records across Stages 1–17</strong> into a two-tier static binary catalog (<code>catalog_index.bin</code> + <code>stage_01..17.bin</code>). Every explicit structure tensor (<code>d &le; 31</code>) is bit-packed as <code>C(d,2)</code> 32-bit words.</p>
+    <p>This database packs <strong>4,093 canonical discovery records across Stages 1–19</strong> into a two-tier static binary catalog (<code>catalog_index.bin</code> + <code>stage_01..19.bin</code>). Every explicit structure tensor (<code>d &le; 31</code>) is bit-packed as <code>C(d,2)</code> 32-bit words.</p>
     <p><strong>Live In-Browser Audit:</strong> Clicking any row unpacks its 32-bit adjoint rows in JavaScript/Wasm and verifies all <code>C(d,3)</code> Jacobi triples <code>[[e_i,e_j],e_k] ^ [[e_j,e_k],e_i] ^ [[e_k,e_i],e_j] == 0</code> directly in your browser in under 1 millisecond, then generates ready-to-run <strong>SageMath</strong>, <strong>GAP4 MeatAxe</strong>, <strong>Lean 4</strong>, <strong>LaTeX</strong>, and <strong>Zenodo JSON</strong> files.</p>
     <p>Explore related lectures: <a href="https://www.youtube.com/results?search_query=modular+Lie+algebras+characteristic+2+finite+fields" target="_blank" rel="noopener">YouTube Search: Modular Lie Algebras &amp; Characteristic 2</a></p>
   </div>
   <div id="doc-eli25" class="tier-content" style="display:none">
-    <h3>ELI25+: Graduate Monograph Overview — Stages 1 through 17 Classification</h3>
-    <p>Over a field of characteristic $p=2$, the classical Killing-Cartan-Premet-Strade classification diverges sharply from $p \ge 5$. This census spans dimensions $d \in [3, 511]$ across 17 algorithmic stages:</p>
+    <h3>ELI25+: Graduate Monograph Overview — Stages 1 through 19 Classification</h3>
+    <p>Over a field of characteristic $p=2$, the classical Killing-Cartan-Premet-Strade classification diverges sharply from $p \ge 5$. This census spans dimensions $d \in [3, 4096]$ across 19 algorithmic stages:</p>
     <p>• <strong>Stages 1–10 ($d=15, 31$):</strong> Exhaustive Maurer-Cartan $H^2(L,L)$ cocycle sweeps, Hasse-Schmidt rational sieves, coordinate-shear quotients, and Weisfeiler-$p$ filtration strata over Zassenhaus $W_1'(n)$, Hamiltonian, and Contact seeds.<br>
     • <strong>Stage 11 ($d=31$):</strong> Filtered Zappa-Szép bicrossed extensions matching deformed $\mathfrak{h}_{15}$ subalgebras in Strata 6, 8, and 10.<br>
     • <strong>Stages 12–13G ($d=63, 127, 255, 510$):</strong> Triality-Fano octonionic towers, $GL(d,\mathbb{F}_2)$ isomorphism certificates, `CarryDiag` normal forms, and Galois 510D doubles.<br>
@@ -509,7 +601,7 @@ fn generate_studio_html() -> &'static str {
   <div class="filter-group">
     <label for="f-view">Catalog Scope:</label>
     <select id="f-view" onchange="applyFilters()">
-      <option value="all">All 2,260 Discovery Records (Stages 1–17)</option>
+      <option value="all">All Canonical Discovery Records (Stages 1–19)</option>
       <option value="canonical">Canonical Registries &amp; Master Census (Exclude Raw Stage 1 Trial Runs)</option>
       <option value="tensors">Explicit Bit-Packed Structure Tensors Only (403 Algebras)</option>
     </select>
@@ -517,7 +609,7 @@ fn generate_studio_html() -> &'static str {
   <div class="filter-group">
     <label for="f-stage">Stage:</label>
     <select id="f-stage" onchange="applyFilters()">
-      <option value="all">All Stages (1–17)</option>
+      <option value="all">All Stages (1–19)</option>
     </select>
   </div>
   <div class="filter-group">
@@ -534,6 +626,18 @@ fn generate_studio_html() -> &'static str {
       <option value="sup">Z2-Graded Superalgebra</option>
     </select>
   </div>
+  <div class="filter-group">
+    <label for="f-w2">W_2 Lift:</label>
+    <select id="f-w2" onchange="applyFilters()">
+      <option value="all">All W_2 Regimes</option>
+      <option value="evaluated">Evaluated (Real Tensors)</option>
+      <option value="CHEVALLEY_LIFTABLE">Chevalley Liftable</option>
+      <option value="NON_RESTRICTED_LIFTABLE">Non-Restricted Liftable</option>
+      <option value="OBSTRUCTED_W2_JACOBI">Obstructed W_2 Jacobi</option>
+      <option value="SKIPPED_DIM_CAP">Skipped (d &gt; 63 Cap)</option>
+      <option value="SKIPPED_NO_TENSOR">Skipped (No Tensor)</option>
+    </select>
+  </div>
   <button class="btn" onclick="resetFilters()">Reset Filters</button>
 </div>
 
@@ -543,7 +647,7 @@ fn generate_studio_html() -> &'static str {
       <table>
         <thead>
           <tr>
-            <th onclick="setSort('stage')" title="Discovery Stage (1..17)">Stage</th>
+            <th onclick="setSort('stage')" title="Discovery Stage (1..19)">Stage</th>
             <th onclick="setSort('id')" title="Canonical Algebra Identifier">Canonical ID</th>
             <th onclick="setSort('d')" title="Total Dimension d (even | odd)">Dim d</th>
             <th onclick="setSort('family')" title="Algebraic Construction Family">Family</th>
@@ -618,7 +722,37 @@ function initStudio() {
   });
 
   const dims = [...new Set(RECORDS.map(r => r.d))].sort((a,b) => a - b);
+  const minStage = stages.length ? stages[0] : 1;
+  const maxStage = stages.length ? stages[stages.length - 1] : 19;
+  const minDim = dims.length ? dims[0] : 3;
+  const maxDim = dims.length ? dims[dims.length - 1] : 4096;
+  const viewAllOpt = document.querySelector('#f-view option[value="all"]');
+  if (viewAllOpt) viewAllOpt.textContent = `All ${RECORDS.length.toLocaleString()} Canonical Records (Stages ${minStage}-${maxStage}, d=${minDim}..${maxDim})`;
+  const viewTenOpt = document.querySelector('#f-view option[value="tensors"]');
+  if (viewTenOpt) viewTenOpt.textContent = `Explicit Bit-Packed Structure Tensors Only (${tensorCount.toLocaleString()} Algebras)`;
+  const stageAllOpt = document.querySelector('#f-stage option[value="all"]');
+  if (stageAllOpt) stageAllOpt.textContent = `All Stages (${minStage}-${maxStage})`;
   const dimSel = document.getElementById('f-dim');
+  const dimRanges = [
+    [3, 20, '3 <= d <= 20'],
+    [21, 31, '21 <= d <= 31 (Bit-Packed)'],
+    [32, 63, '32 <= d <= 63'],
+    [64, 512, '64 <= d <= 512'],
+    [513, 2048, '513 <= d <= 2048'],
+    [2049, 4096, '2049 <= d <= 4096 (Band 4)']
+  ];
+  const rangeGroup = document.createElement('optgroup');
+  rangeGroup.label = 'Dimension Ranges';
+  dimRanges.forEach(([lo, hi, label]) => {
+    const cnt = RECORDS.filter(r => r.d >= lo && r.d <= hi).length;
+    if (cnt > 0) {
+      const opt = document.createElement('option');
+      opt.value = `range:${lo}-${hi}`;
+      opt.textContent = `${label} (${cnt})`;
+      rangeGroup.appendChild(opt);
+    }
+  });
+  dimSel.appendChild(rangeGroup);
   dims.forEach(d => {
     const opt = document.createElement('option');
     opt.value = String(d);
@@ -648,9 +782,24 @@ function applyFilters() {
     if (view === 'canonical' && isRawTrialFile(r)) return false;
     if (view === 'tensors' && r.enc === 0) return false;
     if (stageVal !== 'all' && String(r.stage) !== stageVal) return false;
-    if (dimVal !== 'all' && String(r.d) !== dimVal) return false;
+    if (dimVal !== 'all') {
+      if (dimVal.startsWith('range:')) {
+        const [lo, hi] = dimVal.slice(6).split('-').map(Number);
+        if (r.d < lo || r.d > hi) return false;
+      } else if (String(r.d) !== dimVal) {
+        return false;
+      }
+    }
     if (supVal === 'ord' && r.isSuper) return false;
     if (supVal === 'sup' && !r.isSuper) return false;
+    const w2Val = document.getElementById('f-w2').value;
+    if (w2Val !== 'all') {
+      if (w2Val === 'evaluated') {
+        if (r.w2Regime !== 'CHEVALLEY_LIFTABLE' && r.w2Regime !== 'NON_RESTRICTED_LIFTABLE' && r.w2Regime !== 'OBSTRUCTED_W2_JACOBI') return false;
+      } else if (r.w2Regime !== w2Val) {
+        return false;
+      }
+    }
     if (q) {
       const hay = (r.id + ' ' + r.family + ' ' + r.src + ' ' + r.sha256).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -685,6 +834,7 @@ function resetFilters() {
   document.getElementById('f-stage').value = 'all';
   document.getElementById('f-dim').value = 'all';
   document.getElementById('f-super').value = 'all';
+  document.getElementById('f-w2').value = 'all';
   applyFilters();
 }
 
@@ -711,7 +861,7 @@ function renderTable() {
       <td>${r.stratum}</td>
       <td>${r.der}</td>
       <td>${r.h2}</td>
-      <td>${tensorTag}</td>
+      <td>${tensorTag}${r.w2Regime === 'CHEVALLEY_LIFTABLE' ? ' <span class="tag tag-dense" title="W_2(F_2)=Z/4Z Liftable, [2]-Restricted, H3=0">W2:Chev</span>' : (r.w2Regime === 'NON_RESTRICTED_LIFTABLE' ? ' <span class="tag tag-ord" title="W_2(F_2)=Z/4Z Liftable, Non-Restricted, H3=0">W2:Lift</span>' : (r.w2Regime === 'OBSTRUCTED_W2_JACOBI' ? ' <span class="tag tag-proc" title="Mod-4 Jacobi Obstructed, H3=1">W2:Obs</span>' : ''))}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -1049,6 +1199,8 @@ window.addEventListener('DOMContentLoaded', initStudio);
 </script>
 <!-- CHAR2_LIE_FOLD_BRIDGE_END -->
 
+<script src="assets/studio_catalog_manifest.js"></script>
+  <script src="assets/char2_index_studio_linker.js"></script>
 </body>
 </html>
 "##
