@@ -1,0 +1,29 @@
+{
+  "center_dim": 0,
+  "commuting_ratio_over_2pow28": 0.00107026,
+  "commuting_scheme_F2_points": 287296,
+  "derived_dim": 14,
+  "dim_der_zorn_F2": 14,
+  "elapsed_sec": 0.1358,
+  "naive_octonion_trap_verified": {
+    "naive_mod2_is_associative": true,
+    "naive_mod2_is_commutative": true
+  },
+  "nienhaus_eq2_1": {
+    "constraint_rank": 1455,
+    "degree2_centralizer_nullity": 15,
+    "nontrivial_excess_nullity": 1,
+    "nonzero_cubic_equations": 6432,
+    "sym2_tensor_g_dim": 1470,
+    "trivial_lX_times_X_dim": 14
+  },
+  "nonzero_upper_tri_brackets": 46,
+  "source_preprints": [
+    "arXiv:2610.05018v2",
+    "arXiv:2612.28311"
+  ],
+  "subtask": "subtask4_goyal_nienhaus",
+  "wave_id": "wave_arxiv_dec2026_la2_4pack",
+  "zorn_F2_nonassociative": true,
+  "zorn_F2_noncommutative": true
+}

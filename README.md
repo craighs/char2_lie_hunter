@@ -1,9 +1,217 @@
-char2_lie_hunter — Cohomological Maurer–Cartan Funnels, Weisfeiler-$p$ Classification, and Zappa–Szép Block Taxonomy of Simple Lie Algebras over $\mathbb{F}_2$ ($d = 15, 31$)Author: Steven L. CraigheadDate: November 2026Companion Monograph: Cohomological Maurer–Cartan Funnels and Linearized Weisfeiler-$p$ Classification of Simple Lie Algebras of Dimensions $15$ and $31$ over $\mathbb{F}_2$1. Overviewchar2_lie_hunter is a self-contained, zero-external-CAS, bit-packed Rust computational algebra engine designed for the exhaustive discovery, basis-independent $\operatorname{GL}_d(\mathbb{F}_2)$ invariant classification, and bidirectional completeness verification of simple Lie algebras over the binary field $\mathbb{F}_2$ at Mersenne dimensions $d = 2^p - 1$ ($d = 15$ and $d = 31$).It resolves two longstanding computational barriers in characteristic-$2$ modular Lie theory:Bit-Sliced Chevalley–Eilenberg $H^2(L, L)$ & Maurer–Cartan Solvers: Compresses $15$- and $31$-dimensional vectors into single native CPU registers (u32 / u64 limbs), reducing $139{,}345 \times 14{,}415$ binary cohomology systems over $\mathbb{F}_2$ in $\sim 0.2$ seconds per algebra and sweeping multi-step Breadth-First Search (BFS) Maurer–Cartan deformation cones across Zassenhaus $W(1;\underline{n})'$, Hamiltonian $H(2;\underline{n})$, and Kaplansky $\mathrm{Kap}_{3,6}$ seeds.Coordinate-Free Linearized Weisfeiler-$p$ & Six-Block Zappa–Szép Cascades: Replaces statistical LFSR rank sampling with $100\%$ $\operatorname{GL}_d(\mathbb{F}_2)$-canonical linear subspace invariants (Theorem 2.1), alongside exhaustive bottom-up $\mathbb{Z}_2$-graded ($\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}$) and coupled filtered / Zappa–Szép matched-pair ($\mathfrak{h}_{15} \bowtie V_{16}$) audits across all $426$ canonical $16$-dimensional outer-derivation modules.2. Quick-Start Reproduction & Verification CommandsPrerequisitesRust Toolchain: rustc / cargo (Edition 2021, stable toolchain $\ge 1.75$).Compilation Status: Compiles and passes all regression and invariant audits with 0 errors and 0 warnings.Run Full Regression & Invariant Test Suitecargo test --release -- --nocapture
-This executes the unit and integration test suite, including test_stage11_filtered_extensions, verifying:Exhaustive $32{,}767$-vector MeatAxe ideal simplicity and $\operatorname{GL}_{15}(\mathbb{F}_2)$ fingerprints across all $13$ cataloged $d=15$ simple classes.Contragredient rigidity ($\dim \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}^*, V_{16}^*) = 0$) across all $213$ contragredient modules $V_{16}^*$.Direct module ideal trapping ($872$ Jacobi-valid coupled $(\omega, \mu \neq 0)$ algebras, $0$ simple) across all $213$ direct modules $V_{16}$.Six-block decomposition ($[\cdot,\cdot]_{\mathfrak{h}}, \beta, \alpha, \rho, \omega, \mu$) of all $16$ canonical $d=31$ strata and exact $\operatorname{GL}_{15}(\mathbb{F}_2)$ isomorphism matching of their $15$-dimensional subalgebras $\mathfrak{h}_{15}$.Execute the CLI Filtered & Six-Block Auditcargo run --release -- --audit-filtered
-Recomputes the complete bottom-up filtered extension audit and six-block taxonomy from scratch and atomically writes discoveries/stage11_filtered_ext_d31_audit.json.3. Codebase Architecture (src/)Source FileMathematical Role & Implemented Algorithmssrc/main.rsCrate root declaring all core modules, the --audit-filtered CLI execution hook, and the test_stage11_filtered_extensions verification test.src/bit_matrix_dyn.rsWord-packed (u64) Gaussian elimination, Reduced Row Echelon Form (RREF), kernel/nullspace extraction, and quotient basis projection over $\mathbb{F}_2$.src/lie_invariants_dyn.rsCore DynamicLieAlgebra structure, divided-power constructors for $W(1;\underline{n})'$, $W(m;\underline{n})$, $H(2;\underline{n})^{(2)}$, $K(3;\underline{n})'$, and $\mathrm{Kap}_{3,6}$, plus derivation algebra $\operatorname{Der}(L)$ and centroid $\operatorname{Cent}(L)$ solvers.src/deform_driver.rsCoordinate-shear CoboundarySieve and $1$- / $2$-cocycle Maurer–Cartan integrator $[x,y]_\psi = [x,y]_0 + \psi(x,y)$.src/char2_engel_dedup.rsExhaustive $2^{15}-1 = 32{,}767$-vector adjoint-rank spectrum calculator, sandwich set $\mathcal{S}(L) = \{x \neq 0 : \operatorname{ad}_x^2 = 0\}$ counter, and isomorphism deduplicator.src/char2_sieve_driver.rsMulti-step Breadth-First Search (BFS) Maurer–Cartan web explorer at $d = 15$ and non-central centroid rigidity verifier for $W_1'(2) \otimes_{\mathbb{F}_2} \mathbb{F}_{32}$.src/cohomology_h2.rsExact Chevalley–Eilenberg $H^2(L,L) = Z^2(L,L)/B^2(L,L)$ solver (CohomologySolverH2), linearized Weisfeiler-$p$ filtration cascade, Quotient Frobenius outer-derivation cascade, and canonical bounded-subspace adjoint-rank spectra (_exact_subspace_ad_spectrum).src/deform_scale_d31.rsBit-sliced $31$-dimensional operator engine (u32/u64 limb alignment), fast commutator closures, and parallel MeatAxe principal-ideal simplicity audits ($\operatorname{MinIdeal}(L) = 31$).src/z2_graded_d31.rsThe Contragredient Graded Audit: Bit-packed [u64; 29] ($1{,}800$-variable) solver for $\operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}^*, \mathfrak{h}_{15})$ and the $(0,3,0)$ odd Jacobi identity across all $13$ simple $d=15$ seeds and $213$ contragredient outer-derivation modules.src/filtered_ext_d31.rsThe Six-Block Decomposition Audit: Bit-packed [u64; 30] ($1{,}920$-variable) solver for $\mu \in \operatorname{Hom}_{\mathfrak{h}_{15}}(\Lambda^2 V_{16}, V_{16})$, [u64; 4] ($240$-variable) equivariant gauge solver $\operatorname{Hom}_{\mathfrak{h}_{15}}(V_{16}, \mathfrak{h}_{15})$, coupled $(\omega, \mu)$ Jacobi verifier across $426$ modules, and audit_canonical_16_strata_blocks().4. Mapping Between Manuscript Results and JSON Discovery ArtifactsAll machine-readable catalogs reside in discoveries/. See discoveries/SCHEMA.md for complete field-by-field JSON specifications.Manuscript ReferenceMathematical ContentCorresponding JSON ArtifactTheorem 2.1 (\ref{thm:wp_linear})Linearized Weisfeiler-$p$, Quotient Frobenius, and Subalgebra Series invariantsdiscoveries/canonical_10_strata_d15.jsondiscoveries/canonical_16_strata_d31.jsonSection 3.1 & Table 1 (\ref{tab:d15_master})Master classification of the $10$ canonical central-simple strata at $d=15$ (deduplicated from $13$ raw classes)discoveries/verified_h2_simple_d15.jsondiscoveries/canonical_10_strata_d15.jsonProposition 3.2 & Table 2 (\ref{prop:z2_graded_d31_closure}, \ref{tab:z2_graded_audit})Bottom-up pure $\mathbb{Z}_2$-graded closure ($\mathfrak{g}_{31} = \mathfrak{h}_{15} \oplus V_{16}^*$) collapsing $8$ simple hits into Strata 1, 13, 14discoveries/stage10_z2_graded_d31_audit.jsonProposition 4.1, Tables 3–4 & Figure 1 (\ref{tab:d31_master}, \ref{tab:bfs2_transitions}, \ref{fig:bfs2_topology})Master classification of the $16$ canonical central-simple strata at $d=31$ ($22$ raw classes) and depth-2 Hamiltonian BFS funneldiscoveries/verified_h2_simple_d31.jsondiscoveries/canonical_16_strata_d31.jsondiscoveries/canonical_10_strata_d31.jsonTheorem 4.2, Table 5 & Figures 2–4 (\ref{thm:filtered_obstruction}, \ref{tab:six_block_taxonomy})Subspace-split filtered obstruction ($872$ hits, $0$ simple), Six-Block $(15,16)$ taxonomy, Zappa–Szép matched pairs (Strata 2, 4, 10, 16), and $d=15 \hookrightarrow d=31$ subalgebra matchingdiscoveries/stage11_filtered_ext_d31_audit.json5. License & CitationIf you use char2_lie_hunter or the JSON structure-constant catalogs in your research, please cite:@article{Craighead2026Char2Lie,
-  author  = {Craighead, Steven L.},
-  title   = {Cohomological {M}aurer--{C}artan Funnels and Linearized {W}eisfeiler-$p$ Classification of Simple {L}ie Algebras of Dimensions $15$ and $31$ over $\mathbb{F}_2$},
-  year    = {2026},
-  month   = nov,
-  note    = {Includes the \texttt{char2\_lie\_hunter} Rust codebase and verified JSON structure-constant catalogs}
+# char2_lie_hunter & char2-lie-db (Unified Release v1.0.0)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25470597.svg)](https://doi.org/10.5281/zenodo.25470597)
+[![Live Database](https://img.shields.io/badge/char2--lie--db-Live%20Portal-1e40af)](https://char2-lie-db.pages.dev)
+[![Paper & Data License: CC-BY-4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC--BY--4.0-lightgrey.svg)](LICENSE-DATA-AND-PAPER)
+[![Code License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE-CODE)
+
+**Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the `char2_lie_hunter` Database**
+
+- **Author:** Steven Craighead (Independent Quantitative and Algebraic Researcher, Lake Monticello, VA, USA)
+- **Human-AI Collaboration:** Collaborative research and algorithmic co-design with **Gemini (Google)** (see [Disclosure](#human-ai-collaborative-research-disclosure-with-google-gemini))
+- **Live Interactive Studio & REST API:** [https://char2-lie-db.pages.dev](https://char2-lie-db.pages.dev)
+- **Google Scholar Paper Portal (PDF):** [https://char2-lie-db.pages.dev/paper/](https://char2-lie-db.pages.dev/paper/)
+- **Permanent Zenodo DOI:** [`10.5281/zenodo.25470597`](https://doi.org/10.5281/zenodo.25470597) (Concept DOI: [`10.5281/zenodo.25470596`](https://doi.org/10.5281/zenodo.25470596))
+- **Release Tag:** `v0.2.5-stage19-band4` / Unified Release `v1.0.0` (`2026-12-21`)
+
+---
+
+## 1. Overview & Master Census Milestones
+
+`char2_lie_hunter` is a zero-dependency pure-`std` Rust, WebAssembly, Python, SageMath, and Lean 4 computational algebra suite paired with its public archive **`char2-lie-db`**. It resolves characteristic-two modular Lie classification barriers using bit-parallel `u64`/`u128`/`Bv4160` kernels, `GL(d, GF(2))` invariant canonicalization, truncated Witt-vector (`W_2..W_7` and `W_24` Hensel) lifting, Rabin-certified `GF(2^64)` generic coadjoint Lie index computation, commuting-variety stratification, and zero-`sorry` Lean 4 formal proofs.
+
+### Verified Census & Formal Proof Ledger
+
+| Archive Stratum / Subsystem | Verified Milestone | Dimension Span | Verification Certificate & Notes |
+| :--- | :--- | :--- | :--- |
+| **Core Stages 1-19 Orbit Ledger** | `2,535` canonical orbit records (`1,379` simple strata); Stage-19 CITF Mersenne tower (`12` levels up to `d=4,095`) | `3 <= d <= 4,095` | `GL(d, GF(2))` canonical orbit ledger & modified-Skryabin / CITF puncture towers `d = 2^m - 1` |
+| **Band 4 High-Dimension Extension (`Bv4160`)** | `613 / 613` certified strata across `353` distinct dimensions + constructive **`d = 4,098` gap** | `d <= 4,096` (gap at `d = 4,098`) | Stack-allocated `4,160`-bit `Bv4160` word kernel; formal constructive non-existence proof at `d = 4,098` |
+| **Combined Packed Tensor Harvest** | `3,210` primary bit-packed tensor records | `3 <= d <= 126` | Explicit `C2TNSR01` binary byte-range packs (`< 10 ms` HTTP Range fetch) & `triples_upper` JSON |
+| **Explicit-Tensor Ordinary Classes** | **`168`** explicit-tensor ordinary real classes | `3 <= d <= 90+` | 100% audited over `GF(2)` and Rabin-irreducible `GF(2^64)` (`canonical_master_catalog.json`) |
+| **Certified Characteristic-2 Lie Superalgebras** | **`178`** certified superalgebras (`167` `CSUP-001..167` + `11` widened **`u128` `d0 = 62..64`** strata) | `d0 <= 64`, `d <= 128` | `0` unresolved; verified odd squaring-Jacobi `[s(x), z] = [x, [x, z]]` (`canonical_super_catalog.json`) |
+| **Parity-Forgotten Desuperizations** | **`38`** desuperized simple ordinary Lie algebras | `6 <= d <= 126` | Ungraded simplicity certified via `F(g)` parity-forgetting audit (`desuperized_new_ordinary_candidates.json`) |
+| **Witt-Tower Liftability (`W_2..W_7` & `W_24`)** | Attrition `168 -> 25 -> 25 -> 23 -> 21 -> 21 -> 21` exact `Z`-lifts | `3 <= d <= 126` | Complete `Z/4Z..Z/128Z` skew-symmetric Jacobi & `W_24` Hensel `Z`-stabilization (`21/21` identical `W_6`/`W_7` SHA-256) |
+| **`GF(2^64)` Lie Indices & Kac-Weisfeiler Bounds** | `692` sidecar keys (`168` primary + `524` aliases), **`0` undercounts** | `3 <= d <= 90+` | Exact `ind_{F2bar}(g)` and Kac-Weisfeiler bound `2^((d - ind)/2)` (e.g., `d=31` restricted `ind=3, KW=16,384` vs `19` non-restricted `ind=1, KW=32,768`) |
+| **`d = 14` Commuting-Variety Separation** | Complete 4-way separation + **`g_2(F_2) ~= psl_4(F_2)`** | `d = 14` | Exact `|C(g)(F_2)|` counts: `287,296` (`psl_4`/`g_2`, nullity `15`), `226,816` (`H_2(2,2)^(2)`), `177,088` (`DESUP-003`), `169,024` (`S_exp`) |
+| **Lean 4 Formal Proof Suite** | **`1,742 / 1,742`** Lake kernel proof jobs | All stages | Lake v4.36.0 verified; **`0 sorry`** tokens, **`0`** custom axioms |
+
+---
+
+## 2. Quick-Start Reproduction & Verification
+
+All build and test commands below are tuned for low-RAM hardware (`<= 6-8 GiB` RAM, `< 512 MiB` build peak) using `CARGO_BUILD_JOBS=2` and `RAYON_NUM_THREADS=2`.
+
+### Step 1: Clone & Low-RAM Release Build (`< 512 MiB` RAM)
+
+```bash
+git clone https://github.com/craighs/char2-lie-hunter.git
+cd char2-lie-hunter
+
+# Run throttled release unit tests
+CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=2 cargo test --release --bin build_cloudflare_site -- --test-threads=2
+
+# Build optimized native binaries (pure-std Rust core)
+CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=2 cargo build --release
+```
+
+### Step 2: Native `~4 ms` Invariant Probe (`--probe-json`)
+
+Pipe any characteristic-two Lie algebra in canonical `triples_upper` JSON format directly into `./target/release/char2_lie_hunter --probe-json`:
+
+```bash
+# Smoke test on the unique 3-dimensional simple Witt algebra w(1;2)^(1)
+printf '{"dim":3,"triples_upper":[[0,1,2],[0,2,0],[1,2,1]]}
+'   | ./target/release/char2_lie_hunter --probe-json
+```
+
+Expected JSON output (`~4 ms`):
+
+```json
+{"dim":3,"alternating_mod2":true,"jacobi_mod2":true,"derived_dim":3,"center_dim":0,"max_kirillov_rank_f2":2,"inner_2map_restrictable":false,"backend":"rust"}
+```
+
+### Step 3: Command-Line REST Queries (`curl` + `jq`) & `C2TNSR01` Byte-Range Checks
+
+Query the live `char2-lie-db` Cloudflare Pages edge archive directly with cryptographic SHA-256 verification:
+
+```bash
+# 1. Download unified v1 JSON catalog, SHA-256 manifest, and Dec 2026 GF(2^64) sidecar TSV
+curl -fsSLO https://char2-lie-db.pages.dev/api/v1/index.json
+curl -fsSLO https://char2-lie-db.pages.dev/api/v1/SHA256SUMS.api.txt
+curl -fsSLO https://char2-lie-db.pages.dev/wave_arxiv_dec2026/arxiv_dec2026_sidecar_clean.tsv
+
+# 2. Verify SHA-256 digest of index.json
+grep "index.json" SHA256SUMS.api.txt | sha256sum -c -
+
+# 3. Tabulate all d=14 simple records with commuting-variety counts and Lie indices
+jq -r '.algebras[] | select(.dimension == 14 and .arxiv_dec2026 != null) |
+  [.id, .arxiv_dec2026.comm_pts_f2, .arxiv_dec2026.deg2_cent_nullity,
+   .arxiv_dec2026.lie_index_f2bar, .arxiv_dec2026.inner_2map_restr] | @tsv' index.json
+
+# 4. Extract all d=31 restricted Lie 2-algebras with generic Lie index 3 (KW = 16,384)
+jq '.algebras[] | select(.dimension == 31 and .arxiv_dec2026.lie_index_f2bar == 3)' index.json
+
+# 5. Verify C2TNSR01 8-byte magic header via HTTP 206 Range request
+curl -fsSL -H "Range: bytes=0-7" https://char2-lie-db.pages.dev/assets/catalog_index.bin | xxd
+```
+
+### Step 4: Independent Zero-Dependency Python 3 Verification & Workbench
+
+Verify any ordinary `triples_upper` bracket tensor or characteristic-two superalgebra `(g_0 + g_1, [.,.], s)` without external packages:
+
+```python
+def load_and_verify_char2_algebra(dim: int, triples_upper: list) -> dict:
+    C = [[0] * dim for _ in range(dim)]
+    for i, j, k in triples_upper:
+        assert 0 <= i < j < dim and 0 <= k < dim
+        bit = 1 << k
+        C[i][j] ^= bit
+        C[j][i] ^= bit  # Symmetric in characteristic 2
+
+    def br(i: int, mask: int) -> int:
+        acc = 0
+        while mask:
+            lsb = mask & -mask
+            acc ^= C[i][lsb.bit_length() - 1]
+            mask ^= lsb
+        return acc
+
+    alt_ok = all(C[i][i] == 0 for i in range(dim))
+    jacobi_bad = 0
+    for i in range(dim):
+        for j in range(i + 1, dim):
+            cij = C[i][j]
+            for k in range(j + 1, dim):
+                if (br(i, C[j][k]) ^ br(j, C[k][i]) ^ br(k, cij)) != 0:
+                    jacobi_bad += 1
+    return {"dim": dim, "alternating_mod2": alt_ok, "jacobi_failures": jacobi_bad}
+
+# Verify d=3 simple Witt algebra w(1;2)^(1)
+assert load_and_verify_char2_algebra(3, [[0, 1, 2], [0, 2, 0], [1, 2, 1]])["jacobi_failures"] == 0
+```
+
+Interactive search with the native Rust `~4 ms` backend via `citf_playground.py`:
+
+```python
+from citf_playground import Char2LieHunterBridge
+
+bridge = Char2LieHunterBridge()
+for rec in bridge.search(dim=31, query="Contact"):
+    cert = bridge.rust_fast_probe(rec["id"])
+    print(
+        rec["id"],
+        "restr:", cert["inner_2map_restrictable"],
+        "ind_F2bar:", rec.get("lie_index_f2bar"),
+        "KW:", rec.get("kw_max_simple_dim"),
+    )
+```
+
+---
+
+## 3. Repository Metadata, Machine-Readable Schemas & Related Portals
+
+| File / Portal | Purpose |
+| :--- | :--- |
+| [`LICENSE-DATA-AND-PAPER`](LICENSE-DATA-AND-PAPER) | Creative Commons Attribution 4.0 International (`CC-BY-4.0`) for manuscript & `char2-lie-db` data |
+| [`LICENSE-CODE`](LICENSE-CODE) | Apache License, Version 2.0 (`Apache-2.0`) for Rust, WebAssembly, Python, SageMath, & Lean 4 code |
+| [`NOTICE`](NOTICE) | Mandatory Apache-2.0 Section 4(d) attribution & Human-AI provenance notice |
+| [`CITATION.cff`](CITATION.cff) | CFF 1.2.0 machine-readable bibliographic metadata linked to Zenodo DOI `10.5281/zenodo.25470597` |
+| [`.zenodo.json`](.zenodo.json) | Zenodo / DataCite archival metadata and related-identifier graph |
+| [`codemeta.json`](codemeta.json) | CodeMeta 2.0 / Schema.org `SoftwareSourceCode` descriptor |
+| [`croissant_char2_lie_db.json`](croissant_char2_lie_db.json) | MLCommons Croissant 1.0 & Schema.org `Dataset` descriptor with verified SHA-256 digests |
+| [`char2-lie-db` Live Portal](https://char2-lie-db.pages.dev) | Interactive WebAssembly studio, REST JSON API, and Google Scholar `/paper/` landing page |
+| [Characteristic-2 Monograph Portal](https://char2-lie-monograph.pages.dev) | Companion mathematical monograph portal (`isRelatedTo`) |
+| [Operator Hierarchies Portal](https://char2-operator-hierarchies.pages.dev) | Companion operator hierarchies portal (`isRelatedTo`) |
+| [Genus-2 Jacobian ATG Archive](https://doi.org/10.5281/zenodo.25445379) | Companion Zenodo dataset `10.5281/zenodo.25445379` (`isRelatedTo`) |
+
+---
+
+## 4. Human-AI Collaborative Research Disclosure (with Google Gemini)
+
+This project was developed through transparent human-AI scientific collaboration between **Steven Craighead** (author and principal researcher) and **Gemini (Google)**. Google Gemini provided collaborative research and algorithmic co-design assistance across:
+
+- mathematical literature synthesis and cross-reconciliation (Vaughan-Lee, Eick, Skryabin, Grishkov-Zusmanovich, Jurman, Bouarroudj-Grozin-Lebedev-Leites-Shchepochkina, May-Yang, Haroon, Yu Shi, Goyal, and Nienhaus);
+- conjecture stress-testing and structural invariant formulation;
+- bit-parallel pure-`std` Rust algorithm engineering (`u64`, `u128`, `Bv4160`, `--probe-json`, and `C2TNSR01` byte-range binary streaming);
+- truncated Witt-vector (`W_2..W_7`, `W_24` Hensel) liftability and Rabin-certified `GF(2^64)` coadjoint Lie-index audit pipelines;
+- Lean 4 formal proof structuring and verification harness engineering.
+
+Every mathematical theorem, classification stratum, structure tensor, and invariant certificate in `char2_lie_hunter` and `char2-lie-db` is independently locked by deterministic compiled Rust bit-kernel audits, pure-Python verification routines, FIPS 180-4 SHA-256 manifests, and `1,742 / 1,742` Lake-verified zero-`sorry` Lean 4 proof jobs. Full scholarly responsibility rests with the author.
+
+---
+
+## 5. Dual Open-Disclosure Licensing & Mandatory Citation
+
+All artifacts are released for unrestricted academic, commercial, educational, and AI/ML reuse under dual open-disclosure licenses:
+
+- **Manuscript, Catalogs, Tensor Packs & Sidecar Datasets (`CC-BY-4.0`):** See [`LICENSE-DATA-AND-PAPER`](LICENSE-DATA-AND-PAPER).
+- **Source Code (`Apache-2.0` + `NOTICE`):** See [`LICENSE-CODE`](LICENSE-CODE) and [`NOTICE`](NOTICE).
+
+Any redistribution, derivative database, scholarly publication, software fork, or machine-learning/AI ingestion MUST retain `NOTICE` and `CITATION.cff` and explicitly disclose:
+1. Author: **Steven Craighead**;
+2. Collaborative Research & Algorithmic Co-Design: **Gemini (Google)**;
+3. Canonical Source Repository: `https://github.com/craighs/char2-lie-hunter`;
+4. Live Database Portal: `https://char2-lie-db.pages.dev`;
+5. Permanent Zenodo DOI: `10.5281/zenodo.25470597` (`https://doi.org/10.5281/zenodo.25470597`).
+
+### Mandatory BibTeX + DOI Attribution Block
+
+```bibtex
+@misc{Craighead2026Char2LieHunter,
+  author       = {Craighead, Steven},
+  title        = {Computational Census, Invariant Stratification, and Liftability of
+                  Characteristic-Two Simple {L}ie Algebras and {L}ie Superalgebras:
+                  Mathematics, Algorithms, and the {char2\_lie\_hunter} Database},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25470597},
+  url          = {https://doi.org/10.5281/zenodo.25470597},
+  note         = {Live database: https://char2-lie-db.pages.dev ;
+                  Source repository: https://github.com/craighs/char2-lie-hunter ;
+                  Concept DOI: 10.5281/zenodo.25470596 ;
+                  Research and algorithmic co-design assisted by Google Gemini;
+                  licensed under CC-BY-4.0 (paper/data) and Apache-2.0 (code)}
 }
+```

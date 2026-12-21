@@ -1,0 +1,132 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://doi.org/10.5281/zenodo.25470597",
+  "name": "char2_lie_hunter",
+  "alternateName": "char2-lie-db",
+  "version": "1.0.0",
+  "softwareVersion": "v0.2.5-stage19-band4 (Unified Release v1.0.0)",
+  "dateCreated": "2026-11-06",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "description": "Zero-dependency pure-std Rust, WebAssembly, Python, SageMath, and Lean 4 computational algebra engine and char2-lie-db archival database for the exhaustive classification, GL(d, GF(2)) invariant stratification, truncated Witt-vector (W_2..W_7 and W_24 Hensel) liftability, GF(2^64) coadjoint Lie index and Kac-Weisfeiler bound certification, commuting-variety separation, and formal Lean 4 verification (1,742/1,742 Lake proof jobs, 0 sorry) of characteristic-two simple Lie algebras and Lie superalgebras across Stages 1-19 and Band 4 (3 <= d <= 4,096 plus d=4,098 constructive gap). Authored by Steven Craighead with collaborative mathematical research and algorithmic co-design assistance from Gemini (Google). Source code is licensed under Apache-2.0 with mandatory NOTICE retention; the manuscript and char2-lie-db datasets are licensed under CC-BY-4.0. Zenodo DOI: 10.5281/zenodo.25470597 (Concept DOI: 10.5281/zenodo.25470596).",
+  "codeRepository": "https://github.com/craighs/char2-lie-hunter",
+  "url": "https://char2-lie-db.pages.dev",
+  "issueTracker": "https://github.com/craighs/char2-lie-hunter/issues",
+  "downloadUrl": "https://github.com/craighs/char2-lie-hunter/releases/tag/v1.0.0",
+  "license": [
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Steven",
+      "familyName": "Craighead",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Quantitative and Algebraic Researcher, Lake Monticello, VA, USA"
+      }
+    }
+  ],
+  "contributor": [
+    {
+      "@type": "Organization",
+      "name": "Gemini (Google)",
+      "description": "Collaborative AI research and algorithmic co-design assistance on mathematical literature synthesis, conjecture stress-testing, bit-parallel u64/u128/Bv4160 Rust kernels, --probe-json CLI, C2TNSR01 streaming, Witt-tower / GF(2^64) cross-audits, and Lean 4 formalization."
+    }
+  ],
+  "programmingLanguage": [
+    {
+      "@type": "ComputerLanguage",
+      "name": "Rust"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "WebAssembly"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "Python"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "SageMath"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "Lean 4"
+    }
+  ],
+  "runtimePlatform": [
+    "Linux",
+    "macOS",
+    "WebAssembly (Browser)"
+  ],
+  "softwareRequirements": [
+    "rustc / cargo (Edition 2021, stable >= 1.75)",
+    "Python >= 3.10 (optional, zero external dependencies for verification)",
+    "Lean 4 / Lake v4.36.0 (optional, for formal proof replay)"
+  ],
+  "developmentStatus": "active",
+  "applicationCategory": "Mathematical Software",
+  "keywords": [
+    "characteristic 2",
+    "modular simple Lie algebras",
+    "Lie superalgebras",
+    "desuperization",
+    "Jacobson 2-map",
+    "Witt vectors",
+    "coadjoint Lie index",
+    "Kac-Weisfeiler conjecture",
+    "divided-power Cartan algebras",
+    "commuting variety",
+    "Lean 4",
+    "Rust",
+    "char2-lie-db"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database",
+    "author": {
+      "@type": "Person",
+      "givenName": "Steven",
+      "familyName": "Craighead"
+    },
+    "datePublished": "2026-12-21",
+    "identifier": "https://doi.org/10.5281/zenodo.25470597",
+    "url": "https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf"
+  },
+  "relatedLink": [
+    "https://char2-lie-db.pages.dev",
+    "https://char2-lie-db.pages.dev/paper/",
+    "https://char2-lie-monograph.pages.dev",
+    "https://char2-operator-hierarchies.pages.dev",
+    "https://doi.org/10.5281/zenodo.25445379"
+  ],
+  "isPartOf": [
+    {
+      "@type": "Dataset",
+      "name": "char2-lie-db Live Database Portal (isSupplementTo)",
+      "url": "https://char2-lie-db.pages.dev"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "Book",
+      "name": "Characteristic-Two Simple Lie Algebras Monograph Portal (isRelatedTo)",
+      "url": "https://char2-lie-monograph.pages.dev"
+    },
+    {
+      "@type": "Book",
+      "name": "Characteristic-Two Operator Hierarchies Portal (isRelatedTo)",
+      "url": "https://char2-operator-hierarchies.pages.dev"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Genus-2 Jacobian ATG Archive (isRelatedTo)",
+      "identifier": "10.5281/zenodo.25445379",
+      "url": "https://doi.org/10.5281/zenodo.25445379"
+    }
+  ]
+}

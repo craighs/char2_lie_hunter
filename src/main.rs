@@ -1,3 +1,4 @@
+pub mod probe_json_cli;
 pub mod theorem_e_d127;
 pub mod theorem_f_d255_d511;
 pub mod future_cloudflare_db_sync;
@@ -64,6 +65,14 @@ pub mod bglls_indigenous_desup;
 use filtered_ext_d31::run_filtered_extension_audit;
 
 fn main() {
+    if std::env::args().any(|a| a == "--probe-json") {
+        if let Err(err) = probe_json_cli::run_probe_json_stdin() {
+            eprintln!("[PROBE-JSON-ERROR] {}", err);
+            std::process::exit(1);
+        }
+        return;
+    }
+
     // BEGIN_ANABELIAN_D31_MAIN_HOOK
     if std::env::args().any(|a| a == "--audit-anabelian-d31") {
         let fresh = std::env::args()

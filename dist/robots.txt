@@ -4,7 +4,25 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Scholar
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://char2-lie-db.pages.dev/sitemap.xml

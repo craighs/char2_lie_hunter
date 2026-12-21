@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras | char2-lie-db</title>
+<meta name="description" content="Standalone mathematical monograph, algorithmic architecture, and operational manual for char2_lie_hunter (v0.2.5-stage19-band4 / Unified Release v1.0.0) and char2-lie-db. Authored by Steven Craighead with collaborative research and algorithmic co-design assistance from Gemini (Google). Permanent Zenodo DOI: 10.5281/zenodo.25470597.">
+<meta name="author" content="Steven Craighead">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://char2-lie-db.pages.dev/paper/">
+<link rel="describedby" type="application/ld+json" href="https://char2-lie-db.pages.dev/croissant_char2_lie_db.json">
+
+<!-- Google Scholar Highwire Press Metadata -->
+<meta name="citation_title" content="Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database">
+<meta name="citation_author" content="Craighead, Steven">
+<meta name="citation_author_institution" content="Independent Quantitative and Algebraic Researcher, Lake Monticello, Virginia, USA">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_online_date" content="2026/12/21">
+<meta name="citation_pdf_url" content="https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25470597">
+<meta name="citation_keywords" content="characteristic 2; simple Lie algebras; Lie superalgebras; Jacobson 2-map; Witt vectors; coadjoint Lie index; Kac-Weisfeiler; Lean 4; char2-lie-db">
+<meta name="citation_language" content="en">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_technical_report_institution" content="Independent Quantitative and Algebraic Research (char2-lie-db.pages.dev)">
+<meta name="citation_technical_report_number" content="char2_lie_hunter-v1.0.0">
+<meta name="citation_public_url" content="https://char2-lie-db.pages.dev/paper/">
+<meta name="citation_abstract_html_url" content="https://char2-lie-db.pages.dev/paper/">
+<meta name="citation_abstract" content="Over algebraically closed fields of prime characteristic p > 3, the Block-Wilson-Premet-Strade classification theorem establishes that every finite-dimensional simple Lie algebra is classical, of generalized Cartan type, or (at p=5) a Melikian algebra. At characteristic p = 2, every pillar of that classification collapses. We present the mathematical foundations, bit-parallel algorithms, formal verification architecture, and empirical findings of char2_lie_hunter (v0.2.5-stage19-band4 / Unified Release v1.0.0), a zero-dependency pure-std Rust and Lean 4 computational suite, together with its public archive char2-lie-db (https://char2-lie-db.pages.dev). Across Stages 1-19 and Band 4 (3 <= d <= 4,096), the archive documents 2,535 canonical GL(d, GF(2)) orbit ledger records (1,379 canonical simple strata), 3,210 primary bit-packed explicit-tensor records, 168 explicit-tensor ordinary real classes, 178 certified characteristic-two Lie superalgebras, 38 desuperized simple ordinary Lie algebras, 613/613 certified Band 4 high-dimension strata up to d=4,096 (including a constructive non-existence gap at d=4,098), and 1,742 Lake-verified Lean 4 kernel proof jobs with zero sorry axioms. We establish three invariant-stratification pillars: (1) complete truncated Witt-vector W_2(GF(2)) through W_7(GF(2)) and W_24 Hensel Z-liftability tables stabilizing at exactly 21 permanently liftable classes; (2) zero-undercount generic coadjoint Lie indices computed over the Rabin-certified degree-64 extension GF(2^64) determining exact Kac-Weisfeiler maximal simple module bounds across all 168 explicit-tensor classes; and (3) GF(2)-commuting-variety cardinalities and degree-2 centralizer nullities separating all 14-dimensional simple strata while certifying Zorn's exceptional collapse g_2(GF(2)) ~= psl_4(GF(2)). Developed through human-AI collaborative research and algorithmic co-design with Gemini (Google). Archived under CC-BY-4.0 (paper and database) and Apache-2.0 (Rust and Lean 4 source code) at Zenodo DOI 10.5281/zenodo.25470597.">
+
+<!-- Dublin Core Metadata -->
+<meta name="DC.title" content="Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database">
+<meta name="DC.creator" content="Craighead, Steven">
+<meta name="DC.contributor" content="Gemini (Google)">
+<meta name="DC.date" content="2026-12-21">
+<meta name="DC.type" content="Text">
+<meta name="DC.format" content="application/pdf">
+<meta name="DC.language" content="en">
+<meta name="DC.publisher" content="Zenodo">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25470597">
+<meta name="DC.relation" content="https://doi.org/10.5281/zenodo.25470596">
+<meta name="DC.source" content="https://github.com/craighs/char2-lie-hunter">
+<meta name="DC.rights" content="CC-BY-4.0 (paper and database) / Apache-2.0 (Rust and Lean 4 source code)">
+<meta name="DC.description" content="Unified release v1.0.0 standalone monograph, bit-parallel Rust/Lean 4 verification manual, and char2-lie-db computational census of characteristic-two simple Lie algebras and Lie superalgebras across Stages 1-19 and Band 4 (3 <= d <= 4,096).">
+
+<!-- OpenGraph Metadata -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras">
+<meta property="og:description" content="Official Google Scholar paper portal for char2_lie_hunter v1.0.0 and char2-lie-db. Zenodo DOI: 10.5281/zenodo.25470597. Direct PDF, Croissant 1.0 metadata, and interactive database.">
+<meta property="og:url" content="https://char2-lie-db.pages.dev/paper/">
+<meta property="og:site_name" content="char2-lie-db">
+
+<!-- Schema.org JSON-LD Graph (ScholarlyArticle + Dataset) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://char2-lie-db.pages.dev/paper/#article",
+      "headline": "Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database",
+      "name": "Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database",
+      "author": {
+        "@type": "Person",
+        "name": "Steven Craighead",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent Quantitative and Algebraic Researcher, Lake Monticello, Virginia, USA"
+        },
+        "url": "https://char2-lie-db.pages.dev/"
+      },
+      "contributor": {
+        "@type": "Organization",
+        "name": "Gemini (Google)",
+        "description": "Human-AI collaborative research synthesis, conjecture stress-testing, bit-parallel u64/u128/Bv4160 Rust algorithm co-design, --probe-json CLI, C2TNSR01 streaming, Witt-tower and GF(2^64) Lie-index cross-audits, and Lean 4 formalization architecture."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo",
+        "url": "https://zenodo.org/"
+      },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "version": "1.0.0",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.5281/zenodo.25470597"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ConceptDOI",
+          "value": "10.5281/zenodo.25470596"
+        }
+      ],
+      "url": "https://char2-lie-db.pages.dev/paper/",
+      "mainEntityOfPage": "https://char2-lie-db.pages.dev/paper/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25470597",
+        "https://doi.org/10.5281/zenodo.25470596"
+      ],
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "507792 B",
+        "sha256": "01c77d0c4d609734b6014482960e963d4eb237310cd3d7939d0f40ba345f9d62"
+      },
+      "numberOfPages": 27,
+      "keywords": [
+        "characteristic 2",
+        "simple Lie algebras",
+        "Lie superalgebras",
+        "Jacobson 2-map",
+        "Witt vectors",
+        "coadjoint Lie index",
+        "Kac-Weisfeiler",
+        "Lean 4",
+        "char2-lie-db"
+      ],
+      "abstract": "Mathematical foundations, bit-parallel pure-std Rust and Lean 4 formal verification architecture, and empirical census of char2_lie_hunter (v0.2.5-stage19-band4 / Unified Release v1.0.0) and char2-lie-db across Stages 1-19 and Band 4 (3 <= d <= 4,096, plus constructive d=4,098 gap), including 2,535 canonical GL(d, GF(2)) orbit records, 1,379 canonical simple strata, 3,210 bit-packed tensor records, 168 explicit-tensor ordinary classes, 178 certified Lie superalgebras, 38 desuperized simple ordinary Lie algebras, W_2..W_7 and W_24 Hensel Z-liftability tables stabilizing at 21 integral classes, GF(2^64) generic coadjoint Lie indices and Kac-Weisfeiler bounds across 692 keys, d=14 commuting-variety separation certifying Zorn g_2(GF(2)) ~= psl_4(GF(2)), and 1,742/1,742 zero-sorry Lean 4 proof jobs.",
+      "isBasedOn": [
+        "https://char2-lie-db.pages.dev/",
+        "https://github.com/craighs/char2-lie-hunter"
+      ],
+      "relatedLink": [
+        "https://doi.org/10.5281/zenodo.25470597",
+        "https://github.com/craighs/char2-lie-hunter",
+        "https://char2-lie-db.pages.dev/",
+        "https://char2-lie-monograph.pages.dev/",
+        "https://char2-operator-hierarchies.pages.dev/"
+      ],
+      "subjectOf": {
+        "@id": "https://char2-lie-db.pages.dev/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://char2-lie-db.pages.dev/#dataset",
+      "name": "char2-lie-db: Characteristic-Two Simple Lie Algebras and Lie Superalgebras Census (v1.0.0)",
+      "alternateName": "char2_lie_hunter_v1_0_0_dataset",
+      "version": "1.0.0",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@type": "Person",
+        "name": "Steven Craighead",
+        "url": "https://char2-lie-db.pages.dev/"
+      },
+      "contributor": {
+        "@type": "Organization",
+        "name": "Gemini (Google)",
+        "description": "Collaborative mathematical research synthesis, conjecture stress-testing, and bit-parallel Rust/Lean 4 algorithmic co-design assistance."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zenodo",
+        "url": "https://zenodo.org/"
+      },
+      "identifier": "https://doi.org/10.5281/zenodo.25470597",
+      "url": "https://char2-lie-db.pages.dev/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25470597",
+        "https://doi.org/10.5281/zenodo.25470596",
+        "https://github.com/craighs/char2-lie-hunter",
+        "https://char2-lie-db.pages.dev/croissant_char2_lie_db.json"
+      ],
+      "isRelatedTo": [
+        "https://char2-lie-monograph.pages.dev/",
+        "https://char2-operator-hierarchies.pages.dev/",
+        "https://doi.org/10.5281/zenodo.25445379"
+      ],
+      "description": "Machine-verified mathematical dataset of finite-dimensional characteristic-two simple Lie algebras and Lie superalgebras across Stages 1-19 and Band 4 (3 <= d <= 4,096 plus d=4,098 constructive gap), with C2TNSR01 byte-range tensors, W_2..W_7 and W_24 Hensel Z-liftability sidecars, GF(2^64) coadjoint Lie indices and Kac-Weisfeiler bounds, commuting-variety counts, and 1,742/1,742 zero-sorry Lean 4 proofs. Free open reuse under CC-BY-4.0 (data/paper) and Apache-2.0 + NOTICE (source code) with mandatory disclosure of Steven Craighead, Gemini (Google), https://github.com/craighs/char2-lie-hunter, https://char2-lie-db.pages.dev/, and Zenodo DOI 10.5281/zenodo.25470597.",
+      "keywords": [
+        "characteristic 2",
+        "simple Lie algebras",
+        "Lie superalgebras",
+        "Jacobson 2-map",
+        "Witt vectors",
+        "coadjoint Lie index",
+        "Kac-Weisfeiler",
+        "Lean 4",
+        "char2-lie-db"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "char2_lie_hunter_paper.pdf",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "croissant_char2_lie_db.json",
+          "encodingFormat": "application/ld+json",
+          "contentUrl": "https://char2-lie-db.pages.dev/croissant_char2_lie_db.json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "api/v1/index.json",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://char2-lie-db.pages.dev/api/v1/index.json"
+        }
+      ],
+      "citation": {
+        "@id": "https://char2-lie-db.pages.dev/paper/#article"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg-obsidian: #12141c;
+    --bg-panel: #191c27;
+    --bg-card: #202432;
+    --bg-hover: #2a3044;
+    --border-dim: #343a50;
+    --accent-gold: #f5c542;
+    --accent-cyan: #4deeea;
+    --accent-emerald: #38ef7d;
+    --accent-violet: #b57cff;
+    --accent-coral: #ff6b8b;
+    --text-primary: #eef2f9;
+    --text-muted: #9aa5b8;
+    --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, monospace;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.62;
+    min-height: 100vh;
+  }
+  a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  header.topbar {
+    background: linear-gradient(90deg, #161924 0%, #1e2334 100%);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-badge {
+    background: rgba(245, 197, 66, 0.14);
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .stat-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--text-muted);
+  }
+  .stat-pill strong {
+    color: var(--accent-cyan);
+  }
+  main.container {
+    max-width: 1040px;
+    margin: 26px auto 54px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hero-card {
+    background: linear-gradient(135deg, #191c27 0%, #202432 100%);
+    border: 1px solid var(--border-dim);
+    border-top: 3px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 26px 28px;
+  }
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+  }
+  h1.paper-title {
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+  .meta-line {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .meta-line strong {
+    color: var(--text-primary);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-dim);
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .btn:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-hover);
+    text-decoration: none;
+  }
+  .btn-gold {
+    background: rgba(245, 197, 66, 0.15);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+  .btn-gold:hover {
+    background: rgba(245, 197, 66, 0.25);
+    border-color: var(--accent-gold);
+  }
+  .btn-emerald {
+    background: rgba(56, 239, 125, 0.1);
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+  .btn-emerald:hover {
+    background: rgba(56, 239, 125, 0.2);
+    border-color: var(--accent-emerald);
+  }
+  .btn-cyan {
+    background: rgba(77, 238, 234, 0.1);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+  .btn-cyan:hover {
+    background: rgba(77, 238, 234, 0.2);
+    border-color: var(--accent-cyan);
+  }
+  section.card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 22px 26px;
+  }
+  section.card.accent-violet {
+    border-left: 4px solid var(--accent-violet);
+  }
+  section.card.accent-emerald {
+    border-left: 4px solid var(--accent-emerald);
+  }
+  section.card.accent-gold {
+    border-left: 4px solid var(--accent-gold);
+  }
+  section.card.accent-cyan {
+    border-left: 4px solid var(--accent-cyan);
+  }
+  h2.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  section.card p {
+    color: var(--text-primary);
+    font-size: 14.5px;
+    margin-bottom: 11px;
+  }
+  section.card p:last-child {
+    margin-bottom: 0;
+  }
+  .muted {
+    color: var(--text-muted);
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .metric-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 3px;
+  }
+  .metric-label {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  ul.clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  ul.clean-list li {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 5px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: #12141c;
+    color: var(--accent-cyan);
+    padding: 2px 5px;
+    border-radius: 3px;
+    border: 1px solid #2a3044;
+  }
+  pre.bibtex-block {
+    background: #0d0f16;
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 15px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #dbe7ff;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .copy-status {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-emerald);
+    margin-left: 10px;
+  }
+  .endpoint-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .endpoint-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 5px;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .endpoint-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-gold);
+    margin-bottom: 3px;
+  }
+  footer.site-footer {
+    border-top: 1px solid var(--border-dim);
+    padding: 18px 24px 28px 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-row">
+    <span class="brand-badge">GOOGLE SCHOLAR PORTAL</span>
+    <span class="brand-title">char2_lie_hunter &amp; char2-lie-db :: Unified Release v1.0.0</span>
+  </div>
+  <div class="pill-bar">
+    <span class="stat-pill">DOI: <strong>10.5281/zenodo.25470597</strong></span>
+    <span class="stat-pill">Pages: <strong>27</strong></span>
+    <span class="stat-pill">PDF: <strong>507,792 B</strong></span>
+    <span class="stat-pill">Lean 4: <strong>1,742/1,742 (0 sorry)</strong></span>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero-card">
+    <div class="hero-kicker">Peer-Verifiable Monograph &amp; Computational Archive :: MSC 2020 17B50, 17-04, 17B20, 17B70, 68W30</div>
+    <h1 class="paper-title">Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database</h1>
+    <p class="meta-line"><strong>Author:</strong> Steven Craighead (Independent Quantitative and Algebraic Researcher, Lake Monticello, Virginia, USA)</p>
+    <p class="meta-line"><strong>Collaborative Research &amp; Algorithmic Co-Design:</strong> Gemini (Google)</p>
+    <p class="meta-line"><strong>Publication Date:</strong> 2026-12-21 &nbsp;|&nbsp; <strong>Release:</strong> <code>v0.2.5-stage19-band4</code> (Unified Release <code>v1.0.0</code>) &nbsp;|&nbsp; <strong>Zenodo DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25470597">10.5281/zenodo.25470597</a> &nbsp;|&nbsp; <strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25470596">10.5281/zenodo.25470596</a></p>
+    <div class="action-row">
+      <a class="btn btn-gold" href="https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf" download="char2_lie_hunter_paper.pdf">Download Full Paper PDF (27 pp, 507 KB)</a>
+      <a class="btn btn-emerald" href="https://char2-lie-db.pages.dev/">Return to Interactive char2-lie-db Studio</a>
+      <a class="btn btn-cyan" href="https://doi.org/10.5281/zenodo.25470597" target="_blank" rel="noopener">Zenodo Permanent Record</a>
+      <a class="btn" href="https://github.com/craighs/char2-lie-hunter" target="_blank" rel="noopener">GitHub Source Repository</a>
+      <a class="btn" href="https://char2-lie-db.pages.dev/croissant_char2_lie_db.json">Croissant 1.0 JSON-LD</a>
+      <a class="btn" href="https://char2-lie-db.pages.dev/api/v1/index.json">REST API v1 Index</a>
+    </div>
+  </section>
+
+  <section class="card accent-cyan" id="abstract">
+    <h2 class="card-title">Abstract</h2>
+    <p>Over algebraically closed fields of prime characteristic <code>p &gt; 3</code>, the Block-Wilson-Premet-Strade classification theorem establishes that every finite-dimensional simple Lie algebra is classical, of generalized Cartan type, or (at <code>p = 5</code>) a Melikian algebra. At characteristic <code>p = 2</code>, every pillar of that classification collapses: skew-symmetry splits from the alternating condition <code>[x,x] = 0</code>, the Killing form vanishes on broad simple families, root-space multiplicities exceed one, trace-zero classical subalgebras acquire nontrivial centers, alternating symplectic subalgebras separate from full Chevalley symplectic Lie algebras, and parity-forgetting desuperizations of characteristic-two Lie superalgebras <code>(g_0 + g_1, [.,.], s)</code> produce genuinely new simple ordinary Lie algebras with no counterparts in characteristic zero or <code>p &gt;= 3</code>.</p>
+    <p>We present the mathematical foundations, bit-parallel algorithms, formal verification architecture, and empirical findings of <code>char2_lie_hunter</code> (<code>v0.2.5-stage19-band4</code> / Unified Release <code>v1.0.0</code>), a zero-dependency pure-<code>std</code> Rust and Lean 4 computational suite, together with its public archive <code>char2-lie-db</code> (<a href="https://char2-lie-db.pages.dev/">https://char2-lie-db.pages.dev</a>). Across Stages 1-19 and Band 4 (<code>3 &lt;= d &lt;= 4,096</code>), the archive documents 2,535 canonical <code>GL(d, GF(2))</code> orbit ledger records (1,379 canonical simple strata), 3,210 primary bit-packed explicit-tensor records, 168 explicit-tensor ordinary real classes, 178 certified characteristic-two Lie superalgebras (167 core <code>CSUP-001..CSUP-167</code> strata plus 11 widened 128-bit <code>d_0 in {62, 63, 64}</code> strata), 38 desuperized simple ordinary Lie algebras, 613/613 certified Band 4 high-dimension strata up to <code>d = 4,096</code> (including a constructive non-existence gap at <code>d = 4,098</code>), and 1,742 Lake-verified Lean 4 kernel proof jobs with zero <code>sorry</code> axioms.</p>
+    <p>We establish three invariant-stratification pillars: (1) complete truncated Witt-vector <code>W_2(GF(2)) -&gt; ... -&gt; W_7(GF(2))</code> (<code>Z/4Z</code> through <code>Z/128Z</code>) and <code>W_24</code> Hensel <code>Z</code>-liftability tables, showing rapid cohomological attrition to exactly 21 permanently liftable classes; (2) zero-undercount generic coadjoint Lie indices <code>ind_{GF(2)-bar}(g)</code> computed over the Rabin-certified degree-64 extension <code>GF(2^64)</code>, determining exact Kac-Weisfeiler maximal simple module bounds across all 168 explicit-tensor classes; and (3) <code>GF(2)</code>-commuting-variety cardinalities <code>|C(g)(GF(2))|</code> and degree-2 centralizer nullities that completely separate all 14-dimensional simple strata while certifying Zorn's exceptional collapse <code>g_2(GF(2)) ~= psl_4(GF(2))</code>. Finally, we provide a complete operational manual for querying <code>char2-lie-db</code> via its WebAssembly studio, REST JSON and <code>C2TNSR01</code> byte-range endpoints, the 4-ms native <code>--probe-json</code> CLI, and the Python workbench.</p>
+  </section>
+
+  <section class="card" id="telemetry">
+    <h2 class="card-title">Audited Release Telemetry &amp; Verification Summary</h2>
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-val">2,535 / 1,379</div>
+        <div class="metric-label">Canonical GL(d, GF(2)) orbit records / simple strata (3 &lt;= d &lt;= 4,096)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">3,210 / 168</div>
+        <div class="metric-label">Primary C2TNSR01 tensor records / explicit-tensor ordinary real classes</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">178 / 38</div>
+        <div class="metric-label">Certified Lie superalgebras (incl. u128 d0=62..64) / desuperized simple ordinary</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">21 Exact Z-Lifts</div>
+        <div class="metric-label">W_2..W_7 (Z/4Z..Z/128Z) and W_24 Hensel stabilized characteristic-0 lifts</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">692 Keys (0 Undercount)</div>
+        <div class="metric-label">Rabin-certified GF(2^64) coadjoint Lie index and Kac-Weisfeiler sidecar</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">1,742 / 1,742</div>
+        <div class="metric-label">Lake-verified Lean 4 kernel proof jobs with 0 sorry axioms</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card accent-violet" id="human-ai-disclosure">
+    <h2 class="card-title">Human-AI Collaborative Research &amp; Algorithmic Co-Design Disclosure</h2>
+    <p>In full transparency and scientific accountability, this research program, the bit-parallel algorithms of <code>char2_lie_hunter</code>, and the automated cross-audit pipelines were developed through human-AI collaborative research and algorithmic co-design between author <strong>Steven Craighead</strong> and <strong>Gemini (Google)</strong>.</p>
+    <p>Specifically, <strong>Google Gemini</strong> provided collaborative assistance on mathematical literature synthesis across characteristic-two modular Lie algebra and Lie superalgebra theory, conjecture stress-testing, bit-parallel <code>u64</code>/<code>u128</code>/<code>Bv4160</code> pure-<code>std</code> Rust algorithm co-design, the low-latency <code>--probe-json</code> CLI interface, <code>C2TNSR01</code> binary tensor streaming architecture, truncated Witt-vector (<code>W_2..W_7</code>) and <code>GF(2^64)</code> coadjoint Lie-index cross-audits, and Lean 4 formalization architecture.</p>
+    <p class="muted">Full mathematical responsibility, empirical auditing, and verification rest with the author. Every census certificate, liftability witness, and classification claim is independently locked by deterministic compiled Rust bit-kernel checks, cryptographic SHA-256 manifests, and 1,742/1,742 Lake-verified zero-<code>sorry</code> Lean 4 proofs.</p>
+  </section>
+
+  <section class="card accent-emerald" id="licensing-attribution">
+    <h2 class="card-title">CC-BY-4.0 / Apache-2.0 Mandatory Source &amp; Zenodo DOI Attribution</h2>
+    <p>All artifacts in Unified Release <code>v1.0.0</code> are freely available for academic, commercial, educational, and automated AI/ML reuse under dual open-disclosure licenses:</p>
+    <ul class="clean-list">
+      <li><strong>Paper &amp; Database (<code>LICENSE-DATA-AND-PAPER</code>):</strong> Creative Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><code>CC-BY-4.0</code></a>) covering this PDF monograph, pure-ASCII LaTeX source, <code>char2-lie-db</code> catalogs, <code>C2TNSR01</code> binary tensor packs, and invariant sidecars.</li>
+      <li><strong>Source Code (<code>LICENSE-CODE</code> + <code>NOTICE</code>):</strong> Apache License, Version 2.0 (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener"><code>Apache-2.0</code></a>) covering all Rust, WebAssembly, Python, SageMath, and Lean 4 source code, with mandatory retention of <code>NOTICE</code> and <code>CITATION.cff</code> pursuant to Apache-2.0 Section 4(d).</li>
+      <li><strong>Mandatory Attribution Elements:</strong> Any redistribution, derivative dataset, scholarly citation, software fork, or machine-learning grounding pipeline MUST explicitly disclose:
+        (a) Author: <strong>Steven Craighead</strong>;
+        (b) Human-AI Research &amp; Algorithmic Co-Design: <strong>Gemini (Google)</strong>;
+        (c) Canonical Source Repository: <a href="https://github.com/craighs/char2-lie-hunter" target="_blank" rel="noopener">https://github.com/craighs/char2-lie-hunter</a>;
+        (d) Live Database Portal: <a href="https://char2-lie-db.pages.dev/">https://char2-lie-db.pages.dev</a>; and
+        (e) Permanent Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25470597" target="_blank" rel="noopener"><code>10.5281/zenodo.25470597</code></a> (Concept DOI: <a href="https://doi.org/10.5281/zenodo.25470596" target="_blank" rel="noopener"><code>10.5281/zenodo.25470596</code></a>).</li>
+    </ul>
+  </section>
+
+  <section class="card accent-gold" id="bibtex">
+    <h2 class="card-title">
+      <span>BibTeX Citation</span>
+      <span>
+        <button type="button" class="btn btn-gold" id="copy-bibtex-btn" onclick="copyBibtex()">Copy BibTeX</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+      </span>
+    </h2>
+<pre class="bibtex-block" id="bibtex-source">@article{Craighead2026Char2LieHunter,
+  author       = {Craighead, Steven},
+  title        = {{Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2\_lie\_hunter Database}},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25470597},
+  url          = {https://doi.org/10.5281/zenodo.25470597},
+  note         = {Concept DOI: 10.5281/zenodo.25470596 ; Live database: https://char2-lie-db.pages.dev ; Paper portal: https://char2-lie-db.pages.dev/paper/ ; Source repository: https://github.com/craighs/char2-lie-hunter ; Human-AI collaborative research and algorithmic co-design assisted by Gemini (Google); licensed under CC-BY-4.0 (paper/database) and Apache-2.0 + NOTICE (Rust/Lean 4 source code)}
+}</pre>
+  </section>
+
+  <section class="card" id="endpoints">
+    <h2 class="card-title">Machine-Readable Endpoints &amp; Companion Research Program</h2>
+    <div class="endpoint-grid">
+      <div class="endpoint-item">
+        <strong>Direct PDF Monograph (SHA-256 Verified)</strong>
+        <a href="https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf">https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf</a><br>
+        <span class="muted">SHA-256: <code>01c77d0c4d609734b6014482960e963d4eb237310cd3d7939d0f40ba345f9d62</code></span>
+      </div>
+      <div class="endpoint-item">
+        <strong>MLCommons Croissant 1.0 Metadata</strong>
+        <a href="https://char2-lie-db.pages.dev/croissant_char2_lie_db.json">https://char2-lie-db.pages.dev/croissant_char2_lie_db.json</a><br>
+        <span class="muted">25 FileObject entries, 2 RecordSets, full SHA-256 digests</span>
+      </div>
+      <div class="endpoint-item">
+        <strong>Unified REST API v1 Index</strong>
+        <a href="https://char2-lie-db.pages.dev/api/v1/index.json">https://char2-lie-db.pages.dev/api/v1/index.json</a><br>
+        <span class="muted">C2TNSR01 byte-range coordinates and algebraic invariants</span>
+      </div>
+      <div class="endpoint-item">
+        <strong>AI Grounding &amp; Integrity Manifests</strong>
+        <a href="https://char2-lie-db.pages.dev/llms.txt">/llms.txt</a> |
+        <a href="https://char2-lie-db.pages.dev/llms-full.txt">/llms-full.txt</a> |
+        <a href="https://char2-lie-db.pages.dev/SHA256SUMS.txt">/SHA256SUMS.txt</a>
+      </div>
+      <div class="endpoint-item">
+        <strong>Companion Characteristic-Two Monograph</strong>
+        <a href="https://char2-lie-monograph.pages.dev/" target="_blank" rel="noopener">https://char2-lie-monograph.pages.dev/</a><br>
+        <span class="muted">Characteristic-Two Lie Algebras and Their Corresponding Lie Groups (1976-2026)</span>
+      </div>
+      <div class="endpoint-item">
+        <strong>Companion Operator Hierarchies Portal</strong>
+        <a href="https://char2-operator-hierarchies.pages.dev/" target="_blank" rel="noopener">https://char2-operator-hierarchies.pages.dev/</a><br>
+        <span class="muted">Mersenne Towers, CITF, and Algebraic Independence Program</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  char2-lie-db :: Steven Craighead (2026) :: Human-AI Co-Design with Gemini (Google) :: Zenodo DOI 10.5281/zenodo.25470597 :: CC-BY-4.0 / Apache-2.0
+</footer>
+
+<script>
+function copyBibtex() {
+  var el = document.getElementById("bibtex-source");
+  var st = document.getElementById("copy-status");
+  if (!el) { return; }
+  var txt = el.textContent || el.innerText || "";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      st.textContent = "Copied to clipboard.";
+    }, function() {
+      fallbackCopy(txt, st);
+    });
+  } else {
+    fallbackCopy(txt, st);
+  }
+}
+function fallbackCopy(txt, st) {
+  var ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "absolute";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    st.textContent = "Copied to clipboard.";
+  } catch (err) {
+    st.textContent = "Select and copy manually.";
+  }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

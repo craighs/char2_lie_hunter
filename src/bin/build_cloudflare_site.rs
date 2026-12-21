@@ -941,6 +941,30 @@ fn orig_build_cloudflare_site_main() {
         std::collections::HashMap::new()
     };
 
+    // 1h. Optional wave_arxiv_dec2026 (Shi Kirillov-Kostant / GF(2^64) Lie index / Kac-Weisfeiler /
+    //     Goyal-Nienhaus g_2(F_2)) sidecar left-join (pure-std Rust, read-only on catalog)
+    let arxiv4_tsv_path = std::path::Path::new("wave_arxiv_dec2026/arxiv_dec2026_sidecar_clean.tsv");
+    let arxiv4_sidecar: std::collections::HashMap<String, ArxivDec2026SidecarEntry> =
+        if arxiv4_tsv_path.exists() {
+            match fs::read_to_string(arxiv4_tsv_path) {
+                Ok(raw_tsv) => {
+                    let parsed = parse_arxiv_dec2026_sidecar_tsv(&raw_tsv);
+                    println!(
+                        "  [OK] Loaded {} wave_arxiv_dec2026 Lie-index & Kac-Weisfeiler sidecar records",
+                        parsed.len()
+                    );
+                    parsed
+                }
+                Err(e) => {
+                    eprintln!("  [WARN] Failed to read arxiv_dec2026_sidecar_clean.tsv: {}", e);
+                    std::collections::HashMap::new()
+                }
+            }
+        } else {
+            println!("  [INFO] No arxiv_dec2026_sidecar_clean.tsv found; emitting null Dec2026 fields");
+            std::collections::HashMap::new()
+        };
+
     // 2. Build dist/assets/catalog_payload.js containing metadata + compact bit-packed tensors
     //    for 0ms local filtering and live in-browser F_2 bitboard Jacobi verification
     let mut js = String::with_capacity(1024 * 1024);
@@ -1227,6 +1251,19 @@ fn orig_build_cloudflare_site_main() {
                 "null", "null",
             )
         };
+        let (ax_kirk_js, ax_ind_js, ax_kw_js, ax_restr_js, ax_comm_js, ax_null_js) =
+            if let Some(ax) = arxiv4_sidecar.get(&rec.id) {
+                (
+                    ax.kirillov_max_rk_js.as_str(),
+                    ax.lie_index_f2bar_js.as_str(),
+                    ax.kw_max_simple_dim_js.as_str(),
+                    ax.inner_2map_restr_js.as_str(),
+                    ax.comm_pts_f2_js.as_str(),
+                    ax.deg2_cent_nullity_js.as_str(),
+                )
+            } else {
+                ("null", "null", "null", "null", "null", "null")
+            };
         let comma = if idx + 1 < catalog.records.len() { "," } else { "" };
         let _ = writeln!(
             js,
@@ -1262,7 +1299,9 @@ fn orig_build_cloudflare_site_main() {
                 "w7WitnessSha256:{},w7TangentRank:{},w7TangentKernel:{},w7TangentMatchW6:{},",
                 "w7HenselMaxM:{},w7ExactZ:{},w7ExactZScale:{},w7ExactZHenselPinned:{},",
                 "w7ExactZMech:{},w7ExactZMaxAbs:{},w7ExactZKillRank:{},w7ExactZSemisimple:{},",
-                "w7ExactZIdentW6:{},w7ExactZSha256:{}}}{}"
+                "w7ExactZIdentW6:{},w7ExactZSha256:{},",
+                "kirillovMaxRk:{},lieIndexF2bar:{},kwMaxSimpleDim:{},",
+                "inner2MapRestr:{},commPtsF2:{},deg2CentNullity:{}}}{}"
             ),
             idx,
             rec.id,
@@ -1393,6 +1432,12 @@ fn orig_build_cloudflare_site_main() {
             w7_exact_z_ss_js,
             w7_exact_z_ident_w6_js,
             w7_exact_z_sha_js,
+            ax_kirk_js,
+            ax_ind_js,
+            ax_kw_js,
+            ax_restr_js,
+            ax_comm_js,
+            ax_null_js,
             comma
         );
     }
@@ -1401,11 +1446,19 @@ fn orig_build_cloudflare_site_main() {
     let payload_js_path = dist_assets.join("catalog_payload.js");
     fs::write(&payload_js_path, js.as_bytes()).expect("Failed to write dist/assets/catalog_payload.js");
 
-    // 3. Write dist/index.html (RGB(18,20,28) Obsidian Dark Studio)
-    let index_html = generate_studio_html();
+    // 3. Write dist/index.html (preserving post-injected context-help / Lie-Fold bridge tags if present)
     let html_path = dist_dir.join("index.html");
-    let mut f = File::create(&html_path).expect("Failed to create dist/index.html");
-    f.write_all(index_html.as_bytes()).expect("Failed to write dist/index.html");
+    let preserve_existing_html = html_path.is_file()
+        && fs::read_to_string(&html_path)
+            .map(|s| s.contains("lie_fold_bridge.js") || s.contains("char2_db_context_help.js"))
+            .unwrap_or(false);
+    if preserve_existing_html {
+        println!("  [OK] Preserved post-injected studio/context-help hooks in dist/index.html");
+    } else {
+        let index_html = generate_studio_html();
+        let mut f = File::create(&html_path).expect("Failed to create dist/index.html");
+        f.write_all(index_html.as_bytes()).expect("Failed to write dist/index.html");
+    }
 
     // 4. Write Cloudflare Pages headers & wrangler.toml
     let headers_txt = "/assets/*.bin\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n";
@@ -1528,6 +1581,29 @@ pages_build_output_dir = "dist"
         }
     }
     println!("  [OK] Copied {} W_7 (Z/128Z) sidecar/Croissant artifacts to dist/w7_mod128_lift_wave/", w7_copied);
+    let dist_arxiv4 = std::path::Path::new("dist/wave_arxiv_dec2026");
+    let _ = fs::create_dir_all(dist_arxiv4);
+    let mut arxiv4_copied = 0usize;
+    for fname in &[
+        "arxiv_dec2026_sidecar_clean.tsv",
+        "croissant_sao_dec2026_arxiv4.json",
+        "f2_64_generic_index_audit.json",
+        "gate2_cross_audit.json",
+        "subtask1_may_yang.json",
+        "subtask2_haroon.json",
+        "subtask3_shi.json",
+        "subtask4_goyal_nienhaus.json",
+        "SHA256SUMS.txt",
+    ] {
+        let src_p = std::path::Path::new("wave_arxiv_dec2026").join(fname);
+        if src_p.exists() && fs::copy(&src_p, dist_arxiv4.join(fname)).is_ok() {
+            arxiv4_copied += 1;
+        }
+    }
+    println!(
+        "  [OK] Copied {} wave_arxiv_dec2026 sidecar/Croissant artifacts to dist/wave_arxiv_dec2026/",
+        arxiv4_copied
+    );
     println!(
         "  [OK] Generated dist/assets/catalog_payload.js ({:.1} KB)",
         js.len() as f64 / 1024.0
@@ -1538,6 +1614,71 @@ pages_build_output_dir = "dist"
     println!("  Local Preview : xdg-open dist/index.html");
     println!("  CF Deploy     : npx wrangler pages deploy dist --project-name char2-lie-db");
     println!("==================================================================");
+}
+
+#[derive(Clone, Debug)]
+struct ArxivDec2026SidecarEntry {
+    kirillov_max_rk_js: String,
+    lie_index_f2bar_js: String,
+    kw_max_simple_dim_js: String,
+    inner_2map_restr_js: String,
+    comm_pts_f2_js: String,
+    deg2_cent_nullity_js: String,
+}
+
+fn valid_js_u64_or_null(s: &str) -> bool {
+    s == "null" || s.parse::<u64>().is_ok()
+}
+
+fn valid_js_bool_or_null(s: &str) -> bool {
+    matches!(s, "true" | "false" | "null")
+}
+
+fn parse_arxiv_dec2026_sidecar_tsv(
+    raw_tsv: &str,
+) -> std::collections::HashMap<String, ArxivDec2026SidecarEntry> {
+    let mut map = std::collections::HashMap::new();
+    for (line_idx, line) in raw_tsv.lines().enumerate() {
+        if line_idx == 0 || line.trim().is_empty() {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if cols.len() != 7 {
+            eprintln!(
+                "  [WARN] Skipping malformed arxiv_dec2026 TSV row at line {} (cols={})",
+                line_idx + 1,
+                cols.len()
+            );
+            continue;
+        }
+        let id = cols[0].trim();
+        if id.is_empty()
+            || !valid_js_u64_or_null(cols[1].trim())
+            || !valid_js_u64_or_null(cols[2].trim())
+            || !valid_js_u64_or_null(cols[3].trim())
+            || !valid_js_bool_or_null(cols[4].trim())
+            || !valid_js_u64_or_null(cols[5].trim())
+            || !valid_js_u64_or_null(cols[6].trim())
+        {
+            eprintln!(
+                "  [WARN] Skipping invalid token in arxiv_dec2026 TSV row at line {}",
+                line_idx + 1
+            );
+            continue;
+        }
+        map.insert(
+            id.to_string(),
+            ArxivDec2026SidecarEntry {
+                kirillov_max_rk_js: cols[1].trim().to_string(),
+                lie_index_f2bar_js: cols[2].trim().to_string(),
+                kw_max_simple_dim_js: cols[3].trim().to_string(),
+                inner_2map_restr_js: cols[4].trim().to_string(),
+                comm_pts_f2_js: cols[5].trim().to_string(),
+                deg2_cent_nullity_js: cols[6].trim().to_string(),
+            },
+        );
+    }
+    map
 }
 
 fn generate_studio_html() -> &'static str {
@@ -2678,6 +2819,24 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_parse_arxiv_dec2026_sidecar_tsv_valid_and_rejects_bad() {
+        let sample = concat!(
+            "id\tkirillov_max_rk\tlie_index_f2bar\tkw_max_simple_dim\tinner_2map_restr\tcomm_pts_f2\tdeg2_cent_nullity\n",
+            "Classical::psl_4_GF2\t12\t2\t64\ttrue\t287296\t15\n",
+            "d31_20_CITF_Contact_K5_1pow5\t28\t3\t16384\ttrue\tnull\tnull\n",
+            "MALFORMED\tbad_int\t1\t2\ttrue\tnull\tnull\n"
+        );
+        let parsed = parse_arxiv_dec2026_sidecar_tsv(sample);
+        assert_eq!(parsed.len(), 2);
+        let p4 = parsed.get("Classical::psl_4_GF2").unwrap();
+        assert_eq!(p4.comm_pts_f2_js, "287296");
+        assert_eq!(p4.deg2_cent_nullity_js, "15");
+        let k5 = parsed.get("d31_20_CITF_Contact_K5_1pow5").unwrap();
+        assert_eq!(k5.lie_index_f2bar_js, "3");
+        assert_eq!(k5.kw_max_simple_dim_js, "16384");
+    }
 
     #[test]
     fn test_load_repo_w2_sidecar_tsv_merged_d64_126() {

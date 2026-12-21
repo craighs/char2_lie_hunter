@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": 4,
+      "commuting_ratio_N_over_2pow2d": 1.0,
+      "derived_dim": 0,
+      "dim": 1,
+      "elapsed_sec": 0.0001,
+      "n": 1,
+      "nonzero_upper_tri_brackets": 0,
+      "normalized_N_over_Sp_exact": "2/3",
+      "normalized_N_over_Sp_float": 0.66666667,
+      "sp_group_order": 6,
+      "variant": "alternating_diag_zero"
+    },
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": 40,
+      "commuting_ratio_N_over_2pow2d": 0.625,
+      "derived_dim": 1,
+      "dim": 3,
+      "elapsed_sec": 0.0001,
+      "n": 1,
+      "nonzero_upper_tri_brackets": 1,
+      "normalized_N_over_Sp_exact": "20/3",
+      "normalized_N_over_Sp_float": 6.66666667,
+      "sp_group_order": 6,
+      "variant": "full_chevalley_lie_sp"
+    },
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": 736,
+      "commuting_ratio_N_over_2pow2d": 0.1796875,
+      "derived_dim": 5,
+      "dim": 6,
+      "elapsed_sec": 0.0002,
+      "n": 2,
+      "nonzero_upper_tri_brackets": 10,
+      "normalized_N_over_Sp_exact": "46/45",
+      "normalized_N_over_Sp_float": 1.02222222,
+      "sp_group_order": 720,
+      "variant": "alternating_diag_zero"
+    },
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": 30976,
+      "commuting_ratio_N_over_2pow2d": 0.02954102,
+      "derived_dim": 6,
+      "dim": 10,
+      "elapsed_sec": 0.0058,
+      "n": 2,
+      "nonzero_upper_tri_brackets": 20,
+      "normalized_N_over_Sp_exact": "1936/45",
+      "normalized_N_over_Sp_float": 43.02222222,
+      "sp_group_order": 720,
+      "variant": "full_chevalley_lie_sp"
+    },
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": 1149184,
+      "commuting_ratio_N_over_2pow2d": 0.00107026,
+      "derived_dim": 14,
+      "dim": 15,
+      "elapsed_sec": 0.2727,
+      "n": 3,
+      "nonzero_upper_tri_brackets": 54,
+      "normalized_N_over_Sp_exact": "4489/5670",
+      "normalized_N_over_Sp_float": 0.79171076,
+      "sp_group_order": 1451520,
+      "variant": "alternating_diag_zero"
+    },
+    {
+      "center_dim": 1,
+      "commuting_pairs_N": null,
+      "derived_dim": 15,
+      "dim": 21,
+      "n": 3,
+      "nonzero_upper_tri_brackets": 81,
+      "note": "Skipped exact 2^21 enumeration in Gate 0 (<5s budget); structural invariants verified.",
+      "sp_group_order": 1451520,
+      "variant": "full_chevalley_lie_sp"
+    }
+  ],
+  "elapsed_sec": 0.2829,
+  "source_preprint": "arXiv:2608.12506",
+  "subtask": "subtask1_may_yang",
+  "wave_id": "wave_arxiv_dec2026_la2_4pack"
+}

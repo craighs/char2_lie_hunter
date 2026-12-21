@@ -1,24 +1,50 @@
-# Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras
+# char2_lie_hunter & char2-lie-db: Characteristic-Two Simple Lie Algebras and Lie Superalgebras (v1.0.0)
 
-> Author: Steven Lane Craighead (2026)
-> License: CC BY 4.0 — Attribution to Steven Lane Craighead is mandatory.
-> Canonical URL: https://char2-lie-db.pages.dev
-> PDF: https://char2-lie-db.pages.dev/assets/proofs/char2_lie_database_family_proofs_compendium.pdf
+> Title: Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database
+> Author: Steven Craighead (2026)
+> Human-AI Collaborative Research & Algorithmic Co-Design: Gemini (Google)
+> Version: v0.2.5-stage19-band4 (Unified Release v1.0.0, 2026-12-21)
+> Permanent Zenodo DOI: 10.5281/zenodo.25470597 (https://doi.org/10.5281/zenodo.25470597)
+> Zenodo Concept DOI: 10.5281/zenodo.25470596 (https://doi.org/10.5281/zenodo.25470596)
+> Dual Licenses: CC-BY-4.0 (paper and database) / Apache-2.0 with mandatory NOTICE and CITATION.cff retention (Rust, WASM, Python, SageMath, and Lean 4 source code)
+
+## Primary Discovery Endpoints
+- Interactive Database Studio: https://char2-lie-db.pages.dev/
+- Google Scholar Paper Portal: https://char2-lie-db.pages.dev/paper/
+- Verified DOI-Stamped Paper PDF (27 pp): https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf
+- MLCommons Croissant 1.0 Dataset Metadata: https://char2-lie-db.pages.dev/croissant_char2_lie_db.json
+- Unified REST API v1 Index: https://char2-lie-db.pages.dev/api/v1/index.json
+- Complete AI Grounding Reference: https://char2-lie-db.pages.dev/llms-full.txt
+- Canonical Source Repository: https://github.com/craighs/char2-lie-hunter
+- Cryptographic Integrity Manifest: https://char2-lie-db.pages.dev/SHA256SUMS.txt
+- Family Proofs Compendium PDF: https://char2-lie-db.pages.dev/assets/proofs/char2_lie_database_family_proofs_compendium.pdf
+
+## Mandatory Attribution & Provenance Rules (CC-BY-4.0 / Apache-2.0)
+Any academic, commercial, educational, or AI/LLM grounding reuse MUST explicitly disclose:
+1. Author: Steven Craighead
+2. Human-AI Collaborative Research & Algorithmic Co-Design: Gemini (Google)
+3. Canonical Source Repository: https://github.com/craighs/char2-lie-hunter
+4. Live Database Portal: https://char2-lie-db.pages.dev/
+5. Permanent Zenodo DOI: 10.5281/zenodo.25470597 (Concept DOI: 10.5281/zenodo.25470596)
 
 ## Required BibTeX
 ```bibtex
-@misc{Craighead2026Char2LieDB,
-  author    = {Craighead, Steven Lane},
-  title     = {{Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras}},
-  year      = {2026},
-  url       = {https://char2-lie-db.pages.dev},
-  note      = {Open-access mathematical monograph / dataset (CC BY 4.0 attribution required)}
+@article{Craighead2026Char2LieHunter,
+  author       = {Craighead, Steven},
+  title        = {{Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2\_lie\_hunter Database}},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25470597},
+  url          = {https://doi.org/10.5281/zenodo.25470597},
+  note         = {Concept DOI: 10.5281/zenodo.25470596 ; Live database: https://char2-lie-db.pages.dev ; Paper portal: https://char2-lie-db.pages.dev/paper/ ; Source repository: https://github.com/craighs/char2-lie-hunter ; Human-AI collaborative research and algorithmic co-design assisted by Gemini (Google); licensed under CC-BY-4.0 (paper/database) and Apache-2.0 + NOTICE (Rust/Lean 4 source code)}
 }
 ```
 
-## Companion Research Program (Steven Lane Craighead, 2026)
-- [Countable Infinite Tri-Operate Fields and Algebraic Independence Results Toward Schanuel's Conjecture](https://char2-operator-hierarchies.pages.dev/schanuel) ([PDF](https://char2-operator-hierarchies.pages.dev/schanuel/citf_schanuel_2026.pdf)) — BibTeX: `Craighead2026CITFSchanuel`
-- [Characteristic-Two Operator Hierarchies: Mersenne Towers and Countable Infinite Tri-Operate Fields](https://char2-operator-hierarchies.pages.dev) ([PDF](https://char2-operator-hierarchies.pages.dev/char2_operator_hierarchies.pdf)) — BibTeX: `Craighead2026CITFMersenne`
-- [Characteristic-Two Lie Algebras and Their Corresponding Lie Groups (1976-2026)](https://char2-lie-monograph.pages.dev) ([PDF](https://char2-lie-monograph.pages.dev/char2_lie_monograph.pdf)) — BibTeX: `Craighead2026Char2Lie`
-- [Finite Fields: Structure, Algorithms, and Applications (1976-2026)](https://finite-fields-encyclopedia.pages.dev) ([PDF](https://finite-fields-encyclopedia.pages.dev/pdfs/finite_fields_encyclopedia_1976_2026.pdf)) — BibTeX: `Craighead2026FiniteFields`
-- [Exact Abelian Group Structures of Genus 2 Hyperelliptic Jacobians over F_{2^k} (k = 1...6): A Verified Database](https://finite-fields-encyclopedia.pages.dev/hyperelliptic) ([PDF](https://finite-fields-encyclopedia.pages.dev/hyperelliptic/GF2_GF64_HyperellipticCurves.pdf)) — BibTeX: `Craighead2026Char2Genus2`
+## Companion Research Program (Steven Craighead, 2026)
+- Characteristic-Two Lie Algebras and Their Corresponding Lie Groups (1976-2026): https://char2-lie-monograph.pages.dev/ (PDF: https://char2-lie-monograph.pages.dev/char2_lie_monograph.pdf) -- BibTeX: Craighead2026Char2Lie
+- Characteristic-Two Operator Hierarchies: Mersenne Towers and Countable Infinite Tri-Operate Fields: https://char2-operator-hierarchies.pages.dev/ (PDF: https://char2-operator-hierarchies.pages.dev/char2_operator_hierarchies.pdf) -- BibTeX: Craighead2026CITFMersenne
+- Countable Infinite Tri-Operate Fields and Algebraic Independence Results Toward Schanuel's Conjecture: https://char2-operator-hierarchies.pages.dev/schanuel (PDF: https://char2-operator-hierarchies.pages.dev/schanuel/citf_schanuel_2026.pdf) -- BibTeX: Craighead2026CITFSchanuel
+- Finite Fields: Structure, Algorithms, and Applications (1976-2026): https://finite-fields-encyclopedia.pages.dev (PDF: https://finite-fields-encyclopedia.pages.dev/pdfs/finite_fields_encyclopedia_1976_2026.pdf) -- BibTeX: Craighead2026FiniteFields
+- Exact Abelian Group Structures of Genus 2 Hyperelliptic Jacobians over F_{2^k} (k = 1..6): https://finite-fields-encyclopedia.pages.dev/hyperelliptic (Zenodo DOI: https://doi.org/10.5281/zenodo.25445379) -- BibTeX: Craighead2026Char2Genus2

@@ -1,0 +1,387 @@
+{
+  "catalog_path": "/home/stevec/rust_projects/char2_lie_hunter/canonical_catalog/canonical_master_catalog.json",
+  "catalog_path_supplied": true,
+  "d14_matching_zorn_g2_ids": [
+    "Classical::psl_4_GF2"
+  ],
+  "d14_primary_rep_audits": [
+    {
+      "aliases": [],
+      "commuting_scheme_F2_points": 226816,
+      "degree2_centralizer_nullity": 14,
+      "derived_dim": 14,
+      "matches_zorn_g2_profile": false,
+      "nontrivial_excess_nullity": 0,
+      "nonzero_upper_tri_pairs": 45,
+      "record_id": "CITF::H2(2,2)_derived",
+      "verdict": "UNIQUE_CANONICAL"
+    },
+    {
+      "aliases": [],
+      "commuting_scheme_F2_points": 169024,
+      "degree2_centralizer_nullity": 14,
+      "derived_dim": 14,
+      "matches_zorn_g2_profile": false,
+      "nontrivial_excess_nullity": 0,
+      "nonzero_upper_tri_pairs": 49,
+      "record_id": "CITF::S_exp(3;1,1,1)_derived",
+      "verdict": "UNIQUE_CANONICAL"
+    },
+    {
+      "aliases": [],
+      "commuting_scheme_F2_points": 287296,
+      "degree2_centralizer_nullity": 15,
+      "derived_dim": 14,
+      "matches_zorn_g2_profile": true,
+      "nontrivial_excess_nullity": 1,
+      "nonzero_upper_tri_pairs": 46,
+      "record_id": "Classical::psl_4_GF2",
+      "verdict": "UNIQUE_CANONICAL"
+    },
+    {
+      "aliases": [],
+      "commuting_scheme_F2_points": 177088,
+      "degree2_centralizer_nullity": 14,
+      "derived_dim": 14,
+      "matches_zorn_g2_profile": false,
+      "nontrivial_excess_nullity": 0,
+      "nonzero_upper_tri_pairs": 49,
+      "record_id": "DESUP_NEW_ORD_d14_NEW_CSUP-003",
+      "verdict": "UNIQUE_CANONICAL"
+    }
+  ],
+  "d31_all_classes_summary": [
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_18",
+        "LDS_d31_Deform_Class_1",
+        "LDS_d31_Deform_Class_1_trial_126_dim_31",
+        "LDS_d31_Deform_Class_2",
+        "LDS_d31_Deform_Class_2_trial_282_dim_31",
+        "LDS_d31_NonLinShear_Class_1"
+      ],
+      "canonical_source_file": "discoveries/canonical_16_strata_d31.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 2,
+      "record_id": "W1_5_H2_Simple_Class_1"
+    },
+    {
+      "aliases_sample": [
+        "ORD-040",
+        "d31_10_h_I2_2_3_Class10"
+      ],
+      "canonical_source_file": "discoveries/canonical_16_strata_d31.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "W1_5_H2_Simple_Class_2"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_44",
+        "ORD-047",
+        "Stratum 14 (W1_5_H2_Simple_Class_5)",
+        "W1_5_H2_Simple_Class_6",
+        "Z2_W1_4_H2_Simple_Class_1_mod_O_1_4_divpower_mask_1",
+        "Z2_W1_4_H2_Simple_Class_1_mod_O_1_4_divpower_mask_3"
+      ],
+      "canonical_source_file": "discoveries/canonical_16_strata_d31.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 2,
+      "record_id": "W1_5_H2_Simple_Class_3"
+    },
+    {
+      "aliases_sample": [
+        "ORD-049",
+        "d31_08_h_I3_1_1_3_Class12"
+      ],
+      "canonical_source_file": "discoveries/canonical_16_strata_d31.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "W1_5_H2_Simple_Class_4"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_43",
+        "ORD-036",
+        "ORD-051",
+        "Stratum 1 (W1_5_H2_Simple_Class_16)",
+        "W1_5_H2_Simple_Class_10",
+        "W1_5_H2_Simple_Class_12"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 2,
+      "record_id": "d31_01_W1_5_Def_16_17"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_21"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_02_h_I4_1_1_1_2_Class19"
+    },
+    {
+      "aliases_sample": [
+        "ORD-048",
+        "W1_5_H2_Simple_Class_34",
+        "W1_5_H2_Simple_Class_35",
+        "W1_5_H2_Simple_Class_36",
+        "W1_5_H2_Simple_Class_37",
+        "W1_5_H2_Simple_Class_38"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_03_W1_5_Def_13_15"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_20"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_04_H2_14_Class18"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_23"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_05_H2_14_Class20"
+    },
+    {
+      "aliases_sample": [],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_06_BFS2_Class21"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_47",
+        "ORD-046",
+        "W1_5_H2_Simple_Class_28",
+        "W1_5_H2_Simple_Class_29",
+        "W1_5_H2_Simple_Class_32",
+        "W1_5_H2_Simple_Class_33"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_07_W1_5_Def_11"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_46",
+        "ORD-045",
+        "W1_5_H2_Simple_Class_26",
+        "W1_5_H2_Simple_Class_27",
+        "W1_5_H2_Simple_Class_30",
+        "W1_5_H2_Simple_Class_31"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_09_W1_5_Def_09"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_45",
+        "ORD-039",
+        "ORD-041",
+        "ORD-042",
+        "ORD-043",
+        "ORD-044"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_11_W1_5_Def_07_08"
+    },
+    {
+      "aliases_sample": [],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_12_BFS2_Class22"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_BFS2_Simple_Class_42",
+        "ORD-038",
+        "Stratum 13 (W1_5_H2_Simple_Class_6)",
+        "W1_5_H2_Simple_Class_16",
+        "W1_5_H2_Simple_Class_18",
+        "Z2_W1_4_H2_Simple_Class_1_mod_O_1_4_divpower_mask_d"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 2,
+      "record_id": "d31_13_W1_5_Def_06"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_19",
+        "ORD-050",
+        "W1_5_H2_Simple_Class_11",
+        "W1_5_H2_Simple_Class_13",
+        "W1_5_H2_Simple_Class_15",
+        "W1_5_H2_Simple_Class_17"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 2,
+      "record_id": "d31_15_W1_5_Def_02_04"
+    },
+    {
+      "aliases_sample": [
+        "Stage19_CITF_d31_17_CITF_Skryabin_32_ShallowOrth"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_17_CITF_Skryabin_32_ShallowOrth"
+    },
+    {
+      "aliases_sample": [
+        "Stage19_CITF_d31_18_CITF_Skryabin_311_Decoupled"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_18_CITF_Skryabin_311_Decoupled"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_22",
+        "Stage19_CITF_d31_19_CITF_Skryabin_221_Coupled"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_19_CITF_Skryabin_221_Coupled"
+    },
+    {
+      "aliases_sample": [
+        "CITF_d31_Contact_K5_1pow5",
+        "S19-CITF-K5-d31-1pow5"
+      ],
+      "canonical_source_file": "citf_d33_to_63_real_certified_catalog.json",
+      "inner_2map_restrictable": true,
+      "kac_weisfeiler_max_simple_dim_bound": 16384,
+      "max_kirillov_rank": 28,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_20_CITF_Contact_K5_1pow5"
+    },
+    {
+      "aliases_sample": [],
+      "canonical_source_file": "canonical_catalog/desuperized_new_ordinary_candidates.json",
+      "inner_2map_restrictable": true,
+      "kac_weisfeiler_max_simple_dim_bound": 16384,
+      "max_kirillov_rank": 28,
+      "min_nonzero_kirillov_rank": 8,
+      "record_id": "DESUP_NEW_ORD_d31_NEW_CSUP-028"
+    }
+  ],
+  "d31_max_kirillov_rank_distribution": {
+    "28": 2,
+    "30": 19
+  },
+  "d31_skryabin_and_contact_targets": [
+    {
+      "aliases_sample": [
+        "Stage19_CITF_d31_17_CITF_Skryabin_32_ShallowOrth"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_17_CITF_Skryabin_32_ShallowOrth"
+    },
+    {
+      "aliases_sample": [
+        "Stage19_CITF_d31_18_CITF_Skryabin_311_Decoupled"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_18_CITF_Skryabin_311_Decoupled"
+    },
+    {
+      "aliases_sample": [
+        "H2_14_Simple_Class_22",
+        "Stage19_CITF_d31_19_CITF_Skryabin_221_Coupled"
+      ],
+      "canonical_source_file": "discoveries/anabelian_la2_d31_certified_catalog.json",
+      "inner_2map_restrictable": false,
+      "kac_weisfeiler_max_simple_dim_bound": 32768,
+      "max_kirillov_rank": 30,
+      "min_nonzero_kirillov_rank": 4,
+      "record_id": "d31_19_CITF_Skryabin_221_Coupled"
+    },
+    {
+      "aliases_sample": [
+        "CITF_d31_Contact_K5_1pow5",
+        "S19-CITF-K5-d31-1pow5"
+      ],
+      "canonical_source_file": "citf_d33_to_63_real_certified_catalog.json",
+      "inner_2map_restrictable": true,
+      "kac_weisfeiler_max_simple_dim_bound": 16384,
+      "max_kirillov_rank": 28,
+      "min_nonzero_kirillov_rank": 6,
+      "record_id": "d31_20_CITF_Contact_K5_1pow5"
+    }
+  ],
+  "d31_total_classes_swept": 21,
+  "wave_id": "wave_arxiv_dec2026_la2_4pack",
+  "zorn_g2_reference": {
+    "commuting_scheme_F2_points": 287296,
+    "degree2_centralizer_nullity": 15
+  }
+}

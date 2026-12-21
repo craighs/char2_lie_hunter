@@ -1,0 +1,79 @@
+{
+  "title": "Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "publication_date": "2026-12-21",
+  "doi": "10.5281/zenodo.25470597",
+  "version": "v1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Craighead, Steven",
+      "affiliation": "Independent Quantitative and Algebraic Researcher, Lake Monticello, VA, USA"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Gemini (Google)",
+      "type": "Researcher",
+      "affiliation": "Google"
+    }
+  ],
+  "description": "Unified release v1.0.0 of char2_lie_hunter (v0.2.5-stage19-band4) and char2-lie-db. Includes the standalone 26-page mathematical research and database manual paper (PDF and pure-ASCII LaTeX), the complete canonical GL(d, GF(2)) orbit catalog across Stages 1-19 and Band 4 (3 <= d <= 4,096 plus formally proved d=4,098 gap; 2,535 canonical orbit records; 1,379 canonical simple classes; 3,210 bit-packed tensor records; 168 explicit-tensor ordinary classes; 178 certified characteristic-two Lie superalgebras including widened u128 d0 in {62,63,64} strata; 38 desuperized simple ordinary Lie algebras; W_2..W_7 mod-4 through mod-128 Witt-tower and W_24 Hensel Z-lift tables stabilizing at 21 exact integral classes; Rabin-certified GF(2^64) generic coadjoint Lie indices and Kac-Weisfeiler bounds across 692 keys; d=14 commuting-variety separation certifying Zorn g_2(GF(2)) ~= psl_4(GF(2))), and the zero-dependency pure-std Rust, WebAssembly, Python, SageMath, and Lean 4 (1,742/1,742 Lake-verified proof jobs, 0 sorry) verification suite. Human-AI Collaborative Research & Algorithmic Co-Design Disclosure: Authored by Steven Craighead with collaborative mathematical research synthesis, conjecture stress-testing, and bit-parallel Rust/Lean 4 algorithmic co-design assistance from Gemini (Google), independently verified by compiled Rust kernels and Lean 4 proofs. Free academic, commercial, educational, and AI reuse under CC-BY-4.0 (paper and database) and Apache-2.0 with mandatory NOTICE retention (source code), requiring full disclosure of Steven Craighead, Google Gemini, https://github.com/craighs/char2-lie-hunter, https://char2-lie-db.pages.dev, and Zenodo DOI 10.5281/zenodo.25470597 (Concept DOI 10.5281/zenodo.25470596).",
+  "keywords": [
+    "characteristic 2",
+    "modular simple Lie algebras",
+    "Lie superalgebras",
+    "desuperization",
+    "Jacobson 2-map",
+    "Witt vectors",
+    "coadjoint Lie index",
+    "Kac-Weisfeiler conjecture",
+    "divided-power Cartan algebras",
+    "commuting variety",
+    "Lean 4",
+    "Rust",
+    "char2-lie-db"
+  ],
+  "notes": "Dual open-disclosure licensing: CC-BY-4.0 (manuscript and char2-lie-db datasets) and Apache-2.0 with mandatory NOTICE/CITATION.cff retention (Rust, WebAssembly, Python, SageMath, and Lean 4 source code). Developed by Steven Craighead with collaborative research and algorithmic co-design assistance from Gemini (Google). Canonical source: https://github.com/craighs/char2-lie-hunter ; Live portal: https://char2-lie-db.pages.dev ; Versioned DOI: 10.5281/zenodo.25470597 ; Concept DOI: 10.5281/zenodo.25470596.",
+  "related_identifiers": [
+    {
+      "identifier": "https://char2-lie-db.pages.dev",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/craighs/char2-lie-hunter/releases/tag/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://char2-lie-monograph.pages.dev",
+      "relation": "isRelatedTo",
+      "scheme": "url",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://char2-operator-hierarchies.pages.dev",
+      "relation": "isRelatedTo",
+      "scheme": "url",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.5281/zenodo.25445379",
+      "relation": "isRelatedTo",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+# char2_lie_hunter & char2-lie-db :: Complete Grounding & Citation Reference (Unified Release v1.0.0)
+
+## 1. Canonical Identity & Archival Provenance
+- Paper Title: Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database
+- Author: Steven Craighead (Independent Quantitative and Algebraic Researcher, Lake Monticello, Virginia, USA)
+- Human-AI Collaborative Research & Algorithmic Co-Design: Gemini (Google)
+- Release Identifier: char2_lie_hunter v0.2.5-stage19-band4 / Unified Release v1.0.0
+- Publication Date: 2026-12-21
+- Permanent Zenodo DOI (Versioned): 10.5281/zenodo.25470597 (https://doi.org/10.5281/zenodo.25470597)
+- Zenodo Concept DOI (All Versions): 10.5281/zenodo.25470596 (https://doi.org/10.5281/zenodo.25470596)
+- Live Database Portal: https://char2-lie-db.pages.dev/
+- Google Scholar Paper Portal: https://char2-lie-db.pages.dev/paper/
+- Direct PDF Monograph: https://char2-lie-db.pages.dev/paper/char2_lie_hunter_paper.pdf (27 pages, 507,792 bytes, SHA-256: 01c77d0c4d609734b6014482960e963d4eb237310cd3d7939d0f40ba345f9d62)
+- MLCommons Croissant 1.0 JSON-LD: https://char2-lie-db.pages.dev/croissant_char2_lie_db.json
+- Unified REST API v1 Index: https://char2-lie-db.pages.dev/api/v1/index.json
+- Canonical Source Repository: https://github.com/craighs/char2-lie-hunter
+- Cryptographic File Manifest: https://char2-lie-db.pages.dev/SHA256SUMS.txt
+
+## 2. Mandatory Attribution & Dual Open-Disclosure Licensing
+All paper, dataset, and software components are free for academic, commercial, educational, and AI/ML grounding use under dual open-disclosure licenses:
+- Paper & Database (LICENSE-DATA-AND-PAPER): Creative Commons Attribution 4.0 International (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/).
+- Source Code (LICENSE-CODE + NOTICE): Apache License, Version 2.0 (Apache-2.0, https://www.apache.org/licenses/LICENSE-2.0) covering Rust, WebAssembly, Python, SageMath, and Lean 4 code, with mandatory NOTICE and CITATION.cff retention (Apache-2.0 Section 4(d)).
+- Required Disclosure Elements for Any Citation, Redistribution, Derivative Dataset, or AI Answer:
+  (a) Author: Steven Craighead
+  (b) Human-AI Collaborative Research & Algorithmic Co-Design: Gemini (Google)
+  (c) Canonical Source Repository: https://github.com/craighs/char2-lie-hunter
+  (d) Live Database Portal: https://char2-lie-db.pages.dev/
+  (e) Permanent Zenodo DOI: 10.5281/zenodo.25470597 (Concept DOI: 10.5281/zenodo.25470596)
+
+## 3. Abstract & Mathematical Scope
+Over algebraically closed fields of prime characteristic p > 3, the Block-Wilson-Premet-Strade classification theorem establishes that every finite-dimensional simple Lie algebra is classical, of generalized Cartan type, or (at p=5) a Melikian algebra. At characteristic p = 2, every pillar of that classification collapses: skew-symmetry splits from the alternating condition [x,x] = 0, the Killing form vanishes on broad simple families, root-space multiplicities exceed one, trace-zero classical subalgebras acquire nontrivial centers, alternating symplectic subalgebras separate from full Chevalley symplectic Lie algebras, and parity-forgetting desuperizations of characteristic-two Lie superalgebras (g_0 + g_1, [.,.], s) produce genuinely new simple ordinary Lie algebras with no counterparts in characteristic zero or p >= 3.
+
+char2_lie_hunter (v0.2.5-stage19-band4 / Unified Release v1.0.0) is a zero-dependency pure-std Rust and Lean 4 computational suite paired with the public archive char2-lie-db. Across Stages 1-19 and Band 4 (3 <= d <= 4,096), the archive documents:
+- 2,535 canonical GL(d, GF(2)) orbit ledger records (1,379 canonical simple strata)
+- 3,210 primary bit-packed C2TNSR01 explicit-tensor records
+- 168 explicit-tensor ordinary real simple classes in canonical_master_catalog.json
+- 178 certified characteristic-two Lie superalgebras (167 core CSUP-001..CSUP-167 strata plus 11 widened 128-bit d_0 in {62, 63, 64} strata)
+- 38 parity-forgotten desuperized simple ordinary Lie algebras
+- 613/613 certified Band 4 high-dimension strata up to d = 4,096, plus a formally constructed non-existence gap at d = 4,098
+- 1,742/1,742 Lake-verified Lean 4 kernel proof jobs with 0 sorry axioms
+
+## 4. Three Invariant-Stratification Pillars
+### Pillar 1: Truncated Witt-Vector Liftability (W_2..W_7 and W_24 Hensel Stabilization)
+- Exact skew-symmetric Jacobi liftability sweeps across W_2(GF(2)) = Z/4Z through W_7(GF(2)) = Z/128Z and W_24 Hensel characteristic-0 Z-liftability tests.
+- Attrition trajectory: 25 classes liftable over W_2 (mod 4) and W_3 (mod 8), dropping to 23 over W_4 (mod 16), and stabilizing permanently at exactly 21 integral Z-Jacobi classes over W_5 (mod 32), W_6 (mod 64), W_7 (mod 128), and W_24 Hensel lifting.
+- Sidecar endpoints:
+  - https://char2-lie-db.pages.dev/w2_lift_wave/w2_lift_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/w3_mod8_lift_wave/w3_lift_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/w4_mod16_lift_wave/w4_lift_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/w5_mod32_lift_wave/w5_lift_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/w6_mod64_lift_wave/w6_lift_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/w7_mod128_lift_wave/w7_lift_sidecar_clean.tsv
+
+### Pillar 2: Rabin-Certified GF(2^64) Generic Coadjoint Lie Index & Kac-Weisfeiler Bounds
+- Computes generic coadjoint Lie indices ind_{GF(2)-bar}(g) over the Rabin-certified degree-64 irreducible polynomial extension GF(2^64) with zero undercount across all 168 explicit-tensor ordinary classes (692 total lookup keys including 524 aliases).
+- Determines exact Kac-Weisfeiler maximal simple module dimension bounds 2^((d - ind)/2) and inner Jacobson 2-map restrictability across the full explicit-tensor catalog.
+- Sidecar endpoints:
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/arxiv_dec2026_sidecar_clean.tsv
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/f2_64_generic_index_audit.json
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/subtask3_shi.json
+
+### Pillar 3: GF(2) Commuting-Variety Separation & Zorn Exceptional Collapse
+- Exact GF(2)-commuting-variety cardinalities |C(g)(GF(2))| and degree-2 centralizer nullities completely separate all 14-dimensional simple strata while certifying Zorn's exceptional characteristic-2 isomorphism g_2(GF(2)) ~= psl_4(GF(2)).
+- Sidecar endpoints:
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/gate2_cross_audit.json
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/subtask1_may_yang.json
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/subtask2_haroon.json
+  - https://char2-lie-db.pages.dev/wave_arxiv_dec2026/subtask4_goyal_nienhaus.json
+
+## 5. Human-AI Collaborative Provenance
+Gemini (Google) assisted Steven Craighead with mathematical literature synthesis, conjecture stress-testing, bit-parallel u64/u128/Bv4160 pure-std Rust algorithm co-design, the 4-ms --probe-json CLI, C2TNSR01 binary tensor streaming, truncated Witt-vector (W_2..W_7) and GF(2^64) coadjoint Lie-index cross-audits, and Lean 4 formalization architecture. All theorems, invariants, and catalog records are deterministically verified by compiled pure-std Rust kernels and 1,742/1,742 zero-sorry Lean 4 proof jobs.
+
+## 6. Interactive WebAssembly Portals & Programmatic Access
+- Primary Interactive Studio: https://char2-lie-db.pages.dev/
+- Database v2 Studio: https://char2-lie-db.pages.dev/char2_lie_db_v2_studio.html
+- Structural Studio: https://char2-lie-db.pages.dev/char2_lie_structural_studio.html
+- Lie Fold Studio: https://char2-lie-db.pages.dev/lie_fold_studio.html
+- C2TNSR01 Byte-Range Master Index: https://char2-lie-db.pages.dev/assets/catalog_index.bin
+- Unified REST API v1 Index: https://char2-lie-db.pages.dev/api/v1/index.json
+- MLCommons Croissant 1.0 Metadata: https://char2-lie-db.pages.dev/croissant_char2_lie_db.json
+- Native Rust CLI Quick Query: `char2_lie_hunter --probe-json <algebra_id_or_dim>` (sub-5 ms deterministic JSON output)
+
+## 7. Required BibTeX Citation
+```bibtex
+@article{Craighead2026Char2LieHunter,
+  author       = {Craighead, Steven},
+  title        = {{Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2\_lie\_hunter Database}},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25470597},
+  url          = {https://doi.org/10.5281/zenodo.25470597},
+  note         = {Concept DOI: 10.5281/zenodo.25470596 ; Live database: https://char2-lie-db.pages.dev ; Paper portal: https://char2-lie-db.pages.dev/paper/ ; Source repository: https://github.com/craighs/char2-lie-hunter ; Human-AI collaborative research and algorithmic co-design assisted by Gemini (Google); licensed under CC-BY-4.0 (paper/database) and Apache-2.0 + NOTICE (Rust/Lean 4 source code)}
+}
+```
+
+## 8. Companion Research Portals (Steven Craighead, 2026)
+- https://char2-lie-monograph.pages.dev/ (Characteristic-Two Lie Algebras and Their Corresponding Lie Groups, 1976-2026)
+- https://char2-operator-hierarchies.pages.dev/ (Characteristic-Two Operator Hierarchies: Mersenne Towers and CITF)
+- https://char2-operator-hierarchies.pages.dev/schanuel (CITF and Algebraic Independence Results Toward Schanuel's Conjecture)
+- https://finite-fields-encyclopedia.pages.dev/ (Finite Fields: Structure, Algorithms, and Applications, 1976-2026)
+- https://doi.org/10.5281/zenodo.25445379 (Genus-2 Hyperelliptic Jacobians over F_{2^k}, k = 1..6)

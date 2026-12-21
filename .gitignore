@@ -7,3 +7,15 @@ target/
 /char2_engel_dedup
 /char2_engine
 lean4_stage19/.lake/
+/backups/
+/node_modules/
+.env
+.env.*
+*token*
+*secret*
+*.tmp
+*.tmp.*
+*.aux
+*.log
+*.out
+*.toc

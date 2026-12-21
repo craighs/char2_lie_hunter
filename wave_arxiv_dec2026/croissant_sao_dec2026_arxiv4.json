@@ -1,0 +1,71 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "sc": "https://schema.org/",
+    "wd": "https://www.wikidata.org/wiki/"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "datePublished": "2026-12-18",
+  "description": "Sidecar invariants for characteristic-2 Lie algebras and Lie superalgebras (May & Yang arXiv:2608.12506, Haroon arXiv:2611.14523, Yu Shi arXiv:2612.08351, Goyal arXiv:2610.05018v2, and Nienhaus arXiv:2612.28311 eq. 2.1).",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "encodingFormat": "application/json",
+      "name": "subtask1_may_yang.json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "encodingFormat": "application/json",
+      "name": "subtask2_haroon.json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "encodingFormat": "application/json",
+      "name": "subtask3_shi.json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "encodingFormat": "application/json",
+      "name": "subtask4_goyal_nienhaus.json"
+    },
+    {
+      "@type": "cr:FileObject",
+      "encodingFormat": "application/json",
+      "name": "gate2_cross_audit.json"
+    }
+  ],
+  "google_scholar_meta": {
+    "citation_pdf_references": [
+      "char2_lie_monograph.pdf",
+      "char2_lie_database_family_proofs_compendium.pdf",
+      "char2_operator_hierarchies.pdf",
+      "citf_schanuel_2026.pdf"
+    ],
+    "citation_publication_date": "2026/12/18",
+    "citation_technical_report_number": "wave_arxiv_dec2026_la2_4pack",
+    "citation_title": "Characteristic-Two Lie Algebra and Superalgebra Sidecar Invariants (Dec 2026 4-Pack)"
+  },
+  "name": "wave_arxiv_dec2026_la2_4pack_sidecar",
+  "summary_metrics": {
+    "gate2_d14_audited": 4,
+    "gate2_d14_matching_zorn_g2": [
+      "Classical::psl_4_GF2"
+    ],
+    "gate2_d31_classes_swept": 21,
+    "gate2_d31_targets_found": 4,
+    "subtask1_cases": 6,
+    "subtask2_f2_f4_splits": 1,
+    "subtask2_valid": "5/5",
+    "subtask3_completed": 168,
+    "subtask3_quarantined": 0,
+    "subtask3_skipped_no_tensor": 3993,
+    "subtask3_total_catalog_rows_seen": 4161,
+    "subtask4_deg2_centralizer_nullity": 15,
+    "subtask4_g2_commuting_points": 287296,
+    "subtask4_g2_dim": 14
+  },
+  "version": "1.0.1"
+}

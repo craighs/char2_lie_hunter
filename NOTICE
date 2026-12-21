@@ -1,0 +1,49 @@
+char2_lie_hunter & char2-lie-db (v0.2.5-stage19-band4 / Unified Release v1.0.0)
+Copyright 2026 Steven Craighead
+
+===============================================================================
+MANDATORY ATTRIBUTION NOTICE (Apache-2.0 Section 4(d) & CC-BY-4.0 Section 3(a))
+===============================================================================
+
+This software and its companion mathematical archive were authored by:
+  - Author: Steven Craighead (Independent Quantitative and Algebraic Researcher,
+    Lake Monticello, Virginia, USA)
+
+Human-AI Collaborative Research & Algorithmic Co-Design Disclosure:
+  - Collaborative Assistant: Gemini (Google)
+    This work acknowledges collaborative assistance from Google Gemini on
+    mathematical literature synthesis, conjecture stress-testing, bit-parallel
+    u64/u128/Bv4160 pure-std Rust algorithm design, the --probe-json CLI,
+    C2TNSR01 binary tensor streaming, truncated Witt-vector (W_2..W_7) and
+    GF(2^64) coadjoint Lie-index cross-audits, and Lean 4 formalization
+    architecture. Full mathematical responsibility and verification rest with
+    the author, backed by deterministic Rust bit-kernel checks and 1,742/1,742
+    Lake-verified zero-sorry Lean 4 proof jobs.
+
+Canonical Provenance & Permanent Archival Identifiers:
+  - Canonical Source Repository : https://github.com/craighs/char2-lie-hunter
+  - Live Interactive Portal     : https://char2-lie-db.pages.dev
+  - Google Scholar Paper Portal : https://char2-lie-db.pages.dev/paper/
+  - Permanent Zenodo DOI        : 10.5281/zenodo.25470597
+  - Zenodo DOI URL              : https://doi.org/10.5281/zenodo.25470597
+  - Zenodo Concept DOI          : 10.5281/zenodo.25470596
+  - Zenodo Concept URL          : https://doi.org/10.5281/zenodo.25470596
+
+Dual Open-Disclosure Licensing Summary:
+  - Source Code (Rust, WebAssembly, Python, SageMath, Lean 4):
+    Licensed under the Apache License, Version 2.0 (see LICENSE-CODE).
+    Pursuant to Section 4(d) of the Apache License 2.0, any redistribution of
+    this Work or Derivative Works in source or binary form MUST retain a
+    readable copy of this NOTICE file and CITATION.cff.
+  - Manuscript, Catalogs, C2TNSR01 Tensor Packs, and Invariant Sidecars:
+    Licensed under the Creative Commons Attribution 4.0 International License
+    (CC-BY-4.0; see LICENSE-DATA-AND-PAPER). Free for academic, commercial,
+    educational, and AI/ML reuse subject to mandatory disclosure of author
+    Steven Craighead, Google Gemini collaborative research and algorithmic
+    co-design, the canonical GitHub repository, the live char2-lie-db portal,
+    and Zenodo DOI 10.5281/zenodo.25470597.
+
+Related Companion Works:
+  - Monograph Portal            : https://char2-lie-monograph.pages.dev
+  - Operator Hierarchies Portal : https://char2-operator-hierarchies.pages.dev
+  - Genus-2 Jacobian ATG Archive: https://doi.org/10.5281/zenodo.25445379

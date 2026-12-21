@@ -1,0 +1,102 @@
+{
+  "elapsed_sec": 0.0013,
+  "f2_vs_f4_anisotropic_splits": 1,
+  "records": [
+    {
+      "arf_note": "Arf=0 hyperbolic form x1*x2 (2 nonzero F_2 nullcone pts)",
+      "axiom_failure_count": 0,
+      "axioms_valid": true,
+      "dim_even": 1,
+      "dim_odd": 2,
+      "dim_total": 3,
+      "f2_vs_f4_anisotropic_split": false,
+      "lower_central_super_series": [
+        3,
+        1,
+        0
+      ],
+      "name": "H_1_2_isotropic_Arf0_x1x2",
+      "nilpotency_class": 2,
+      "nonzero_nullcone_F2": 2,
+      "nonzero_nullcone_F4": 6
+    },
+    {
+      "arf_note": "Arf=1 anisotropic form (EMPTY F_2 nullcone; splits over F_4!)",
+      "axiom_failure_count": 0,
+      "axioms_valid": true,
+      "dim_even": 1,
+      "dim_odd": 2,
+      "dim_total": 3,
+      "f2_vs_f4_anisotropic_split": true,
+      "lower_central_super_series": [
+        3,
+        1,
+        0
+      ],
+      "name": "H_1_2_anisotropic_Arf1_x1sq_x1x2_x2sq",
+      "nilpotency_class": 2,
+      "nonzero_nullcone_F2": 0,
+      "nonzero_nullcone_F4": 6
+    },
+    {
+      "arf_note": "Degenerate rank-1 square map; [g,g]=0 yet g^2 = span(s(g_1)) != 0",
+      "axiom_failure_count": 0,
+      "axioms_valid": true,
+      "dim_even": 1,
+      "dim_odd": 2,
+      "dim_total": 3,
+      "f2_vs_f4_anisotropic_split": false,
+      "lower_central_super_series": [
+        3,
+        1,
+        0
+      ],
+      "name": "N_1_2_degenerate_x1sq",
+      "nilpotency_class": 2,
+      "nonzero_nullcone_F2": 1,
+      "nonzero_nullcone_F4": 3
+    },
+    {
+      "arf_note": "d=4 (2|2) 2-step nilpotent with 2D image s(g_1)=g_0",
+      "axiom_failure_count": 0,
+      "axioms_valid": true,
+      "dim_even": 2,
+      "dim_odd": 2,
+      "dim_total": 4,
+      "f2_vs_f4_anisotropic_split": false,
+      "lower_central_super_series": [
+        4,
+        2,
+        0
+      ],
+      "name": "N_2_2_full_rank_square",
+      "nilpotency_class": 2,
+      "nonzero_nullcone_F2": 1,
+      "nonzero_nullcone_F4": 3
+    },
+    {
+      "arf_note": "d=4 (1|3) 3-step filiform nilpotent action [e0,x0]=x1, [e0,x1]=x2 (LCS [4,2,1,0])",
+      "axiom_failure_count": 0,
+      "axioms_valid": true,
+      "dim_even": 1,
+      "dim_odd": 3,
+      "dim_total": 4,
+      "f2_vs_f4_anisotropic_split": false,
+      "lower_central_super_series": [
+        4,
+        2,
+        1,
+        0
+      ],
+      "name": "N_1_3_3step_super_filiform",
+      "nilpotency_class": 3,
+      "nonzero_nullcone_F2": 7,
+      "nonzero_nullcone_F4": 63
+    }
+  ],
+  "source_preprint": "arXiv:2611.14523",
+  "subtask": "subtask2_haroon",
+  "total_audited": 5,
+  "valid_count": 5,
+  "wave_id": "wave_arxiv_dec2026_la2_4pack"
+}

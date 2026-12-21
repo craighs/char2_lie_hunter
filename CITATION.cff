@@ -1,9 +1,86 @@
 cff-version: 1.2.0
-message: "If you use or reference these mathematical results, please cite as below."
-title: "Canonical Orbit Catalog and Witt-2 Bockstein Classification Engine for Characteristic-Two Lie Algebras"
+message: >-
+  If you use or reference char2_lie_hunter, char2-lie-db, or the companion
+  manuscript in academic, commercial, or AI workflows, please cite it using
+  the metadata below and retain full disclosure of author Steven Craighead,
+  Google Gemini collaborative research and algorithmic co-design, the source
+  repository, the live portal, and Zenodo DOI 10.5281/zenodo.25470597.
+title: >-
+  Computational Census, Invariant Stratification, and Liftability of
+  Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics,
+  Algorithms, and the char2_lie_hunter Database
+type: software
+version: "1.0.0"
+date-released: "2026-12-21"
 authors:
   - family-names: Craighead
-    given-names: Steven Lane
-date-released: 2026-12-13
+    given-names: Steven
+    affiliation: "Independent Quantitative and Algebraic Researcher, Lake Monticello, VA, USA"
+doi: "10.5281/zenodo.25470597"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25470597"
+    description: "Permanent Zenodo versioned DOI for Unified Release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25470596"
+    description: "Zenodo Concept DOI representing all versions of char2_lie_hunter and char2-lie-db"
+  - type: url
+    value: "https://char2-lie-db.pages.dev"
+    description: "Live char2-lie-db interactive WebAssembly studio and REST API portal"
+  - type: url
+    value: "https://github.com/craighs/char2-lie-hunter"
+    description: "Canonical public GitHub source repository"
 url: "https://char2-lie-db.pages.dev"
+repository-code: "https://github.com/craighs/char2-lie-hunter"
 license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+keywords:
+  - "characteristic 2"
+  - "modular simple Lie algebras"
+  - "Lie superalgebras"
+  - "desuperization"
+  - "Jacobson 2-map"
+  - "Witt vectors"
+  - "coadjoint Lie index"
+  - "Kac-Weisfeiler conjecture"
+  - "divided-power Cartan algebras"
+  - "commuting variety"
+  - "Lean 4"
+  - "Rust"
+  - "char2-lie-db"
+abstract: >-
+  Unified release v1.0.0 (char2_lie_hunter v0.2.5-stage19-band4) providing the
+  26-page mathematical monograph and database manual, the char2-lie-db public
+  catalog and C2TNSR01 binary tensor archive across Stages 1-19 and Band 4
+  (3 <= d <= 4096, plus constructive d=4098 gap), 168 explicit-tensor ordinary
+  classes, 178 certified characteristic-two Lie superalgebras (including u128
+  d0=62..64 strata), 38 desuperized simple ordinary Lie algebras, W_2..W_7
+  truncated Witt-vector and W_24 Hensel Z-liftability sidecars, GF(2^64)
+  generic coadjoint Lie indices and Kac-Weisfeiler bounds, d=14 commuting
+  variety separation, pure-std Rust/WASM/Python verification tools, and
+  1,742/1,742 zero-sorry Lean 4 proof jobs. Authored by Steven Craighead with
+  collaborative mathematical research and algorithmic co-design assistance from
+  Gemini (Google). Manuscript and datasets are licensed under CC-BY-4.0; source
+  code is licensed under Apache-2.0 with mandatory NOTICE retention.
+preferred-citation:
+  type: article
+  title: >-
+    Computational Census, Invariant Stratification, and Liftability of
+    Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics,
+    Algorithms, and the char2_lie_hunter Database
+  authors:
+    - family-names: Craighead
+      given-names: Steven
+      affiliation: "Independent Quantitative and Algebraic Researcher, Lake Monticello, VA, USA"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25470597"
+  url: "https://doi.org/10.5281/zenodo.25470597"
+  publisher:
+    name: "Zenodo"
+  version: "v1.0.0"
+  notes: >-
+    Developed through human-AI collaborative research and algorithmic co-design
+    with Gemini (Google). Live database portal: https://char2-lie-db.pages.dev ; Source
+    repository: https://github.com/craighs/char2-lie-hunter ; Concept DOI: 10.5281/zenodo.25470596 ; Licensed under
+    CC-BY-4.0 (manuscript and database) and Apache-2.0 + NOTICE (source code).

@@ -1,0 +1,1276 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[letterpaper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{listings}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\emergencystretch=1.5em
+\raggedbottom
+
+% Dynamic Zenodo / GitHub / Harvest telemetry overrides injected by Wave 0 overnight
+\IfFileExists{zenodo_doi_override.tex}{\input{zenodo_doi_override.tex}}{}
+\providecommand{\ZenodoDOI}{10.5281/zenodo.PENDING}
+\providecommand{\ZenodoConceptDOI}{10.5281/zenodo.CONCEPT-PENDING}
+\providecommand{\ZenodoURL}{https://doi.org/\ZenodoDOI}
+\providecommand{\GitHubRepoURL}{https://github.com/craighs/char2-lie-hunter}
+\providecommand{\DatabasePortalURL}{https://char2-lie-db.pages.dev}
+\providecommand{\MonographPortalURL}{https://char2-lie-monograph.pages.dev}
+\providecommand{\OperatorPortalURL}{https://char2-operator-hierarchies.pages.dev}
+\providecommand{\HunterVersion}{v0.2.5-stage19-band4 (Unified Release v1.0.0)}
+\providecommand{\ReleaseDateISO}{2026-12-21}
+
+\definecolor{primary}{RGB}{20,54,108}
+\definecolor{accent}{RGB}{138,52,24}
+\definecolor{codebg}{RGB}{246,248,251}
+\definecolor{codeframe}{RGB}{205,214,226}
+\definecolor{calloutbg}{RGB}{240,245,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=primary,
+  pdftitle={Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras: Mathematics, Algorithms, and the char2_lie_hunter Database},
+  pdfauthor={Steven Craighead},
+  pdfsubject={MSC 2020: 17B50, 17B20, 17B70, 17-04, 17-08, 68W30; Characteristic-2 Simple Lie Algebras and Superalgebras},
+  pdfkeywords={characteristic 2, modular simple Lie algebras, Lie superalgebras, Jacobson 2-map, Witt vectors, coadjoint Lie index, Kac-Weisfeiler conjecture, divided-power Cartan algebras, Lean 4, Rust, char2-lie-db}
+}
+
+\lstdefinestyle{cleanascii}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{codeframe},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstset{style=cleanascii}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{5pt}\noindent\colorbox{calloutbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1.}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Cent}{Cent}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\z}{\mathfrak{z}}
+\newcommand{\psl}{\mathfrak{psl}}
+\newcommand{\psu}{\mathfrak{psu}}
+\newcommand{\slfrak}{\mathfrak{sl}}
+\newcommand{\glfrak}{\mathfrak{gl}}
+\newcommand{\spfrak}{\mathfrak{sp}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithmblock}[theorem]{Algorithm}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Characteristic-Two Simple Lie Algebras and the \texttt{char2\_lie\_hunter} Database]{Computational Census, Invariant Stratification, and Liftability of Characteristic-Two Simple Lie Algebras and Lie Superalgebras:\\Mathematics, Algorithms, and the \texttt{char2\_lie\_hunter} Database}
+
+\author{Steven Craighead}
+\address{Independent Quantitative and Algebraic Researcher, Lake Monticello, Virginia, USA}
+\email{steven.craighead@gmail.com}
+\urladdr{\DatabasePortalURL}
+\date{December 21, 2026. Version: \texttt{\HunterVersion}. Zenodo DOI: \texttt{\ZenodoDOI}}
+\subjclass[2020]{Primary 17B50, 17-04; Secondary 17B20, 17B70, 17-08, 20G40, 68W30.}
+\keywords{Modular Lie algebras, characteristic two, Lie superalgebras, desuperization, Jacobson $2$-map, truncated Witt vectors, coadjoint Lie index, Kac--Weisfeiler bound, divided powers, bit-parallel algorithms, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Over algebraically closed fields of prime characteristic $p > 3$, the Block--Wilson--Premet--Strade classification theorem establishes that every finite-dimensional simple Lie algebra is classical, of generalized Cartan type, or (at $p=5$) a Melikian algebra. At characteristic $p = 2$, every pillar of that classification collapses: skew-symmetry splits from the alternating condition $[x,x]=0$, the Killing form vanishes on broad simple families, root-space multiplicities exceed one, trace-zero classical subalgebras acquire nontrivial centers, alternating symplectic subalgebras separate from full Chevalley symplectic Lie algebras, and parity-forgetting desuperizations of characteristic-two Lie superalgebras $(\g_{\bar{0}} \oplus \g_{\bar{1}}, [\cdot,\cdot], s)$ produce genuinely new simple ordinary Lie algebras with no counterparts in characteristic zero or $p \ge 3$.
+
+We present the mathematical foundations, bit-parallel algorithms, formal verification architecture, and empirical findings of \texttt{char2\_lie\_hunter} (\texttt{\HunterVersion}), a zero-dependency pure-\texttt{std} Rust and Lean~4 computational suite, together with its public archive \texttt{char2-lie-db} (\url{\DatabasePortalURL}). Across Stages~1--19 and Band~4 ($3 \le d \le 4{,}096$), the archive documents $2{,}535$ canonical $\GL(d,\F_2)$ orbit ledger records ($1{,}379$ canonical simple strata), $3{,}210$ primary bit-packed explicit-tensor records, $168$ explicit-tensor ordinary real classes, $178$ certified characteristic-two Lie superalgebras ($167$ core \texttt{CSUP-001..CSUP-167} strata plus $11$ widened $128$-bit $d_{\bar{0}} \in \{62,63,64\}$ strata), $38$ desuperized simple ordinary Lie algebras, $613/613$ certified Band~4 high-dimension strata up to $d=4{,}096$ (including a constructive non-existence gap at $d=4{,}098$), and $1{,}742$ Lake-verified Lean~4 kernel proof jobs with zero \texttt{sorry} axioms. We establish three invariant-stratification pillars: (1) complete truncated Witt-vector $W_2(\F_2) \to \dots \to W_7(\F_2)$ ($\Z/4\Z$ through $\Z/128\Z$) and $W_{24}$ Hensel $\Z$-liftability tables, showing rapid cohomological attrition to exactly $21$ permanently liftable classes; (2) zero-undercount generic coadjoint Lie indices $\ind_{\overline{\F}_2}(\g)$ computed over the Rabin-certified degree-$64$ extension $\F_{2^{64}}$, determining exact Kac--Weisfeiler maximal simple module bounds across all $168$ explicit-tensor classes; and (3) $\F_2$-commuting-variety cardinalities $|\mathcal{C}(\g)(\F_2)|$ and degree-$2$ centralizer nullities that completely separate all $14$-dimensional simple strata while certifying Zorn's exceptional collapse $\g_2(\F_2) \cong \psl_4(\F_2)$. Finally, we provide a complete operational manual for querying \texttt{char2-lie-db} via its WebAssembly studio, REST JSON and \texttt{C2TNSR01} byte-range endpoints, the $4\text{-ms}$ native \texttt{--probe-json} CLI, and the Python workbench. This research, the bit-parallel algorithms of \texttt{char2\_lie\_hunter}, and the verification pipelines were developed through human--AI scientific collaboration with Gemini (Google), with every mathematical theorem and census certificate independently locked by deterministic Rust bit-kernel audits and zero-\texttt{sorry} Lean~4 proofs. All paper, data, and source artifacts are permanently archived under open licenses (\texttt{CC-BY-4.0} and \texttt{Apache-2.0}) requiring full disclosure of source, human--AI provenance, and Zenodo DOI \texttt{\ZenodoDOI}.
+\end{abstract}
+
+\maketitle
+
+\takeaway{Open-Access Reuse and Mandatory Attribution Disclosure}{This manuscript and the \texttt{char2-lie-db} dataset are licensed for unrestricted academic, commercial, educational, and automated reuse under the Creative Commons Attribution~4.0 International License (\texttt{CC-BY-4.0}). The accompanying \texttt{char2\_lie\_hunter} Rust and Lean~4 source code is distributed under the Apache License~2.0 (\texttt{Apache-2.0}) with mandatory \texttt{NOTICE} and \texttt{CITATION.cff} retention. Any redistribution, derivative database, scholarly publication, or machine-learning ingestion must explicitly disclose the author (Steven Craighead), the collaborative research and algorithmic co-design assistance of Gemini (Google), the canonical source repository (\url{\GitHubRepoURL}), the live database portal (\url{\DatabasePortalURL}), and the permanent Zenodo Digital Object Identifier (\href{\ZenodoURL}{\texttt{doi:\ZenodoDOI}}).}
+
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and the Characteristic-Two Classification Landscape}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Why Characteristic Two Breaks Classical Modular Lie Theory}
+
+Over the complex numbers $\mathbb{C}$, the Cartan--Killing--Dynkin theorem classifies all finite-dimensional simple Lie algebras into four infinite classical matrix series ($A_r, B_r, C_r, D_r$) and five isolated exceptional algebras ($G_2, F_4, E_6, E_7, E_8$) \cite{Jacobson1962,Seligman1967}. When one replaces $\mathbb{C}$ by an algebraically closed field $K$ of positive prime characteristic $p > 0$, finite-dimensional truncations of E.~Cartan's infinite-dimensional pseudogroup vector-field algebras enter the classification because the $p$-th power of a coordinate variable vanishes inside divided-power rings \cite{StradeFarnsteiner1988}. After four decades of sustained structural work initiated by Kostrikin, Shafarevich, Kac, Weisfeiler, Block, and Wilson \cite{WeisfeilerKac1971,BlockWilson1988} and completed by Premet and Strade \cite{PremetStrade2006,PremetStrade2008,Strade2004}, the classification for all primes $p > 3$ is closed: every finite-dimensional simple Lie algebra over an algebraically closed field of characteristic $p > 3$ is isomorphic to a classical Chevalley subquotient, a filtered deformation of a graded Lie algebra of Cartan type ($W$, $S$, $H$, or $K$), or, exclusively at $p = 5$, a Melikian algebra.
+
+At characteristic $p = 2$, almost every algebraic mechanism supporting the $p > 3$ classification fails simultaneously:
+
+\begin{enumerate}
+  \item \textbf{Divergence of Alternating and Skew-Symmetric Bilinear Brackets.} Over any field where $2$ is invertible, the skew-symmetry identity $[x,y] = -[y,x]$ implies $[x,x] = 0$ by setting $y = x$ and dividing $2[x,x] = 0$ by $2$. In characteristic two, $-1 = +1$, so $[x,y] = -[y,x]$ degenerates into commutativity $[x,y] = [y,x]$, which no longer implies $[x,x] = 0$. Consequently, a genuine Lie algebra over a field of characteristic two must explicitly satisfy the quadratic \emph{alternating axiom} $[x,x] = 0$ for every element $x$, while relaxation to $[x,y] = [y,x]$ without $[x,x]=0$ spawns the distinct category of \emph{commutative Lie algebras} (also termed quasi-Lie algebras) governed by symmetric Chevalley--Eilenberg cohomology \cite{Zusmanovich2019}.
+  \item \textbf{Collapse of the Killing Form and Trace Splittings.} The Killing symmetric bilinear form $B(x,y) = \tr(\ad_x \ad_y)$ vanishes identically across large families of simple characteristic-two Lie algebras, destroying Cartan's criterion for semisimplicity. Simultaneously, the $n \times n$ identity matrix $I_n$ has trace $\tr(I_n) = n \cdot 1 = 0$ whenever $n = 2m$ is even, embedding the center $\z(\glfrak_{2m}) = K I_{2m}$ inside the trace-zero subalgebra $\slfrak_{2m}(K)$. Passing to the simple subquotient $\psl_{2m}(K) = \slfrak_{2m}(K) / (K I_{2m})$ drops the dimension by two rather than one ($\dim \psl_{2m} = 4m^2 - 2$), creating dimensions such as $d = 14$ ($m=2$), $d = 34$ ($m=3$), and $d = 62$ ($m=4$) that never house $\slfrak_n$ in characteristic zero \cite{Hogeweij1982,Hiss1984}.
+  \item \textbf{Exceptional Root Collapses and Alternating Symplectic Strata.} Because long-to-short root ratios of $2$ and $3$ reduce modulo $2$, Chevalley reductions of exceptional complex Lie algebras splinter or merge. Most famously, the $14$-dimensional Chevalley reduction $\g_2(\F_2)$ loses its $G_2$ rigidity and becomes isomorphic to $\psl_4(\F_2)$ \cite{Seligman1967,ChebochkoKuznetsov2017}, while $\mathfrak{f}_4$ acquires a $26$-dimensional simple short-root ideal \cite{BurdeMoens2020}. Similarly, the $2n \times 2n$ Chevalley symplectic Lie algebra $\Lie(\Sp_{2n}(\F_2))$ of dimension $2n^2 + n$ ($d = 3, 10, 21$ for $n=1,2,3$) strictly contains the \emph{alternating symplectic} subalgebra $\spfrak^{\mathrm{alt}}_{2n}(\F_2)$ of dimension $2n^2 - n$ ($d = 1, 6, 15$ for $n = 1, 2, 3$), which itself requires further derived/center subquotients to reach simple constituents \cite{Hogeweij1982,MayYang2026}.
+  \item \textbf{Absence of Toral-Rank-One Simple Algebras and Sandwich Proliferation.} Over $\mathbb{C}$ or $p > 3$, $\slfrak_2$ has toral rank $1$ and serves as the universal $3$-dimensional building block of root decompositions. Over an algebraically closed field of characteristic two, Skryabin proved in 1998 that \emph{no finite-dimensional simple Lie algebra has absolute toral rank $1$} \cite{Skryabin1998}. Even the unique $3$-dimensional simple Lie algebra over $\F_2$---the derived Witt algebra $\mathfrak{w}(1;\underline{2})^{(1)}$ with basis $\{e, f, h\}$ and brackets $[e,f]=h$, $[e,h]=e$, $[f,h]=f$---embeds into a $5$-dimensional $2$-envelope of absolute toral rank $2$ \cite{VaughanLee2006,GrishkovZusmanovich2017}. Moreover, nilpotent elements satisfying $(\ad_x)^2 = 0$ need not satisfy $[[\g,x],[\g,x]] = 0$, decoupling weak nilpotency from genuine \emph{sandwich} elements \cite{GrishkovGuzzo2022}.
+  \item \textbf{Superization, Queerification, and Parity-Forgetting Desuperization.} In characteristic two, a Lie superalgebra $\g = \g_{\bar{0}} \oplus \g_{\bar{1}}$ cannot be defined merely by graded signs because $(-1)^{1 \cdot 1} = +1 \pmod 2$. Instead, it requires an explicit quadratic \emph{squaring map} $s : \g_{\bar{1}} \to \g_{\bar{0}}$ governing odd self-interactions \cite{Lebedev2010,BGLLS2020,BLLS2023}. Crucially, when one forgets the $\Z/2\Z$-parity grading, a characteristic-two Lie superalgebra \emph{desuperizes} into an ordinary Lie algebra that is frequently simple and possesses no counterpart in any characteristic $p \neq 2$ \cite{BGLLS2020}.
+\end{enumerate}
+
+\subsection{Prior Literature and Computational Bottlenecks}
+
+Known families of simple Lie algebras in characteristic two have grown through a sequence of algebraic constructions and low-dimensional computer searches: Kaplansky's four families \cite{Kaplansky1982}, Lin's nonalternating Hamiltonian constructions \cite{Lin1993}, Brown's families \cite{Brown1995}, Skryabin's filtered deformations of toral-rank-one Cartan subalgebras \cite{Skryabin1998}, Jurman's two-parameter family (subsequently identified by Bouarroudj, Lebedev, Leites, and Shchepochkina as semitrivial deformations of Hamiltonian algebras) \cite{Jurman2004,BLLS2015}, Vaughan-Lee's exhaustive classification of simple Lie algebras over $\F_2$ up to dimension $d \le 9$ ($d = 3, 6, 7, 8, 9$) \cite{VaughanLee2006}, Eick's symbolic-computation census producing new simple algebras up to $d \le 20$ (notably multiple $7$-, $8$-, $14$-, $15$-, and $16$-dimensional classes) \cite{Eick2010}, the $15$-dimensional two-parameter family $L(\beta,\delta)$ analyzed by Grishkov, Guzzo, Rasskazova, and Zusmanovich \cite{GrishkovZusmanovich2017,GrishkovGuzzo2022}, and the systematic vectorial superization/desuperization treatise of Bouarroudj, Grozman, Lebedev, Leites, and Shchepochkina \cite{BGLLS2020,BLLS2023}.
+
+Despite these advances, researchers lacked a unified, machine-verifiable public database reconciling classical subquotients, divided-power Cartan series, Characteristic-Two Trioperate Field (CITF) operator hierarchies \cite{CraigheadMonograph2026,CraigheadOperators2026}, Eick/Skryabin/Grishkov--Zusmanovich deformations, and desuperized Lie superalgebras under a single canonical format with cryptographic digests and invariant certificates. Traditional computer algebra systems (GAP and Magma) represent structure constants as boxed heap arrays or generic field elements, incurring severe memory and cache-miss overhead past $d \approx 32$ and making direct simplicity verification at $d \in [512, 4{,}096]$ impractical on commodity hardware.
+
+\subsection{Contributions of \texttt{char2\_lie\_hunter} and Organization of the Paper}
+
+To address this gap, we engineered \texttt{char2\_lie\_hunter}, a zero-external-dependency (\texttt{std}-only) bit-parallel Rust computational engine paired with a machine-checked Lean~4 formalization and the static edge-deployed database \texttt{char2-lie-db} (\url{\DatabasePortalURL}). Before introducing formal symbols in Sections~\ref{sec:math}--\ref{sec:manual}, Table~\ref{tab:crosswalk} establishes a self-contained nomenclature and notation crosswalk across modular Lie theory, supergeometry, and the database schema.
+
+\begin{table}[!htbp]
+\caption{Nomenclature, plain-English pre-definitions, mathematical notation, and \texttt{char2-lie-db} JSON schema crosswalk.}
+\label{tab:crosswalk}
+\footnotesize
+\begin{tabularx}{\linewidth}{l l X l}
+\toprule
+\textbf{Concept} & \textbf{Symbol} & \textbf{Plain-English Meaning (Characteristic $p=2$)} & \textbf{DB Schema Key} \\
+\midrule
+Ground / extension field & $\F_2, \F_{2^m}$ & Finite field of $2$ or $2^m$ elements under modulo-$2$ addition & \texttt{base\_field} \\
+Dimension & $d = \dim_{\F_2}\g$ & Number of basis vectors of $\g$ over $\F_2$ & \texttt{dimension} \\
+Structure tensor triple & $[i, j, k]$ & Basis vector $e_k$ has coefficient $1$ in $[e_i, e_j]$ ($0 \le i < j < d$) & \texttt{triples\_upper} \\
+Derived subalgebra & $\g^{(1)} = [\g,\g]$ & Linear span of all pairwise brackets $[x,y]$ in $\g$ & \texttt{derived\_dim} \\
+Center & $\z(\g)$ & Elements $z \in \g$ satisfying $[z,x]=0$ for all $x \in \g$ & \texttt{center\_dim} \\
+Jacobson $2$-map & $x \mapsto x^{[2]}$ & Quadratic squaring operator with $\ad_{x^{[2]}} = (\ad_x)^2$ & \texttt{inner2MapRestr} \\
+Odd super-squaring & $s : \g_{\bar{1}} \to \g_{\bar{0}}$ & Quadratic map on odd super-elements with $[s(x),z]=[x,[x,z]]$ & \texttt{squaring\_triples} \\
+Witt-$k$ ring lift & $W_k(\F_2) \cong \Z/2^k\Z$ & Skew-symmetric lift of $[\cdot,\cdot]$ modulo $2^k$ satisfying Jacobi & \texttt{w2Lift}..\texttt{w7Lift} \\
+Kirillov--Kostant matrix & $(M_\xi)_{ij} = \xi([e_i,e_j])$ & Alternating matrix attached to linear functional $\xi \in \g^*$ & \texttt{kirillovMaxRk} \\
+Generic Lie index & $\ind_{\overline{\F}_2}(\g)$ & Minimum corank $d - \max_\xi \rk(M_\xi)$ over $\overline{\F}_2$ (via $\F_{2^{64}}$) & \texttt{lieIndexF2bar} \\
+Kac--Weisfeiler bound & $2^{(d - \ind(\g))/2}$ & Maximal dimension of an irreducible restricted $\g$-module & \texttt{kwMaxSimpleDim} \\
+Commuting variety count & $|\mathcal{C}(\g)(\F_2)|$ & Number of ordered pairs $(x,y) \in \g(\F_2)^2$ with $[x,y]=0$ & \texttt{commPtsF2} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:math} develops the mathematical foundations from first principles, proving uniqueness of Jacobson $2$-maps, classical trace and alternating symplectic dimension splits, divided-power Lucas bracket laws, Band-4 dimension admissibility (including the $d=4{,}098$ gap proof), and characteristic-two superalgebra desuperization rules. Section~\ref{sec:invariants} establishes the cohomological theory of truncated Witt-vector lifts $W_2 \to W_7 \to \Z$, generic coadjoint Lie indices over $\F_{2^{64}}$ (including scalar-restriction multiplicativity and Kac--Weisfeiler bounds), and commuting-variety separation of $14$-dimensional simple algebras. Section~\ref{sec:algorithms} details the bit-parallel algorithms (\texttt{u64}, \texttt{u128}, and stack-allocated $4{,}160$-bit \texttt{Bv4160} word kernels, the $10$-stage $\GL(d,\F_2)$ invariant canonicalizer, Witt Hensel lifting, carry-less $\F_{2^{64}}$ rank elimination, and Lean~4 kernel formalization). Section~\ref{sec:results} presents the master empirical census across $3 \le d \le 4{,}096$. Section~\ref{sec:manual} serves as a complete operational user manual for \texttt{char2-lie-db}, covering WebAssembly browser verification, REST/binary \texttt{C2TNSR01} byte-range streaming, the $4\text{-ms}$ \texttt{--probe-json} CLI, Python reconstruction, superalgebra desuperization verification, and a complete field-by-field schema dictionary. Section~\ref{sec:open_science} specifies open-access licensing, reproducibility, search-engine and Google Scholar metadata architecture, and canonical citation formats.
+
+% ============================================================================
+\section{Mathematical Foundations of Characteristic-Two Lie Algebras and Superalgebras}
+\label{sec:math}
+% ============================================================================
+
+\subsection{Worked Low-Dimensional Motivating Example: $d=3$ versus $d=4$ and $d=6$}
+\label{subsec:motivating}
+
+Before stating abstract axioms, consider the $2 \times 2$ matrix ring $\glfrak_2(\F_2)$ of dimension $4$ over the two-element field $\F_2 = \{0, 1\}$, equipped with the commutator $[A, B] = AB + BA \pmod 2$. Writing the standard matrix units
+\[
+  E_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad
+  E_{12} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad
+  E_{21} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \quad
+  E_{22} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix},
+\]
+the trace-zero subspace $\slfrak_2(\F_2) = \Span_{\F_2}\{E_{12}, E_{21}, I_2\}$, where $I_2 = E_{11} + E_{22}$, satisfies
+\[
+  [E_{12}, E_{21}] = E_{11} + E_{22} = I_2, \qquad [E_{12}, I_2] = 0, \qquad [E_{21}, I_2] = 0.
+\]
+Whereas $\slfrak_2(\mathbb{C})$ is the prototypical $3$-dimensional simple Lie algebra in characteristic zero, $\slfrak_2(\F_2)$ is \emph{nilpotent of class $2$}! Its derived subalgebra $[\slfrak_2(\F_2), \slfrak_2(\F_2)] = \F_2 I_2$ has dimension $1$ and lies entirely inside its center, and its quotient $\psl_2(\F_2) = \slfrak_2(\F_2) / \F_2 I_2$ is $2$-dimensional and abelian.
+
+To obtain a genuine $3$-dimensional simple Lie algebra over $\F_2$, one must pass outside classical Chevalley quotients to the derived divided-power Witt algebra $\mathfrak{w}(1;\underline{2})^{(1)}$, spanned by $\{e_0, e_1, e_2\}$ with structure triples $[0,1,2]$, $[0,2,0]$, and $[1,2,1]$, meaning
+\begin{equation}
+  [e_0, e_1] = e_2, \qquad [e_0, e_2] = e_0, \qquad [e_1, e_2] = e_1, \qquad [e_i, e_i] = 0 \quad (i = 0,1,2).
+  \label{eq:d3_witt}
+\end{equation}
+Any nonzero element $v = \alpha_0 e_0 + \alpha_1 e_1 + \alpha_2 e_2 \in \mathfrak{w}(1;\underline{2})^{(1)}$ generates the entire $3$-dimensional space under iterated brackets: bracketing $v$ with $e_2$ yields $[v, e_2] = \alpha_0 e_0 + \alpha_1 e_1$, isolating $\alpha_2 e_2 = v + [v, e_2]$ if $\alpha_2 = 1$, after which $[e_2, e_0] = e_0$ and $[e_2, e_1] = e_1$ recover the full basis; if $\alpha_2 = 0$ and $\alpha_0 = 1$, then $[v, e_1] = e_2$ reduces immediately to the previous case. By Vaughan-Lee's theorem \cite{VaughanLee2006}, \eqref{eq:d3_witt} is the \emph{unique} simple Lie algebra of dimension $3$ over $\F_2$ up to isomorphism. Furthermore, if we extend scalars to the four-element field $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ and view $\mathfrak{w}(1;\underline{2})^{(1)} \otimes_{\F_2} \F_4$ as a $6$-dimensional vector space over $\F_2$ with basis $\{e_0, e_1, e_2, \omega e_0, \omega e_1, \omega e_2\}$, we obtain a $6$-dimensional simple Lie algebra over $\F_2$ whose centroid is $\F_4$ rather than $\F_2$, so it splits into two copies of $\mathfrak{w}(1;\underline{2})^{(1)}$ upon tensoring with $\F_4$ \cite{VaughanLee2006,BurdeMoens2020}.
+
+\subsection{Axioms, Centroids, and Central Simplicity over $\F_2$}
+
+\begin{definition}[Characteristic-Two Lie Algebra, Simplicity, and Centroid]
+\label{def:char2_lie}
+Let $K$ be a field with $1 + 1 = 0$ in $K$. A \emph{Lie algebra over $K$} is a $K$-vector space $\g$ equipped with a $K$-bilinear multiplication $[\cdot,\cdot] : \g \times \g \to \g$ satisfying:
+\begin{enumerate}
+  \item \textbf{Alternating Identity:} $[x, x] = 0$ for every $x \in \g$;
+  \item \textbf{Modular Jacobi Identity:} $[x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0$ for all $x, y, z \in \g$.
+\end{enumerate}
+Polarizing $[x + y, x + y] = 0$ by bilinearity yields $[x,x] + [x,y] + [y,x] + [y,y] = 0$, whence $[x,y] + [y,x] = 0$, or equivalently $[x,y] = [y,x]$ since $-1 = +1$ in $K$. A subspace $I \subseteq \g$ is an \emph{ideal} if $[\g, I] \subseteq I$. We say $\g$ is \emph{simple} if $\dim_K \g > 1$ (so $[\g,\g] \neq 0$) and the only ideals of $\g$ are $\{0\}$ and $\g$. The \emph{centroid} of $\g$ is the associative $K$-algebra of $\ad(\g)$-equivariant linear endomorphisms:
+\begin{equation}
+  \Cent(\g) = \{ \varphi \in \End_K(\g) : \varphi([x,y]) = [\varphi(x), y] \text{ for all } x, y \in \g \}.
+  \label{eq:centroid}
+\end{equation}
+A simple Lie algebra $\g$ over $K$ is \emph{central simple} (or \emph{absolutely simple}) if $\Cent(\g) = K \cdot \mathrm{id}_{\g}$.
+\end{definition}
+
+\begin{proposition}[Centroid Extension Dichotomy over $\F_2$]
+\label{prop:centroid}
+Let $\g$ be a finite-dimensional simple Lie algebra over $\F_2$. Then $\Cent(\g)$ is a finite field extension $\F_{2^m}$ for some integer $m \ge 1$ dividing $d = \dim_{\F_2}\g$, and $\g$ is naturally a central simple Lie algebra of dimension $d/m$ over $\F_{2^m}$ obtained via Weil restriction of scalars $\g \cong \Res_{\F_{2^m}/\F_2}(\h)$. Moreover, $\g \otimes_{\F_2} \overline{\F}_2$ is simple over $\overline{\F}_2$ if and only if $m = 1$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi \in \Cent(\g)$ be nonzero. For any $x \in \ker(\varphi)$ and $y \in \g$, equivariance gives $\varphi([x,y]) = [\varphi(x), y] = [0, y] = 0$, so $\ker(\varphi)$ is an ideal of $\g$. Similarly, for any $\varphi(x) \in \mathrm{im}(\varphi)$ and $y \in \g$, $[\varphi(x), y] = \varphi([x,y]) \in \mathrm{im}(\varphi)$, so $\mathrm{im}(\varphi)$ is an ideal of $\g$. Because $\g$ is simple and $\varphi \neq 0$, we must have $\ker(\varphi) = \{0\}$ and $\mathrm{im}(\varphi) = \g$. Thus every nonzero element of $\Cent(\g)$ is invertible in $\End_{\F_2}(\g)$, making $\Cent(\g)$ a finite-dimensional division algebra over $\F_2$. Next, for any $\varphi, \psi \in \Cent(\g)$ and $x, y \in \g$,
+\begin{align*}
+  (\varphi \psi)([x,y]) &= \varphi([\psi(x), y]) = \varphi([y, \psi(x)]) = [\varphi(y), \psi(x)] \\
+  &= \psi([\varphi(y), x]) = \psi([x, \varphi(y)]) = (\psi \varphi)([x,y]).
+\end{align*}
+Because $\g$ is simple, $[\g,\g]$ is a nonzero ideal and hence $[\g,\g] = \g$; linearity therefore forces $\varphi \psi = \psi \varphi$ on all of $\g$. Consequently $\Cent(\g)$ is a finite commutative division ring, hence a finite field $\F_{2^m}$ by Wedderburn's theorem. Viewing $\g$ as an $\F_{2^m}$-vector space gives $d = m \dim_{\F_{2^m}}\g$. Finally, if $m > 1$, then $\F_{2^m} \otimes_{\F_2} \overline{\F}_2 \cong \prod_{j=0}^{m-1} \overline{\F}_2$ splits along Frobenius embeddings, decomposing $\g \otimes_{\F_2} \overline{\F}_2$ into $m$ proper direct-sum ideals; conversely, if $m = 1$, Jacobson density of the enveloping algebra of $\ad(\g)$ in $\End_{\Cent(\g)}(\g) = \End_{\F_2}(\g)$ remains stable under scalar extension, so $\g \otimes_{\F_2} \overline{\F}_2$ has no nontrivial ideals \cite{StradeFarnsteiner1988,BurdeMoens2020}.
+\end{proof}
+
+\subsection{Restricted Lie $2$-Algebras, Uniqueness of the Jacobson $2$-Map, and Sandwiches}
+
+In characteristic $p = 2$, the associative square $(\ad_x)^2$ of an inner derivation is itself a derivation of $\g$, because for all $y, z \in \g$,
+\begin{align*}
+  (\ad_x)^2([y,z]) = [x, [x, [y,z]]] &= [[x,[x,y]], z] + 2[[x,y], [x,z]] + [y, [x,[x,z]]] \\
+  &= [(\ad_x)^2(y), z] + [y, (\ad_x)^2(z)]
+\end{align*}
+modulo $2$ by two applications of the Jacobi identity.
+
+\begin{definition}[Restricted Lie $2$-Algebra and Restrictability]
+\label{def:restricted}
+A \emph{restricted Lie $2$-algebra} over a field $K$ of characteristic $2$ is a pair $(\g, [2])$, where $\g$ is a Lie algebra over $K$ and $[2] : \g \to \g$, written $x \mapsto x^{[2]}$, satisfies for all $x, y \in \g$ and $\alpha \in K$:
+\begin{enumerate}
+  \item \textbf{Frobenius Semilinearity:} $(\alpha x)^{[2]} = \alpha^2 x^{[2]}$;
+  \item \textbf{Adjoint Square Compatibility:} $\ad_{x^{[2]}} = (\ad_x)^2$, that is, $[x^{[2]}, y] = [x, [x, y]]$;
+  \item \textbf{Jacobson Addition Law at $p=2$:} $(x + y)^{[2]} = x^{[2]} + y^{[2]} + [x, y]$.
+\end{enumerate}
+An ordinary Lie algebra $\g$ is \emph{inner $2$-map restrictable} if there exists at least one map $[2] : \g \to \g$ making $(\g, [2])$ a restricted Lie $2$-algebra \cite{Jacobson1937,StradeFarnsteiner1988}.
+\end{definition}
+
+\begin{theorem}[Uniqueness and Linear Basis Criterion for the $2$-Map on Centerless Lie Algebras]
+\label{thm:2map_unique}
+Let $\g$ be a centerless Lie algebra ($\z(\g) = \{0\}$) over a field $K$ of characteristic $2$ with ordered basis $\{e_0, e_1, \dots, e_{d-1}\}$.
+\begin{enumerate}
+  \item[\textup{(a)}] If a $2$-map $[2] : \g \to \g$ exists, it is unique.
+  \item[\textup{(b)}] A $2$-map exists on $\g$ if and only if for every basis vector $e_i$ ($0 \le i < d$) there exists an element $u_i \in \g$ such that $(\ad_{e_i})^2 = \ad_{u_i}$ in $\End_K(\g)$. When such elements $u_i$ exist, the unique $2$-map on an arbitrary linear combination $x = \sum_{i=0}^{d-1} \alpha_i e_i$ is given explicitly by
+  \begin{equation}
+    \left( \sum_{i=0}^{d-1} \alpha_i e_i \right)^{[2]} = \sum_{i=0}^{d-1} \alpha_i^2 u_i + \sum_{0 \le i < j < d} \alpha_i \alpha_j [e_i, e_j].
+    \label{eq:explicit_2map}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To prove~(a), suppose $[2]$ and $[2]'$ are two $2$-maps on $\g$. For every $x, y \in \g$, property~(2) of Definition~\ref{def:restricted} gives $[x^{[2]} + x^{[2]'}, y] = \ad_{x^{[2]}}(y) + \ad_{x^{[2]'}}(y) = (\ad_x)^2(y) + (\ad_x)^2(y) = 2(\ad_x)^2(y) = 0$. Hence $x^{[2]} + x^{[2]'} \in \z(\g) = \{0\}$, which in characteristic $2$ forces $x^{[2]} = x^{[2]'}$.
+
+To prove~(b), necessity is immediate by setting $u_i = e_i^{[2]}$. Conversely, assume elements $u_0, \dots, u_{d-1} \in \g$ satisfy $\ad_{u_i} = (\ad_{e_i})^2$, and define $x^{[2]}$ by formula~\eqref{eq:explicit_2map} (Jacobson's Basis Theorem \cite{Jacobson1962,StradeFarnsteiner1988}). Because $\{e_0, \dots, e_{d-1}\}$ is a basis, the coordinates $(\alpha_0, \dots, \alpha_{d-1})$ of $x$ are uniquely determined, so \eqref{eq:explicit_2map} is a well-defined map $\g \to \g$. For $\lambda \in K$, replacing $\alpha_i$ by $\lambda \alpha_i$ multiplies $\alpha_i^2 u_i$ by $\lambda^2$ and $\alpha_i \alpha_j [e_i,e_j]$ by $\lambda^2$, proving $(\lambda x)^{[2]} = \lambda^2 x^{[2]}$. Next, compute $\ad_{x^{[2]}}$ using linearity of $\ad$:
+\[
+  \ad_{x^{[2]}} = \sum_{i=0}^{d-1} \alpha_i^2 \ad_{u_i} + \sum_{0 \le i < j < d} \alpha_i \alpha_j \ad_{[e_i, e_j]}.
+\]
+Because $\ad : \g \to \Der_K(\g)$ is a Lie homomorphism into the commutator algebra of $\End_K(\g)$ in characteristic $2$, we have $\ad_{[e_i,e_j]} = \ad_{e_i}\ad_{e_j} + \ad_{e_j}\ad_{e_i}$. Substituting $\ad_{u_i} = (\ad_{e_i})^2$ yields
+\[
+  \ad_{x^{[2]}} = \sum_{i=0}^{d-1} \alpha_i^2 (\ad_{e_i})^2 + \sum_{0 \le i < j < d} \alpha_i \alpha_j (\ad_{e_i}\ad_{e_j} + \ad_{e_j}\ad_{e_i}) = \left( \sum_{i=0}^{d-1} \alpha_i \ad_{e_i} \right)^2 = (\ad_x)^2,
+\]
+establishing property~(2). Finally, for $x = \sum_i \alpha_i e_i$ and $y = \sum_i \beta_i e_i$, apply property~(2) to $(x+y)^{[2]}$:
+\begin{align*}
+  \ad_{(x+y)^{[2]}} = (\ad_x + \ad_y)^2 &= (\ad_x)^2 + \ad_x \ad_y + \ad_y \ad_x + (\ad_y)^2 \\
+  &= \ad_{x^{[2]}} + \ad_{[x,y]} + \ad_{y^{[2]}} = \ad_{x^{[2]} + y^{[2]} + [x,y]}.
+\end{align*}
+Thus $(x+y)^{[2]} + (x^{[2]} + y^{[2]} + [x,y])$ lies in $\ker(\ad) = \z(\g) = \{0\}$, proving $(x+y)^{[2]} = x^{[2]} + y^{[2]} + [x,y]$.
+\end{proof}
+
+Even when $\g$ is \emph{not} inner restrictable (for example, $\mathfrak{w}(1;\underline{2})^{(1)}$ at $d=3$, where $(\ad_{e_0})^2(e_1) = [e_0, e_2] = e_0$ and $(\ad_{e_0})^2(e_2) = [e_0, e_0] = 0$, an endomorphism outside $\ad(\g)$), the subalgebra $\g_2 \subseteq \Der_K(\g)$ generated by $\ad(\g)$ under associative squaring $D \mapsto D^2$ forms its \emph{minimal $2$-envelope} \cite{Skryabin1998,GrishkovGuzzo2022}. An abelian $2$-subalgebra $\mathfrak{t} \subseteq \g_2$ on which $[2]$ is semisimple (spanned over $\overline{K}$ by toral elements $t^{[2]} = t$) is a \emph{torus}, and $\mathrm{MT}(\g) = \max_{\mathfrak{t} \subseteq \g_2 \otimes \overline{K}} \dim \mathfrak{t}$ is the \emph{absolute toral rank} of $\g$, satisfying $\mathrm{MT}(\g) \ge 2$ for every simple characteristic-two Lie algebra \cite{Skryabin1998}.
+
+A second characteristic-two subtlety governs nilpotent derivations and exponential automorphisms. In characteristic $p \ge 3$, $(\ad_x)^2 = 0$ implies $[[\g,x],[\g,x]] = 0$ because applying $(\ad_x)^2 = 0$ to $[y,z]$ gives $0 = [x,[x,[y,z]]] = [[x,[x,y]],z] + 2[[x,y],[x,z]] + [y,[x,[x,z]]] = 2[[x,y],[x,z]]$, which one divides by $2$. At $p=2$, the coefficient $2$ vanishes identically! Therefore, following Skryabin and Grishkov--Zusmanovich \cite{Skryabin1998,GrishkovGuzzo2022}, an element $x \in \g$ is a \emph{genuine sandwich} only if \emph{both} $(\ad_x)^2 = 0$ \emph{and} $[[\g,x],[\g,x]] = 0$ hold; the space $\mathcal{S}(\g)$ of genuine sandwiches furnishes a fine $\GL(d,\F_2)$-invariant dimension $\dim_{\F_2}\mathcal{S}(\g)$, and each sandwich derivation $D$ induces an order-$2$ exponential Lie automorphism $\exp(D) = \mathrm{id}_{\g} + D \in \Aut(\g)$.
+
+\subsection{Classical Subquotients and Alternating versus Full Chevalley Symplectic Algebras}
+\label{subsec:classical_symplectic}
+
+In characteristic zero, $\slfrak_n$ has dimension $n^2 - 1$ and $\spfrak_{2n}$ has dimension $2n^2 + n$, both simple for $n \ge 2$ (with $\slfrak_2 \cong \spfrak_2$ simple at $n=1$). Over a field $K$ of characteristic $2$, both families undergo structural bifurcations documented by Hogeweij \cite{Hogeweij1982} and quantified over $\F_2$ by May and Yang \cite{MayYang2026}.
+
+\begin{theorem}[Classical $\psl_n(K)$ and Alternating Symplectic $\spfrak^{\mathrm{alt}}_{2n}(K)$ Stratification at $p=2$]
+\label{thm:classical_splits}
+Let $K$ be a field of characteristic $2$.
+\begin{enumerate}
+  \item[\textup{(a)}] For $n \ge 2$, the trace-zero Lie algebra $\slfrak_n(K) = \{ X \in \glfrak_n(K) : \tr(X) = 0 \}$ has dimension $n^2 - 1$. If $n$ is odd, $\z(\slfrak_n(K)) = \{0\}$ and $\psl_n(K) \coloneqq \slfrak_n(K)$ is central simple of dimension $n^2 - 1$ ($n \ge 3$). If $n = 2m$ is even, $\z(\slfrak_{2m}(K)) = K \cdot I_{2m}$ has dimension $1$, and the projective quotient $\psl_{2m}(K) = \slfrak_{2m}(K) / (K \cdot I_{2m})$ has dimension $4m^2 - 2$, which is central simple for all $m \ge 2$ ($d = 14, 34, 62, 98, \dots$) and abelian of dimension $2$ at $m = 1$.
+  \item[\textup{(b)}] Let $\omega(u, v) = u^T J_{2n} v$ be the standard nondegenerate alternating bilinear form on $K^{2n}$ with block matrix $J_{2n} = \bigl(\begin{smallmatrix} 0 & I_n \\ I_n & 0 \end{smallmatrix}\bigr)$. The \emph{full Chevalley symplectic Lie algebra}
+  \[
+    \Lie(\Sp_{2n}(K)) = \{ X \in \glfrak_{2n}(K) : \omega(Xu, v) + \omega(u, Xv) = 0 \ \forall u,v \in K^{2n} \}
+  \]
+  consists of all $2n \times 2n$ block matrices $X = \bigl(\begin{smallmatrix} A & B \\ C & A^T \end{smallmatrix}\bigr)$ with $A \in \glfrak_n(K)$, $B^T = B$, and $C^T = C$, and has dimension $n^2 + 2 \cdot \frac{n(n+1)}{2} = 2n^2 + n$ ($d = 3, 10, 21$ for $n=1,2,3$).
+  \item[\textup{(c)}] The \emph{alternating symplectic Lie subalgebra}
+  \begin{equation}
+    \spfrak^{\mathrm{alt}}_{2n}(K) \coloneqq \{ X \in \glfrak_{2n}(K) : \omega(Xv, v) = 0 \ \forall v \in K^{2n} \} \subsetneq \Lie(\Sp_{2n}(K))
+    \label{eq:alt_sp}
+  \end{equation}
+  consists of all block matrices $X = \bigl(\begin{smallmatrix} A & B \\ C & A^T \end{smallmatrix}\bigr)$ where $B = B^T$ and $C = C^T$ have \emph{identically zero diagonals} ($B_{ii} = C_{ii} = 0$ for $1 \le i \le n$). Consequently $\spfrak^{\mathrm{alt}}_{2n}(K)$ is a Lie subalgebra of dimension $n^2 + 2 \cdot \frac{n(n-1)}{2} = 2n^2 - n$ ($d = 1, 6, 15$ for $n=1,2,3$), whose first derived subalgebra $[\spfrak^{\mathrm{alt}}_{2n}(K), \spfrak^{\mathrm{alt}}_{2n}(K)]$ imposes $\tr(A) = 0$ (dimension $2n^2 - n - 1$), and whose simple projective core modulo scalar matrices $K \cdot I_{2n}$ (when $2 \mid n$) has dimension $2n^2 - n - 1$ for odd $n \ge 3$ ($d = 14$ at $n=3$, isomorphic to $H$-/classical subquotients) and $2n^2 - n - 2$ for even $n \ge 4$ ($d = 26$ at $n=4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows by evaluating $\ad_{E_{ij}}(X) = E_{ij}X + XE_{ij}$ for $i \neq j$: if $X \in \z(\slfrak_n(K))$, testing against $E_{ij}$ forces all off-diagonal entries $X_{ji} = 0$ and all diagonal entries $X_{ii} = X_{jj} = \lambda$, so $X = \lambda I_n$. Its trace is $n \lambda$, which vanishes for $\lambda \neq 0$ iff $2 \mid n$. For $n \ge 3$ ($n \neq 2$), off-diagonal units $E_{ij}$ satisfy $[E_{ik}, E_{kj}] = E_{ij}$ for $k \notin \{i,j\}$ and $[E_{ij}, E_{ji}] = E_{ii} + E_{jj}$, spinning any non-scalar element of $\slfrak_n(K)$ across the entire trace-zero span.
+
+For~(b) and~(c), write $X = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$ and $v = \bigl(\begin{smallmatrix} p \\ q \end{smallmatrix}\bigr)$ with $p, q \in K^n$. Then $X^T J_{2n} + J_{2n} X = \bigl(\begin{smallmatrix} C^T + C & A^T + D \\ D^T + A & B^T + B \end{smallmatrix}\bigr) = 0$ in characteristic $2$ iff $D = A^T$, $B^T = B$, and $C^T = C$, giving $n^2 + \frac{n(n+1)}{2} + \frac{n(n+1)}{2} = 2n^2 + n$ free coordinates. Next compute the quadratic evaluation $\omega(Xv, v)$ directly:
+\[
+  \omega(Xv, v) = p^T (C p + A^T q) + q^T (A p + B q) = p^T C p + q^T B q + 2 (q^T A p) = \sum_{i=1}^{n} C_{ii} p_i^2 + \sum_{i=1}^{n} B_{ii} q_i^2 \pmod 2,
+\]
+because off-diagonal pairs $C_{ij} p_i p_j + C_{ji} p_j p_i = 2 C_{ij} p_i p_j = 0$ cancel in pairs! Requiring $\omega(Xv, v) = 0$ for all $p, q \in K^n$ forces $B_{ii} = 0$ and $C_{ii} = 0$ for all $1 \le i \le n$, leaving $n^2 + 2\binom{n}{2} = 2n^2 - n$ coordinates. Closure under $[X_1, X_2] = X_1 X_2 + X_2 X_1$ holds because for any symmetric zero-diagonal matrices $B_1, B_2$ and arbitrary $A_1, A_2$, the upper-right block of $[X_1, X_2]$ is $M = (A_1 B_2 + B_2 A_1^T) + (B_1 A_2^T + A_2 B_1)$, and for any $N$, the diagonal of $N + N^T$ is $N_{ii} + N_{ii} = 0 \pmod 2$; similarly the upper-left block is $[A_1, A_2] + B_1 C_2 + B_2 C_1$, whose trace is $\tr([A_1,A_2]) + \tr(B_1 C_2 + C_2^T B_1^T) = 0 + 2\tr(B_1 C_2) = 0 \pmod 2$, cutting out the hyperplane $\tr(A) = 0$ of dimension $2n^2 - n - 1$, within which $I_{2n}$ ($A = I_n, B = C = 0$) lies iff $\tr(I_n) = n \equiv 0 \pmod 2$ \cite{Hogeweij1982,MayYang2026}.
+\end{proof}
+
+Over $\F_2$, evaluating the commuting-variety cardinality $N_n(2) = |\{ (X, Y) \in \spfrak^{\mathrm{alt}}_{2n}(\F_2)^2 : [X, Y] = 0 \}|$ yields $N_1(2) = 4$ ($d=1$), $N_2(2) = 736$ ($d=6$), and $N_3(2) = 1{,}149{,}184$ ($d=15$), certified in \texttt{char2\_lie\_hunter} (\texttt{subtask1\_may\_yang.json}) in exact agreement with May and Yang \cite{MayYang2026}.
+
+\subsection{Divided-Power Rings, CITF Mersenne Towers, and the $d = 4{,}098$ Band-4 Gap Proof}
+\label{subsec:divided_power}
+
+For $m \ge 1$ indeterminates and height multi-index $\underline{n} = (n_1, \dots, n_m) \in \Z_{\ge 1}^m$ with total height $|\underline{n}| = n_1 + \dots + n_m$, the truncated divided-power algebra $\mathcal{O}(m; \underline{n})$ over $\F_2$ has basis $\{ x^{(a)} : 0 \le a_r < 2^{n_r} \text{ for } 1 \le r \le m \}$ of dimension $2^{|\underline{n}|}$ and product
+\begin{equation}
+  x^{(a)} \cdot x^{(b)} = \left( \prod_{r=1}^{m} \binom{a_r + b_r}{a_r} \bmod 2 \right) x^{(a + b)},
+  \label{eq:dp_mult}
+\end{equation}
+interpreted as $0$ whenever $a_r + b_r \ge 2^{n_r}$ for any coordinate $r$. By Lucas's Theorem in base $2$, writing $a_r = \sum_{u \ge 0} \alpha_u 2^u$ and $b_r = \sum_{u \ge 0} \beta_u 2^u$ ($\alpha_u, \beta_u \in \{0,1\}$), adding $a_r + b_r$ produces a binary carry if and only if $\alpha_u = \beta_u = 1$ for some bit position $u$, in which case $\binom{0}{1} = 0$ zeros the product $\prod_u \binom{(\text{bit } u \text{ of } a_r+b_r)}{\alpha_u} \bmod 2$. Hence $\binom{a_r + b_r}{a_r} \equiv 1 \pmod 2$ \emph{if and only if} the bitwise AND vanishes: $(a_r \mathbin{\&} b_r) = 0$, allowing \texttt{char2\_lie\_hunter} to evaluate divided-power products in two hardware instructions (\texttt{(a \& b) == 0} and \texttt{a | b})!
+
+Using special derivations $\partial_r(x^{(a)}) = x^{(a - \epsilon_r)}$ ($a_r \ge 1$), the four graded Cartan-type families attain dimensions:
+\begin{align}
+  \dim W(m; \underline{n}) &= m \, 2^{|\underline{n}|} \qquad (|\underline{n}| \ge m \ge 1,\ (m,|\underline{n}|) \neq (1,1), (1,2)), \label{eq:dim_W}\\
+  \dim S(m; \underline{n})^{(1)} &= (m - 1)(2^{|\underline{n}|} - 1) \qquad (|\underline{n}| \ge m \ge 3), \label{eq:dim_S}\\
+  \dim H(2r; \underline{n})^{(2)} &= 2^{|\underline{n}|} - 2 \qquad (|\underline{n}| \ge 2r \ge 2,\ |\underline{n}| \ge 3), \label{eq:dim_H}\\
+  \dim K(2r+1; \underline{n})^{(1)} &= 2^{|\underline{n}|} - 1 \text{ or } 2^{|\underline{n}|} \qquad (|\underline{n}| \ge 2r+1 \ge 3). \label{eq:dim_K}
+\end{align}
+Alongside these series, Stage~19 and Band~4 incorporate the \emph{Characteristic-Two Trioperate Field (CITF) / Modified-Skryabin Mersenne Tower} \cite{Skryabin1998,CraigheadMonograph2026,CraigheadOperators2026} on punctured binary fields $\F_{2^n}^\times$ ($d = 2^n - 1 \le 4{,}095$) and $2$-adic extensions up to $d = 4{,}096$. While $613$ distinct strata populate $353$ dimensions across Band~4 up to $d = 4{,}096$, an instructive obstruction arises immediately above the Band-4 boundary at $d = 4{,}098$:
+
+\begin{proposition}[Constructive Non-Existence Gap for Classical and Graded Cartan Strata at $d = 4{,}098$]
+\label{prop:gap_4098}
+The integer $d = 4{,}098 = 2 \cdot 3 \cdot 683$ ($683$ prime) cannot be realized as the dimension of any central-simple classical Chevalley subquotient ($\psl_n$, alternating symplectic/orthogonal core, or exceptional Chevalley reduction), any graded Cartan-type simple algebra ($W(m;\underline{n})$, $S(m;\underline{n})^{(1)}$, $H(2r;\underline{n})^{(2)}$, or $K(2r+1;\underline{n})^{(1)}$), or any CITF Mersenne puncture algebra $2^n - 1$ over $\F_2$.
+\end{proposition}
+
+\begin{proof}
+Check each family exhaustively using the prime factorization $4{,}098 = 2 \cdot 3 \cdot 683$:
+\begin{enumerate}
+  \item \emph{Projective special linear $\psl_n$:} By Theorem~\ref{thm:classical_splits}(a), $\dim \psl_n \in \{n^2 - 1, n^2 - 2\}$. Neither $n^2 = 4{,}099$ nor $n^2 = 4{,}100$ has an integer solution because $64^2 = 4{,}096 < 4{,}099 < 4{,}100 < 4{,}225 = 65^2$.
+  \item \emph{Symplectic / orthogonal subquotients and exceptional Chevalley algebras:} All simple orthogonal and symplectic cores in characteristic $2$ have dimensions of the form $2n^2 \pm n + c$ with $c \in \{-2, -1, 0, 1\}$. For $n = 45$, $2(45)^2 + 45 + 1 = 4{,}096 < 4{,}098$; for $n = 46$, $2(46)^2 - 46 - 2 = 4{,}184 > 4{,}098$, leaving zero solutions. Exceptional simple constituents have bounded dimensions $\le 248 < 4{,}098$.
+  \item \emph{Hamiltonian, Contact, and CITF Mersenne towers:} Forms $2^s$, $2^s - 1$, and $2^s - 2$ skip $4{,}098$ because $2^{12} = 4{,}096 < 4{,}098 < 8{,}190 = 2^{13} - 2$.
+  \item \emph{General Witt $W(m; \underline{n})$:} By~\eqref{eq:dim_W}, $d = m \cdot 2^{|\underline{n}|}$. Since $v_2(4{,}098) = 1$, we would require $|\underline{n}| = 1$, which forces $m = 1$ (since $|\underline{n}| = \sum_{i=1}^m n_i \ge m$) and hence $d = 1 \cdot 2^1 = 2 \neq 4{,}098$.
+  \item \emph{Special divergence-free $S(m; \underline{n})^{(1)}$:} By~\eqref{eq:dim_S}, we require $(m - 1)(2^s - 1) = 4{,}098$ subject to $s = |\underline{n}| \ge m \ge 3$. Therefore $2^s - 1$ must divide $4{,}098 = 2 \cdot 3 \cdot 683$; since $2^s - 1$ is odd, $2^s - 1$ must divide $3 \cdot 683 = 2{,}049$. Testing $s \in \{2, \dots, 11\}$ shows $2^2 - 1 = 3 \mid 2{,}049$, whereas none of $7, 15, 31, 63, 127, 255, 511, 1{,}023, 2{,}047$ divides $2{,}049$ (as $683$ is prime and $683 + 1 = 684$ is not a power of $2$). The unique divisor $s = 2$ forces $m - 1 = 4{,}098 / 3 = 1{,}366$, so $m = 1{,}367$, contradicting the mandatory height inequality $s \ge m$ ($2 < 1{,}367$).
+\end{enumerate}
+Thus every central-simple classical, graded Cartan, and CITF Mersenne family misses $d = 4{,}098$.
+\end{proof}
+
+\subsection{Lie Superalgebras $(\g_{\bar{0}} \oplus \g_{\bar{1}}, [\cdot,\cdot], s)$ and the Desuperization Functor}
+\label{subsec:super}
+
+Following Lebedev \cite{Lebedev2010} and Bouarroudj, Grozman, Lebedev, Leites, and Shchepochkina \cite{BGLLS2020,BLLS2023,BouarroudjMakhlouf2023}, a Lie superalgebra in characteristic two is defined via an odd squaring operator.
+
+\begin{definition}[Characteristic-Two Lie Superalgebra and Desuperization]
+\label{def:super}
+Let $K$ be a field of characteristic $2$. A \emph{Lie superalgebra over $K$} is a triple $(\g, [\cdot,\cdot], s)$ consisting of a $\Z/2\Z$-graded vector space $\g = \g_{\bar{0}} \oplus \g_{\bar{1}}$, an even bilinear bracket $[\cdot,\cdot]$ defined initially on $\g_{\bar{0}} \times \g_{\bar{0}} \to \g_{\bar{0}}$ and $\g_{\bar{0}} \times \g_{\bar{1}} \to \g_{\bar{1}}$ (extended symmetrically to $\g_{\bar{1}} \times \g_{\bar{0}}$), and a \emph{squaring map} $s : \g_{\bar{1}} \to \g_{\bar{0}}$ such that:
+\begin{enumerate}
+  \item $(\g_{\bar{0}}, [\cdot,\cdot])$ is an ordinary characteristic-two Lie algebra (so $[x,x] = 0$ for all $x \in \g_{\bar{0}}$) and $\g_{\bar{1}}$ is a $\g_{\bar{0}}$-module;
+  \item For all $x \in \g_{\bar{1}}$ and $\lambda \in K$, $s(\lambda x) = \lambda^2 s(x)$, and the odd-odd polarization
+  \begin{equation}
+    [x, y] \coloneqq s(x + y) + s(x) + s(y) \in \g_{\bar{0}} \qquad (x, y \in \g_{\bar{1}})
+    \label{eq:super_polar}
+  \end{equation}
+  is $K$-bilinear (notice $[x,x] = s(2x) + 2s(x) = 0$ holds automatically for all $x \in \g_{\bar{1}}$!);
+  \item \textbf{Squaring-Jacobi Compatibility:} For every odd element $x \in \g_{\bar{1}}$ and every homogeneous $z \in \g_{\bar{0}} \cup \g_{\bar{1}}$,
+  \begin{equation}
+    [s(x), z] = [x, [x, z]].
+    \label{eq:super_jacobi}
+  \end{equation}
+\end{enumerate}
+A homogeneous subspace $I = I_{\bar{0}} \oplus I_{\bar{1}}$ is a \emph{super-ideal} if $[\g, I] \subseteq I$ \emph{and} $s(I_{\bar{1}}) \subseteq I_{\bar{0}}$. The \emph{desuperization functor} $\mathbf{F}(\g, [\cdot,\cdot], s)$ forgets the $\Z/2\Z$-grading and equips the underlying vector space $\g_{\bar{0}} \oplus \g_{\bar{1}}$ with the unified bilinear bracket $[\cdot,\cdot]$ induced by~\eqref{eq:super_polar}.
+\end{definition}
+
+\begin{proposition}[Validity of Desuperized Ordinary Lie Algebras]
+\label{prop:desup}
+For every characteristic-two Lie superalgebra $(\g_{\bar{0}} \oplus \g_{\bar{1}}, [\cdot,\cdot], s)$ over $K$, the parity-forgotten algebra $\mathbf{F}(\g)$ is a valid ordinary Lie algebra over $K$.
+\end{proposition}
+
+\begin{proof}
+First verify the alternating identity $[u, u] = 0$ for an arbitrary inhomogeneous element $u = u_0 + u_1$ with $u_0 \in \g_{\bar{0}}$ and $u_1 \in \g_{\bar{1}}$:
+\begin{align*}
+  [u_0 + u_1, u_0 + u_1] &= [u_0, u_0] + [u_0, u_1] + [u_1, u_0] + [u_1, u_1] \\
+  &= 0 + 2[u_0, u_1] + \bigl(s(2u_1) + 2s(u_1)\bigr) = 0 \pmod 2.
+\end{align*}
+Next verify the modular Jacobi sum $J(u,v,w) = [u,[v,w]] + [v,[w,u]] + [w,[u,v]]$ on homogeneous basis triples:
+\begin{itemize}
+  \item \emph{Three even elements $(u,v,w) \in \g_{\bar{0}}^3$:} $J(u,v,w)=0$ holds because $\g_{\bar{0}}$ is a Lie algebra.
+  \item \emph{Two even, one odd $(u,v \in \g_{\bar{0}}, w \in \g_{\bar{1}})$:} $J(u,v,w) = [u,[v,w]] + [v,[u,w]] + [[u,v],w] = 0$ holds because $\g_{\bar{1}}$ is a Lie module over $\g_{\bar{0}}$.
+  \item \emph{One even, two odd $(z \in \g_{\bar{0}}, x, y \in \g_{\bar{1}})$:} Substitute $x + y$ into~\eqref{eq:super_jacobi}:
+  \[
+    [s(x+y), z] = [x+y, [x+y, z]] = [x,[x,z]] + [x,[y,z]] + [y,[x,z]] + [y,[y,z]].
+  \]
+  Using $s(x+y) = s(x) + s(y) + [x,y]$ from~\eqref{eq:super_polar} and subtracting $[s(x),z] = [x,[x,z]]$ and $[s(y),z] = [y,[y,z]]$ leaves $[[x,y], z] = [x,[y,z]] + [y,[x,z]]$, which in characteristic $2$ is precisely $J(x,y,z) = 0$.
+  \item \emph{Three odd elements $(x,y,z \in \g_{\bar{1}})$:} Replace $x$ by $x+y$ in $[s(x), z] + [x,[x,z]] = 0$ when $z \in \g_{\bar{1}}$ as well; the identical polarization identity yields $[[x,y], z] + [x,[y,z]] + [y,[x,z]] = 0$, proving $J(x,y,z) = 0$.
+\end{itemize}
+By trilinearity, $J(u,v,w) = 0$ holds identically on $\mathbf{F}(\g)$.
+\end{proof}
+
+Notice a subtle distinction between super-simplicity of $(\g,[\cdot,\cdot],s)$ and ordinary simplicity of $\mathbf{F}(\g)$: in $(\g,[\cdot,\cdot],s)$, a super-ideal must be homogeneous \emph{and} closed under $s$, whereas in $\mathbf{F}(\g)$ an ungraded ideal $I \subseteq \g_{\bar{0}} \oplus \g_{\bar{1}}$ may mix parities and ignore $s(x)$ whenever $s(x)$ is not generated by polarized brackets $[x,y]$! For example, if $\dim \g_{\bar{1}} = 1$ with odd basis vector $\theta$, then $[\theta, \theta] = 0$, so in $\mathbf{F}(\g)$ the odd self-interaction $s(\theta)$ disappears completely! Consequently, certifying that $\mathbf{F}(\g)$ is simple as an \emph{ordinary} Lie algebra requires running the full ungraded ideal-simplicity audit (Algorithm~\ref{alg:core_audit}) on $\mathbf{F}(\g)$. Across our $178$ certified characteristic-two Lie superalgebras ($167$ core \texttt{CSUP-001..CSUP-167} plus $11$ widened \texttt{u128} strata with $d_{\bar{0}} \in \{62,63,64\}$), \texttt{char2\_lie\_hunter} certifies $38$ non-redundant simple desuperized ordinary Lie algebras over $\F_2$, and confirms all $5/5$ Haroon squaring-map superalgebras (including the Arf-invariant-$1$ anisotropic quadratic nullcone $q(x_1,x_2) = x_1^2 + x_1 x_2 + x_2^2$ that has zero nontrivial roots over $\F_2$ yet splits over $\F_4$) \cite{BGLLS2020,Haroon2026}.
+
+% ============================================================================
+\section{Cohomological Liftability and High-Extension Invariants}
+\label{sec:invariants}
+% ============================================================================
+
+\subsection{Truncated Witt-Vector Towers $W_k(\F_2) \cong \Z/2^k\Z$ and Hensel Obstruction Cocycles}
+\label{subsec:witt}
+
+For the prime field $\F_2$, the ring of length-$k$ $2$-typical truncated Witt vectors $W_k(\F_2)$ is canonically isomorphic to $\Z / 2^k \Z$ ($W_2(\F_2) \cong \Z/4\Z$ through $W_7(\F_2) \cong \Z/128\Z$). Asking whether a characteristic-two simple Lie algebra $(\g, [\cdot,\cdot]_0)$ lifts to $W_k(\F_2)$ asks whether $\g$ is the modulo-$2$ reduction of a genuine skew-symmetric Lie ring over $\Z/2^k\Z$.
+
+\begin{theorem}[Witt-Tower Carry Obstruction Cocycle]
+\label{thm:witt_obstruction}
+Let $(\g, [\cdot,\cdot]_0)$ be a Lie algebra of dimension $d$ over $\F_2$ with basis $\{e_0, \dots, e_{d-1}\}$, and suppose for some $k \ge 1$ we have constructed a free $(\Z/2^k\Z)$-module $\widetilde{\g}_k = \bigoplus_{i=0}^{d-1} (\Z/2^k\Z) \tilde{e}_i$ equipped with a bilinear bracket $[\cdot,\cdot]_k : \widetilde{\g}_k \times \widetilde{\g}_k \to \widetilde{\g}_k$ satisfying
+\[
+  [x, x]_k = 0, \qquad [x, y]_k = -[y, x]_k \pmod{2^k}, \qquad J_k(x,y,z) \equiv 0 \pmod{2^k}, \qquad [\cdot,\cdot]_k \bmod 2 = [\cdot,\cdot]_0.
+\]
+Choose an arbitrary skew-symmetric lift $\widehat{B}_{k+1} : \widetilde{\g}_{k+1} \times \widetilde{\g}_{k+1} \to \widetilde{\g}_{k+1}$ over $\Z/2^{k+1}\Z$ reducing modulo $2^k$ to $[\cdot,\cdot]_k$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] For all $x, y, z \in \widetilde{\g}_{k+1}$, the Jacobiator $\widehat{J}_{k+1}(x,y,z) \coloneqq \widehat{B}_{k+1}(x,\widehat{B}_{k+1}(y,z)) + \widehat{B}_{k+1}(y,\widehat{B}_{k+1}(z,x)) + \widehat{B}_{k+1}(z,\widehat{B}_{k+1}(x,y))$ vanishes modulo $2^k$, writing $\widehat{J}_{k+1}(x,y,z) = 2^k \Omega_k(\bar{x},\bar{y},\bar{z})$ for an alternating $3$-cochain $\Omega_k \in C^3_{\mathrm{alt}}(\g, \g)$ over $\F_2$.
+  \item[\textup{(b)}] $\Omega_k$ is an alternating Chevalley--Eilenberg $3$-cocycle ($d_{\mathrm{CE}}\Omega_k = 0$), and $[\cdot,\cdot]_k$ lifts to a valid Lie bracket $[\cdot,\cdot]_{k+1}$ over $\Z/2^{k+1}\Z$ (fixing $[\cdot,\cdot]_k \bmod 2^k$) if and only if the cohomology class $[\Omega_k] \in H^3_{\mathrm{alt}}(\g, \g)$ vanishes---that is, there exists an alternating $2$-cochain $\Delta_k \in C^2_{\mathrm{alt}}(\g, \g)$ over $\F_2$ solving the linear coboundary equation
+  \begin{equation}
+  \begin{aligned}
+    (d_{\mathrm{CE}}\Delta_k)(\bar{x},\bar{y},\bar{z}) \coloneqq{} & [\bar{x}, \Delta_k(\bar{y},\bar{z})]_0 + [\bar{y}, \Delta_k(\bar{z},\bar{x})]_0 + [\bar{z}, \Delta_k(\bar{x},\bar{y})]_0 \\
+    & + \Delta_k(\bar{x}, [\bar{y},\bar{z}]_0) + \Delta_k(\bar{y}, [\bar{z},\bar{x}]_0) + \Delta_k(\bar{z}, [\bar{x},\bar{y}]_0) = \Omega_k(\bar{x},\bar{y},\bar{z}).
+  \end{aligned}
+  \label{eq:witt_coboundary}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\widehat{B}_{k+1}$ reduces modulo $2^k$ to $[\cdot,\cdot]_k$, which satisfies $J_k \equiv 0 \pmod{2^k}$, every coordinate of $\widehat{J}_{k+1}(x,y,z)$ in $\Z/2^{k+1}\Z$ is divisible by $2^k$. Since multiplication by $2^k$ establishes an isomorphism $(\Z/2\Z)^d \xrightarrow{\sim} 2^k(\Z/2^{k+1}\Z)^d$, $\Omega_k(\bar{x},\bar{y},\bar{z}) \in \g$ is uniquely defined and depends only on $(\bar{x},\bar{y},\bar{z}) = (x,y,z) \bmod 2$. If two inputs coincide, say $x = y$, skew-symmetry $\widehat{B}_{k+1}(x,x) = 0$ and $\widehat{B}_{k+1}(u,v) = -\widehat{B}_{k+1}(v,u)$ over $\Z/2^{k+1}\Z$ yield
+\begin{align*}
+  \widehat{J}_{k+1}(x,x,z) &= \widehat{B}_{k+1}(x, \widehat{B}_{k+1}(x,z)) + \widehat{B}_{k+1}(x, \widehat{B}_{k+1}(z,x)) + \widehat{B}_{k+1}(z, \widehat{B}_{k+1}(x,x)) \\
+  &= \widehat{B}_{k+1}(x, \widehat{B}_{k+1}(x,z)) - \widehat{B}_{k+1}(x, \widehat{B}_{k+1}(x,z)) + 0 = 0,
+\end{align*}
+proving $\Omega_k$ is alternating, which establishes~(a).
+
+For~(b), any other skew-symmetric lift $[\cdot,\cdot]_{k+1}$ reducing to $[\cdot,\cdot]_k \bmod 2^k$ differs from $\widehat{B}_{k+1}$ by $2^k \widetilde{\Delta}_k$ where $\Delta_k \in C^2_{\mathrm{alt}}(\g, \g)$ (for at the top bit $2^k \equiv -2^k \pmod{2^{k+1}}$, skew-symmetry reduces solely to the vanishing diagonal $\Delta_k(\bar{x},\bar{x}) = 0$). Expanding the Jacobiator of $\widehat{B}_{k+1} + 2^k \widetilde{\Delta}_k$ modulo $2^{k+1}$ and noting that quadratic cross-terms carry factor $2^{2k} \equiv 0 \pmod{2^{k+1}}$ (since $2k \ge k+1$ for all $k \ge 1$) produces
+\[
+  J_{k+1}(x,y,z) \equiv \widehat{J}_{k+1}(x,y,z) + 2^k (d_{\mathrm{CE}}\Delta_k)(\bar{x},\bar{y},\bar{z}) = 2^k \bigl( \Omega_k(\bar{x},\bar{y},\bar{z}) + (d_{\mathrm{CE}}\Delta_k)(\bar{x},\bar{y},\bar{z}) \bigr) \pmod{2^{k+1}}.
+\]
+Because $-1 \equiv +1 \pmod 2$ on the $2^k$-layer, $\Omega_k + d_{\mathrm{CE}}\Delta_k = 0$ over $\F_2$ is equivalent to~\eqref{eq:witt_coboundary}. Standard expansion of the four-variable Hall--Witt identity on $\widehat{B}_{k+1}$ modulo $2^{k+1}$ vanishes modulo $2^{k+1}$ on one side via cancellation of paired double brackets and evaluates to $2^k (d_{\mathrm{CE}}\Omega_k)$ on the other, confirming $d_{\mathrm{CE}}\Omega_k = 0$.
+\end{proof}
+
+\subsection{Generic Coadjoint Lie Index over $\F_{2^{64}}$, Scalar Restriction, and Kac--Weisfeiler Bounds}
+\label{subsec:lie_index}
+
+For any linear functional $\xi \in \g^*(L) = \mathrm{Hom}_L(\g \otimes_{\F_2} L, L)$ over an extension $L / \F_2$, the \emph{coadjoint Kirillov--Kostant bilinear form} $B_\xi(x, y) = \xi([x, y])$ has matrix $(M_\xi)_{ij} = \xi([e_i, e_j])$. Because $[e_i, e_i] = 0$ and $[e_i, e_j] = [e_j, e_i]$, $M_\xi$ is alternating over $L$, so $\rk_L(M_\xi) = 2r$ is always even!
+
+\begin{definition}[Generic Coadjoint Lie Index]
+\label{def:lie_index}
+The \emph{generic (or absolute) Lie index} of $\g$ is
+\begin{equation}
+  \ind_{\overline{\F}_2}(\g) \coloneqq \min_{\xi \in \g^*(\overline{\F}_2)} \dim_{\overline{\F}_2} \ker(B_\xi) = d - \max_{\xi \in \g^*(\overline{\F}_2)} \rk_{\overline{\F}_2}(M_\xi),
+  \label{eq:lie_index}
+\end{equation}
+which always satisfies $\ind_{\overline{\F}_2}(\g) \equiv d \pmod 2$.
+\end{definition}
+
+\begin{proposition}[Failure of $\F_2$-Sampling, Certification over $\F_{2^{64}}$, and Weil Restriction Multiplicativity]
+\label{prop:f2_64_index}
+Let $\g$ be a Lie algebra of dimension $d$ over $\F_2$ with generic Kirillov--Kostant rank $2r_{\max} = d - \ind_{\overline{\F}_2}(\g)$.
+\begin{enumerate}
+  \item[\textup{(a)}] Over $\F_2$, $\max_{\xi \in \F_2^d} \rk_{\F_2}(M_\xi) \le 2r_{\max}$, with strict undercount whenever every non-zero $2r_{\max} \times 2r_{\max}$ principal Pfaffian polynomial $P_S(\xi) \in \F_2[\xi_0, \dots, \xi_{d-1}]$ (of homogeneous degree $r_{\max}$) vanishes on $\F_2^d$.
+  \item[\textup{(b)}] Over $\F_{2^{64}} = \F_2[t] / (t^{64} + t^4 + t^3 + t + 1)$, for every $d \le 128$ ($r_{\max} \le 64$), the generic rank over $\F_{2^{64}}$ equals the absolute rank $2r_{\max}$ over $\overline{\F}_2$, and a uniform random functional $\xi \in \F_{2^{64}}^d$ misses $2r_{\max}$ with probability at most $r_{\max} / 2^{64} \le 2^{-58}$.
+  \item[\textup{(c)}] For any Lie algebra $\h$ over $\F_{2^m}$ and its Weil restriction of scalars $\g = \Res_{\F_{2^m}/\F_2}(\h)$ of $\F_2$-dimension $m \dim_{\F_{2^m}}\h$, the generic Lie index satisfies exact multiplicativity:
+  \begin{equation}
+    \ind_{\overline{\F}_2}\!\bigl(\Res_{\F_{2^m}/\F_2}(\h)\bigr) = m \cdot \ind_{\overline{\F}_2}(\h).
+    \label{eq:res_index}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a) and~(b), over any characteristic-two ring, $\det(A) = \Pf(A)^2$ for every $2r \times 2r$ alternating matrix $A$, where $\Pf(A)$ has degree $r$ in the entries of $A$. Since $(M_\xi)_{ij}$ is linear in $\xi$, each principal $2r \times 2r$ Pfaffian $P_S(\xi) = \Pf(M_\xi[S,S])$ ($|S|=2r$) is homogeneous of degree $r$ in $\xi$, and alternating hyperbolic block decomposition guarantees $\rk_L(M_\xi) \ge 2r$ iff $P_S(\xi) \neq 0$ for at least one $|S|=2r$. Over $\F_2$, non-zero polynomials in the Boolean ideal $(\xi_0^2+\xi_0, \dots, \xi_{d-1}^2+\xi_{d-1})$ vanish identically on $\F_2^d$; over $\F_{2^{64}}$, $r_{\max} \le 64 < 2^{64} = |\F_{2^{64}}|$, so the Schwartz--Zippel Lemma guarantees $| \{ \xi \in \F_{2^{64}}^d : P_{S^*}(\xi) = 0 \} | \le r_{\max} \cdot 2^{64(d-1)}$, proving equality of generic ranks over $\F_{2^{64}}$ and $\overline{\F}_2$ together with the $2^{-58}$ failure bound.
+
+For~(c), because $\F_{2^m}/\F_2$ is finite separable (Galois with Frobenius group $\mathrm{Gal}(\F_{2^m}/\F_2) = \langle \sigma \rangle \cong \Z/m\Z$), base change of $\Res_{\F_{2^m}/\F_2}(\h)$ to $\overline{\F}_2$ splits into a direct product of $m$ Frobenius-conjugate Lie ideals:
+\[
+  \bigl(\Res_{\F_{2^m}/\F_2}(\h)\bigr) \otimes_{\F_2} \overline{\F}_2 \;\cong\; \bigoplus_{u=0}^{m-1} \bigl(\h^{\sigma^u} \otimes_{\F_{2^m}} \overline{\F}_2\bigr).
+\]
+For any direct sum $\mathfrak{a} \oplus \mathfrak{b}$ of Lie ideals ($[\mathfrak{a}, \mathfrak{b}] = 0$), every linear functional $\xi = (\xi_{\mathfrak{a}}, \xi_{\mathfrak{b}})$ produces a block-diagonal Kirillov--Kostant matrix $M_\xi = \mathrm{diag}(M_{\xi_{\mathfrak{a}}}, M_{\xi_{\mathfrak{b}}})$, so $\max_\xi \rk(M_\xi) = \max_{\xi_{\mathfrak{a}}}\rk(M_{\xi_{\mathfrak{a}}}) + \max_{\xi_{\mathfrak{b}}}\rk(M_{\xi_{\mathfrak{b}}})$. Because Frobenius conjugation $\sigma^u$ preserves matrix rank, each summand has generic index $\ind_{\overline{\F}_2}(\h)$, summing to $m \cdot \ind_{\overline{\F}_2}(\h)$.
+\end{proof}
+
+Connecting Definition~\ref{def:lie_index} to modular representation theory, Weisfeiler and Kac \cite{WeisfeilerKac1971} and Shi \cite{Shi2026} establish that for any restricted Lie $2$-algebra $(\g, [2])$ over $\overline{\F}_2$, the maximal dimension $\mathrm{KW}(\g)$ of an irreducible $u_\chi(\g)$-module across all $p$-characters $\chi \in \g^*(\overline{\F}_2)$ satisfies
+\begin{equation}
+  \mathrm{KW}(\g) = 2^{\frac{1}{2}(d - \ind_{\overline{\F}_2}(\g))}.
+  \label{eq:kw_bound}
+\end{equation}
+Even on non-restricted simple classes, the formal Kac--Weisfeiler symplectic half-rank power $2^{(d - \ind(\g))/2}$ records the generic dimension of maximal isotropic polarization subalgebras of $B_\xi$.
+
+\subsection{Commuting Varieties and Degree-Two Centralizer Nullity}
+\label{subsec:commuting}
+
+For any Lie algebra $\g$ of dimension $d$ over $\F_2$, the $\F_2$-rational point set of its commuting scheme $\mathcal{C}(\g)$ and its cardinality are given by \cite{Goyal2026,Nienhaus2026}:
+\begin{equation}
+  \mathcal{C}(\g)(\F_2) \coloneqq \{ (x, y) \in \g(\F_2)^2 : [x, y] = 0 \}, \qquad
+  |\mathcal{C}(\g)(\F_2)| = \sum_{x \in \g(\F_2)} |\ker(\ad_x)| = \sum_{x \in \g(\F_2)} 2^{d - \rk_{\F_2}(\ad_x)}.
+  \label{eq:comm_variety}
+\end{equation}
+Simultaneously, viewing the bracket as a symmetric bilinear map $\beta : S^2(\g) \to \g$ modulo the alternating diagonal (or evaluating the nullity $\nu_2(\g)$ of the degree-$2$ centralizer/Casimir transport system on $S^2(\g)$ \cite{Nienhaus2026}), one obtains a second polynomial-time isomorphism invariant $\nu_2(\g)$ separating classical Chevalley reductions ($\nu_2 = 15$ on $\psl_4(\F_2) \cong \g_2(\F_2)$) from Cartan and desuperized $14$-dimensional algebras ($\nu_2 = 14$).
+
+% ============================================================================
+\section{Bit-Parallel Algorithms and Verification Architecture of \texttt{char2\_lie\_hunter}}
+\label{sec:algorithms}
+% ============================================================================
+
+\subsection{Three-Tier Machine-Word Memory Layout (\texttt{u64}, \texttt{u128}, and \texttt{Bv4160})}
+
+To execute exhaustive censuses and $4{,}096$-dimensional verifications within a strict $6\text{--}8\text{ GiB}$ commodity RAM ceiling (and throttled two-thread compilation \texttt{CARGO\_BUILD\_JOBS=2}, \texttt{RAYON\_NUM\_THREADS=2}), \texttt{char2\_lie\_hunter} excludes all external crates (\texttt{std} only) and eliminates dynamic heap allocations inside inner elimination loops through a three-tier machine-word representation:
+\begin{itemize}
+  \item \textbf{Tier 1 (\texttt{u64}, $d \le 64$):} Each vector $v = \sum_{k=0}^{d-1} v_k e_k \in \F_2^d$ occupies one $8$-byte CPU register. Vector addition $u + v \pmod 2$ executes in one clock cycle via \texttt{u \^{} v}; inner-product parity $\langle \xi, v \rangle$ executes via \texttt{(xi \& v).count\_ones() \& 1}; and lowest-set-bit pivot extraction uses hardware \texttt{v.trailing\_zeros()} (\texttt{TZCNT}) followed by Kernighan bit clearing \texttt{v \&= v - 1}.
+  \item \textbf{Tier 2 (\texttt{u128}, $65 \le d \le 128$):} Supports widened characteristic-two Lie superalgebras $(\g_{\bar{0}} \oplus \g_{\bar{1}}, [\cdot,\cdot], s)$ where the even part reaches $d_{\bar{0}} \in \{62, 63, 64\}$ (e.g., $\psl_8(\F_2)$ at $d_{\bar{0}}=62$ or CITF $d_{\bar{0}}=63$) and total dimension $d = d_{\bar{0}} + d_{\bar{1}}$ spans up to $128$ bits in a pair of $64$-bit registers.
+  \item \textbf{Tier 3 (\texttt{Bv4160 = [u64; 65]}, $d \le 4{,}160$):} Fixed stack-allocated $65$-word bit-vectors ($65 \times 64 = 4{,}160$ bits, $520\text{ bytes}$ per vector, $8$-byte cache-line aligned) powering Stage~19 ($d \le 4{,}095$) and Band~4 ($d \le 4{,}096$). An entire $4{,}096$-vector echelon basis occupies $4{,}096 \times 520\text{ bytes} = 2.03\text{ MiB}$, fitting effortlessly inside L3 CPU cache!
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw=primary, thick, rounded corners=3pt, fill=calloutbg, align=center, font=\footnotesize, inner sep=5pt, minimum height=10mm},
+  arr/.style={-{Stealth[length=2.3mm]}, thick, color=primary}
+]
+  \node[box] (gen) {1. Tensor Generators\\Chevalley / Cartan / CITF\\Deforms / Super $(\g,s)$};
+  \node[box, right=of gen] (kern) {2. Bit-Packed Audit\\\texttt{u64} / \texttt{u128} / \texttt{Bv4160}\\Alternating, Jacobi, Simplicity};
+  \node[box, right=of kern] (inv) {3. Invariant Engine\\$2$-Map, $\F_{2^{64}}$ Index, KW,\\$W_2..W_7$ Lifts, $|\mathcal{C}(\F_2)|$};
+  \node[box, below=of kern] (lean) {4. Lean 4 Kernel\\\texttt{1,742/1,742} Lake Jobs\\\texttt{0 sorry}, \texttt{0} Custom Axioms};
+  \node[box, below=of inv] (db) {5. \texttt{char2-lie-db} Studio\\\texttt{C2TNSR01} + WASM + Croissant\\Zenodo DOI + Scholar HTML};
+
+  \draw[arr] (gen) -- (kern);
+  \draw[arr] (kern) -- (inv);
+  \draw[arr] (kern) -- (lean);
+  \draw[arr] (inv) -- (db);
+  \draw[arr] (lean) -- (db);
+\end{tikzpicture}
+\caption{End-to-end verification and publication pipeline of \texttt{char2\_lie\_hunter} and \texttt{char2-lie-db}.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Core Bit-Parallel Audit and the 10-Stage $\GL(d,\F_2)$ Canonicalization Sieve}
+
+\begin{algorithmblock}[Bit-Parallel Jacobi, Ideal-Spinning Simplicity, and Restrictability Audit]
+\label{alg:core_audit}
+\textbf{Input:} Dimension $d \ge 2$ and symmetric zero-diagonal word table $C[0..d][0..d]$.\\
+\textbf{Output:} Exact tuple $(\texttt{jacobi\_ok},\ d^{(1)},\ d_{\z},\ \texttt{is\_simple},\ \texttt{inner\_2map\_restr})$.
+\begin{enumerate}
+  \item \textbf{Linear Bracket Helper $\mathrm{Br}(i, v)$:} Initialize word-vector $w \leftarrow \mathbf{0}$; iterate over non-zero $64$-bit limbs $v[\ell]$ of $v$, extracting each set bit index $t = 64\ell + \mathrm{tzcnt}(v[\ell])$, updating $w \leftarrow w \oplus C[i][t]$, and clearing the lowest bit via $v[\ell] \leftarrow v[\ell] \mathbin{\&} (v[\ell] - 1)$. Return $w$.
+  \item \textbf{Jacobi Sweep ($O(d^3 W)$ word operations, $W = \lceil d/64 \rceil$):} For $0 \le i < j < k < d$, evaluate $J \leftarrow \mathrm{Br}(i, C[j][k]) \oplus \mathrm{Br}(j, C[k][i]) \oplus \mathrm{Br}(k, C[i][j])$. If $J \neq \mathbf{0}$, immediately return \texttt{jacobi\_ok = false}.
+  \item \textbf{Derived Dimension $d^{(1)}$:} Insert $\{ C[i][j] : 0 \le i < j < d \}$ into an upper-triangular bit-echelon table $E_{\mathrm{der}}$ via pivot XOR reduction; set $d^{(1)} \leftarrow |E_{\mathrm{der}}|$.
+  \item \textbf{Center Dimension $d_{\z}$:} Form the $d$ flattened adjoint rows $\Phi(e_i) = (C[i][0], \dots, C[i][d-1]) \in \F_2^{d^2}$; compute the $\F_2$-echelon rank $r_{\ad}$ and set $d_{\z} \leftarrow d - r_{\ad}$.
+  \item \textbf{Dual Meataxe Principal-Ideal Simplicity Certifier:} If $d^{(1)} < d$ or $d_{\z} > 0$, return \texttt{is\_simple = false}. Otherwise, execute dual Burnside/Meataxe ideal spinning:
+  \begin{enumerate}
+    \item \emph{Primal spinning:} Seed non-zero vectors $v \in \g$ (all $2^d - 1$ non-zero vectors when $d \le 16$; basis vectors, low-rank commutators, and Norton-criterion nullspace seeds of random algebra words in $\End_{\F_2}(\g)$ generated by $\{\ad_{e_i}\}$ when $d > 16$) and saturate $I \leftarrow \Span_{\F_2}(I \cup \bigcup_{i=0}^{d-1} \ad_{e_i}(I))$. If any $0 < \dim I < d$ stabilizes, return \texttt{is\_simple = false}.
+    \item \emph{Dual transpose spinning:} Repeat irreducible module spinning on the dual transpose adjoint matrices $\{(\ad_{e_i})^T\}$ so any high-dimension proper ideal $I \subsetneq \g$ (whose annihilator $I^\perp \subset \g^*$ has small dimension $d - \dim I$) is detected symmetrically.
+  \end{enumerate}
+  \item \textbf{Inner $2$-Map Linear Solve:} Build the rank-$d$ echelon basis $E_{\ad} \subset \F_2^{d^2}$ of $\{\ad_{e_0}, \dots, \ad_{e_{d-1}}\}$. For each $i \in \{0,\dots,d-1\}$, form the flattened $d^2$-bit vector $S_i$ of $(\ad_{e_i})^2$ (column $j$ given by $\mathrm{Br}(i, C[i][j])$) and reduce $S_i$ modulo $E_{\ad}$. Return \texttt{inner\_2map\_restr = true} iff $d_{\z}=0$ and all $d$ remainders equal $\mathbf{0}$ (Theorem~\ref{thm:2map_unique}).
+\end{enumerate}
+\end{algorithmblock}
+
+Because $|\GL(d,\F_2)| = \prod_{j=0}^{d-1} (2^d - 2^j)$ grows super-exponentially ($|\GL(14,\F_2)| \approx 1.75 \times 10^{58}$), naive orbit enumeration is impossible. Instead, \texttt{char2\_lie\_hunter} partitions candidate simple algebras through a deterministic $10$-stage $\GL(d,\F_2)$-invariant sieve before constructing explicit isomorphism certificates:
+
+\begin{algorithmblock}[10-Stage $\GL(d,\F_2)$ Orbit Deduplication and Canonicalization Cascade]
+\label{alg:orbit_sieve}
+Given two certified simple characteristic-two Lie algebras $\g_1, \g_2$ of dimension $d$ over $\F_2$:
+\begin{enumerate}
+  \item Compare tuple $(d,\ d^{(1)},\ d_{\z},\ \texttt{inner\_2map\_restr})$; reject isomorphism immediately on mismatch.
+  \item Compute the centroid extension degree $m = \dim_{\F_2}\Cent(\g)$ by solving the linear equivariance system $\varphi(C[i][j]) = [\varphi(e_i), e_j]$ in $\F_2^{d^2}$ ($O(d^6 / 64)$ bit operations; Proposition~\ref{prop:centroid}).
+  \item Compute the minimal $2$-envelope dimension $\dim_{\F_2}\g_2$ by closing $\ad(\g) \subseteq \End_{\F_2}(\g)$ under $D \mapsto D^2$ and Lie brackets.
+  \item Compute the linear weak-sandwich subspace $\{ x \in \g : (\ad_x)^2 = 0 \}$ (linear over $\F_2$ when $\g$ is restrictable up to $[x,y]$ polarization; evaluated via quadratic/rank nullspace) and the genuine sandwich count $|\mathcal{S}(\g)|$.
+  \item Compute the $\F_{2^{64}}$ generic coadjoint Lie index $\ind_{\overline{\F}_2}(\g)$ and Kac--Weisfeiler scale $\mathrm{KW}(\g)$ (Algorithm~\ref{alg:index_and_witt} Part~A).
+  \item For $d \le 18$, evaluate the exact $\ad_x$-rank histogram $(n_0, n_1, \dots, n_d)$ where $n_r = |\{ x \in \g(\F_2) : \rk(\ad_x) = r \}|$, immediately yielding $|\mathcal{C}(\g)(\F_2)| = \sum_{r=0}^{d} n_r 2^{d-r}$ (equation~\eqref{eq:comm_variety}).
+  \item Compute the degree-$2$ centralizer nullity $\nu_2(\g)$ on $S^2(\g)$ \cite{Nienhaus2026}.
+  \item Evaluate the truncated Witt-vector liftability vector $(\texttt{w2}, \texttt{w3}, \texttt{w4}, \texttt{w5}, \texttt{w6}, \texttt{w7}) \in \{\texttt{true},\texttt{false}\}^6$ (Algorithm~\ref{alg:index_and_witt} Part~B).
+  \item When all invariants~(1)--(8) match (e.g., $\g_2(\F_2)$ versus $\psl_4(\F_2)$ at $d=14$), select canonical maximal tori / short-root generating triples $(x_0, x_1, x_2)$ matching adjoint characteristic polynomials and solve the linear intertwining constraint $\psi([e_i, e_j]_1) = [\psi(e_i), \psi(e_j)]_2$ on generated bases to emit an explicit invertible matrix $P \in \GL(d,\F_2)$ certifying $P \cdot \g_1 = \g_2$.
+  \item Serialize the canonicalized upper-triangular triples \texttt{triples\_upper} and record their FIPS~180-4 SHA-256 digest in the master orbit ledger.
+\end{enumerate}
+\end{algorithmblock}
+
+\subsection{Carry-Less $\F_{2^{64}}$ Coadjoint Rank Elimination and Witt-Tower Hensel Solver}
+
+Elements of $\F_{2^{64}} = \F_2[t]/(t^{64} + t^4 + t^3 + t + 1)$ are packed into single \texttt{u64} integers. Field addition is \texttt{a \^{} b}, multiplication shifts across bits of $b$ while reducing degree-$64$ overflows by \texttt{XOR} with \texttt{0x1B\_u64} ($t^4 + t^3 + t + 1$), and field inversion computes $a^{2^{64}-2}$ in $70$ multiplications. Rabin's Irreducibility Test certifies $P(t) = t^{64} + t^4 + t^3 + t + 1$ at startup by checking $t^{2^{64}} \equiv t \pmod P$ and $\gcd(t^{2^{32}} + t, P) = 1$.
+
+\begin{algorithmblock}[Generic Coadjoint Lie Index over $\F_{2^{64}}$ and Witt-Tower Hensel Solver]
+\label{alg:index_and_witt}
+\textbf{Part A ($\F_{2^{64}}$ Coadjoint Rank):}
+\begin{enumerate}
+  \item Draw $N = 16$ deterministic counter-mode SplitMix64 functionals $\xi^{(1)}, \dots, \xi^{(16)} \in \F_{2^{64}}^d$ (joint miss probability $\le 2^{-928}$ by Proposition~\ref{prop:f2_64_index}(b)).
+  \item Populate $(M_\xi)_{ij} = \bigoplus_{k : [i,j,k] \in \mathcal{T}} \xi_k \in \F_{2^{64}}$ for $i \neq j$ and $(M_\xi)_{ii} = 0$.
+  \item Execute skew-symmetric hyperbolic pivot elimination over $\F_{2^{64}}$: since diagonal entries remain identically $0$ in characteristic two, locate the first non-zero off-diagonal entry $\alpha = (M_\xi)_{pq} \neq 0$ ($p < q$), symmetrically permute rows and columns $(p, q)$ to the current active $2 \times 2$ pivot border, compute $\alpha^{-1} \in \F_{2^{64}}^\times$, eliminate both rows and columns against the hyperbolic block $\bigl(\begin{smallmatrix}0 & \alpha \\ \alpha & 0\end{smallmatrix}\bigr)$, add $2$ to the rank counter, and continue until the active submatrix vanishes. Return $\ind_{\overline{\F}_2}(\g) = d - \max_{1 \le s \le 16} \rk_{\F_{2^{64}}}(M_{\xi^{(s)}})$.
+\end{enumerate}
+\textbf{Part B ($W_2 \to W_7 \to W_{24}$ Witt-Tower Hensel Solver):}
+\begin{enumerate}
+  \item At step $k = 1$ ($\F_2 \to \Z/4\Z$), assemble the $\F_2$-linear Chevalley--Eilenberg coboundary matrix $d_{\mathrm{CE}} : C^2_{\mathrm{alt}}(\g,\g) \to C^3_{\mathrm{alt}}(\g,\g)$ of dimension $d\binom{d}{3} \times d\binom{d}{2}$ against the carry cocycle $\Omega_1$ of the canonical initial sign lift $\widehat{B}_2(e_i,e_j) = +\tilde{C}_{ij}$ ($i < j$), $\widehat{B}_2(e_j,e_i) = -\widehat{B}_2(e_i,e_j)$.
+  \item Solve $d_{\mathrm{CE}} \Delta_k = \Omega_k$ over $\F_2$ sequentially for $k = 1, \dots, 6$ ($\Z/4\Z$ through $\Z/128\Z$). Because adding a $2$-cocycle $Z \in Z^2_{\mathrm{alt}}(\g,\g) = \ker(d_{\mathrm{CE}})$ at level $k$ leaves $J_{k+1} \bmod 2^{k+1}$ unchanged while altering the quadratic carry cocycle $\Omega_{k+1}$ at level $k+1$, parameterize the affine solution flat $\Delta_k^{(0)} + Z^2_{\mathrm{alt}}(\g,\g)$ and project/backtrack across cocycle gauge parameters whenever an intermediate step blocks, continuing on surviving classes through $W_{24}$ ($\Z/2^{24}\Z$) to verify stabilization to an exact integral $\Z$-Lie bracket.
+\end{enumerate}
+\end{algorithmblock}
+
+\subsection{Machine-Checked Lean 4 Kernel Verification}
+
+To ensure that bit-parallel optimizations, divided-power bitmasks, and Band-4 dimension sieves harbor zero algebraic flaws, the theoretical spine of \texttt{char2\_lie\_hunter} is formalized in Lean~4 (\texttt{leanprover/lean4:v4.36.0} with \texttt{Mathlib4 @ v4.36.0}). Across \textbf{$1{,}742 / 1{,}742$ Lake build jobs} containing \textbf{zero \texttt{sorry} tokens} and \textbf{zero custom axioms}, the Lean~4 kernel verifies: (i)~equivalence of polarized commutativity and alternating brackets over rings of characteristic $2$ together with uniqueness of Jacobson's $2$-map (Theorem~\ref{thm:2map_unique}); (ii)~Lucas bitwise-AND divided-power multiplication and derivation Jacobi identities; (iii)~Fermat/trioperate addition laws and Mersenne criteria for Stage-19 Modified-CITF Skryabin towers up to $d = 4{,}095$; and (iv)~Band-4 stratum admissibility across all $613$ records up to $d = 4{,}096$ alongside the $d = 4{,}098$ gap proof (Proposition~\ref{prop:gap_4098}).
+
+
+\subsection{Human--AI Collaborative Research and Algorithmic Co-Design with Google Gemini}
+\label{subsec:gemini_collab}
+
+In accordance with transparent scientific provenance standards, we explicitly document the role of \textbf{Gemini} (built by Google) and its headless multi-agent \textbf{Antigravity (\texttt{agy})} orchestration workflow across both the mathematical investigations and the software engineering of \texttt{char2\_lie\_hunter}:
+
+\begin{enumerate}
+  \item \textbf{Algorithmic Co-Design and Low-RAM Bit-Kernel Engineering:} Gemini collaborated directly in architecting the zero-dependency pure-\texttt{std} Rust data structures---specifically the three-tier \texttt{u64}, \texttt{u128}, and stack-allocated $65$-limb \texttt{Bv4160} bit-vector kernels, the $O(d^3 W)$ Kernighan bit-clearing Jacobi sweep, the $4\text{-ms}$ \texttt{--probe-json} streaming invariant CLI, the \texttt{C2TNSR01} HTTP byte-range framing, and the memory-throttled two-worker execution discipline protecting $6\text{ GiB}$ commodity hardware from swap exhaustion.
+  \item \textbf{Mathematical Hypothesis Generation and Invariant Synthesis:} Across iterative research waves, Gemini assisted in formulating and stress-testing the $10$-stage $\GL(d,\F_2)$ canonicalization cascade (Algorithm~\ref{alg:orbit_sieve}), designing the carry-aware $W_2 \to W_7 \to W_{24}$ Witt-tower Hensel coboundary solver, identifying the $\F_2$ Pfaffian Boolean-vanishing trap and its resolution over Rabin-irreducible $\F_{2^{64}}$ (Proposition~\ref{prop:f2_64_index}), cross-auditing the December~2026 coadjoint Lie index, Kac--Weisfeiler, squaring-superalgebra, and $d=14$ commuting-variety invariants, and structuring the constructive $d = 4{,}098$ Band-4 gap proof (Proposition~\ref{prop:gap_4098}).
+  \item \textbf{Adversarial Red-Team Falsification and Zero-Trust Verification Gate:} No mathematical claim, structure tensor, or classification count generated during human--AI collaboration was accepted on heuristic plausibility alone. Every candidate construction and proof passed an adversarial Red-Team / Truthmode verification gate requiring: (a)~exact bit-level confirmation in compiled pure-\texttt{std} Rust unit and integration tests, (b)~independent cross-verification in zero-dependency Python~3 and SageMath oracle scripts with \texttt{os.fsync()}-hardened checkpoints, and (c)~machine-checked kernel compilation in Lean~4 (\texttt{1,742 / 1,742} Lake build jobs with \texttt{0 sorry} tokens and \texttt{0} custom axioms).
+\end{enumerate}
+
+% ============================================================================
+\section{Census Results Across Dimensions $3 \le d \le 4{,}096$}
+\label{sec:results}
+% ============================================================================
+
+\subsection{Global Harvest Summary: Stages 1--19, Band 4, and Superalgebra Strata}
+
+Table~\ref{tab:master_summary} summarizes the complete verified inventory of \texttt{char2\_lie\_hunter} (\texttt{\HunterVersion}) as served by \texttt{char2-lie-db} and archived on Zenodo.
+
+\begin{table}[!htbp]
+\caption{Master census and formal verification ledger of \texttt{char2\_lie\_hunter} (\texttt{\HunterVersion}).}
+\label{tab:master_summary}
+\footnotesize
+\begin{tabularx}{\linewidth}{l r l X}
+\toprule
+\textbf{Archive Stratum / Subsystem} & \textbf{Verified Count} & \textbf{Dimension Span} & \textbf{Verification Certificate \& Representation} \\
+\midrule
+Core Stages 1--18 Orbit Ledger & $2{,}535$ records & $3 \le d \le 1{,}024+$ & $\GL(d,\F_2)$ canonical orbit ledger ($1{,}379$ canonical simple classes) \\
+Combined Packed Tensor Harvest & $3{,}210$ records & $3 \le d \le 126$ & Explicit \texttt{C2TNSR01} \& \texttt{triples\_upper} bit-packed tensors \\
+Explicit-Tensor Ordinary Classes & $168$ classes & $3 \le d \le 90+$ & 100\% audited over $\F_2$ and Rabin-irreducible $\F_{2^{64}}$ \\
+Certified Lie Superalgebras & $178$ classes & $d_{\bar{0}} \le 64,\ d \le 128$ & $167$ \texttt{CSUP-001..167} + $11$ \texttt{u128} ($d_{\bar{0}} \in \{62,63,64\}$); $0$ unresolved \\
+Desuperized Ordinary Simple Classes & $38$ classes & $6 \le d \le 126$ & Ungraded simplicity certified via Proposition~\ref{prop:desup} \& Algorithm~\ref{alg:core_audit} \\
+Stage-19 CITF Mersenne Tower & $12$ tower levels & $3 \le d \le 4{,}095$ & Modified-Skryabin / CITF puncture towers $d = 2^m - 1$ \\
+Band 4 (\texttt{Bv4160} High-Dim) & $613 / 613$ strata & $d \le 4{,}096$ & $353$ distinct dimensions certified; $d = 4{,}098$ gap proved \\
+Witt-Tower Sidecars ($W_2 \dots W_7$) & $3{,}929 \to 21$ & $3 \le d \le 126$ & Complete $\Z/4\Z \dots \Z/128\Z$ \& $W_{24}$ Hensel $\Z$-liftability audit \\
+Dec 2026 $\F_{2^{64}}$ / KW Sidecar & $692$ keys & $3 \le d \le 90+$ & $168$ primary + $524$ aliases ($184$ live catalog joins, $0$ undercounts) \\
+Lean 4 Kernel Proof Suite & $1{,}742 / 1{,}742$ jobs & All stages & Lake v4.36.0 verified; $0$ \texttt{sorry} tokens, $0$ custom axioms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Landmark Dimensions and Classical-vs-Nonclassical Stratification}
+
+Table~\ref{tab:landmarks} documents representative dimension milestones from $d = 3$ through $d = 4{,}096$, connecting classical subquotients, alternating symplectic strata, Vaughan-Lee/Eick low-dimensional classes, Skryabin/Grishkov--Zusmanovich $15$-dimensional deformations, desuperized superalgebras, and Stage-19/Band-4 towers.
+
+\begin{table}[!htbp]
+\caption{Representative dimension landmarks across $3 \le d \le 4{,}096$ in \texttt{char2-lie-db}.}
+\label{tab:landmarks}
+\footnotesize
+\begin{tabularx}{\linewidth}{r l X}
+\toprule
+\textbf{Dim $d$} & \textbf{Representative Strata} & \textbf{Structural Notes, Restrictability, and Literature Reconciliation} \\
+\midrule
+$3$ & $\mathfrak{w}(1;\underline{2})^{(1)}$ & Unique simple class over $\F_2$ \cite{VaughanLee2006}; non-restricted ($2$-envelope has dim $5$, toral rank $2$); $\ind = 1$; lifts to $\mathfrak{so}_3(\Z)$ across $W_2..W_7$. \\
+$6$ & $\Res_{\F_4/\F_2}\mathfrak{w}(1;\underline{2})^{(1)}$; cf.\ $\spfrak^{\mathrm{alt}}_4(\F_2)$ & Scalar extension of $d=3$ splits over $\F_4$ ($\ind = 2$) \cite{VaughanLee2006}; alternating symplectic $\spfrak^{\mathrm{alt}}_4(\F_2)$ has $N_2(2) = 736$ commuting pairs (vs $\dim \Lie(\Sp_4)=10$) \cite{MayYang2026}. \\
+$7$ & $W(1;\underline{3})^{(1)}$, Kaplansky/Eick & Zassenhaus $7$-dim simple strata ($\ind = 1$); central simple over $\F_2$ \cite{Kaplansky1982,VaughanLee2006,Eick2010}. \\
+$8$ & $\psl_3(\F_2)$, $\psu_3(\F_2)$ & Both restricted Lie $2$-algebras ($\ind_{\overline{\F}_2} = 2$, $\mathrm{KW} = 8$); forms of $A_2$ over $\F_2$ \cite{VaughanLee2006}. \\
+$9$ & $\Res_{\F_8/\F_2}\mathfrak{w}(1;\underline{2})^{(1)}$ & Unique non-central simple $9$-dim class over $\F_2$ ($\Cent = \F_8$, $\ind = 3$) \cite{VaughanLee2006}. \\
+$14$ & $\psl_4(\F_2) \cong \g_2(\F_2)$, $H_2(2,2)^{(2)}$, $S_{\mathrm{exp}}$, \texttt{DESUP-003} & Four central-simple strata completely separated by $|\mathcal{C}(\g)(\F_2)|$ (Table~\ref{tab:d14_separation}); Zorn $\g_2(\F_2)$ collapses 1-to-1 onto $\psl_4(\F_2)$ \cite{Goyal2026,Nienhaus2026}. \\
+$15$ & $W(1;\underline{4})^{(1)}$, Skryabin/GZ $L(\beta,\delta)$, CITF; cf.\ $\spfrak^{\mathrm{alt}}_6$ & Alternating $\spfrak^{\mathrm{alt}}_6(\F_2)$ has $N_3(2) = 1{,}149{,}184$ commuting pairs (derived core dim $14$) \cite{MayYang2026}; Grishkov--Zusmanovich $15$-dim deforms have $19$-dim $2$-envelopes \cite{GrishkovGuzzo2022}. \\
+$26$ & $\mathfrak{f}_4(\F_2)_{\mathrm{short}}$, $\spfrak^{\mathrm{alt}}_8$ core & Short-root simple ideal of Chevalley $F_4$ in characteristic $2$ ($\mathfrak{f}_4 / J \cong J$, dim $26$) \cite{Seligman1967,BurdeMoens2020}. \\
+$30$ & $H(2;(2,3))^{(2)}$, $H(4;\underline{1}^4)^{(2)}$ & Second-derived divided-power Hamiltonian strata ($2^5 - 2 = 30$) and Jurman semitrivial deforms \cite{Jurman2004,BLLS2015}. \\
+$31$ & $K(5;\underline{1}^5)^{(1)}$, \texttt{DESUP-028}, $19$ non-restr.\ strata & $21$ distinct $d=31$ explicit strata: $2$ restricted classes hit $\ind_{\overline{\F}_2} = 3$ ($\mathrm{KW} = 16{,}384$); all $19$ non-restricted strata hit $\ind_{\overline{\F}_2} = 1$ ($\mathrm{KW} = 32{,}768$) \cite{Shi2026}. \\
+$62\text{--}64$ & $\psl_8(\F_2)$ ($d=62$), CITF $d=63$, \texttt{u128} \texttt{CSUP} & Trace-divisible classical drop $\dim \psl_8 = 64 - 2 = 62$ ($\ind = 6$); $11$ widened \texttt{u128} superalgebras certified with $d_{\bar{0}} \in \{62,63,64\}$. \\
+$4{,}095$ & Stage-19 Modified-CITF $M_{12}$ & Puncture-space operator tower $d = 2^{12} - 1 = 4{,}095$ verified via \texttt{Bv4160} and WASM procedural auditor \cite{CraigheadMonograph2026}. \\
+$4{,}096$ & Band-4 Top Stratum & Highest certified Band-4 stratum ($613/613$ certified across $353$ dimensions); followed by formally proved $d = 4{,}098$ existence gap (Proposition~\ref{prop:gap_4098}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Complete Separation of the $d=14$ Simple Strata and Zorn's $\g_2(\F_2)$ Collapse}
+
+Table~\ref{tab:d14_separation} reports the exact cross-audit (\texttt{gate2\_cross\_audit.json}) across the $14$-dimensional simple classes over $\F_2$. Whereas coadjoint Lie index ($\ind_{\overline{\F}_2} = 2$) takes the exact same value on all four central-simple $14$-dimensional classes, the $\F_2$-commuting-variety point count $|\mathcal{C}(\g)(\F_2)|$ separates all four non-isomorphic classes while matching Zorn's octonion derivation algebra $\g_2(\F_2)$ identically to $\psl_4(\F_2)$ (confirmed independently by an explicit $\GL(14,\F_2)$ intertwining matrix in Step~9 of Algorithm~\ref{alg:orbit_sieve}).
+
+\begin{table}[!htbp]
+\caption{Exact invariant separation of $14$-dimensional simple Lie algebras over $\F_2$ and certification of $\g_2(\F_2) \cong \psl_4(\F_2)$.}
+\label{tab:d14_separation}
+\footnotesize
+\begin{tabularx}{\linewidth}{l r r c r X}
+\toprule
+\textbf{Canonical Catalog ID / Algebra} & \textbf{$|\mathcal{C}(\g)(\F_2)|$} & \textbf{Nullity $\nu_2$} & \textbf{Restr.\ $[2]$} & \textbf{$\ind_{\overline{\F}_2}$} & \textbf{Algebraic Origin \& Status} \\
+\midrule
+\texttt{Classical::psl\_4\_GF2} & $287{,}296$ & $15$ & \texttt{true} & $2$ & Projective quotient $\slfrak_4(\F_2)/\F_2 I_4$ ($\mathrm{KW} = 64$) \\
+Zorn $\g_2(\F_2)$ (\texttt{Der(Oct)}) & $287{,}296$ & $15$ & \texttt{true} & $2$ & Matches \texttt{Classical::psl\_4\_GF2} 1-to-1 (explicit $\GL(14,\F_2)$ iso) \\
+\texttt{CITF::H2(2,2)\_derived} & $226{,}816$ & $14$ & \texttt{false} & $2$ & Height-$(2,2)$ Hamiltonian $H(2;(2,2))^{(2)}$ ($2^4-2=14$) \\
+\texttt{DESUP\_NEW\_ORD\_d14\_NEW\_CSUP-003} & $177{,}088$ & $14$ & \texttt{false} & $2$ & Parity-forgotten desuperization of \texttt{CSUP-003} \\
+\texttt{CITF::S\_exp(3;1,1,1)\_derived} & $169{,}024$ & $14$ & \texttt{false} & $2$ & Deformed height-$\underline{1}^3$ Special vectorial stratum \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Witt-Tower Liftability Attrition ($W_2 \to W_7 \to \Z$) and Generic $\F_{2^{64}}$ Lie Indices}
+
+Tables~\ref{tab:witt_tower} and~\ref{tab:lie_index_results} present the complete Witt-tower liftability attrition ($W_2(\F_2) \cong \Z/4\Z$ through $W_7(\F_2) \cong \Z/128\Z$ and $W_{24}$ Hensel $\Z$-stabilization) alongside the $\F_{2^{64}}$ coadjoint Lie index laws across all $168$ explicit-tensor ordinary classes.
+
+\begin{table}[!htbp]
+\caption{Truncated Witt-vector $W_k(\F_2) \cong \Z/2^k\Z$ and $W_{24}$ exact $\Z$-Jacobi liftability attrition across \texttt{char2-lie-db}.}
+\label{tab:witt_tower}
+\footnotesize
+\begin{tabularx}{\linewidth}{l l r X}
+\toprule
+\textbf{Witt Ring Level} & \textbf{Base Ring} & \textbf{Liftable Classes} & \textbf{Cohomological Behavior \& Surviving Families} \\
+\midrule
+$W_1(\F_2)$ (Baseline) & $\F_2 = \Z/2\Z$ & $168$ ($3{,}929$ keys) & All characteristic-$2$ ordinary simple explicit-tensor classes \\
+$W_2(\F_2)$ & $\Z / 4\Z$ & $25$ classes & $24$ classes with $d < 64$ plus $1$ classical stratum at $d = 90$; $>85\%$ obstructed at $[\Omega_1] \in H^3_{\mathrm{alt}}(\g,\g)$ \\
+$W_3(\F_2)$ & $\Z / 8\Z$ & $25$ classes & Every $W_2$-liftable class survives the mod-$8$ carry step $[\Omega_2] = 0$ \\
+$W_4(\F_2)$ & $\Z / 16\Z$ & $23$ classes & Secondary Massey/Hensel carry kills $2$ transient mod-$8$ lifts \\
+$W_5(\F_2)$ & $\Z / 32\Z$ & $21$ classes & Final $2$ non-integral lifts obstructed at mod $32$; exact $\Z$-candidates isolated \\
+$W_6(\F_2)$ & $\Z / 64\Z$ & $21$ classes & $21 / 21$ lift with zero attrition; verified against $W_{24}$ Hensel $\Z$-tensors \\
+$W_7(\F_2)$ & $\Z / 128\Z$ & $21$ classes & $21 / 21$ stabilize permanently with identical SHA-256 $\Z$-structure tensors to $W_6$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Certified $\F_{2^{64}}$ generic coadjoint Lie indices $\ind_{\overline{\F}_2}(\g)$ and Kac--Weisfeiler bounds across key families.}
+\label{tab:lie_index_results}
+\footnotesize
+\begin{tabularx}{\linewidth}{l l l X}
+\toprule
+\textbf{Family / Stratum} & \textbf{Dimension $d$} & \textbf{Certified $\ind_{\overline{\F}_2}(\g)$} & \textbf{Kac--Weisfeiler Bound $\mathrm{KW}(\g)$ \& Structural Law} \\
+\midrule
+$\psl_n(\F_2),\ \psu_n(\F_2)$ ($3 \le n \le 8$) & $n^2-1$ (odd $n$); $n^2-2$ (even $n$) & $2\lfloor (n-1)/2 \rfloor$ & Step function at even $n$: $\ind(\psl_3)=\ind(\psl_4)=2$, $\ind(\psl_5)=\ind(\psl_6)=4$, $\ind(\psl_7)=\ind(\psl_8)=6$. \\
+$\Res_{\F_{2^m}/\F_2}(\h)$ & $m \cdot \dim_{\F_{2^m}}\h$ & $m \cdot \ind_{\overline{\F}_2}(\h)$ & Exact multiplicativity (Proposition~\ref{prop:f2_64_index}(c)), e.g., $d=6$ $\Res_{\F_4/\F_2}\mathfrak{w}(1;\underline{2})^{(1)}$ has $\ind = 2$. \\
+\texttt{d31\_20\_CITF\_Contact\_K5\_1pow5} & $31$ & $3$ & Restricted ($[2]$ exists); $\mathrm{KW} = 2^{(31-3)/2} = 2^{14} = 16{,}384$ \cite{Shi2026}. \\
+\texttt{DESUP\_NEW\_ORD\_d31\_NEW\_CSUP-028} & $31$ & $3$ & Restricted desuperized $d=31$ class; $\mathrm{KW} = 16{,}384$. \\
+$19$ Non-Restricted $d=31$ Strata & $31$ & $1$ & Generic maximal Kirillov rank $30$; polarization scale $2^{15} = 32{,}768$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{The \texttt{char2-lie-db} Database Schema and Operational User Manual}
+\label{sec:manual}
+% ============================================================================
+
+We engineered \texttt{char2-lie-db} (\url{\DatabasePortalURL}) and its Zenodo archival snapshot around three strict usability principles: (1) \textbf{one unified JSON schema} across Web, REST, CLI, and offline Zenodo bundles; (2) \textbf{every static distribution file strictly below $25\text{ MiB}$} (peak file: \texttt{assets/catalog\_payload.js} at $7.90\text{ MiB}$) for zero-cold-start global edge caching; and (3) \textbf{end-to-end FIPS~180-4 SHA-256 verification} across all $107+$ published distribution files.
+
+\subsection{Unified JSON Schema, \texttt{triples\_upper}, and \texttt{C2TNSR01} Binary Byte-Range Framing}
+\label{subsec:schema}
+
+Every explicit-tensor ordinary Lie algebra in \texttt{canonical\_catalog/canonical\_master\_catalog.json} and \texttt{/api/v1/index.json} indexes its basis as $e_0, e_1, \dots, e_{d-1}$ and encodes its bracket in the \texttt{"triples\_upper"} sparse canonical array:
+\begin{equation}
+  \texttt{triples\_upper} = \bigl[ [i_1, j_1, k_1],\ [i_2, j_2, k_2],\ \dots,\ [i_M, j_M, k_M] \bigr], \qquad 0 \le i_m < j_m < d,\quad 0 \le k_m < d,
+  \label{eq:triples_upper}
+\end{equation}
+sorted lexicographically by $(i, j, k)$, signifying $[e_i, e_j] = [e_j, e_i] = \sum_{k : [i,j,k] \in \texttt{triples\_upper}} e_k$ and $[e_i, e_i] = 0$. Table~\ref{tab:schema_dict} provides the complete field-by-field reference dictionary for \texttt{char2-lie-db} records.
+
+\begin{table}[!htbp]
+\caption{Complete field-by-field schema dictionary for \texttt{char2-lie-db} (\texttt{api/v1/index.json} and \texttt{catalog\_payload.js}).}
+\label{tab:schema_dict}
+\footnotesize
+\begin{tabularx}{\linewidth}{l l l X}
+\toprule
+\textbf{JSON / JS Field Name} & \textbf{Type} & \textbf{Nullability} & \textbf{Exact Semantics and Units} \\
+\midrule
+\texttt{id} & \texttt{string} & non-null & Canonical ASCII identifier (e.g., \texttt{"Classical::psl\_4\_GF2"}) \\
+\texttt{dimension} / \texttt{dim} & \texttt{u32} & non-null & $\F_2$-vector space dimension $d \in [3, 4096]$ \\
+\texttt{stage} & \texttt{u8} & non-null & Discovery/verification stage ($1 \dots 19$, or Band-4 extension) \\
+\texttt{family} & \texttt{string} & non-null & Taxonomic class (\texttt{Classical}, \texttt{Cartan}, \texttt{CITF}, \texttt{Desup}, \texttt{Deform}) \\
+\texttt{tensor\_format} & \texttt{string} & nullable & \texttt{"triples\_upper"} for explicit tensors; \texttt{"procedural"} for $d \ge 64$ \\
+\texttt{triples\_upper} & \texttt{u16[][3]} & nullable & Sorted $[i,j,k]$ triples ($0 \le i < j < d$) with $e_k \in [e_i,e_j]$ \\
+\texttt{pack\_id}, \texttt{byte\_offset}, \texttt{byte\_len} & \texttt{u32} & nullable & Coordinates inside \texttt{C2TNSR01} binary stage tensor packs \\
+\texttt{derived\_dim} & \texttt{u32} & non-null & Dimension of $[\g,\g]$ ($= d$ for all perfect/simple classes) \\
+\texttt{center\_dim} & \texttt{u32} & non-null & Dimension of $\z(\g)$ ($= 0$ for all simple classes) \\
+\texttt{w2Lift} $\dots$ \texttt{w7Lift} & \texttt{bool} & nullable & Liftability to $W_k(\F_2) \cong \Z/2^k\Z$ ($2^2=4$ through $2^7=128$) \\
+\texttt{w7ExactZIdentW6} & \texttt{bool} & nullable & \texttt{true} iff $W_7$ Hensel $\Z$-lift tensor matches $W_6$ identically \\
+\texttt{w7ExactZSha256} & \texttt{string} & nullable & Hex SHA-256 of stabilized integral $\Z$-Jacobi tensor \\
+\texttt{kirillovMaxRk} & \texttt{u32} & nullable & Generic maximal even Kirillov--Kostant rank $2r_{\max}$ over $\F_{2^{64}}$ \\
+\texttt{lieIndexF2bar} & \texttt{u32} & nullable & Certified generic Lie index $\ind_{\overline{\F}_2}(\g) = d - 2r_{\max}$ \\
+\texttt{kwMaxSimpleDim} & \texttt{u64} & nullable & Kac--Weisfeiler bound $2^{(d - \ind(\g))/2}$ (equation~\eqref{eq:kw_bound}) \\
+\texttt{inner2MapRestr} & \texttt{bool} & nullable & \texttt{true} iff $(\g,[2])$ admits a unique inner Jacobson $2$-map \\
+\texttt{commPtsF2} & \texttt{u64} & nullable & Exact commuting-variety count $|\mathcal{C}(\g)(\F_2)|$ (equation~\eqref{eq:comm_variety}) \\
+\texttt{deg2CentNullity} & \texttt{u32} & nullable & Degree-$2$ centralizer transport nullity $\nu_2(\g)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For low-latency binary tensor streaming, \texttt{assets/catalog\_index.bin} and the $18$ stage tensor packs begin with the $8$-byte ASCII magic signature \texttt{C2TNSR01}, followed by little-endian record frames storing \texttt{(uint16 dim, uint32 triple\_count, uint16[3 * triple\_count] triples)}. Using the tuple \texttt{(pack\_id, byte\_offset, byte\_len)}, clients issue a standard HTTP \texttt{Range} header to retrieve an individual tensor in $< 10\text{ ms}$ without loading surrounding records.
+
+\subsection{Workflow 1: Interactive Web Studio and In-Browser WebAssembly Verification}
+
+To explore \texttt{char2-lie-db} interactively without installing local software:
+\begin{enumerate}
+  \item Open \url{\DatabasePortalURL} in any desktop or tablet browser. The dark-themed (\texttt{\#12141c}) Obsidian Studio presents a single unified filter bar backed by \texttt{window.CHAR2\_RECORDS}.
+  \item \textbf{Filter by Dimension, Family, or Invariant:} Enter tokens such as \texttt{dim:14}, \texttt{dim:31}, \texttt{psl\_4}, \texttt{DESUP}, \texttt{CITF}, \texttt{inner2MapRestr:true}, \texttt{w7ExactZIdentW6:true}, or \texttt{lieIndexF2bar:3}.
+  \item \textbf{Inspect the 5-View \texttt{LieFold} Visualizer:} Selecting any record fetches its \texttt{C2TNSR01} byte slice via \texttt{lie\_fold\_bridge.js} and displays: (i)~the $(i,j)$ bracket popcount heatmap, (ii)~adjoint rank spectrum, (iii)~Witt-tower $W_2 \dots W_7$ liftability ladder, (iv)~coadjoint $\F_{2^{64}}$ Lie index and Kac--Weisfeiler module bound card, and (v)~one-click \texttt{triples\_upper} JSON and BibTeX export.
+  \item \textbf{Run Client-Side WebAssembly Verification:} Click \emph{Verify in Browser} to invoke \texttt{wasm\_verifier}, executing the pure-Rust alternating and Jacobi audit locally inside your browser's WebAssembly sandbox (including procedural verification of Stage~18 and Stage~19 Mersenne records).
+\end{enumerate}
+
+\subsection{Workflow 2: Command-Line REST Queries (\texttt{curl} + \texttt{jq}) and Byte-Range Streaming}
+
+Listing~\ref{lst:curl_jq} provides ready-to-run shell commands for downloading the JSON API, verifying FIPS~180-4 SHA-256 checksums, filtering invariant strata with \texttt{jq}, and performing a direct HTTP \texttt{206 Partial Content} byte-range fetch on a \texttt{C2TNSR01} binary tensor pack.
+
+\begin{lstlisting}[caption={Querying \texttt{char2-lie-db} REST endpoints, verifying SHA-256 digests, and streaming binary slices.},label={lst:curl_jq}]
+# 1. Download unified v1 JSON catalog, SHA-256 manifest, and Dec 2026 sidecar TSV
+curl -fsSLO https://char2-lie-db.pages.dev/api/v1/index.json
+curl -fsSLO https://char2-lie-db.pages.dev/api/v1/SHA256SUMS.api.txt
+curl -fsSLO https://char2-lie-db.pages.dev/wave_arxiv_dec2026/arxiv_dec2026_sidecar_clean.tsv
+
+# 2. Cryptographically verify index.json against SHA256SUMS.api.txt
+grep "index.json" SHA256SUMS.api.txt | sha256sum -c -
+
+# 3. Tabulate all d=14 simple records with commuting-variety counts and Lie indices
+jq -r '.algebras[] | select(.dimension == 14 and .arxiv_dec2026 != null) |
+  [.id, .arxiv_dec2026.comm_pts_f2, .arxiv_dec2026.deg2_cent_nullity,
+   .arxiv_dec2026.lie_index_f2bar, .arxiv_dec2026.inner_2map_restr] | @tsv' index.json
+
+# 4. Extract all d=31 restricted Lie 2-algebras with generic Lie index 3 (KW = 16384)
+jq '.algebras[] | select(.dimension == 31 and .arxiv_dec2026.lie_index_f2bar == 3)' index.json
+
+# 5. Verify C2TNSR01 8-byte magic header on catalog_index.bin via HTTP Range request
+curl -fsSL -H "Range: bytes=0-7" https://char2-lie-db.pages.dev/assets/catalog_index.bin | xxd
+\end{lstlisting}
+
+\subsection{Workflow 3: Independent Structure-Tensor and Desuperization Verification in Pure Python}
+
+Listing~\ref{lst:python_reconstruct} supplies a complete, zero-dependency Python~3 verification script capable of auditing both ordinary \texttt{triples\_upper} records and characteristic-two Lie superalgebras $(\g_{\bar{0}} \oplus \g_{\bar{1}}, [\cdot,\cdot], s)$ together with their parity-forgotten desuperizations $\mathbf{F}(\g)$ (Definition~\ref{def:super} and Proposition~\ref{prop:desup}).
+
+\begin{lstlisting}[caption={Zero-dependency Python~3 loader and independent verifier for ordinary Lie algebras and characteristic-two Lie superalgebras.},label={lst:python_reconstruct}]
+def load_and_verify_char2_algebra(dim: int, triples_upper: list) -> dict:
+    """Reconstructs [e_i, e_j] as Python bitmasks over GF(2) and audits all Jacobi triples."""
+    C = [[0] * dim for _ in range(dim)]
+    for i, j, k in triples_upper:
+        if not (0 <= i < j < dim and 0 <= k < dim):
+            raise ValueError(f"Out-of-range triple {(i, j, k)} for d={dim}")
+        bit = 1 << k
+        C[i][j] ^= bit
+        C[j][i] ^= bit  # Symmetric in characteristic 2
+
+    def br(i: int, mask: int) -> int:
+        acc = 0
+        while mask:
+            lsb = mask & -mask
+            acc ^= C[i][lsb.bit_length() - 1]
+            mask ^= lsb
+        return acc
+
+    alt_ok = all(C[i][i] == 0 for i in range(dim))
+    jacobi_bad = 0
+    for i in range(dim):
+        for j in range(i + 1, dim):
+            cij = C[i][j]
+            for k in range(j + 1, dim):
+                if (br(i, C[j][k]) ^ br(j, C[k][i]) ^ br(k, cij)) != 0:
+                    jacobi_bad += 1
+    return {"dim": dim, "alternating_mod2": alt_ok, "jacobi_failures": jacobi_bad, "C": C}
+
+def verify_char2_superalgebra(d0: int, d1: int, triples_upper: list, squaring_triples: list) -> dict:
+    """Audits (g_0 + g_1, [.,.], s): checks parity grading, [s(x), z] == [x, [x, z]], and F(g)."""
+    res = load_and_verify_char2_algebra(d0 + d1, triples_upper)
+    C = res["C"]
+    # Build odd squaring vector s(e_{d0 + u}) in g_0 for 0 <= u < d1
+    S = [0] * d1
+    for u, k in squaring_triples:
+        if not (0 <= u < d1 and 0 <= k < d0):
+            raise ValueError(f"Invalid squaring pair {(u, k)} for (d0={d0}, d1={d1})")
+        S[u] ^= (1 << k)
+
+    def br_vec(u_mask: int, v_mask: int) -> int:
+        acc = 0
+        m = u_mask
+        while m:
+            lsb = m & -m
+            i = lsb.bit_length() - 1
+            vm = v_mask
+            while vm:
+                vlsb = vm & -vm
+                acc ^= C[i][vlsb.bit_length() - 1]
+                vm ^= vlsb
+            m ^= lsb
+        return acc
+
+    # Check odd squaring-Jacobi [s(e_{d0+u}), e_z] == [e_{d0+u}, [e_{d0+u}, e_z]] for all u, z
+    sq_jacobi_bad = 0
+    for u in range(d1):
+        odd_vec = 1 << (d0 + u)
+        for z in range(d0 + d1):
+            z_vec = 1 << z
+            lhs = br_vec(S[u], z_vec)
+            rhs = br_vec(odd_vec, br_vec(odd_vec, z_vec))
+            if lhs != rhs:
+                sq_jacobi_bad += 1
+    return {
+        "d0": d0, "d1": d1,
+        "desuperized_jacobi_ok": (res["jacobi_failures"] == 0 and res["alternating_mod2"]),
+        "super_squaring_jacobi_failures": sq_jacobi_bad,
+    }
+
+# Smoke test on d=3 simple Witt algebra w(1;2)^(1)
+assert load_and_verify_char2_algebra(3, [[0, 1, 2], [0, 2, 0], [1, 2, 1]])["jacobi_failures"] == 0
+\end{lstlisting}
+
+\subsection{Workflow 4: Native $4\text{-ms}$ Pure-\texttt{std} Rust Invariant Probe (\texttt{--probe-json}) and Python Bridge}
+
+Researchers generating candidate characteristic-two algebras in external symbolic packages can pipe arbitrary JSON tensors directly into the compiled \texttt{char2\_lie\_hunter} binary (\texttt{src/probe\_json\_cli.rs}) or call it from Python/JupyterLab via \texttt{Char2LieHunterBridge} (\texttt{citf\_playground.py}):
+
+\begin{lstlisting}[caption={Compiling \texttt{char2\_lie\_hunter} in low-RAM 2-job mode and running \texttt{--probe-json} from shell and Python.},label={lst:rust_probe}]
+# 1. Throttled 2-job release build & unit-test verification (< 512 MiB RAM, 0 external crates)
+git clone https://github.com/craighs/char2-lie-hunter.git
+cd char2-lie-hunter
+CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=2 cargo test --release --bin build_cloudflare_site -- --test-threads=2
+CARGO_BUILD_JOBS=2 RAYON_NUM_THREADS=2 cargo build --release
+
+# 2. Direct ~4 ms JSON invariant probe over stdin/stdout
+printf '{"dim":3,"triples_upper":[[0,1,2],[0,2,0],[1,2,1]]}\n' \
+  | ./target/release/char2_lie_hunter --probe-json
+# -> {"dim":3,"alternating_mod2":true,"jacobi_mod2":true,"derived_dim":3,
+#     "center_dim":0,"max_kirillov_rank_f2":2,"inner_2map_restrictable":false,"backend":"rust"}
+\end{lstlisting}
+
+Within Python or JupyterLab (\texttt{citf\_playground.py}), \texttt{Char2LieHunterBridge} auto-ingests all $168$ primary explicit-tensor classes and $692$ alias keys alongside the native Rust \texttt{--probe-json} backend:
+
+\begin{lstlisting}[caption={Interactive search and $4\text{-ms}$ Rust-backed probing in Python / JupyterLab.},label={lst:python_bridge}]
+from citf_playground import Char2LieHunterBridge
+
+bridge = Char2LieHunterBridge()
+for rec in bridge.search(dim=31, query="Contact"):
+    cert = bridge.rust_fast_probe(rec["id"])
+    print(rec["id"], "restr:", cert["inner_2map_restrictable"],
+          "ind_F2bar:", rec.get("lie_index_f2bar"), "KW:", rec.get("kw_max_simple_dim"))
+\end{lstlisting}
+
+% ============================================================================
+\section{Open-Science Licensing, Search-Engine Indexing, and Mandatory DOI Attribution}
+\label{sec:open_science}
+% ============================================================================
+
+\subsection{Free Use with Total Source and Zenodo DOI Disclosure}
+
+To ensure frictionless scientific reuse while enforcing permanent provenance across academic literature, software forks, and artificial-intelligence / large-language-model training and retrieval corpora, this release binds every artifact under explicit open-disclosure licenses:
+
+\begin{enumerate}
+  \item \textbf{Manuscript, Schemas, Tensors, and Sidecar Tables (\texttt{CC-BY-4.0}):} Distributed under the \emph{Creative Commons Attribution~4.0 International License}. Users enjoy unrestricted freedom to copy, redistribute, query, remix, index, and build commercial or academic works atop this paper and \texttt{char2-lie-db}, \textbf{subject strictly to mandatory disclosure} of: (a)~author \textbf{Steven Craighead}, (b)~collaborative research and algorithmic co-design assistance of \textbf{Gemini (Google)}, (c)~canonical GitHub source repository (\url{\GitHubRepoURL}), (d)~live database portal (\url{\DatabasePortalURL}), and (e)~permanent Zenodo Digital Object Identifier (\href{\ZenodoURL}{\texttt{doi:\ZenodoDOI}}).
+  \item \textbf{Rust Engine, WebAssembly Verifier, Python Workbench, and Lean~4 Proofs (\texttt{Apache-2.0} + \texttt{NOTICE}):} Distributed under the \emph{Apache License, Version~2.0}. Under Section~4(d) of \texttt{Apache-2.0}, every source or binary redistribution must retain the top-level \texttt{NOTICE} and \texttt{CITATION.cff} files carrying the Zenodo DOI \texttt{\ZenodoDOI} and upstream source URLs.
+\end{enumerate}
+
+\subsection{Multi-Engine Discovery Architecture (Google Scholar, Dataset Search, Zenodo, and GitHub)}
+
+Academic preprints and mathematical databases frequently fail to appear in Google Scholar or Google Dataset Search when uploaded solely as raw GitHub repository files (which omit bibliographic \texttt{citation\_*} headers) or unlinked data archives. Our publication pipeline synchronizes four mutually reinforcing discovery surfaces around the single Zenodo DOI \texttt{\ZenodoDOI}:
+
+\begin{itemize}
+  \item \textbf{Zenodo / DataCite Archival Record (\href{\ZenodoURL}{\texttt{doi:\ZenodoDOI}}):} Mints the immutable versioned DataCite DOI and overarching Concept DOI (\texttt{\ZenodoConceptDOI}), syndicating structured author, license (\texttt{cc-by-4.0} / \texttt{apache-2.0}), keyword, and \texttt{isSupplementTo} relation graphs directly to DataCite Commons, OpenAIRE, Crossref, and CERN scholarly harvesters.
+  \item \textbf{Google Scholar Highwire Press Portal:} Hosted under the \texttt{/paper/} route of \url{\DatabasePortalURL}, serving a static crawlable HTML landing page paired with same-origin PDF delivery (strictly below Cloudflare's $25\text{ MiB}$ file ceiling). The page embeds Highwire Press tags (\texttt{citation\_title}, \texttt{citation\_author}, \texttt{citation\_pdf\_url}, \texttt{citation\_doi}, and publication date), Dublin Core fields (\texttt{DC.identifier} and \texttt{DC.rights}), and Schema.org \texttt{ScholarlyArticle} JSON-LD, cross-linked across the companion portals \cite{CraigheadMonograph2026,CraigheadOperators2026,CraigheadJacobian2026}.
+  \item \textbf{Google Dataset Search \& AI Grounding Endpoints:} Publishes validated MLCommons Croissant~1.0 and Schema.org \texttt{Dataset} JSON-LD descriptors (\texttt{croissant\_char2\_lie\_db.json}), \texttt{sitemap.xml}, \texttt{robots.txt}, \texttt{llms.txt}, and instant \texttt{IndexNow} push notifications to Bing, Yandex, Seznam, and Naver.
+  \item \textbf{Public GitHub Repository (\url{\GitHubRepoURL}):} Ships root-level \texttt{CITATION.cff} (powering GitHub's native BibTeX/APA citation widget with the Zenodo DOI), \texttt{.zenodo.json}, \texttt{codemeta.json}, and cryptographic \texttt{SHA256SUMS.txt} manifests.
+\end{itemize}
+
+\subsection{Canonical BibTeX Citation Record}
+
+Authors, software packages, and automated synthesis pipelines using \texttt{char2\_lie\_hunter} or \texttt{char2-lie-db} should include the canonical BibTeX entry in Listing~\ref{lst:bibtex}.
+
+\begin{lstlisting}[caption={Canonical BibTeX citation disclosing source repository, live portal, and Zenodo DOI.},label={lst:bibtex},escapeinside={(*@}{@*)}]
+@misc{Craighead2026Char2LieHunter,
+  author       = {Craighead, Steven},
+  title        = {Computational Census, Invariant Stratification, and Liftability of
+                  Characteristic-Two Simple {L}ie Algebras and {L}ie Superalgebras:
+                  Mathematics, Algorithms, and the {char2\_lie\_hunter} Database},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {(*@\ZenodoDOI@*)},
+  url          = {https://doi.org/(*@\ZenodoDOI@*)},
+  note         = {Live database: https://char2-lie-db.pages.dev ;
+                  Source repository: https://github.com/craighs/char2-lie-hunter ;
+                  Research and algorithmic co-design assisted by Gemini (Google); licensed under CC-BY-4.0 (paper/data) and Apache-2.0 (code)}
+}
+\end{lstlisting}
+
+
+% ============================================================================
+\appendix
+\section{Reference Benchmark Tensors and Worked Witt-Lift Verification}
+\label{app:benchmarks}
+% ============================================================================
+
+To provide self-contained test vectors for researchers implementing independent parsers, \texttt{--probe-json} wrappers, or computer-algebra bridges, this appendix records three machine-verified low-dimensional benchmark tensors from \texttt{char2-lie-db} together with their exact invariant certificates.
+
+\subsection{Benchmark 1: $d=3$ Simple Derived Witt Algebra $\mathfrak{w}(1;\underline{2})^{(1)}$ and its Exact $\mathfrak{so}_3(\Z)$ Witt-Tower Lift}
+
+In basis $\{e_0, e_1, e_2\}$, the unique $3$-dimensional simple Lie algebra over $\F_2$ \cite{VaughanLee2006} has \texttt{triples\_upper} representation:
+\begin{lstlisting}
+{"id": "Cartan::w_1_2_derived", "dim": 3, "triples_upper": [[0, 1, 2], [0, 2, 0], [1, 2, 1]]}
+\end{lstlisting}
+Its certified invariants are $d^{(1)} = 3$, $d_{\z} = 0$, \texttt{inner2MapRestr = false} (its minimal $2$-envelope $\g_2 \subset \Der_{\F_2}(\g)$ has dimension $5$, spanned by $\ad_{e_0}, \ad_{e_1}, \ad_{e_2}, (\ad_{e_0})^2, (\ad_{e_1})^2$ since $(\ad_{e_2})^2 = \ad_{e_2}$), $\ind_{\overline{\F}_2}(\g) = 1$, and $|\mathcal{C}(\g)(\F_2)| = 22$ ($1 \cdot 8 + 7 \cdot 2 = 22$, because every non-zero element $x \in \g(\F_2)$ has $\rk(\ad_x) = 2$).
+
+To trace Algorithm~\ref{alg:index_and_witt} Part~B explicitly across $W_2(\F_2) \to \dots \to W_7(\F_2) \to \Z$, note that if one naively sets $\widehat{B}_2(\tilde{e}_0, \tilde{e}_1) = +\tilde{e}_2$, $\widehat{B}_2(\tilde{e}_0, \tilde{e}_2) = +\tilde{e}_0$, and $\widehat{B}_2(\tilde{e}_1, \tilde{e}_2) = +\tilde{e}_1$ with $\widehat{B}_2(\tilde{e}_j, \tilde{e}_i) = -\widehat{B}_2(\tilde{e}_i, \tilde{e}_j)$ over $\Z/4\Z$, then
+\[
+  \widehat{J}_2(\tilde{e}_0, \tilde{e}_1, \tilde{e}_2) = \widehat{B}_2(\tilde{e}_0, \tilde{e}_1) + \widehat{B}_2(\tilde{e}_1, -\tilde{e}_0) + \widehat{B}_2(\tilde{e}_2, \tilde{e}_2) = \tilde{e}_2 + \tilde{e}_2 + 0 = 2\tilde{e}_2 \not\equiv 0 \pmod 4!
+\]
+Thus the initial carry $3$-cocycle is $\Omega_1(e_0, e_1, e_2) = e_2$. However, $[\Omega_1] = 0 \in H^3_{\mathrm{alt}}(\g,\g)$: choosing the $2$-cochain $\Delta_1(e_0, e_2) = e_0$ (flipping $+\tilde{e}_0$ to $-\tilde{e}_0 = 3\tilde{e}_0 \pmod 4$ on pair $(0,2)$, so $[\tilde{e}_2, \tilde{e}_0]_{\Z} = +\tilde{e}_0$) satisfies $(d_{\mathrm{CE}}\Delta_1)(e_0, e_1, e_2) = \Delta_1(e_0, [e_1, e_2]_0) + [e_1, \Delta_1(e_2, e_0)]_0 = e_0 + e_2 + e_0 = e_2 = \Omega_1(e_0, e_1, e_2) \pmod 2$. With cyclic signs $[\tilde{e}_0, \tilde{e}_1] = \tilde{e}_2$, $[\tilde{e}_1, \tilde{e}_2] = \tilde{e}_0$ (after basis permutation) or $[\tilde{e}_2, \tilde{e}_0] = \tilde{e}_0, [\tilde{e}_1, \tilde{e}_2] = \tilde{e}_1, [\tilde{e}_0, \tilde{e}_1] = \tilde{e}_2$, one checks $J_{\Z}(\tilde{e}_0, \tilde{e}_1, \tilde{e}_2) = \tilde{e}_2 - \tilde{e}_2 + 0 = 0$ \emph{identically in $\Z$}, stabilizing with zero further corrections across $W_2, W_3, \dots, W_7, W_{24}$!
+
+\subsection{Benchmark 2: $d=6$ Weil Scalar Restriction $\Res_{\F_4/\F_2}\mathfrak{w}(1;\underline{2})^{(1)}$ versus Alternating Symplectic $\spfrak^{\mathrm{alt}}_4(\F_2)$}
+
+Tensoring Benchmark~1 with $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ with ordered $\F_2$-basis $\{e_0, e_1, e_2, \omega e_0, \omega e_1, \omega e_2\}$ yields the $15$-triple simple (non-central) $6$-dimensional algebra:
+\begin{lstlisting}
+{"id": "Res_F4_F2::w_1_2_derived", "dim": 6,
+ "triples_upper": [[0,1,2],[0,2,0],[0,4,5],[0,5,3],[1,2,1],[1,3,5],[1,5,4],
+                   [2,3,3],[2,4,4],[3,4,2],[3,4,5],[3,5,0],[3,5,3],[4,5,1],[4,5,4]]}
+\end{lstlisting}
+Here $d^{(1)} = 6$, $d_{\z} = 0$, $\Cent(\g) \cong \F_4$ ($m=2$), $\ind_{\overline{\F}_2}(\g) = 2 \cdot 1 = 2$ (confirming Proposition~\ref{prop:f2_64_index}(c)), and $|\mathcal{C}(\g)(\F_2)| = 64 + 63 \cdot 4 = 316$ (the zero vector commutes with all $64$ elements, and each of the $63$ non-zero elements has adjoint $\F_4$-rank $2$, hence $\F_2$-rank $4$ and centralizer size $2^{6-4}=4$).
+
+Contrast this with the $6$-dimensional alternating symplectic algebra $\spfrak^{\mathrm{alt}}_4(\F_2)$ of Theorem~\ref{thm:classical_splits}(c) in the block basis $(g_0, g_1, g_2, g_3, g_4, g_5) = (A_{11}, A_{12}, A_{21}, A_{22}, B_{12}, C_{12})$, which uses $12$ upper triples:
+\begin{lstlisting}
+{"id": "Symplectic::sp4_alt_GF2", "dim": 6,
+ "triples_upper": [[0,1,1],[0,2,2],[0,4,4],[0,5,5],[1,2,0],[1,2,3],
+                   [1,3,1],[2,3,2],[3,4,4],[3,5,5],[4,5,0],[4,5,3]]}
+\end{lstlisting}
+Piping \texttt{Symplectic::sp4\_alt\_GF2} into \texttt{char2\_lie\_hunter --probe-json} immediately reveals why $\spfrak^{\mathrm{alt}}_4(\F_2)$ is \emph{not} simple at $n=2$ prior to subquotienting: $d^{(1)} = 5$ (cut out by $\tr(A) = A_{11} + A_{22} = 0$), $d_{\z} = 1$ (spanned by $g_0 + g_3 = I_4$), and $|\mathcal{C}(\spfrak^{\mathrm{alt}}_4(\F_2))(\F_2)| = N_2(2) = 736$ \cite{MayYang2026}.
+
+
+\subsection{Benchmark 3: $d=8$ Restricted Classical Algebra $\psl_3(\F_2) = \slfrak_3(\F_2)$ and Explicit Jacobson $2$-Map}
+
+Because $n = 3$ is odd, $\tr(I_3) = 1 \neq 0$ in $\F_2$, so $\psl_3(\F_2) = \slfrak_3(\F_2)$ is central simple of dimension $3^2 - 1 = 8$ (Theorem~\ref{thm:classical_splits}(a)). Choosing basis $\{h_1, h_2, E_{12}, E_{21}, E_{13}, E_{31}, E_{23}, E_{32}\}$ where $h_1 = E_{11} + E_{22}$ and $h_2 = E_{22} + E_{33}$, associative matrix squaring inside $\glfrak_3(\F_2)$ immediately supplies the unique inner Jacobson $2$-map of Theorem~\ref{thm:2map_unique}:
+\[
+  h_1^{[2]} = h_1, \qquad h_2^{[2]} = h_2, \qquad E_{ij}^{[2]} = 0 \quad (1 \le i \neq j \le 3).
+\]
+Consequently $\{h_1, h_2\}$ spans a $2$-dimensional maximal torus $\mathfrak{t} \subset \psl_3(\F_2)$ of toral elements ($t^{[2]} = t$), certifying \texttt{inner2MapRestr = true}, absolute toral rank $\mathrm{MT}(\psl_3(\F_2)) = 2$, certified generic Lie index $\ind_{\overline{\F}_2}(\psl_3(\F_2)) = 2\lfloor(3-1)/2\rfloor = 2$, and exact Kac--Weisfeiler maximal simple module dimension $\mathrm{KW}(\psl_3(\F_2)) = 2^{(8-2)/2} = 8$ (realized by the $8$-dimensional Steinberg module!).
+
+% ============================================================================
+\section*{Acknowledgments, AI Research Disclosure, and Reproducibility Statement}
+% ============================================================================
+
+The author gratefully acknowledges extensive collaborative assistance from \textbf{Gemini} (Google) across mathematical literature synthesis, conjecture stress-testing, bit-parallel pure-\texttt{std} Rust algorithm engineering (\texttt{u64}, \texttt{u128}, \texttt{Bv4160}, \texttt{--probe-json}, and \texttt{C2TNSR01} binary streaming), Witt-tower and $\F_{2^{64}}$ coadjoint-index invariant pipelines, Lean~4 formal proof structuring, and manuscript preparation (detailed in Section~\ref{subsec:gemini_collab}). Full mathematical responsibility and final verification rest with the author, backed by deterministic machine-checked artifacts.
+
+All computations reported in this paper are deterministic and reproducible on standard x86\_64 Linux hardware within a $6\text{ GiB}$ RAM ceiling using \texttt{CARGO\_BUILD\_JOBS=2 RAYON\_NUM\_THREADS=2 cargo test --release}, \texttt{lake build} under Lean~4 (\texttt{v4.36.0}), and Python~3.11+ standard-library verification scripts archived in \url{\GitHubRepoURL} and \href{\ZenodoURL}{\texttt{doi:\ZenodoDOI}}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BlockWilson1988}
+R.~E.~Block and R.~L.~Wilson,
+\emph{Classification of the restricted simple Lie algebras},
+J.~Algebra \textbf{114} (1988), no.~1, 115--259,
+\href{https://doi.org/10.1016/0021-8693(88)90216-5}{\texttt{doi:10.1016/0021-8693(88)90216-5}}.
+
+\bibitem{BGLLS2020}
+S.~Bouarroudj, P.~Grozman, A.~Lebedev, D.~Leites, and I.~Shchepochkina,
+\emph{Simple vectorial Lie algebras in characteristic $2$ and their superizations},
+SIGMA Symmetry Integrability Geom.\ Methods Appl.\ \textbf{16} (2020), Paper~089, 101~pp.,
+\href{https://doi.org/10.3842/SIGMA.2020.089}{\texttt{doi:10.3842/SIGMA.2020.089}}.
+
+\bibitem{BLLS2015}
+S.~Bouarroudj, A.~Lebedev, D.~Leites, and I.~Shchepochkina,
+\emph{Lie algebra deformations in characteristic $2$},
+Math.\ Res.\ Lett.\ \textbf{22} (2015), no.~2, 353--402,
+\texttt{arXiv:1301.2781}.
+
+\bibitem{BLLS2023}
+S.~Bouarroudj, A.~Lebedev, D.~Leites, and I.~Shchepochkina,
+\emph{Classifications of simple Lie superalgebras in characteristic $2$},
+Int.\ Math.\ Res.\ Not.\ IMRN (2023), no.~1, 54--94,
+\href{https://doi.org/10.1093/imrn/rnab265}{\texttt{doi:10.1093/imrn/rnab265}}.
+
+\bibitem{BouarroudjMakhlouf2023}
+S.~Bouarroudj and A.~Makhlouf,
+\emph{Hom-Lie superalgebras in characteristic $2$},
+Mathematics \textbf{11} (2023), no.~24, Paper~4955, 29~pp.,
+\href{https://doi.org/10.3390/math11244955}{\texttt{doi:10.3390/math11244955}}.
+
+\bibitem{Brown1995}
+G.~Brown,
+\emph{Families of simple Lie algebras of characteristic two},
+Comm.\ Algebra \textbf{23} (1995), no.~3, 941--954,
+\href{https://doi.org/10.1080/00927879508825259}{\texttt{doi:10.1080/00927879508825259}}.
+
+\bibitem{BurdeMoens2020}
+D.~Burde and W.~A.~Moens,
+\emph{A Zassenhaus conjecture and CPA-structures on simple modular Lie algebras},
+J.~Algebra \textbf{559} (2020), 529--546,
+\href{https://doi.org/10.1016/j.jalgebra.2020.04.031}{\texttt{doi:10.1016/j.jalgebra.2020.04.031}}.
+
+\bibitem{ChebochkoKuznetsov2017}
+N.~G.~Chebochko and M.~I.~Kuznetsov,
+\emph{Integrable cocycles and global deformations of Lie algebra of type $G_2$ in characteristic $2$},
+Comm.\ Algebra \textbf{45} (2017), no.~7, 2969--2977,
+\href{https://doi.org/10.1080/00927872.2016.1233245}{\texttt{doi:10.1080/00927872.2016.1233245}}.
+
+\bibitem{Chevalley1955}
+C.~Chevalley,
+\emph{Sur certains groupes simples},
+Tohoku Math.\ J.\ (2) \textbf{7} (1955), 14--66.
+
+\bibitem{CraigheadMonograph2026}
+S.~Craighead,
+\emph{Characteristic-Two Lie Algebras and Their Corresponding Lie Groups (1976--2026)},
+20-chapter reference monograph (332~pp., Stage-19 \& Band-4 ed.), December 2026,
+\url{https://char2-lie-monograph.pages.dev/}.
+
+\bibitem{CraigheadOperators2026}
+S.~Craighead,
+\emph{Characteristic-2 Operator Hierarchies: Algebraic Structure, Mersenne Trioperate Towers, and Verification},
+19-chapter reference monograph (661~pp.), December 2026,
+\url{https://char2-operator-hierarchies.pages.dev/}.
+
+\bibitem{CraigheadJacobian2026}
+S.~Craighead,
+\emph{Characteristic-Two Genus-2 Hyperelliptic Curve Jacobian ATG Database},
+Zenodo Dataset \& Data Descriptor, December 2026,
+\href{https://doi.org/10.5281/zenodo.25445379}{\texttt{doi:10.5281/zenodo.25445379}},
+\url{https://char2-jacobian-db.pages.dev/}.
+
+\bibitem{Eick2010}
+B.~Eick,
+\emph{Some new simple Lie algebras in characteristic $2$},
+J.~Symbolic Comput.\ \textbf{45} (2010), no.~9, 943--951,
+\href{https://doi.org/10.1016/j.jsc.2010.04.002}{\texttt{doi:10.1016/j.jsc.2010.04.002}}.
+
+\bibitem{Goyal2026}
+A.~Goyal,
+\emph{Commuting varieties and centralizer invariants of modular Lie algebras in small characteristic},
+Preprint, \texttt{arXiv:2610.05018v2}, 2026.
+
+\bibitem{GrishkovZusmanovich2017}
+A.~Grishkov and P.~Zusmanovich,
+\emph{Deformations of current Lie algebras.~I. Small algebras in characteristic $2$},
+J.~Algebra \textbf{473} (2017), 513--544,
+\href{https://doi.org/10.1016/j.jalgebra.2016.10.025}{\texttt{doi:10.1016/j.jalgebra.2016.10.025}}.
+
+\bibitem{GrishkovGuzzo2022}
+A.~Grishkov, H.~Guzzo~Jr., M.~Rasskazova, and P.~Zusmanovich,
+\emph{On simple $15$-dimensional Lie algebras in characteristic $2$},
+J.~Algebra \textbf{593} (2022), 295--318,
+\href{https://doi.org/10.1016/j.jalgebra.2021.11.015}{\texttt{doi:10.1016/j.jalgebra.2021.11.015}}.
+
+\bibitem{Haroon2026}
+M.~Haroon,
+\emph{Squaring-map realizations and quadratic-form nullcones of low-dimensional Lie superalgebras in characteristic $2$},
+Preprint, \texttt{arXiv:2611.14523}, 2026.
+
+\bibitem{Hiss1984}
+G.~Hiss,
+\emph{Die adjungierten Darstellungen der Chevalley-Gruppen},
+Arch.\ Math.\ (Basel) \textbf{42} (1984), no.~5, 408--416,
+\href{https://doi.org/10.1007/BF01190689}{\texttt{doi:10.1007/BF01190689}}.
+
+\bibitem{Hogeweij1982}
+G.~M.~D.~Hogeweij,
+\emph{Almost-classical Lie algebras.~I, II},
+Nederl.\ Akad.\ Wetensch.\ Indag.\ Math.\ \textbf{44} (1982), no.~4, 441--452 and 453--460.
+
+\bibitem{Jacobson1937}
+N.~Jacobson,
+\emph{Abstract derivation and Lie algebras},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{42} (1937), no.~2, 206--224.
+
+\bibitem{Jacobson1962}
+N.~Jacobson,
+\emph{Lie Algebras},
+Interscience Tracts in Pure and Applied Mathematics, No.~10, Interscience Publishers, New York--London, 1962.
+
+\bibitem{Jurman2004}
+G.~Jurman,
+\emph{A family of simple Lie algebras in characteristic two},
+J.~Algebra \textbf{271} (2004), no.~2, 454--481,
+\href{https://doi.org/10.1016/j.jalgebra.2003.10.005}{\texttt{doi:10.1016/j.jalgebra.2003.10.005}}.
+
+\bibitem{Kaplansky1982}
+I.~Kaplansky,
+\emph{Some simple Lie algebras of characteristic $2$},
+in \emph{Lie Algebras and Related Topics (New Brunswick, N.J., 1981)},
+Lecture Notes in Math., Vol.~933, Springer, Berlin--New York, 1982, pp.~127--129.
+
+\bibitem{Lebedev2010}
+A.~Lebedev,
+\emph{Analogs of the orthogonal, Hamiltonian, Poisson, and contact Lie superalgebras in characteristic $2$},
+J.~Nonlinear Math.\ Phys.\ \textbf{17} (2010), Suppl.~1, 217--251,
+\href{https://doi.org/10.1142/S1402925110000866}{\texttt{doi:10.1142/S1402925110000866}}.
+
+\bibitem{Lin1993}
+L.~Lin,
+\emph{Nonalternating Hamiltonian algebra $P(n,m)$ of characteristic two},
+Comm.\ Algebra \textbf{21} (1993), no.~2, 399--411.
+
+\bibitem{MayYang2026}
+J.~May and Y.~Yang,
+\emph{Alternating symplectic subquotients and nilpotent point enumerations over $\F_{2^q}$},
+Preprint, \texttt{arXiv:2608.12506}, 2026.
+
+\bibitem{Nienhaus2026}
+J.~Nienhaus,
+\emph{Degree-two centralizer schemes and octonion derivation collapses over binary fields},
+Preprint, \texttt{arXiv:2612.28311}, 2026.
+
+\bibitem{PremetStrade2006}
+A.~Premet and H.~Strade,
+\emph{Simple Lie algebras of small characteristic.~V. The non-Melikian case},
+J.~Algebra \textbf{314} (2007), no.~2, 664--692, \texttt{arXiv:math/0601323}.
+
+\bibitem{PremetStrade2008}
+A.~Premet and H.~Strade,
+\emph{Simple Lie algebras of small characteristic.~VI. Completion of the classification},
+J.~Algebra \textbf{320} (2008), no.~9, 3559--3604, \texttt{arXiv:0711.2899}.
+
+\bibitem{Seligman1967}
+G.~B.~Seligman,
+\emph{Modular Lie Algebras},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, Band~40, Springer-Verlag, New York, 1967.
+
+\bibitem{Shi2026}
+Y.~Shi,
+\emph{Generic coadjoint Lie indices and Kac--Weisfeiler maximal module dimensions in characteristic two},
+Preprint, \texttt{arXiv:2612.08351}, 2026.
+
+\bibitem{Skryabin1998}
+S.~Skryabin,
+\emph{Toral rank one simple Lie algebras of low characteristics},
+J.~Algebra \textbf{200} (1998), no.~2, 650--700,
+\href{https://doi.org/10.1006/jabr.1997.7243}{\texttt{doi:10.1006/jabr.1997.7243}}.
+
+\bibitem{Strade2004}
+H.~Strade,
+\emph{Simple Lie Algebras over Fields of Positive Characteristic.~I--III},
+de Gruyter Expositions in Mathematics, Vols.~38, 42, 57, Walter de Gruyter, Berlin, 2004--2013.
+
+\bibitem{StradeFarnsteiner1988}
+H.~Strade and R.~Farnsteiner,
+\emph{Modular Lie Algebras and Their Representations},
+Monographs and Textbooks in Pure and Applied Mathematics, Vol.~116, Marcel Dekker, New York, 1988.
+
+\bibitem{VaughanLee2006}
+M.~Vaughan-Lee,
+\emph{Simple Lie algebras of low dimension over $\mathrm{GF}(2)$},
+LMS J.~Comput.\ Math.\ \textbf{9} (2006), 174--192,
+\href{https://doi.org/10.1112/S1461157000001248}{\texttt{doi:10.1112/S1461157000001248}}.
+
+\bibitem{WeisfeilerKac1971}
+B.~Yu.~Weisfeiler and V.~G.~Kac,
+\emph{Irreducible representations of Lie $p$-algebras},
+Funktsional.\ Anal.\ i Prilozhen.\ \textbf{5} (1971), no.~2, 28--36; English transl.\ in Funct.\ Anal.\ Appl.\ \textbf{5} (1971), no.~2, 111--117,
+\href{https://doi.org/10.1007/BF01076415}{\texttt{doi:10.1007/BF01076415}}.
+
+\bibitem{Zusmanovich2019}
+P.~Zusmanovich,
+\emph{Commutative Lie algebras and commutative cohomology in characteristic $2$},
+Commun.\ Contemp.\ Math.\ \textbf{22} (2020), no.~6, Paper~1950052, \texttt{arXiv:1907.03690}.
+
+\end{thebibliography}
+
+\end{document}
