@@ -95,119 +95,7 @@ const _: () = assert!(MAX_DIM == WORDS_512 * 64);
 // SECTION 1: EXACT 512-BIT BITBOARD (`BitVec512`), RREF BASIS & OPERATOR BASIS
 // ============================================================================
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
-pub struct BitVec512 {
-    pub w: [u64; WORDS_512],
-}
-
-impl BitVec512 {
-    #[inline(always)]
-    pub const fn zero() -> Self {
-        Self { w: [0u64; WORDS_512] }
-    }
-
-    #[inline(always)]
-    pub fn unit(bit: usize) -> Self {
-        debug_assert!(bit < MAX_DIM);
-        let mut out = Self::zero();
-        if bit < MAX_DIM {
-            out.w[bit >> 6] = 1u64 << (bit & 63);
-        }
-        out
-    }
-
-    /// Safe `d`-bit mask returning bits `0..d` set and `d..512` cleared.
-    /// Explicitly guards `d >= 512` and `rem == 0` so `1u64 << 64` never executes.
-    #[inline(always)]
-    pub fn mask_below(d: usize) -> Self {
-        if d == 0 {
-            return Self::zero();
-        }
-        if d >= MAX_DIM {
-            return Self { w: [u64::MAX; WORDS_512] };
-        }
-        let mut out = Self::zero();
-        let full = d >> 6;
-        let rem = d & 63;
-        for idx in 0..full {
-            out.w[idx] = u64::MAX;
-        }
-        if rem > 0 {
-            out.w[full] = (1u64 << rem) - 1;
-        }
-        out
-    }
-
-    #[inline(always)]
-    pub fn is_zero(&self) -> bool {
-        (self.w[0] | self.w[1] | self.w[2] | self.w[3] | self.w[4] | self.w[5] | self.w[6] | self.w[7]) == 0
-    }
-
-    #[inline(always)]
-    pub fn get(&self, bit: usize) -> bool {
-        if bit >= MAX_DIM {
-            return false;
-        }
-        ((self.w[bit >> 6] >> (bit & 63)) & 1) != 0
-    }
-
-    #[inline(always)]
-    pub fn set(&mut self, bit: usize) {
-        if bit < MAX_DIM {
-            self.w[bit >> 6] |= 1u64 << (bit & 63);
-        }
-    }
-
-    #[inline(always)]
-    pub fn flip(&mut self, bit: usize) {
-        if bit < MAX_DIM {
-            self.w[bit >> 6] ^= 1u64 << (bit & 63);
-        }
-    }
-
-    #[inline(always)]
-    pub fn xor_assign(&mut self, rhs: &Self) {
-        for idx in 0..WORDS_512 {
-            self.w[idx] ^= rhs.w[idx];
-        }
-    }
-
-    #[inline(always)]
-    pub fn bitand_mask(&mut self, mask: &Self) {
-        for idx in 0..WORDS_512 {
-            self.w[idx] &= mask.w[idx];
-        }
-    }
-
-    #[inline(always)]
-    pub fn first_set_bit(&self) -> Option<usize> {
-        for idx in 0..WORDS_512 {
-            let v = self.w[idx];
-            if v != 0 {
-                return Some((idx << 6) + (v.trailing_zeros() as usize));
-            }
-        }
-        None
-    }
-
-    #[inline(always)]
-    pub fn popcnt(&self) -> u32 {
-        let mut s = 0u32;
-        for idx in 0..WORDS_512 {
-            s += self.w[idx].count_ones();
-        }
-        s
-    }
-
-    #[inline(always)]
-    pub fn dot_mod2(&self, rhs: &Self) -> u8 {
-        let mut acc = 0u64;
-        for idx in 0..WORDS_512 {
-            acc ^= self.w[idx] & rhs.w[idx];
-        }
-        (acc.count_ones() & 1) as u8
-    }
-}
+pub use char2_kernel::bitmat::BitVec512;
 
 #[derive(Clone)]
 pub struct BitBasis512 {
@@ -2484,6 +2372,7 @@ pub fn audit_wk4_tanaka_prolongation_gf4(
             break;
         }
         let vec_len = n * prev_dim;
+        char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(n.max(prev_dim)).expect("Regime B dense tensor forbidden in prolong_cand_phi");
         let mut cand_phi = vec![vec![vec![0u8; vec_len]; prev_dim]; n];
         let mut piv_row: BTreeMap<usize, Vec<u8>> = BTreeMap::new();
         let mut piv_comb: BTreeMap<usize, Vec<u8>> = BTreeMap::new();
@@ -2623,6 +2512,7 @@ pub fn audit_wk4_tanaka_prolongation_gf4(
     let p_cnt = p_deg.len();
     let tot = 2 * p_cnt + n;
     assert_eq!(tot, 34);
+    char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(tot).expect("Regime B dense tensor forbidden in prolong_wk4_br_f");
     let mut br_f = vec![vec![vec![0u8; tot]; tot]; tot];
 
     for i in 0..n {
@@ -2798,6 +2688,7 @@ pub fn audit_wk4_tanaka_prolongation_gf4(
             } else {
                 0
             };
+            char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(p_len.max(n_len).max(out_len)).expect("Regime B dense tensor forbidden in prolong_action_mat_pi");
             let mut mat_pi = vec![vec![vec![0u8; out_len]; n_len]; p_len];
             if out_deg >= -mu {
                 let out_slot = (out_deg + mu) as usize;
@@ -2980,6 +2871,7 @@ pub fn audit_wk4_tanaka_prolongation_gf4(
                 let r = mu_u - ns;
                 let dom_d = p_dims[ns];
                 let cod_d = p_dims[ps_cur - r];
+                char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(dim_pk.max(dom_d).max(cod_d)).expect("Regime B dense tensor forbidden in prolong_step_mat_pi");
                 let mut mat_pi = vec![vec![vec![0u8; cod_d]; dom_d]; dim_pk];
                 for pi in 0..dim_pk {
                     for xi in 0..dom_d {
