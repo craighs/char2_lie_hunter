@@ -284,11 +284,7 @@ impl fmt::Display for RationalU64 {
 // =========================================================================================
 
 /// 512-bit stack-allocated `GF(2)` vector (`64` bytes, `0` heap allocations).
-#[repr(C)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct BitVec512 {
-    pub words: [u64; WORDS_512],
-}
+pub use char2_kernel::bitmat::BitVec512;
 
 /// 2048-bit stack-allocated `GF(2)` vector matching `unified_lit_sieve.rs` layout.
 #[repr(C)]
@@ -306,134 +302,24 @@ impl BitVec2048 {
     }
 }
 
-impl BitVec512 {
-    #[inline]
-    pub const fn zero() -> Self {
-        Self {
-            words: [0u64; WORDS_512],
+/// Lossless narrowing from `[u64; 32]` (`BitVec2048`), quarantining bits `>= 512`.
+pub fn bitvec512_from_bitvec2048(wide: &BitVec2048) -> Result<BitVec512, QuarantineError> {
+    for w in WORDS_512..WORDS_2048 {
+        if wide.words[w] != 0 {
+            return Err(QuarantineError::BitVec2048OverflowAbove512 { word_index: w });
         }
     }
+    let mut w = [0u64; WORDS_512];
+    w.copy_from_slice(&wide.words[..WORDS_512]);
+    Ok(BitVec512 { w })
+}
 
-    #[inline]
-    pub fn basis(idx: usize) -> Self {
-        let mut v = Self::zero();
-        v.set_bit(idx);
-        v
-    }
-
-    /// Lossless narrowing from `[u64; 32]` (`BitVec2048`), quarantining bits `>= 512`.
-    pub fn from_bitvec2048(wide: &BitVec2048) -> Result<Self, QuarantineError> {
-        for w in WORDS_512..WORDS_2048 {
-            if wide.words[w] != 0 {
-                return Err(QuarantineError::BitVec2048OverflowAbove512 { word_index: w });
-            }
-        }
-        let mut words = [0u64; WORDS_512];
-        words.copy_from_slice(&wide.words[..WORDS_512]);
-        Ok(Self { words })
-    }
-
-    /// Lossless widening into `[u64; 32]` (`BitVec2048`).
-    #[inline]
-    pub fn to_bitvec2048(&self) -> BitVec2048 {
-        let mut out = BitVec2048::zero();
-        out.words[..WORDS_512].copy_from_slice(&self.words);
-        out
-    }
-
-    #[inline]
-    pub fn is_zero(&self) -> bool {
-        self.words.iter().all(|&w| w == 0)
-    }
-
-    #[inline]
-    pub fn set_bit(&mut self, idx: usize) {
-        if idx < MAX_DIM_512 {
-            self.words[idx / 64] |= 1u64 << (idx % 64);
-        }
-    }
-
-    #[inline]
-    pub fn clear_bit(&mut self, idx: usize) {
-        if idx < MAX_DIM_512 {
-            self.words[idx / 64] &= !(1u64 << (idx % 64));
-        }
-    }
-
-    #[inline]
-    pub fn get_bit(&self, idx: usize) -> u8 {
-        if idx >= MAX_DIM_512 {
-            return 0;
-        }
-        ((self.words[idx / 64] >> (idx % 64)) & 1) as u8
-    }
-
-    #[inline]
-    pub fn xor(&self, other: &Self) -> Self {
-        let mut words = [0u64; WORDS_512];
-        for w in 0..WORDS_512 {
-            words[w] = self.words[w] ^ other.words[w];
-        }
-        Self { words }
-    }
-
-    #[inline]
-    pub fn xor_assign(&mut self, other: &Self) {
-        for w in 0..WORDS_512 {
-            self.words[w] ^= other.words[w];
-        }
-    }
-
-    #[inline]
-    pub fn dot(&self, other: &Self) -> u8 {
-        let mut parity = 0u32;
-        for w in 0..WORDS_512 {
-            parity ^= (self.words[w] & other.words[w]).count_ones();
-        }
-        (parity & 1) as u8
-    }
-
-    #[inline]
-    pub fn popcnt(&self) -> u32 {
-        self.words.iter().map(|w| w.count_ones()).sum()
-    }
-
-    #[inline]
-    pub fn first_set_bit(&self) -> Option<usize> {
-        for (w_idx, &word) in self.words.iter().enumerate() {
-            if word != 0 {
-                return Some(w_idx * 64 + (word.trailing_zeros() as usize));
-            }
-        }
-        None
-    }
-
-    #[inline]
-    pub fn has_bits_at_or_above(&self, d: usize) -> bool {
-        if d >= MAX_DIM_512 {
-            return false;
-        }
-        let word_idx = d / 64;
-        let bit_idx = d % 64;
-        if bit_idx > 0 {
-            let high_mask = !((1u64 << bit_idx) - 1);
-            if (self.words[word_idx] & high_mask) != 0 {
-                return true;
-            }
-            for w in (word_idx + 1)..WORDS_512 {
-                if self.words[w] != 0 {
-                    return true;
-                }
-            }
-        } else {
-            for w in word_idx..WORDS_512 {
-                if self.words[w] != 0 {
-                    return true;
-                }
-            }
-        }
-        false
-    }
+/// Lossless widening into `[u64; 32]` (`BitVec2048`).
+#[inline]
+pub fn bitvec512_to_bitvec2048(v: &BitVec512) -> BitVec2048 {
+    let mut out = BitVec2048::zero();
+    out.words[..WORDS_512].copy_from_slice(&v.w);
+    out
 }
 
 /// Canonical `GL(d, GF(2))`-ready subspace of `GF(2)^d` maintained in full Reduced Row Echelon
@@ -481,7 +367,7 @@ impl Subspace512 {
     #[inline]
     pub fn reduce_mod(&self, mut v: BitVec512) -> BitVec512 {
         for (r, &piv) in self.pivots.iter().enumerate() {
-            if v.get_bit(piv) == 1 {
+            if v.get_bit(piv) {
                 v.xor_assign(&self.rows[r]);
             }
         }
@@ -506,7 +392,7 @@ impl Subspace512 {
             _ => return false,
         };
         for row in &mut self.rows {
-            if row.get_bit(new_piv) == 1 {
+            if row.get_bit(new_piv) {
                 row.xor_assign(&rem);
             }
         }
@@ -549,7 +435,7 @@ impl Subspace512 {
             let mut vec = BitVec512::zero();
             vec.set_bit(free_col);
             for (r, &piv) in rref.pivots.iter().enumerate() {
-                if rref.rows[r].get_bit(free_col) == 1 {
+                if rref.rows[r].get_bit(free_col) {
                     vec.set_bit(piv);
                 }
             }
@@ -570,7 +456,7 @@ impl Subspace512 {
             let mut eq = BitVec512::zero();
             let mut nonzero = false;
             for (u, rem) in remainders.iter().enumerate() {
-                if rem.get_bit(col) == 1 {
+                if rem.get_bit(col) {
                     eq.set_bit(u);
                     nonzero = true;
                 }
@@ -584,7 +470,7 @@ impl Subspace512 {
         for coeff in null_vecs {
             let mut comb = BitVec512::zero();
             for u in 0..p {
-                if coeff.get_bit(u) == 1 {
+                if coeff.get_bit(u) {
                     comb.xor_assign(&self.rows[u]);
                 }
             }
@@ -827,7 +713,7 @@ impl BitLie512 {
     #[inline]
     pub fn bracket_vec_basis(&self, u: &BitVec512, k: usize) -> BitVec512 {
         let mut acc = BitVec512::zero();
-        for (w_idx, &word) in u.words.iter().enumerate() {
+        for (w_idx, &word) in u.w.iter().enumerate() {
             let mut rem = word;
             while rem != 0 {
                 let b = rem.trailing_zeros() as usize;
@@ -844,7 +730,7 @@ impl BitLie512 {
     /// Computes `[u, v]` for arbitrary vectors `u, v in GF(2)^d`.
     pub fn bracket_vecs(&self, u: &BitVec512, v: &BitVec512) -> BitVec512 {
         let mut acc = BitVec512::zero();
-        for (w_idx, &word) in v.words.iter().enumerate() {
+        for (w_idx, &word) in v.w.iter().enumerate() {
             let mut rem = word;
             while rem != 0 {
                 let b = rem.trailing_zeros() as usize;
@@ -874,7 +760,7 @@ impl BitLie512 {
         for col in 0..self.d {
             let mut piv = None;
             for r in col..self.d {
-                if lhs[r].get_bit(col) == 1 {
+                if lhs[r].get_bit(col) {
                     piv = Some(r);
                     break;
                 }
@@ -893,7 +779,7 @@ impl BitLie512 {
             let piv_lhs = lhs[col];
             let piv_rhs = rhs[col];
             for r in 0..self.d {
-                if r != col && lhs[r].get_bit(col) == 1 {
+                if r != col && lhs[r].get_bit(col) {
                     lhs[r].xor_assign(&piv_lhs);
                     rhs[r].xor_assign(&piv_rhs);
                 }
@@ -905,7 +791,7 @@ impl BitLie512 {
                 let prod_old = self.bracket_vecs(&new_basis[i], &new_basis[j]);
                 let mut prod_new = BitVec512::zero();
                 for col in 0..self.d {
-                    if prod_old.get_bit(col) == 1 {
+                    if prod_old.get_bit(col) {
                         prod_new.xor_assign(&rhs[col]);
                     }
                 }
@@ -997,7 +883,7 @@ impl BitLie512 {
                 let mut eq = BitVec512::zero();
                 let mut nz = false;
                 for (u, rem) in rem_left.iter().enumerate() {
-                    if rem.get_bit(col) == 1 {
+                    if rem.get_bit(col) {
                         eq.set_bit(u);
                         nz = true;
                     }
@@ -1016,7 +902,7 @@ impl BitLie512 {
                     let mut eq = BitVec512::zero();
                     let mut nz = false;
                     for (u, rem) in rem_right.iter().enumerate() {
-                        if rem.get_bit(col) == 1 {
+                        if rem.get_bit(col) {
                             eq.set_bit(u);
                             nz = true;
                         }
@@ -1032,7 +918,7 @@ impl BitLie512 {
         for coeff in null_vecs {
             let mut comb = BitVec512::zero();
             for u in 0..p {
-                if coeff.get_bit(u) == 1 {
+                if coeff.get_bit(u) {
                     comb.xor_assign(&gamma.rows[u]);
                 }
             }
@@ -1128,7 +1014,7 @@ impl BitLie512 {
         let mut pi_basis = Vec::with_capacity(self.d);
         for i in 0..self.d {
             let mut b = BitVec512::basis(i);
-            if phi.get_bit(i) == 1 {
+            if phi.get_bit(i) {
                 b.xor_assign(x_vec);
             }
             pi_basis.push(b);
@@ -1388,7 +1274,7 @@ impl BitLie512 {
                                 let mut coords = BitVec512::zero();
                                 let mut tmp = prod;
                                 for (r_pos, &piv) in sub_i.pivots.iter().enumerate() {
-                                    if tmp.get_bit(piv) == 1 {
+                                    if tmp.get_bit(piv) {
                                         coords.set_bit(acc_central + r_pos);
                                         tmp.xor_assign(&sub_i.rows[r_pos]);
                                     }
@@ -2060,7 +1946,7 @@ pub fn rref_metabelian_relators(
     for row in &sub.rows {
         let mut terms = Vec::new();
         for idx in 0..total_dim {
-            if row.get_bit(idx) == 1 {
+            if row.get_bit(idx) {
                 terms.push(hall_basis[idx].clone());
             }
         }
@@ -2183,7 +2069,7 @@ pub fn extract_metabelian_relators_from_lie(
         let mut eq = BitVec512::zero();
         let mut nz = false;
         for (h_idx, img) in eval_images.iter().enumerate() {
-            if img.get_bit(col) == 1 {
+            if img.get_bit(col) {
                 eq.set_bit(h_idx);
                 nz = true;
             }
@@ -2198,7 +2084,7 @@ pub fn extract_metabelian_relators_from_lie(
     for nv in null_vecs {
         let mut terms = Vec::new();
         for h_idx in 0..total_hall {
-            if nv.get_bit(h_idx) == 1 {
+            if nv.get_bit(h_idx) {
                 terms.push(hall_basis[h_idx].clone());
             }
         }
@@ -2582,7 +2468,7 @@ pub fn probe_wild_chein_invariance(
     let pack_pair = |u: &BitVec512, v: &BitVec512| -> BitVec512 {
         let mut out = *u;
         for bit in 0..alg.d {
-            if v.get_bit(bit) == 1 {
+            if v.get_bit(bit) {
                 out.set_bit(alg.d + bit);
             }
         }
@@ -2592,10 +2478,10 @@ pub fn probe_wild_chein_invariance(
         let mut u = BitVec512::zero();
         let mut v = BitVec512::zero();
         for bit in 0..alg.d {
-            if uv.get_bit(bit) == 1 {
+            if uv.get_bit(bit) {
                 u.set_bit(bit);
             }
-            if uv.get_bit(alg.d + bit) == 1 {
+            if uv.get_bit(alg.d + bit) {
                 v.set_bit(bit);
             }
         }
@@ -3087,7 +2973,7 @@ pub fn direct_sum_algebras(a: &BitLie512, b: &BitLie512) -> Result<BitLie512, Qu
             let src = b.comm[i * b.d + j];
             let mut shifted = BitVec512::zero();
             for bit in 0..b.d {
-                if src.get_bit(bit) == 1 {
+                if src.get_bit(bit) {
                     shifted.set_bit(a.d + bit);
                 }
             }
@@ -3477,8 +3363,8 @@ mod tests {
         // Verify BitVec2048 bridge, Lemma 4.1 p=2 constant, Lie-to-metabelian relator extraction,
         // and MetabelianLiePoly -> AssocPolyF2 embedding:
         let bv = BitVec512::basis(511);
-        let wide = bv.to_bitvec2048();
-        assert_eq!(BitVec512::from_bitvec2048(&wide), Ok(bv));
+        let wide = bitvec512_to_bitvec2048(&bv);
+        assert_eq!(bitvec512_from_bitvec2048(&wide), Ok(bv));
         assert_eq!(BitLie512::lemma_4_1_lazard_constant_p2(1, 6, 2), 13); // 2*1*6 + 0 + 1 = 13
 
         let heis = build_heisenberg_gf2().expect("heis");
