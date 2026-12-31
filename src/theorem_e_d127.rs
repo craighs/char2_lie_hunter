@@ -1423,8 +1423,8 @@ fn compact_to_bitlie(alg: &crate::carry_cocycle_stacking::CompactLieAlgebra) -> 
     for i in 0..D {
         for j in 0..D {
             let v = &alg.table[i * D + j];
-            let lo = v.words[0] as u128;
-            let hi = v.words[1] as u128;
+            let lo = v.w[0] as u128;
+            let hi = v.w[1] as u128;
             br[i][j] = (lo | (hi << 64)) & MASK127;
         }
     }

@@ -102,57 +102,7 @@ pub const MAXD: usize = 256;
 pub use char2_kernel::bitmat::BitVec256;
 
 /// Exact RREF subspace basis over `GF(2)^d` (`d <= 256`).
-#[derive(Clone, Default)]
-pub struct BitBasis256 {
-    pub piv_cols: Vec<usize>,
-    pub piv_vecs: Vec<BitVec256>,
-}
-
-impl BitBasis256 {
-    pub fn new() -> Self {
-        Self {
-            piv_cols: Vec::new(),
-            piv_vecs: Vec::new(),
-        }
-    }
-
-    #[inline(always)]
-    pub fn rank(&self) -> usize {
-        self.piv_cols.len()
-    }
-
-    #[inline(always)]
-    pub fn reduce(&self, mut v: BitVec256) -> BitVec256 {
-        for r in 0..self.piv_cols.len() {
-            if v.get(self.piv_cols[r]) {
-                v.xor_assign(&self.piv_vecs[r]);
-            }
-        }
-        v
-    }
-
-    pub fn insert(&mut self, v_in: BitVec256) -> bool {
-        let v = self.reduce(v_in);
-        let pc = match v.first_set_bit() {
-            Some(c) => c,
-            None => return false,
-        };
-        for row in &mut self.piv_vecs {
-            if row.get(pc) {
-                row.xor_assign(&v);
-            }
-        }
-        let mut pos = self.piv_cols.len();
-        self.piv_cols.push(pc);
-        self.piv_vecs.push(v);
-        while pos > 0 && self.piv_cols[pos - 1] > pc {
-            self.piv_cols.swap(pos - 1, pos);
-            self.piv_vecs.swap(pos - 1, pos);
-            pos -= 1;
-        }
-        true
-    }
-}
+pub use char2_kernel::bitmat::BitBasis256;
 
 /// Quotient operator echelon basis over `d x d` `GF(2)`-matrices (`<= 8 KB` per basis vector).
 pub struct QuotientOpBasis256 {

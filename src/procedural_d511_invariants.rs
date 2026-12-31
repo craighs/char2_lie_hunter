@@ -177,7 +177,7 @@ impl ProceduralBitLie for ProceduralGaloisF4CarryDiag {
         let base_d = self.base_grid.dim();
         let nw_b = (base_d + 63) >> 6;
         for w in 0..nw_b {
-            let mut bits = base_br.words[w];
+            let mut bits = base_br.w[w];
             while bits != 0 {
                 let b = bits.trailing_zeros() as usize;
                 bits &= bits - 1;
@@ -458,60 +458,7 @@ impl ProceduralBitLie for ProceduralSkryabinH2 {
 /// Full Gauss-Jordan RREF subspace basis over `GF(2)^d` (`d <= 512`), with
 /// pivot columns sorted in strictly ascending order so canonical RREF basis
 /// order matches `carry_cocycle_stacking::LinearBasis512` bit-for-bit.
-#[derive(Clone)]
-struct BitBasis512 {
-    piv_cols: Vec<usize>,
-    piv_vecs: Vec<BitVec512>,
-}
-
-impl BitBasis512 {
-    fn new() -> Self {
-        Self {
-            piv_cols: Vec::new(),
-            piv_vecs: Vec::new(),
-        }
-    }
-
-    #[inline(always)]
-    fn rank(&self) -> usize {
-        self.piv_cols.len()
-    }
-
-    #[inline]
-    fn reduce_quotient(&self, mut v: BitVec512) -> BitVec512 {
-        for r in 0..self.piv_cols.len() {
-            if v.get(self.piv_cols[r]) {
-                v.xor_assign(&self.piv_vecs[r]);
-            }
-        }
-        v
-    }
-
-    #[inline]
-    fn insert(&mut self, mut v: BitVec512) -> bool {
-        for r in 0..self.piv_cols.len() {
-            if v.get(self.piv_cols[r]) {
-                v.xor_assign(&self.piv_vecs[r]);
-            }
-        }
-        let c = match v.first_set_bit() {
-            Some(bit) => bit,
-            None => return false,
-        };
-        for r in 0..self.piv_vecs.len() {
-            if self.piv_vecs[r].get(c) {
-                self.piv_vecs[r].xor_assign(&v);
-            }
-        }
-        let mut pos = self.piv_cols.len();
-        while pos > 0 && self.piv_cols[pos - 1] > c {
-            pos -= 1;
-        }
-        self.piv_cols.insert(pos, c);
-        self.piv_vecs.insert(pos, v);
-        true
-    }
-}
+use char2_kernel::bitmat::BitBasis512;
 
 /// Compressed Sparse Row representation of `[e_x, e_y]` across `0 <= x, y < d`.
 /// For `CarryDiag`, `PG`, `Skryabin`, `Zassenhaus`, and `Contact` at `d = 511`,
@@ -756,7 +703,7 @@ fn transporter_csr(
             let mut red = BitVec512::zero();
             let av = &a_vecs[a];
             for w in 0..nw {
-                let mut bits = av.words[w];
+                let mut bits = av.w[w];
                 while bits != 0 {
                     let bit = bits.trailing_zeros() as usize;
                     bits &= bits - 1;
@@ -834,7 +781,7 @@ fn comm_dim_csr(
             }
             let mut prod = BitVec512::zero();
             for w in 0..nw {
-                let mut bits = bv.words[w];
+                let mut bits = bv.w[w];
                 while bits != 0 {
                     let bit = bits.trailing_zeros() as usize;
                     bits &= bits - 1;
@@ -1376,7 +1323,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
             for j in 0..d {
                 let mut acc = BitVec512::zero();
                 for w in 0..nw_d {
-                    let mut bits = cu_inv[j].words[w];
+                    let mut bits = cu_inv[j].w[w];
                     while bits != 0 {
                         let bit = bits.trailing_zeros() as usize;
                         bits &= bits - 1;
@@ -1402,7 +1349,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                 for b in 0..d {
                     let mut t_br = BitVec512::zero();
                     for w in 0..nw_d {
-                        let mut bits = br.words[w];
+                        let mut bits = br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1604,7 +1551,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     let vw = v >> 6;
                     let vbit = 1u64 << (v & 63);
                     for w in 0..nw_d {
-                        let mut bits = br.words[w];
+                        let mut bits = br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1619,7 +1566,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     let br = csr.col_val[idx];
                     let fp = &fpar[p * nwords..(p + 1) * nwords];
                     for w in 0..nw_d {
-                        let mut bits = br.words[w];
+                        let mut bits = br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1653,7 +1600,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     let vw = v >> 6;
                     let vbit = 1u64 << (v & 63);
                     for w in 0..nw_d {
-                        let mut bits = br.words[w];
+                        let mut bits = br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1668,7 +1615,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     let br = csr.col_val[idx];
                     let fp = &fr[p * nwords..(p + 1) * nwords];
                     for w in 0..nw_d {
-                        let mut bits = br.words[w];
+                        let mut bits = br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1685,7 +1632,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                 if !w_br.is_zero() {
                     let mut c_for = BitVec512::zero();
                     for w in 0..nw_d {
-                        let mut bits = w_br.words[w];
+                        let mut bits = w_br.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1693,7 +1640,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                         }
                     }
                     for w in 0..nw_d {
-                        let mut bits = c_for.words[w];
+                        let mut bits = c_for.w[w];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1777,7 +1724,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     }
                     let mut acc = BitVec512::zero();
                     for w in 0..nw_d {
-                        let mut bits = cj.words[w];
+                        let mut bits = cj.w[w];
                         while bits != 0 {
                             let b = bits.trailing_zeros() as usize;
                             bits &= bits - 1;
@@ -1797,7 +1744,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                 if step == 1 {
                     for (col, cvec) in cur_ic.iter().enumerate().take(d) {
                         for w in 0..nw_d {
-                            let mut bits = cvec.words[w];
+                            let mut bits = cvec.w[w];
                             while bits != 0 {
                                 let b = bits.trailing_zeros() as usize;
                                 bits &= bits - 1;
@@ -1819,7 +1766,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                 let mut c_vec = BitVec512::zero();
                 if any_p {
                     for (b, &sl) in col_to_slot.iter().enumerate().take(d) {
-                        if sl != usize::MAX && ad_inv_comb[sl].dot_parity(&p_bits) != 0 {
+                        if sl != usize::MAX && ad_inv_comb[sl].dot_mod2(&p_bits) != 0 {
                             c_vec.set(b);
                         }
                     }
@@ -1833,7 +1780,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                         rem_j.xor_assign(&csr.ad_apply(j, &c_vec));
                     }
                     for w in 0..nw_d {
-                        let mut bits = rem_j.words[w];
+                        let mut bits = rem_j.w[w];
                         if bits != 0 {
                             rem_nz = true;
                         }
@@ -1901,7 +1848,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
             let diag = r2_uv[u * d + u];
             if !diag.is_zero() {
                 for w in 0..nw_d {
-                    let mut bits = diag.words[w];
+                    let mut bits = diag.w[w];
                     while bits != 0 {
                         let b = bits.trailing_zeros() as usize;
                         bits &= bits - 1;
@@ -1919,13 +1866,13 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     continue;
                 }
                 for w in 0..nw_d {
-                    let mut b1 = r_uv.words[w];
+                    let mut b1 = r_uv.w[w];
                     while b1 != 0 {
                         let b = b1.trailing_zeros() as usize;
                         b1 &= b1 - 1;
                         erows[(w << 6) + b].xor_assign(&r_vu);
                     }
-                    let mut b2 = r_vu.words[w];
+                    let mut b2 = r_vu.w[w];
                     while b2 != 0 {
                         let b = b2.trailing_zeros() as usize;
                         b2 &= b2 - 1;
@@ -1960,7 +1907,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                     diag_wt[i] += 1;
                 }
                 for w in 0..nw_d {
-                    let mut bits = cvec.words[w];
+                    let mut bits = cvec.w[w];
                     while bits != 0 {
                         let b = bits.trailing_zeros() as usize;
                         bits &= bits - 1;
@@ -1979,7 +1926,7 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
             let diag = r1_uv[u * d + u];
             if !diag.is_zero() {
                 for w in 0..nw_d {
-                    let mut bits = diag.words[w];
+                    let mut bits = diag.w[w];
                     while bits != 0 {
                         let b = bits.trailing_zeros() as usize;
                         bits &= bits - 1;
@@ -1998,16 +1945,16 @@ pub fn certify_procedural_bit_lie<L: ProceduralBitLie>(
                 }
                 // Simultaneous q2 off-diagonal parity: bit i is 1 iff (A_i)_{u,v} & (A_i)_{v,u} == 1!
                 for w in 0..8 {
-                    off_q2_bits.words[w] ^= r_uv.words[w] & r_vu.words[w];
+                    off_q2_bits.w[w] ^= r_uv.w[w] & r_vu.w[w];
                 }
                 for w in 0..nw_d {
-                    let mut b1 = r_uv.words[w];
+                    let mut b1 = r_uv.w[w];
                     while b1 != 0 {
                         let b = b1.trailing_zeros() as usize;
                         b1 &= b1 - 1;
                         krows[(w << 6) + b].xor_assign(&r_vu);
                     }
-                    let mut b2 = r_vu.words[w];
+                    let mut b2 = r_vu.w[w];
                     while b2 != 0 {
                         let b = b2.trailing_zeros() as usize;
                         b2 &= b2 - 1;

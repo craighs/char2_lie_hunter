@@ -857,7 +857,7 @@ impl CompactLieAlgebra {
         let mut out = BitVec512::zero();
         let nw = (d + 63) >> 6;
         for wi in 0..nw {
-            let mut bits = v.words[wi];
+            let mut bits = v.w[wi];
             while bits != 0 {
                 let b = bits.trailing_zeros() as usize;
                 let y = (wi << 6) + b;
@@ -876,7 +876,7 @@ impl CompactLieAlgebra {
         let mut acc = BitVec512::zero();
         let nw = (d + 63) >> 6;
         for wi in 0..nw {
-            let mut bits = v.words[wi];
+            let mut bits = v.w[wi];
             while bits != 0 {
                 let b = bits.trailing_zeros() as usize;
                 let j = (wi << 6) + b;
@@ -1090,7 +1090,7 @@ impl CompactLieAlgebra {
                 for b in 0..d {
                     let mut t_br = BitVec512::zero();
                     for wi in 0..nw {
-                        let mut bits = br.words[wi];
+                        let mut bits = br.w[wi];
                         while bits != 0 {
                             let bit = bits.trailing_zeros() as usize;
                             let m = (wi << 6) + bit;
@@ -1168,7 +1168,7 @@ impl CompactLieAlgebra {
             for j in 0..d {
                 let mut trab = 0u8;
                 for u in 0..d {
-                    trab ^= self.table[i * d + u].dot_parity(&c_rows[j * d + u]);
+                    trab ^= self.table[i * d + u].dot_mod2(&c_rows[j * d + u]);
                 }
                 if trab != 0 {
                     krow.set(j);
@@ -1238,7 +1238,7 @@ impl CompactLieAlgebra {
             for j in 0..d {
                 let mut tr2 = 0u8;
                 for u in 0..d {
-                    tr2 ^= r2[i * d + u].dot_parity(&c2[j * d + u]);
+                    tr2 ^= r2[i * d + u].dot_mod2(&c2[j * d + u]);
                 }
                 if tr2 != 0 {
                     erow.set(j);
@@ -1278,7 +1278,7 @@ impl CompactLieAlgebra {
                 let mut acc = BitVec512::zero();
                 let c = &in_cols[j];
                 for wi in 0..nw {
-                    let mut bits = c.words[wi];
+                    let mut bits = c.w[wi];
                     while bits != 0 {
                         let b = bits.trailing_zeros() as usize;
                         let k = (wi << 6) + b;
@@ -1647,7 +1647,7 @@ impl CompactLieAlgebra {
                     for j in (i + 1)..d {
                         let br = self.table[i * d + j];
                         for wi in 0..nw {
-                            let mut bits = br.words[wi];
+                            let mut bits = br.w[wi];
                             while bits != 0 {
                                 let b = bits.trailing_zeros() as usize;
                                 nz_triples.push((i, j, (wi << 6) + b));
@@ -1884,7 +1884,7 @@ pub fn verify_witt_carry_63x63_isomorphism() -> (usize, usize) {
 
     let apply_psi = |v: &BitVec512| -> BitVec512 {
         let mut out = BitVec512::zero();
-        let mut bits = v.words[0];
+        let mut bits = v.w[0];
         while bits != 0 {
             let b = bits.trailing_zeros() as usize;
             if b < 63 {

@@ -76,7 +76,7 @@ impl Alg512 {
         let d = grid.dim();
         let csr = CsrLie512::from_upper_rows(d, |i, j| {
             let v = grid.bracket_basis(i, j);
-            PBitVec512 { w: v.words }
+            PBitVec512 { w: v.w }
         });
         Self {
             name: name.to_string(),

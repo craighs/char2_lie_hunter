@@ -46,77 +46,7 @@ use std::path::Path;
 pub const MAX_DIM: usize = 512;
 pub const LIMBS_512: usize = 8;
 
-#[repr(align(64))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct BitVec512 {
-    pub words: [u64; LIMBS_512],
-}
-
-impl BitVec512 {
-    #[inline(always)]
-    pub const fn zero() -> Self {
-        Self { words: [0u64; LIMBS_512] }
-    }
-
-    #[inline(always)]
-    pub fn is_zero(&self) -> bool {
-        (self.words[0] | self.words[1] | self.words[2] | self.words[3]
-            | self.words[4] | self.words[5] | self.words[6] | self.words[7]) == 0
-    }
-
-    #[inline(always)]
-    pub fn get(&self, idx: usize) -> bool {
-        debug_assert!(idx < MAX_DIM);
-        ((self.words[idx >> 6] >> (idx & 63)) & 1u64) != 0
-    }
-
-    #[inline(always)]
-    pub fn set(&mut self, idx: usize) {
-        debug_assert!(idx < MAX_DIM);
-        self.words[idx >> 6] |= 1u64 << (idx & 63);
-    }
-
-    #[inline(always)]
-    pub fn flip(&mut self, idx: usize) {
-        debug_assert!(idx < MAX_DIM);
-        self.words[idx >> 6] ^= 1u64 << (idx & 63);
-    }
-
-    #[inline(always)]
-    pub fn xor_assign(&mut self, rhs: &Self) {
-        for k in 0..LIMBS_512 {
-            self.words[k] ^= rhs.words[k];
-        }
-    }
-
-    #[inline(always)]
-    pub fn bitor(&self, rhs: &Self) -> Self {
-        let mut out = Self::zero();
-        for k in 0..LIMBS_512 {
-            out.words[k] = self.words[k] | rhs.words[k];
-        }
-        out
-    }
-
-    #[inline(always)]
-    pub fn parity_and(&self, rhs: &Self) -> u8 {
-        let mut acc: u32 = 0;
-        for k in 0..LIMBS_512 {
-            acc ^= (self.words[k] & rhs.words[k]).count_ones();
-        }
-        (acc & 1) as u8
-    }
-
-    #[inline(always)]
-    pub fn first_set_bit(&self) -> Option<usize> {
-        for k in 0..LIMBS_512 {
-            if self.words[k] != 0 {
-                return Some((k << 6) + (self.words[k].trailing_zeros() as usize));
-            }
-        }
-        None
-    }
-}
+pub use char2_kernel::bitmat::BitVec512;
 
 #[derive(Clone, Debug)]
 pub struct Subspace512 {
@@ -475,7 +405,7 @@ impl CsrAdjoint512 {
         let bw = (self.d + 63) >> 6;
         let mut out = BitVec512::zero();
         for w in 0..bw {
-            let mut wd = va.words[w];
+            let mut wd = va.w[w];
             while wd != 0 {
                 let u = (w << 6) + (wd.trailing_zeros() as usize);
                 let part = self.ad_apply(u, vb);
@@ -515,7 +445,7 @@ impl CsrAdjoint512 {
                     let active = mask_i.bitor(&self.nz_mask[j]);
                     let w_start = (j + 1) >> 6;
                     for w in w_start..bw {
-                        let mut mw = active.words[w];
+                        let mut mw = active.w[w];
                         if w == w_start {
                             mw &= !0u64 << ((j + 1) & 63);
                         }
@@ -712,7 +642,7 @@ pub fn commutator_subspace(alg: &LieAlgebra512, a_sub: &Subspace512, b_sub: &Sub
             }
             let mut acc = BitVec512::zero();
             for w in 0..bw {
-                let mut wd = vb.words[w];
+                let mut wd = vb.w[w];
                 while wd != 0 {
                     let v = (w << 6) + (wd.trailing_zeros() as usize);
                     acc.xor_assign(&col_a[v]);
@@ -758,7 +688,7 @@ pub fn transporter_in(
         for a in 0..na {
             let mut acc = BitVec512::zero();
             for w in 0..bw {
-                let mut wd = amb.vecs[a].words[w];
+                let mut wd = amb.vecs[a].w[w];
                 while wd != 0 {
                     let u = (w << 6) + (wd.trailing_zeros() as usize);
                     acc.xor_assign(&col_b[u]);
@@ -868,7 +798,7 @@ pub fn extract_simple_core(alg: &LieAlgebra512, name: &str) -> (LieAlgebra512, u
     let core = LieAlgebra512::from_row_fn(name, qdim, |a, row| {
         ad_a.fill(BitVec512::zero());
         for w in 0..bw {
-            let mut wd = reps[a].words[w];
+            let mut wd = reps[a].w[w];
             while wd != 0 {
                 let u = (w << 6) + (wd.trailing_zeros() as usize);
                 let s = alg.csr.row_ptr[u] as usize;
@@ -886,7 +816,7 @@ pub fn extract_simple_core(alg: &LieAlgebra512, name: &str) -> (LieAlgebra512, u
             }
             let mut acc = BitVec512::zero();
             for w in 0..bw {
-                let mut wd = reps[b].words[w];
+                let mut wd = reps[b].w[w];
                 while wd != 0 {
                     let v = (w << 6) + (wd.trailing_zeros() as usize);
                     acc.xor_assign(&ad_a[v]);
@@ -1140,7 +1070,7 @@ pub fn compute_der_dim(alg: &LieAlgebra512, _z_is_zero: bool) -> usize {
         for (slot, &gx) in gens.iter().enumerate() {
             let br = csr.bracket_ij(x, gx);
             for w in 0..bw {
-                let mut wd = br.words[w];
+                let mut wd = br.w[w];
                 while wd != 0 {
                     let col = (w << 6) + (wd.trailing_zeros() as usize);
                     let vb = slot * d + col;
@@ -1191,7 +1121,7 @@ pub fn compute_der_dim(alg: &LieAlgebra512, _z_is_zero: bool) -> usize {
             let w_br = csr.ad_apply(gens[gi], &u_vec[r]);
             let mut c_u = BitVec512::zero();
             for w in 0..bw {
-                let mut wd = w_br.words[w];
+                let mut wd = w_br.w[w];
                 while wd != 0 {
                     let m = (w << 6) + (wd.trailing_zeros() as usize);
                     c_u.xor_assign(&e_in_u[m]);
@@ -1243,7 +1173,7 @@ pub fn compute_der_dim(alg: &LieAlgebra512, _z_is_zero: bool) -> usize {
                 }
                 let c_u = batch_w_in_u[b_idx];
                 for w in 0..bw {
-                    let mut wd = c_u.words[w];
+                    let mut wd = c_u.w[w];
                     while wd != 0 {
                         let t = (w << 6) + (wd.trailing_zeros() as usize);
                         res.xor_assign(&d_u[t]);
@@ -1360,7 +1290,7 @@ pub fn compute_centroid_and_simplicity(alg: &LieAlgebra512) -> (usize, bool) {
             let mut acc = BitVec512::zero();
             let comb = e_in_node[j];
             for w in 0..bw {
-                let mut wd = comb.words[w];
+                let mut wd = comb.w[w];
                 while wd != 0 {
                     let m = (w << 6) + (wd.trailing_zeros() as usize);
                     acc.xor_assign(&val_u[m]);
@@ -1411,7 +1341,7 @@ pub fn compute_centroid_and_simplicity(alg: &LieAlgebra512) -> (usize, bool) {
                 let mut diff = csr.ad_apply(a, &val_e[b]);
                 let bab = batch_bab[b_idx];
                 for w in 0..bw {
-                    let mut wd = bab.words[w];
+                    let mut wd = bab.w[w];
                     while wd != 0 {
                         let u = (w << 6) + (wd.trailing_zeros() as usize);
                         diff.xor_assign(&val_e[u]);
@@ -1529,7 +1459,7 @@ fn mat_square_512(mat_a: &[BitVec512], d: usize) -> Vec<BitVec512> {
     for i in 0..d {
         let mut acc = BitVec512::zero();
         for w in 0..bw {
-            let mut wd = mat_a[i].words[w];
+            let mut wd = mat_a[i].w[w];
             while wd != 0 {
                 let k = (w << 6) + (wd.trailing_zeros() as usize);
                 if k < d {
@@ -1563,7 +1493,7 @@ fn square_ad_sparse(
         let vr = csr.col_val[idx];
         let mut acc = BitVec512::zero();
         for w in 0..bw {
-            let mut wd = vr.words[w];
+            let mut wd = vr.w[w];
             while wd != 0 {
                 let k = (w << 6) + (wd.trailing_zeros() as usize);
                 if k < d {
@@ -1684,7 +1614,7 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
             let r = csr.col_idx[idx] as usize;
             let val = csr.col_val[idx];
             for w in 0..bw {
-                let mut wd = val.words[w];
+                let mut wd = val.w[w];
                 while wd != 0 {
                     let c = (w << 6) + (wd.trailing_zeros() as usize);
                     ad_i_t[c].set(r);
@@ -1760,7 +1690,7 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
             tile_nz[ti] = !sp_buf.is_empty();
             for &(r, val) in &sp_buf {
                 for w in 0..bw {
-                    let mut wd = val.words[w];
+                    let mut wd = val.w[w];
                     while wd != 0 {
                         let c = (w << 6) + (wd.trailing_zeros() as usize);
                         ad2_t_tile[ti][c].set(r);
@@ -1827,7 +1757,7 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
                 rem_j.xor_assign(&adj_c);
             }
             for w in 0..bw {
-                let mut wd = rem_j.words[w];
+                let mut wd = rem_j.w[w];
                 if wd != 0 {
                     rem_nz = true;
                 }
@@ -6775,7 +6705,7 @@ pub fn run_bglls_indigenous_spot_audit(out_dir: &Path) -> Result<usize, String> 
 
     let witt_16 = build_witt(2, &[2, 1]);
     let witt_sample_br = witt_16.bracket(0, 1);
-    if witt_16.d != 16 || witt_sample_br.words.len() != LIMBS_512 {
+    if witt_16.d != 16 || witt_sample_br.w.len() != LIMBS_512 {
         return Err("Unexpected W(2; 2,1) ambient dimension".to_string());
     }
 

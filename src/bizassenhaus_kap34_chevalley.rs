@@ -1190,7 +1190,7 @@ impl CsrSubquotientBitLie {
         let nw = (self.d + 63) >> 6;
         let mut out = BitVec512::zero();
         for w in 0..nw {
-            let mut bits = a.words[w];
+            let mut bits = a.w[w];
             while bits != 0 {
                 let bit = bits.trailing_zeros() as usize;
                 bits &= bits - 1;
@@ -2001,7 +2001,7 @@ pub fn verify_chevalley_char2_root_isomorphism(
     for j in 0..d {
         let mut acc = BitVec512::zero();
         for w in 0..nw_d {
-            let mut bits = u_inv[j].words[w];
+            let mut bits = u_inv[j].w[w];
             while bits != 0 {
                 let b = bits.trailing_zeros() as usize;
                 bits &= bits - 1;
@@ -2016,7 +2016,7 @@ pub fn verify_chevalley_char2_root_isomorphism(
             let br_d = dn_simp.bracket_basis(i, j);
             let mut lhs = BitVec512::zero();
             for w in 0..nw_d {
-                let mut bits = br_d.words[w];
+                let mut bits = br_d.w[w];
                 while bits != 0 {
                     let b = bits.trailing_zeros() as usize;
                     bits &= bits - 1;

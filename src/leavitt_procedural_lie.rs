@@ -56,136 +56,13 @@
 //!   - Zero external crates (`std` only), zero floats, zero division by 2.
 //! ============================================================================
 
-use std::fmt;
 use std::mem::size_of;
 
 // ============================================================================
 // SECTION 1: BitVec512 - Register-Aligned 512-Bit Vector over GF(2)
 // ============================================================================
 
-#[repr(align(64))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
-pub struct BitVec512 {
-    pub words: [u64; 8],
-}
-
-impl fmt::Debug for BitVec512 {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "BitVec512(wt={}, first={:?})", self.popcount(), self.first_set_bit())
-    }
-}
-
-impl BitVec512 {
-    #[inline(always)]
-    pub const fn zero() -> Self {
-        Self { words: [0u64; 8] }
-    }
-
-    #[inline(always)]
-    pub fn basis(idx: usize) -> Self {
-        debug_assert!(idx < 512);
-        let mut out = Self::zero();
-        out.words[idx >> 6] = 1u64 << (idx & 63);
-        out
-    }
-
-    #[inline(always)]
-    pub fn get(&self, idx: usize) -> bool {
-        debug_assert!(idx < 512);
-        ((self.words[idx >> 6] >> (idx & 63)) & 1u64) != 0
-    }
-
-    #[inline(always)]
-    pub fn set(&mut self, idx: usize) {
-        debug_assert!(idx < 512);
-        self.words[idx >> 6] |= 1u64 << (idx & 63);
-    }
-
-    #[inline(always)]
-    pub fn flip(&mut self, idx: usize) {
-        debug_assert!(idx < 512);
-        self.words[idx >> 6] ^= 1u64 << (idx & 63);
-    }
-
-    #[inline(always)]
-    pub fn is_zero(&self) -> bool {
-        (self.words[0]
-            | self.words[1]
-            | self.words[2]
-            | self.words[3]
-            | self.words[4]
-            | self.words[5]
-            | self.words[6]
-            | self.words[7])
-            == 0
-    }
-
-    #[inline(always)]
-    pub fn xor_assign(&mut self, rhs: &Self) {
-        self.words[0] ^= rhs.words[0];
-        self.words[1] ^= rhs.words[1];
-        self.words[2] ^= rhs.words[2];
-        self.words[3] ^= rhs.words[3];
-        self.words[4] ^= rhs.words[4];
-        self.words[5] ^= rhs.words[5];
-        self.words[6] ^= rhs.words[6];
-        self.words[7] ^= rhs.words[7];
-    }
-
-    #[inline(always)]
-    pub fn xor(&self, rhs: &Self) -> Self {
-        let mut out = *self;
-        out.xor_assign(rhs);
-        out
-    }
-
-    #[inline(always)]
-    pub fn dot_parity(&self, rhs: &Self) -> u8 {
-        let acc = (self.words[0] & rhs.words[0])
-            ^ (self.words[1] & rhs.words[1])
-            ^ (self.words[2] & rhs.words[2])
-            ^ (self.words[3] & rhs.words[3])
-            ^ (self.words[4] & rhs.words[4])
-            ^ (self.words[5] & rhs.words[5])
-            ^ (self.words[6] & rhs.words[6])
-            ^ (self.words[7] & rhs.words[7]);
-        (acc.count_ones() & 1) as u8
-    }
-
-    #[inline(always)]
-    pub fn popcount(&self) -> u32 {
-        self.words[0].count_ones()
-            + self.words[1].count_ones()
-            + self.words[2].count_ones()
-            + self.words[3].count_ones()
-            + self.words[4].count_ones()
-            + self.words[5].count_ones()
-            + self.words[6].count_ones()
-            + self.words[7].count_ones()
-    }
-
-    #[inline(always)]
-    pub fn first_set_bit(&self) -> Option<usize> {
-        for w in 0..8 {
-            let bits = self.words[w];
-            if bits != 0 {
-                return Some((w << 6) + (bits.trailing_zeros() as usize));
-            }
-        }
-        None
-    }
-
-    #[inline(always)]
-    pub fn highest_set_bit(&self) -> Option<usize> {
-        for w in (0..8).rev() {
-            let bits = self.words[w];
-            if bits != 0 {
-                return Some((w << 6) + 63 - (bits.leading_zeros() as usize));
-            }
-        }
-        None
-    }
-}
+pub use char2_kernel::bitmat::BitVec512;
 
 // ============================================================================
 // SECTION 2: Characteristic-2 Artin-Schreier Weyl-Clifford & Leavitt L_2(F_2)
@@ -525,7 +402,7 @@ pub trait ProceduralBitLie {
         let mut acc = BitVec512::zero();
         let n_words = (d + 63) >> 6;
         for w in 0..n_words {
-            let mut bits = v.words[w];
+            let mut bits = v.w[w];
             while bits != 0 {
                 let b = bits.trailing_zeros() as usize;
                 let y = (w << 6) + b;
