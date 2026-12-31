@@ -99,79 +99,7 @@ pub const MAXD: usize = 256;
 // SECTION 1: FIXED-WIDTH 256-BIT BITBOARDS (`BitVec256`), RREF & QUOTIENT BASES
 // ============================================================================
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
-pub struct BitVec256 {
-    pub w: [u64; 4],
-}
-
-impl BitVec256 {
-    #[inline(always)]
-    pub const fn zero() -> Self {
-        Self { w: [0; 4] }
-    }
-
-    #[inline(always)]
-    pub fn unit(bit: usize) -> Self {
-        debug_assert!(bit < MAXD);
-        let mut out = Self::zero();
-        out.w[bit >> 6] = 1u64 << (bit & 63);
-        out
-    }
-
-    #[inline(always)]
-    pub fn is_zero(&self) -> bool {
-        (self.w[0] | self.w[1] | self.w[2] | self.w[3]) == 0
-    }
-
-    #[inline(always)]
-    pub fn get(&self, bit: usize) -> bool {
-        ((self.w[bit >> 6] >> (bit & 63)) & 1) != 0
-    }
-
-    #[inline(always)]
-    pub fn set(&mut self, bit: usize) {
-        self.w[bit >> 6] |= 1u64 << (bit & 63);
-    }
-
-    #[inline(always)]
-    pub fn flip(&mut self, bit: usize) {
-        self.w[bit >> 6] ^= 1u64 << (bit & 63);
-    }
-
-    #[inline(always)]
-    pub fn clear_from(&mut self, start_bit: usize) {
-        for b in start_bit..MAXD {
-            self.w[b >> 6] &= !(1u64 << (b & 63));
-        }
-    }
-
-    #[inline(always)]
-    pub fn xor_assign(&mut self, rhs: &Self) {
-        self.w[0] ^= rhs.w[0];
-        self.w[1] ^= rhs.w[1];
-        self.w[2] ^= rhs.w[2];
-        self.w[3] ^= rhs.w[3];
-    }
-
-    #[inline(always)]
-    pub fn first_set_bit(&self) -> Option<usize> {
-        for i in 0..4 {
-            if self.w[i] != 0 {
-                return Some((i << 6) + (self.w[i].trailing_zeros() as usize));
-            }
-        }
-        None
-    }
-
-    #[inline(always)]
-    pub fn dot_parity(&self, rhs: &Self) -> u8 {
-        let x = (self.w[0] & rhs.w[0])
-            ^ (self.w[1] & rhs.w[1])
-            ^ (self.w[2] & rhs.w[2])
-            ^ (self.w[3] & rhs.w[3]);
-        (x.count_ones() & 1) as u8
-    }
-}
+pub use char2_kernel::bitmat::BitVec256;
 
 /// Exact RREF subspace basis over `GF(2)^d` (`d <= 256`).
 #[derive(Clone, Default)]
@@ -1928,7 +1856,7 @@ fn samuelson_berkowitz(a_col: &[BitVec256], n: usize) -> Vec<u8> {
             }
         }
         for k in 0..r {
-            t_vec[k + 2] = row_mask.dot_parity(&v);
+            t_vec[k + 2] = row_mask.dot_mod2(&v);
             if k + 1 < r {
                 let mut nv = BitVec256::zero();
                 for w in 0..4 {

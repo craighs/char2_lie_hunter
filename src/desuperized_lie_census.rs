@@ -57,53 +57,7 @@ pub use char2_kernel::bitmat::BitVec256;
 pub use char2_kernel::bitmat::BitVec512;
 
 /// Reduced row-echelon basis over `BitVec512` (`<= 512` rows, sorted by pivot column).
-#[derive(Clone)]
-pub struct BitBasis512 {
-    pub piv_cols: Vec<usize>,
-    pub piv_vecs: Vec<BitVec512>,
-}
-
-impl BitBasis512 {
-    pub fn new() -> Self {
-        Self {
-            piv_cols: Vec::new(),
-            piv_vecs: Vec::new(),
-        }
-    }
-
-    #[inline(always)]
-    pub fn rank(&self) -> usize {
-        self.piv_cols.len()
-    }
-
-    #[inline(always)]
-    pub fn reduce(&self, mut v: BitVec512) -> BitVec512 {
-        for r in 0..self.piv_cols.len() {
-            if v.get(self.piv_cols[r]) {
-                v.xor_assign(&self.piv_vecs[r]);
-            }
-        }
-        v
-    }
-
-    pub fn insert(&mut self, v: BitVec512) -> bool {
-        let red = self.reduce(v);
-        let col = match red.first_one() {
-            Some(c) => c,
-            None => return false,
-        };
-        let pos = self.piv_cols.partition_point(|&c| c < col);
-        self.piv_cols.insert(pos, col);
-        self.piv_vecs.insert(pos, red);
-        for idx in 0..pos {
-            if self.piv_vecs[idx].get(col) {
-                let pv = self.piv_vecs[pos];
-                self.piv_vecs[idx].xor_assign(&pv);
-            }
-        }
-        true
-    }
-}
+pub use char2_kernel::bitmat::BitBasis512;
 
 /// Dynamic variable-width `GF(2)` echelon table for homogeneous linear systems.
 pub struct DynPivotTable {

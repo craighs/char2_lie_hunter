@@ -97,63 +97,7 @@ const _: () = assert!(MAX_DIM == WORDS_512 * 64);
 
 pub use char2_kernel::bitmat::BitVec512;
 
-#[derive(Clone)]
-pub struct BitBasis512 {
-    pub rk: usize,
-    pub piv_cols: Vec<usize>,
-    pub piv_vecs: Vec<BitVec512>,
-    pub col_to_row: [i16; MAX_DIM],
-}
-
-impl BitBasis512 {
-    pub fn new() -> Self {
-        Self {
-            rk: 0,
-            piv_cols: Vec::new(),
-            piv_vecs: Vec::new(),
-            col_to_row: [-1i16; MAX_DIM],
-        }
-    }
-
-    #[inline]
-    pub fn reduce(&self, mut v: BitVec512) -> BitVec512 {
-        for r in 0..self.rk {
-            let pc = self.piv_cols[r];
-            if v.get(pc) {
-                v.xor_assign(&self.piv_vecs[r]);
-            }
-        }
-        v
-    }
-
-    #[inline]
-    pub fn insert(&mut self, v: BitVec512) -> bool {
-        let red = self.reduce(v);
-        let pc = match red.first_set_bit() {
-            Some(c) => c,
-            None => return false,
-        };
-        for r in 0..self.rk {
-            if self.piv_vecs[r].get(pc) {
-                let pv = self.piv_vecs[r];
-                let mut upd = pv;
-                upd.xor_assign(&red);
-                self.piv_vecs[r] = upd;
-            }
-        }
-        let mut pos = self.rk;
-        while pos > 0 && self.piv_cols[pos - 1] > pc {
-            pos -= 1;
-        }
-        self.piv_cols.insert(pos, pc);
-        self.piv_vecs.insert(pos, red);
-        self.rk += 1;
-        for r in pos..self.rk {
-            self.col_to_row[self.piv_cols[r]] = r as i16;
-        }
-        true
-    }
-}
+pub use char2_kernel::bitmat::BitBasis512;
 
 pub struct OpBasis512 {
     pub nwords: usize,
