@@ -10,4 +10,5 @@ lto = "fat"
 codegen-units = 1
 
 [dependencies]
+char2-kernel = { path = "/home/stevec/math_monographs/char2_operator_hierarchies/rust/char2-kernel" }
 rayon = "1.10"

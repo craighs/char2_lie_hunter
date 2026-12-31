@@ -90,6 +90,15 @@ impl BitVec512 {
     }
 
     #[inline(always)]
+    pub fn bitor(&self, rhs: &Self) -> Self {
+        let mut out = Self::zero();
+        for k in 0..LIMBS_512 {
+            out.words[k] = self.words[k] | rhs.words[k];
+        }
+        out
+    }
+
+    #[inline(always)]
     pub fn parity_and(&self, rhs: &Self) -> u8 {
         let mut acc: u32 = 0;
         for k in 0..LIMBS_512 {
@@ -325,75 +334,229 @@ impl OpBasis512 {
     }
 }
 
+/// Row-streamed sparse CSR adjoint table for a d-dimensional GF(2) Lie algebra (d <= 512).
+/// Never materializes a dense d x d BitVec512 rank-3 tensor.
 #[derive(Clone, Debug)]
-pub struct LieAlgebra512 {
-    pub name: String,
+pub struct CsrAdjoint512 {
     pub d: usize,
-    pub br: Vec<BitVec512>,
+    pub row_ptr: Vec<u32>,
+    pub col_idx: Vec<u16>,
+    pub col_val: Vec<BitVec512>,
+    pub nz_mask: Vec<BitVec512>,
+    pub alt_errors: usize,
+    pub sym_errors: usize,
+    pub derived_dim: usize,
 }
 
-impl LieAlgebra512 {
-    pub fn new(name: &str, d: usize) -> Self {
+impl CsrAdjoint512 {
+    /// Streams one row `x in 0..d` at a time via `fill_row(x, &mut row_buf[..d])`,
+    /// keeping working memory O(d) (<= 32 KiB) instead of O(d^2 * 64 B).
+    pub fn from_row_fn<F>(d: usize, mut fill_row: F) -> Self
+    where
+        F: FnMut(usize, &mut [BitVec512]),
+    {
         assert!(d <= MAX_DIM);
-        let sz = if d > 0 { d * d } else { 1 };
-        let br: Vec<BitVec512> = vec![BitVec512::zero(); sz];
-        Self { name: name.to_string(), d, br }
-    }
+        let mut row_ptr: Vec<u32> = Vec::with_capacity(d + 1);
+        let mut col_idx: Vec<u16> = Vec::new();
+        let mut col_val: Vec<BitVec512> = Vec::new();
+        let mut nz_mask: Vec<BitVec512> = vec![BitVec512::zero(); d];
+        let mut row_buf: Vec<BitVec512> = vec![BitVec512::zero(); d];
+        let mut der_basis = Subspace512::new();
+        let mut alt_errors: usize = 0;
 
-    #[inline(always)]
-    pub fn bracket(&self, i: usize, j: usize) -> BitVec512 {
-        self.br[i * self.d + j]
-    }
+        row_ptr.push(0);
+        for x in 0..d {
+            row_buf.fill(BitVec512::zero());
+            fill_row(x, &mut row_buf[..d]);
+            if !row_buf[x].is_zero() {
+                alt_errors += 1;
+            }
+            let mut mask_x = BitVec512::zero();
+            for y in 0..d {
+                let val = row_buf[y];
+                if !val.is_zero() {
+                    col_idx.push(y as u16);
+                    col_val.push(val);
+                    mask_x.set(y);
+                    if x < y {
+                        der_basis.insert(val);
+                    }
+                }
+            }
+            nz_mask[x] = mask_x;
+            row_ptr.push(col_idx.len() as u32);
+        }
 
-    #[inline(always)]
-    pub fn set_sym(&mut self, i: usize, j: usize, v: BitVec512) {
-        if i != j {
-            self.br[i * self.d + j] = v;
-            self.br[j * self.d + i] = v;
+        let csr_tmp = Self {
+            d,
+            row_ptr,
+            col_idx,
+            col_val,
+            nz_mask,
+            alt_errors,
+            sym_errors: 0,
+            derived_dim: der_basis.dim(),
+        };
+
+        let mut sym_errors: usize = 0;
+        for x in 0..d {
+            let s = csr_tmp.row_ptr[x] as usize;
+            let e = csr_tmp.row_ptr[x + 1] as usize;
+            for idx in s..e {
+                let y = csr_tmp.col_idx[idx] as usize;
+                if x < y && csr_tmp.col_val[idx] != csr_tmp.bracket_ij(y, x) {
+                    sym_errors += 1;
+                } else if y < x && !csr_tmp.nz_mask[y].get(x) {
+                    sym_errors += 1;
+                }
+            }
+        }
+
+        Self {
+            sym_errors,
+            ..csr_tmp
         }
     }
 
+    #[inline(always)]
+    pub fn unpack_row(&self, x: usize, out: &mut [BitVec512]) {
+        out[..self.d].fill(BitVec512::zero());
+        let s = self.row_ptr[x] as usize;
+        let e = self.row_ptr[x + 1] as usize;
+        for idx in s..e {
+            out[self.col_idx[idx] as usize] = self.col_val[idx];
+        }
+    }
+
+    #[inline(always)]
+    pub fn bracket_ij(&self, i: usize, j: usize) -> BitVec512 {
+        if !self.nz_mask[i].get(j) {
+            return BitVec512::zero();
+        }
+        let s = self.row_ptr[i] as usize;
+        let e = self.row_ptr[i + 1] as usize;
+        let tgt = j as u16;
+        if let Ok(rel) = self.col_idx[s..e].binary_search(&tgt) {
+            self.col_val[s + rel]
+        } else {
+            BitVec512::zero()
+        }
+    }
+
+    #[inline(always)]
+    pub fn ad_apply(&self, x: usize, v: &BitVec512) -> BitVec512 {
+        let mut out = BitVec512::zero();
+        let s = self.row_ptr[x] as usize;
+        let e = self.row_ptr[x + 1] as usize;
+        for idx in s..e {
+            let y = self.col_idx[idx] as usize;
+            if v.get(y) {
+                out.xor_assign(&self.col_val[idx]);
+            }
+        }
+        out
+    }
+
+    #[inline(always)]
+    pub fn ad_dual_apply(&self, x: usize, f: &BitVec512) -> BitVec512 {
+        let mut out = BitVec512::zero();
+        let s = self.row_ptr[x] as usize;
+        let e = self.row_ptr[x + 1] as usize;
+        for idx in s..e {
+            if f.parity_and(&self.col_val[idx]) != 0 {
+                out.set(self.col_idx[idx] as usize);
+            }
+        }
+        out
+    }
+
+    #[inline(always)]
+    pub fn bracket_vecs(&self, va: &BitVec512, vb: &BitVec512) -> BitVec512 {
+        let bw = (self.d + 63) >> 6;
+        let mut out = BitVec512::zero();
+        for w in 0..bw {
+            let mut wd = va.words[w];
+            while wd != 0 {
+                let u = (w << 6) + (wd.trailing_zeros() as usize);
+                let part = self.ad_apply(u, vb);
+                out.xor_assign(&part);
+                wd &= wd - 1;
+            }
+        }
+        out
+    }
+
+    /// Exact binom(d, 3) Jacobi audit returning `(error_count, triples_checked)`.
     pub fn jacobi_error_count(&self) -> (u64, u64) {
         let d = self.d;
-        let bw = (d + 63) >> 6;
         let triples: u64 = if d >= 3 {
             ((d as u64) * ((d - 1) as u64) * ((d - 2) as u64)) / 6
         } else {
             0
         };
-        let mut errs: u64 = 0;
+        let mut errs: u64 = self.alt_errors as u64;
+        if d < 3 {
+            return (errs, triples);
+        }
+        let bw = (d + 63) >> 6;
+        let mut row_i: Vec<BitVec512> = vec![BitVec512::zero(); d];
+        let mut row_j: Vec<BitVec512> = vec![BitVec512::zero(); d];
+
         for i in 0..d {
-            if !self.br[i * d + i].is_zero() {
-                errs += 1;
-            }
+            self.unpack_row(i, &mut row_i);
+            let mask_i = self.nz_mask[i];
             for j in (i + 1)..d {
-                let bij = self.br[i * d + j];
-                for k in (j + 1)..d {
-                    let bjk = self.br[j * d + k];
-                    let bki = self.br[i * d + k];
-                    let mut s = BitVec512::zero();
-                    for w in 0..bw {
-                        let mut wd = bjk.words[w];
-                        while wd != 0 {
-                            let idx = (w << 6) + (wd.trailing_zeros() as usize);
-                            s.xor_assign(&self.br[i * d + idx]);
-                            wd &= wd - 1;
+                if j + 1 >= d {
+                    continue;
+                }
+                self.unpack_row(j, &mut row_j);
+                let bij = row_i[j];
+                if bij.is_zero() {
+                    let active = mask_i.bitor(&self.nz_mask[j]);
+                    let w_start = (j + 1) >> 6;
+                    for w in w_start..bw {
+                        let mut mw = active.words[w];
+                        if w == w_start {
+                            mw &= !0u64 << ((j + 1) & 63);
                         }
-                        wd = bki.words[w];
-                        while wd != 0 {
-                            let idx = (w << 6) + (wd.trailing_zeros() as usize);
-                            s.xor_assign(&self.br[j * d + idx]);
-                            wd &= wd - 1;
-                        }
-                        wd = bij.words[w];
-                        while wd != 0 {
-                            let idx = (w << 6) + (wd.trailing_zeros() as usize);
-                            s.xor_assign(&self.br[k * d + idx]);
-                            wd &= wd - 1;
+                        while mw != 0 {
+                            let k = (w << 6) + (mw.trailing_zeros() as usize);
+                            mw &= mw - 1;
+                            if k >= d {
+                                break;
+                            }
+                            let bjk = row_j[k];
+                            let bki = row_i[k];
+                            let mut s = if bjk.is_zero() {
+                                BitVec512::zero()
+                            } else {
+                                self.ad_apply(i, &bjk)
+                            };
+                            if !bki.is_zero() {
+                                let t2 = self.ad_apply(j, &bki);
+                                s.xor_assign(&t2);
+                            }
+                            if !s.is_zero() {
+                                errs += 1;
+                            }
                         }
                     }
-                    if !s.is_zero() {
-                        errs += 1;
+                } else {
+                    for k in (j + 1)..d {
+                        let mut s = self.ad_apply(k, &bij);
+                        let bjk = row_j[k];
+                        if !bjk.is_zero() {
+                            let t2 = self.ad_apply(i, &bjk);
+                            s.xor_assign(&t2);
+                        }
+                        let bki = row_i[k];
+                        if !bki.is_zero() {
+                            let t3 = self.ad_apply(j, &bki);
+                            s.xor_assign(&t3);
+                        }
+                        if !s.is_zero() {
+                            errs += 1;
+                        }
                     }
                 }
             }
@@ -401,6 +564,85 @@ impl LieAlgebra512 {
         (errs, triples)
     }
 }
+
+#[derive(Clone, Debug)]
+pub struct LieAlgebra512 {
+    pub name: String,
+    pub d: usize,
+    pub csr: CsrAdjoint512,
+}
+
+impl LieAlgebra512 {
+    pub fn from_row_fn<F>(name: &str, d: usize, fill_row: F) -> Self
+    where
+        F: FnMut(usize, &mut [BitVec512]),
+    {
+        assert!(d <= MAX_DIM);
+        let csr = CsrAdjoint512::from_row_fn(d, fill_row);
+        Self { name: name.to_string(), d, csr }
+    }
+
+    #[inline(always)]
+    pub fn bracket(&self, i: usize, j: usize) -> BitVec512 {
+        self.csr.bracket_ij(i, j)
+    }
+
+    pub fn jacobi_error_count(&self) -> (u64, u64) {
+        self.csr.jacobi_error_count()
+    }
+}
+
+/// Sparse row-list accumulator for building a LieAlgebra512 without ever
+/// allocating a dense d^2 * 64 B bracket table (keeps RSS < 2 MiB at d <= 512).
+struct SparseLieBuilder512 {
+    name: String,
+    d: usize,
+    rows: Vec<Vec<(u16, BitVec512)>>,
+}
+
+impl SparseLieBuilder512 {
+    fn new(name: &str, d: usize) -> Self {
+        assert!(d <= MAX_DIM);
+        Self {
+            name: name.to_string(),
+            d,
+            rows: vec![Vec::new(); d],
+        }
+    }
+
+    #[inline]
+    fn set_one(&mut self, i: usize, j: usize, v: BitVec512) {
+        let j16 = j as u16;
+        if let Some(pos) = self.rows[i].iter().position(|&(c, _)| c == j16) {
+            if v.is_zero() {
+                self.rows[i].swap_remove(pos);
+            } else {
+                self.rows[i][pos].1 = v;
+            }
+        } else if !v.is_zero() {
+            self.rows[i].push((j16, v));
+        }
+    }
+
+    #[inline]
+    fn set_sym(&mut self, i: usize, j: usize, v: BitVec512) {
+        if i == j {
+            return;
+        }
+        self.set_one(i, j, v);
+        self.set_one(j, i, v);
+    }
+
+    fn into_lie_algebra(self) -> LieAlgebra512 {
+        let rows = self.rows;
+        LieAlgebra512::from_row_fn(&self.name, self.d, |x, row_buf| {
+            for &(y, val) in &rows[x] {
+                row_buf[y as usize] = val;
+            }
+        })
+    }
+}
+
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Inv27Signature {
@@ -455,20 +697,31 @@ pub fn nullspace_512(eqs: &[BitVec512], ncols: usize) -> Subspace512 {
 pub fn commutator_subspace(alg: &LieAlgebra512, a_sub: &Subspace512, b_sub: &Subspace512) -> Subspace512 {
     let mut out = Subspace512::new();
     let d = alg.d;
+    let bw = (d + 63) >> 6;
+    let mut col_a: Vec<BitVec512> = vec![BitVec512::zero(); d];
     for va in &a_sub.vecs {
+        if out.dim() >= d {
+            break;
+        }
+        for y in 0..d {
+            col_a[y] = alg.csr.ad_apply(y, va);
+        }
         for vb in &b_sub.vecs {
+            if out.dim() >= d {
+                break;
+            }
             let mut acc = BitVec512::zero();
-            for u in 0..d {
-                if !va.get(u) {
-                    continue;
-                }
-                for v in 0..d {
-                    if vb.get(v) {
-                        acc.xor_assign(&alg.br[u * d + v]);
-                    }
+            for w in 0..bw {
+                let mut wd = vb.words[w];
+                while wd != 0 {
+                    let v = (w << 6) + (wd.trailing_zeros() as usize);
+                    acc.xor_assign(&col_a[v]);
+                    wd &= wd - 1;
                 }
             }
-            out.insert(acc);
+            if !acc.is_zero() {
+                out.insert(acc);
+            }
         }
     }
     out
@@ -481,47 +734,71 @@ pub fn transporter_in(
     dest: &Subspace512,
 ) -> Subspace512 {
     let d = alg.d;
-    if amb.dim() == 0 {
+    let na = amb.dim();
+    if na == 0 {
         return Subspace512::new();
     }
-    let mut eqs: Vec<BitVec512> = Vec::with_capacity(target.dim() * d + 1);
-    let mut imgs: Vec<BitVec512> = vec![BitVec512::zero(); amb.dim()];
+    let bw = (d + 63) >> 6;
+    let mut rref = Subspace512::new();
+    let mut col_b: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut imgs: Vec<BitVec512> = vec![BitVec512::zero(); na];
     for b in 0..target.dim() {
-        for a in 0..amb.dim() {
+        if rref.dim() >= na {
+            break;
+        }
+        for u in 0..d {
+            let raw = alg.csr.ad_apply(u, &target.vecs[b]);
+            col_b[u] = if raw.is_zero() {
+                BitVec512::zero()
+            } else {
+                dest.reduce(raw)
+            };
+        }
+        let mut any = false;
+        for a in 0..na {
             let mut acc = BitVec512::zero();
-            for u in 0..d {
-                if !amb.vecs[a].get(u) {
-                    continue;
+            for w in 0..bw {
+                let mut wd = amb.vecs[a].words[w];
+                while wd != 0 {
+                    let u = (w << 6) + (wd.trailing_zeros() as usize);
+                    acc.xor_assign(&col_b[u]);
+                    wd &= wd - 1;
                 }
-                for v in 0..d {
-                    if target.vecs[b].get(v) {
-                        acc.xor_assign(&alg.br[u * d + v]);
+            }
+            if !acc.is_zero() {
+                any = true;
+            }
+            imgs[a] = acc;
+        }
+        if any {
+            for col in 0..d {
+                let mut row = BitVec512::zero();
+                let mut nz = false;
+                for a in 0..na {
+                    if imgs[a].get(col) {
+                        row.set(a);
+                        nz = true;
                     }
                 }
-            }
-            imgs[a] = dest.reduce(acc);
-        }
-        for col in 0..d {
-            let mut row = BitVec512::zero();
-            let mut nz = false;
-            for a in 0..amb.dim() {
-                if imgs[a].get(col) {
-                    row.set(a);
-                    nz = true;
+                if nz {
+                    rref.insert(row);
                 }
-            }
-            if nz {
-                eqs.push(row);
             }
         }
     }
-    let kc = nullspace_512(&eqs, amb.dim());
+    let mut is_piv: Vec<bool> = vec![false; na];
+    for &p in &rref.piv {
+        is_piv[p] = true;
+    }
     let mut out = Subspace512::new();
-    for kv in &kc.vecs {
-        let mut v = BitVec512::zero();
-        for a in 0..amb.dim() {
-            if kv.get(a) {
-                v.xor_assign(&amb.vecs[a]);
+    for c in 0..na {
+        if is_piv[c] {
+            continue;
+        }
+        let mut v = amb.vecs[c];
+        for i in 0..rref.dim() {
+            if rref.vecs[i].get(c) {
+                v.xor_assign(&amb.vecs[rref.piv[i]]);
             }
         }
         out.insert(v);
@@ -531,12 +808,14 @@ pub fn transporter_in(
 
 pub fn extract_simple_core(alg: &LieAlgebra512, name: &str) -> (LieAlgebra512, usize, usize) {
     let d = alg.d;
+    let bw = (d + 63) >> 6;
     let mut der = Subspace512::new();
     for i in 0..d {
-        for j in (i + 1)..d {
-            let b = alg.br[i * d + j];
-            if !b.is_zero() {
-                der.insert(b);
+        let s = alg.csr.row_ptr[i] as usize;
+        let e = alg.csr.row_ptr[i + 1] as usize;
+        for idx in s..e {
+            if (alg.csr.col_idx[idx] as usize) > i {
+                der.insert(alg.csr.col_val[idx]);
             }
         }
     }
@@ -585,30 +864,51 @@ pub fn extract_simple_core(alg: &LieAlgebra512, name: &str) -> (LieAlgebra512, u
         ebasis[i] = v;
         comb[i] = c;
     }
-    let mut core = LieAlgebra512::new(name, qdim);
-    for a in 0..qdim {
-        for b in (a + 1)..qdim {
-            let mut acc = BitVec512::zero();
-            for u in 0..d {
-                if !reps[a].get(u) {
-                    continue;
+    let mut ad_a: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let core = LieAlgebra512::from_row_fn(name, qdim, |a, row| {
+        ad_a.fill(BitVec512::zero());
+        for w in 0..bw {
+            let mut wd = reps[a].words[w];
+            while wd != 0 {
+                let u = (w << 6) + (wd.trailing_zeros() as usize);
+                let s = alg.csr.row_ptr[u] as usize;
+                let e = alg.csr.row_ptr[u + 1] as usize;
+                for idx in s..e {
+                    let v = alg.csr.col_idx[idx] as usize;
+                    ad_a[v].xor_assign(&alg.csr.col_val[idx]);
                 }
-                for v in 0..d {
-                    if reps[b].get(v) {
-                        acc.xor_assign(&alg.br[u * d + v]);
-                    }
+                wd &= wd - 1;
+            }
+        }
+        for b in 0..qdim {
+            if b == a {
+                continue;
+            }
+            let mut acc = BitVec512::zero();
+            for w in 0..bw {
+                let mut wd = reps[b].words[w];
+                while wd != 0 {
+                    let v = (w << 6) + (wd.trailing_zeros() as usize);
+                    acc.xor_assign(&ad_a[v]);
+                    wd &= wd - 1;
                 }
             }
+            if acc.is_zero() {
+                continue;
+            }
             let red = z_sub.reduce(acc);
+            if red.is_zero() {
+                continue;
+            }
             let mut coord = BitVec512::zero();
             for j in 0..qdim {
                 if red.get(piv_cols[j]) {
                     coord.xor_assign(&comb[j]);
                 }
             }
-            core.set_sym(a, b, coord);
+            row[b] = coord;
         }
-    }
+    });
     (core, d1, z_dim)
 }
 
@@ -629,21 +929,12 @@ pub fn check_ideal_closure(alg: &LieAlgebra512, seed: BitVec512, dual: bool) -> 
             if sub.dim() >= d {
                 break;
             }
-            let mut img = BitVec512::zero();
-            if !dual {
-                for u in 0..d {
-                    if cur.get(u) {
-                        img.xor_assign(&alg.br[i * d + u]);
-                    }
-                }
+            let img = if !dual {
+                alg.csr.ad_apply(i, &cur)
             } else {
-                for u in 0..d {
-                    if cur.parity_and(&alg.br[i * d + u]) != 0 {
-                        img.set(u);
-                    }
-                }
-            }
-            if sub.insert(img) {
+                alg.csr.ad_dual_apply(i, &cur)
+            };
+            if !img.is_zero() && sub.insert(img) {
                 queue.push(img);
             }
         }
@@ -678,123 +969,93 @@ fn pick_next_generator_seed(reach: &mut Subspace512, d: usize) -> usize {
     unreachable!("Reachable subspace had dim < d")
 }
 
-pub fn compute_der_dim(alg: &LieAlgebra512, z_is_zero: bool) -> usize {
-    let d = alg.d;
+fn find_minimal_generators(csr: &CsrAdjoint512) -> Vec<usize> {
+    let d = csr.d;
     if d == 0 {
-        return 0;
+        return Vec::new();
     }
     let mut reach = Subspace512::new();
-    let mut u_vec: Vec<BitVec512> = Vec::with_capacity(d);
-    let mut is_gen: Vec<bool> = Vec::with_capacity(d);
-    let mut gen_id: Vec<usize> = Vec::with_capacity(d);
-    let mut pa: Vec<usize> = Vec::with_capacity(d);
-    let mut pb: Vec<usize> = Vec::with_capacity(d);
-    let mut gen_orig: Vec<usize> = Vec::new();
+    let mut queue: Vec<BitVec512> = Vec::with_capacity(d);
+    let mut gens: Vec<usize> = Vec::new();
 
-    while u_vec.len() < d {
+    while reach.dim() < d {
         let fs = pick_next_generator_seed(&mut reach, d);
+        gens.push(fs);
+        let cur_start = queue.len();
         let mut gv = BitVec512::zero();
         gv.set(fs);
-        let gid = gen_orig.len();
-        gen_orig.push(fs);
-        u_vec.push(gv);
-        is_gen.push(true);
-        gen_id.push(gid);
-        pa.push(0);
-        pb.push(0);
-
-        let mut ch = true;
-        while ch && u_vec.len() < d {
-            ch = false;
-            let cur_len = u_vec.len();
-            for a in 0..cur_len {
-                if u_vec.len() >= d {
+        queue.push(gv);
+        for pi in 0..cur_start {
+            if reach.dim() >= d {
+                break;
+            }
+            let img = csr.ad_apply(fs, &queue[pi]);
+            if !img.is_zero() && reach.insert(img) {
+                queue.push(img);
+            }
+        }
+        let mut qh = cur_start;
+        while qh < queue.len() && reach.dim() < d {
+            let cur = queue[qh];
+            qh += 1;
+            for &gx in &gens {
+                if reach.dim() >= d {
                     break;
                 }
-                for b in (a + 1)..cur_len {
-                    if u_vec.len() >= d {
-                        break;
-                    }
-                    let mut cand = BitVec512::zero();
-                    for x in 0..d {
-                        if !u_vec[a].get(x) {
-                            continue;
-                        }
-                        for y in 0..d {
-                            if u_vec[b].get(y) {
-                                cand.xor_assign(&alg.br[x * d + y]);
-                            }
-                        }
-                    }
-                    if reach.insert(cand) {
-                        u_vec.push(cand);
-                        is_gen.push(false);
-                        gen_id.push(0);
-                        pa.push(a);
-                        pb.push(b);
-                        ch = true;
-                    }
+                let img = csr.ad_apply(gx, &cur);
+                if !img.is_zero() && reach.insert(img) {
+                    queue.push(img);
                 }
             }
         }
     }
 
-    let n_gen = gen_orig.len();
-    let nvars = n_gen * d;
-    let nw = (nvars + 63) >> 6;
-    let mut u_expr: Vec<u64> = vec![0u64; d * d * nw];
-    for k in 0..d {
-        if is_gen[k] {
-            let g = gen_id[k];
-            for col in 0..d {
-                let vb = g * d + col;
-                u_expr[(k * d + col) * nw + (vb >> 6)] = 1u64 << (vb & 63);
+    let mut idx = gens.len();
+    while idx > 0 && gens.len() > 2 {
+        idx -= 1;
+        let mut trial: Vec<usize> = Vec::with_capacity(gens.len() - 1);
+        for (k, &v) in gens.iter().enumerate() {
+            if k != idx {
+                trial.push(v);
             }
-        } else {
-            let a = pa[k];
-            let b = pb[k];
-            for m in 0..d {
-                let mut mb = BitVec512::zero();
-                let mut am = BitVec512::zero();
-                for y in 0..d {
-                    if u_vec[b].get(y) {
-                        mb.xor_assign(&alg.br[m * d + y]);
-                    }
-                    if u_vec[a].get(y) {
-                        am.xor_assign(&alg.br[y * d + m]);
-                    }
+        }
+        let mut t_reach = Subspace512::new();
+        let mut t_q: Vec<BitVec512> = Vec::with_capacity(d);
+        for &g0 in &trial {
+            let mut gv = BitVec512::zero();
+            gv.set(g0);
+            if t_reach.insert(gv) {
+                t_q.push(gv);
+            }
+        }
+        let mut qh: usize = 0;
+        while qh < t_q.len() && t_reach.dim() < d {
+            let cur = t_q[qh];
+            qh += 1;
+            for &gx in &trial {
+                if t_reach.dim() >= d {
+                    break;
                 }
-                let dam: Vec<u64> = u_expr[(a * d + m) * nw..(a * d + m + 1) * nw].to_vec();
-                let dbm: Vec<u64> = u_expr[(b * d + m) * nw..(b * d + m + 1) * nw].to_vec();
-                for w in 0..LIMBS_512 {
-                    let mut wd = mb.words[w];
-                    while wd != 0 {
-                        let col = (w << 6) + (wd.trailing_zeros() as usize);
-                        let base = (k * d + col) * nw;
-                        for q in 0..nw {
-                            u_expr[base + q] ^= dam[q];
-                        }
-                        wd &= wd - 1;
-                    }
-                    wd = am.words[w];
-                    while wd != 0 {
-                        let col = (w << 6) + (wd.trailing_zeros() as usize);
-                        let base = (k * d + col) * nw;
-                        for q in 0..nw {
-                            u_expr[base + q] ^= dbm[q];
-                        }
-                        wd &= wd - 1;
-                    }
+                let img = csr.ad_apply(gx, &cur);
+                if !img.is_zero() && t_reach.insert(img) {
+                    t_q.push(img);
                 }
             }
         }
+        if t_reach.dim() == d {
+            gens = trial;
+        }
     }
+    gens
+}
 
+fn invert_full_basis_512(vecs: &[BitVec512]) -> Vec<BitVec512> {
+    let d = vecs.len();
     let mut piv: Vec<usize> = vec![0; d];
     let mut eb: Vec<BitVec512> = vec![BitVec512::zero(); d];
     let mut cb: Vec<BitVec512> = vec![BitVec512::zero(); d];
     for k in 0..d {
-        let mut v = u_vec[k];
+        let mut v = vecs[k];
         let mut c = BitVec512::zero();
         c.set(k);
         for j in 0..k {
@@ -803,7 +1064,7 @@ pub fn compute_der_dim(alg: &LieAlgebra512, z_is_zero: bool) -> usize {
                 c.xor_assign(&cb[j]);
             }
         }
-        let p = v.first_set_bit().expect("Generator tree must span d");
+        let p = v.first_set_bit().expect("Basis must span d");
         for j in 0..k {
             if eb[j].get(p) {
                 let vj = v;
@@ -816,127 +1077,235 @@ pub fn compute_der_dim(alg: &LieAlgebra512, z_is_zero: bool) -> usize {
         eb[k] = v;
         cb[k] = c;
     }
-
-    let mut s_expr: Vec<u64> = vec![0u64; d * d * nw];
+    let mut inv: Vec<BitVec512> = vec![BitVec512::zero(); d];
     for k in 0..d {
-        let j = piv[k];
-        for m in 0..d {
-            if !cb[k].get(m) {
-                continue;
-            }
-            for col in 0..d {
-                let dst = (j * d + col) * nw;
-                let src = (m * d + col) * nw;
-                for q in 0..nw {
-                    s_expr[dst + q] ^= u_expr[src + q];
-                }
-            }
+        inv[piv[k]] = cb[k];
+    }
+    inv
+}
+
+pub fn compute_der_dim(alg: &LieAlgebra512, _z_is_zero: bool) -> usize {
+    let d = alg.d;
+    if d == 0 {
+        return 0;
+    }
+    let csr = &alg.csr;
+    let bw = (d + 63) >> 6;
+    let gens = find_minimal_generators(csr);
+    let n_gen = gens.len();
+    let nvars = n_gen * d;
+    let nw = (nvars + 63) >> 6;
+
+    let mut gsub = Subspace512::new();
+    let mut u_vec: Vec<BitVec512> = Vec::with_capacity(d);
+    let mut is_gen: Vec<bool> = Vec::with_capacity(d);
+    let mut op_slot: Vec<usize> = Vec::with_capacity(d);
+    let mut parent: Vec<usize> = Vec::with_capacity(d);
+
+    for (slot, &gx) in gens.iter().enumerate() {
+        let mut gv = BitVec512::zero();
+        gv.set(gx);
+        if gsub.insert(gv) {
+            u_vec.push(gv);
+            is_gen.push(true);
+            op_slot.push(slot);
+            parent.push(0);
         }
     }
+    let mut qh: usize = 0;
+    while qh < u_vec.len() && u_vec.len() < d {
+        let u = u_vec[qh];
+        for (slot, &gx) in gens.iter().enumerate() {
+            if u_vec.len() >= d {
+                break;
+            }
+            let pr = csr.ad_apply(gx, &u);
+            if !pr.is_zero() && gsub.insert(pr) {
+                u_vec.push(pr);
+                is_gen.push(false);
+                op_slot.push(slot);
+                parent.push(qh);
+            }
+        }
+        qh += 1;
+    }
+    assert_eq!(u_vec.len(), d);
+    let e_in_u = invert_full_basis_512(&u_vec);
 
-    let mut adj_pairs: Vec<Vec<(usize, usize)>> = vec![Vec::new(); d];
+    // Quotient out Inn(g) <= Der(g) first so kernel search shrinks immediately to Out(g).
+    let mut inn_sub = DynSubspaceGF2::new(nvars);
+    let mut inn_row: Vec<u64> = vec![0u64; nw];
     for x in 0..d {
-        for m in 0..d {
-            let bxm = alg.br[x * d + m];
-            for w in 0..LIMBS_512 {
-                let mut wd = bxm.words[w];
+        inn_row.fill(0);
+        for (slot, &gx) in gens.iter().enumerate() {
+            let br = csr.bracket_ij(x, gx);
+            for w in 0..bw {
+                let mut wd = br.words[w];
                 while wd != 0 {
                     let col = (w << 6) + (wd.trailing_zeros() as usize);
-                    adj_pairs[x].push((m, col));
+                    let vb = slot * d + col;
+                    inn_row[vb >> 6] |= 1u64 << (vb & 63);
                     wd &= wd - 1;
                 }
             }
         }
+        inn_sub.insert(&inn_row);
+    }
+    let r_inn = inn_sub.rows.len();
+    let mut is_inn_piv: Vec<bool> = vec![false; nvars];
+    for &p in &inn_sub.piv {
+        is_inn_piv[p] = true;
+    }
+    let mut k_basis: Vec<Vec<u64>> = Vec::with_capacity(nvars - r_inn);
+    for vb in 0..nvars {
+        if !is_inn_piv[vb] {
+            let mut v: Vec<u64> = vec![0u64; nw];
+            v[vb >> 6] = 1u64 << (vb & 63);
+            k_basis.push(v);
+        }
+    }
+    drop(inn_sub);
+
+    let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(n_gen * d);
+    for r in 0..d {
+        for gi in 0..n_gen {
+            if !(is_gen[r] && op_slot[r] == gi) {
+                pairs.push((gi, r));
+            }
+        }
     }
 
-    let mut piv_row: Vec<Option<usize>> = vec![None; nvars];
-    let mut rref: Vec<Vec<u64>> = Vec::with_capacity(nvars);
-    let mut diff: Vec<u64> = vec![0u64; d * nw];
-    let mut dirty_cols: Vec<usize> = Vec::with_capacity(d);
-    let mut is_dirty: Vec<bool> = vec![false; d];
+    const DER_BATCH_BUDGET: usize = 262_144;
+    let mut d_gen: Vec<BitVec512> = vec![BitVec512::zero(); n_gen];
+    let mut d_u: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut p_off: usize = 0;
 
-    let outer_lim = if z_is_zero { n_gen } else { d };
-    for outer in 0..outer_lim {
-        let a = if z_is_zero { gen_orig[outer] } else { outer };
-        let b_start = if z_is_zero { 0 } else { a + 1 };
-        for b in b_start..d {
-            if a == b {
-                continue;
-            }
-            dirty_cols.clear();
-            let bab = alg.br[a * d + b];
-            for w in 0..LIMBS_512 {
-                let mut wd = bab.words[w];
+    while p_off < pairs.len() && !k_basis.is_empty() {
+        let k_cur = k_basis.len();
+        let max_b = (DER_BATCH_BUDGET / (k_cur * 64)).max(1);
+        let batch_len = max_b.min(pairs.len() - p_off);
+        let batch = &pairs[p_off..(p_off + batch_len)];
+
+        let mut batch_w_in_u: Vec<BitVec512> = Vec::with_capacity(batch_len);
+        for &(gi, r) in batch {
+            let w_br = csr.ad_apply(gens[gi], &u_vec[r]);
+            let mut c_u = BitVec512::zero();
+            for w in 0..bw {
+                let mut wd = w_br.words[w];
                 while wd != 0 {
-                    let u = (w << 6) + (wd.trailing_zeros() as usize);
-                    for col in 0..d {
-                        let src = (u * d + col) * nw;
-                        let mut any = 0u64;
-                        for q in 0..nw {
-                            any |= s_expr[src + q];
-                        }
-                        if any != 0 {
-                            if !is_dirty[col] {
-                                is_dirty[col] = true;
-                                dirty_cols.push(col);
-                            }
-                            let dst = col * nw;
-                            for q in 0..nw {
-                                diff[dst + q] ^= s_expr[src + q];
-                            }
-                        }
-                    }
+                    let m = (w << 6) + (wd.trailing_zeros() as usize);
+                    c_u.xor_assign(&e_in_u[m]);
                     wd &= wd - 1;
                 }
             }
-            for &(m, col) in &adj_pairs[b] {
-                if !is_dirty[col] {
-                    is_dirty[col] = true;
-                    dirty_cols.push(col);
-                }
-                let src = (a * d + m) * nw;
-                let dst = col * nw;
-                for q in 0..nw {
-                    diff[dst + q] ^= s_expr[src + q];
-                }
-            }
-            for &(m, col) in &adj_pairs[a] {
-                if !is_dirty[col] {
-                    is_dirty[col] = true;
-                    dirty_cols.push(col);
-                }
-                let src = (b * d + m) * nw;
-                let dst = col * nw;
-                for q in 0..nw {
-                    diff[dst + q] ^= s_expr[src + q];
+            batch_w_in_u.push(c_u);
+        }
+
+        let mut batch_res: Vec<BitVec512> = vec![BitVec512::zero(); batch_len * k_cur];
+        for v_idx in 0..k_cur {
+            let v_words = &k_basis[v_idx];
+            d_gen.fill(BitVec512::zero());
+            for slot in 0..n_gen {
+                for col in 0..d {
+                    let vb = slot * d + col;
+                    if ((v_words[vb >> 6] >> (vb & 63)) & 1u64) != 0 {
+                        d_gen[slot].set(col);
+                    }
                 }
             }
-            for &col in &dirty_cols {
-                let base = col * nw;
-                for q in 0..nw {
-                    while diff[base + q] != 0 {
-                        let bit = (q << 6) + (diff[base + q].trailing_zeros() as usize);
-                        if let Some(pr) = piv_row[bit] {
-                            let prow = &rref[pr];
-                            for z in q..nw {
-                                diff[base + z] ^= prow[z];
-                            }
-                        } else {
-                            piv_row[bit] = Some(rref.len());
-                            let saved: Vec<u64> = diff[base..base + nw].to_vec();
-                            rref.push(saved);
-                            for z in q..nw {
-                                diff[base + z] = 0;
-                            }
-                            break;
+            for r in 0..d {
+                if is_gen[r] {
+                    d_u[r] = d_gen[op_slot[r]];
+                } else {
+                    let slot = op_slot[r];
+                    let par = parent[r];
+                    let mut val = if d_u[par].is_zero() {
+                        BitVec512::zero()
+                    } else {
+                        csr.ad_apply(gens[slot], &d_u[par])
+                    };
+                    if !d_gen[slot].is_zero() {
+                        let t2 = csr.bracket_vecs(&d_gen[slot], &u_vec[par]);
+                        val.xor_assign(&t2);
+                    }
+                    d_u[r] = val;
+                }
+            }
+            for (b_idx, &(gi, r)) in batch.iter().enumerate() {
+                let mut res = if d_u[r].is_zero() {
+                    BitVec512::zero()
+                } else {
+                    csr.ad_apply(gens[gi], &d_u[r])
+                };
+                if !d_gen[gi].is_zero() {
+                    let t1 = csr.bracket_vecs(&d_gen[gi], &u_vec[r]);
+                    res.xor_assign(&t1);
+                }
+                let c_u = batch_w_in_u[b_idx];
+                for w in 0..bw {
+                    let mut wd = c_u.words[w];
+                    while wd != 0 {
+                        let t = (w << 6) + (wd.trailing_zeros() as usize);
+                        res.xor_assign(&d_u[t]);
+                        wd &= wd - 1;
+                    }
+                }
+                batch_res[b_idx * k_cur + v_idx] = res;
+            }
+        }
+
+        let k_nw = (k_cur + 63) >> 6;
+        let mut eq_rref = DynSubspaceGF2::new(k_cur);
+        let mut eq_row: Vec<u64> = vec![0u64; k_nw];
+        for b_idx in 0..batch_len {
+            if eq_rref.rows.len() >= k_cur {
+                break;
+            }
+            let base = b_idx * k_cur;
+            for m in 0..d {
+                if eq_rref.rows.len() >= k_cur {
+                    break;
+                }
+                eq_row.fill(0);
+                let mut nz = false;
+                for v_idx in 0..k_cur {
+                    if batch_res[base + v_idx].get(m) {
+                        eq_row[v_idx >> 6] |= 1u64 << (v_idx & 63);
+                        nz = true;
+                    }
+                }
+                if nz {
+                    eq_rref.insert(&eq_row);
+                }
+            }
+        }
+        if !eq_rref.rows.is_empty() {
+            let mut is_p: Vec<bool> = vec![false; k_cur];
+            for &p in &eq_rref.piv {
+                is_p[p] = true;
+            }
+            let mut new_k: Vec<Vec<u64>> = Vec::with_capacity(k_cur - eq_rref.rows.len());
+            for fc in 0..k_cur {
+                if is_p[fc] {
+                    continue;
+                }
+                let mut comb: Vec<u64> = k_basis[fc].clone();
+                for i in 0..eq_rref.rows.len() {
+                    if ((eq_rref.rows[i][fc >> 6] >> (fc & 63)) & 1u64) != 0 {
+                        let pv = eq_rref.piv[i];
+                        for q in 0..nw {
+                            comb[q] ^= k_basis[pv][q];
                         }
                     }
                 }
-                is_dirty[col] = false;
+                new_k.push(comb);
             }
+            k_basis = new_k;
         }
+        p_off += batch_len;
     }
-    nvars - rref.len()
+
+    r_inn + k_basis.len()
 }
 
 pub fn compute_centroid_and_simplicity(alg: &LieAlgebra512) -> (usize, bool) {
@@ -944,15 +1313,8 @@ pub fn compute_centroid_and_simplicity(alg: &LieAlgebra512) -> (usize, bool) {
     if d <= 1 {
         return (0, false);
     }
-    let mut der = Subspace512::new();
-    for i in 0..d {
-        for j in (i + 1)..d {
-            if !alg.br[i * d + j].is_zero() {
-                der.insert(alg.br[i * d + j]);
-            }
-        }
-    }
-    if der.dim() != d {
+    let csr = &alg.csr;
+    if csr.derived_dim != d {
         return (0, false);
     }
     let mut e0 = BitVec512::zero();
@@ -961,229 +1323,180 @@ pub fn compute_centroid_and_simplicity(alg: &LieAlgebra512) -> (usize, bool) {
         return (0, false);
     }
 
+    let bw = (d + 63) >> 6;
     let mut reach = Subspace512::new();
     let mut node_vec: Vec<BitVec512> = Vec::with_capacity(d);
-    let mut op_mat: Vec<BitVec512> = vec![BitVec512::zero(); d * d];
+    let mut t_par: Vec<usize> = Vec::with_capacity(d);
+    let mut t_op: Vec<usize> = Vec::with_capacity(d);
     reach.insert(e0);
     node_vec.push(e0);
-    for c in 0..d {
-        op_mat[c].set(c);
-    }
+    t_par.push(0);
+    t_op.push(0);
+
     let mut q: usize = 0;
     while q < node_vec.len() && node_vec.len() < d {
         for i in 0..d {
             if node_vec.len() >= d {
                 break;
             }
-            let mut cand = BitVec512::zero();
-            for u in 0..d {
-                if node_vec[q].get(u) {
-                    cand.xor_assign(&alg.br[i * d + u]);
-                }
-            }
-            if reach.insert(cand) {
-                let idx = node_vec.len();
+            let cand = csr.ad_apply(i, &node_vec[q]);
+            if !cand.is_zero() && reach.insert(cand) {
                 node_vec.push(cand);
-                for c in 0..d {
-                    let prev = op_mat[q * d + c];
-                    let mut img = BitVec512::zero();
-                    for u in 0..d {
-                        if prev.get(u) {
-                            img.xor_assign(&alg.br[i * d + u]);
-                        }
-                    }
-                    op_mat[idx * d + c] = img;
-                }
+                t_par.push(q);
+                t_op.push(i);
             }
         }
         q += 1;
     }
+    assert_eq!(node_vec.len(), d);
+    let e_in_node = invert_full_basis_512(&node_vec);
 
-    let mut piv: Vec<usize> = vec![0; d];
-    let mut eb: Vec<BitVec512> = vec![BitVec512::zero(); d];
-    let mut cb: Vec<BitVec512> = vec![BitVec512::zero(); d];
-    for k in 0..d {
-        let mut v = node_vec[k];
-        let mut c = BitVec512::zero();
-        c.set(k);
-        for j in 0..k {
-            if v.get(piv[j]) {
-                v.xor_assign(&eb[j]);
-                c.xor_assign(&cb[j]);
-            }
+    let eval_end_map = |v0: BitVec512, val_u: &mut [BitVec512], val_e: &mut [BitVec512]| {
+        val_u[0] = v0;
+        for k in 1..d {
+            val_u[k] = csr.ad_apply(t_op[k], &val_u[t_par[k]]);
         }
-        let p = v.first_set_bit().expect("Centroid BFS tree must span d");
-        for j in 0..k {
-            if eb[j].get(p) {
-                let vj = v;
-                let cj = c;
-                eb[j].xor_assign(&vj);
-                cb[j].xor_assign(&cj);
-            }
-        }
-        piv[k] = p;
-        eb[k] = v;
-        cb[k] = c;
-    }
-    let mut std_op: Vec<BitVec512> = vec![BitVec512::zero(); d * d];
-    for k in 0..d {
-        let j = piv[k];
-        for m in 0..d {
-            if !cb[k].get(m) {
-                continue;
-            }
-            for c in 0..d {
-                let src = op_mat[m * d + c];
-                std_op[j * d + c].xor_assign(&src);
-            }
-        }
-    }
-
-    let mut gen_span = Subspace512::new();
-    let mut g_vecs: Vec<BitVec512> = Vec::with_capacity(d);
-    let mut g_orig: Vec<usize> = Vec::new();
-    while g_vecs.len() < d {
-        let fs = pick_next_generator_seed(&mut gen_span, d);
-        g_orig.push(fs);
-        let mut gv = BitVec512::zero();
-        gv.set(fs);
-        g_vecs.push(gv);
-        let mut ch = true;
-        while ch && g_vecs.len() < d {
-            ch = false;
-            let gl = g_vecs.len();
-            for x in 0..gl {
-                if g_vecs.len() >= d {
-                    break;
-                }
-                for y in (x + 1)..gl {
-                    if g_vecs.len() >= d {
-                        break;
-                    }
-                    let mut cand = BitVec512::zero();
-                    for u in 0..d {
-                        if g_vecs[x].get(u) {
-                            for v in 0..d {
-                                if g_vecs[y].get(v) {
-                                    cand.xor_assign(&alg.br[u * d + v]);
-                                }
-                            }
-                        }
-                    }
-                    if gen_span.insert(cand) {
-                        g_vecs.push(cand);
-                        ch = true;
-                    }
+        for j in 0..d {
+            let mut acc = BitVec512::zero();
+            let comb = e_in_node[j];
+            for w in 0..bw {
+                let mut wd = comb.words[w];
+                while wd != 0 {
+                    let m = (w << 6) + (wd.trailing_zeros() as usize);
+                    acc.xor_assign(&val_u[m]);
+                    wd &= wd - 1;
                 }
             }
+            val_e[j] = acc;
+        }
+    };
+
+    let g_orig = find_minimal_generators(csr);
+    let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(g_orig.len() * d);
+    for b in 0..d {
+        for &a in &g_orig {
+            if a != b {
+                pairs.push((a, b));
+            }
         }
     }
 
-    let mut eq = Subspace512::new();
-    let bw = (d + 63) >> 6;
-    let mut diff_cols: Vec<BitVec512> = vec![BitVec512::zero(); d];
-    for &a in &g_orig {
-        if eq.dim() >= d - 1 {
-            break;
+    let mut c_cand: Vec<BitVec512> = Vec::with_capacity(d);
+    for c in 0..d {
+        let mut ec = BitVec512::zero();
+        ec.set(c);
+        c_cand.push(ec);
+    }
+
+    const CENT_BATCH_BUDGET: usize = 262_144;
+    let mut val_u: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut val_e: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut p_off: usize = 0;
+
+    while p_off < pairs.len() && c_cand.len() > 1 {
+        let k_cur = c_cand.len();
+        let max_b = (CENT_BATCH_BUDGET / (k_cur * 64)).max(1);
+        let batch_len = max_b.min(pairs.len() - p_off);
+        let batch = &pairs[p_off..(p_off + batch_len)];
+
+        let mut batch_bab: Vec<BitVec512> = Vec::with_capacity(batch_len);
+        for &(a, b) in batch {
+            batch_bab.push(csr.bracket_ij(a, b));
         }
-        for b in 0..d {
-            if a == b || eq.dim() >= d - 1 {
-                continue;
-            }
-            let bab = alg.br[a * d + b];
-            for c in 0..d {
-                let mut lhs = BitVec512::zero();
-                let mut rhs = BitVec512::zero();
-                let tb = std_op[b * d + c];
+        let mut batch_res: Vec<BitVec512> = vec![BitVec512::zero(); batch_len * k_cur];
+
+        for v_idx in 0..k_cur {
+            eval_end_map(c_cand[v_idx], &mut val_u, &mut val_e);
+            for (b_idx, &(a, b)) in batch.iter().enumerate() {
+                let mut diff = csr.ad_apply(a, &val_e[b]);
+                let bab = batch_bab[b_idx];
                 for w in 0..bw {
                     let mut wd = bab.words[w];
                     while wd != 0 {
                         let u = (w << 6) + (wd.trailing_zeros() as usize);
-                        lhs.xor_assign(&std_op[u * d + c]);
-                        wd &= wd - 1;
-                    }
-                    wd = tb.words[w];
-                    while wd != 0 {
-                        let u = (w << 6) + (wd.trailing_zeros() as usize);
-                        rhs.xor_assign(&alg.br[a * d + u]);
+                        diff.xor_assign(&val_e[u]);
                         wd &= wd - 1;
                     }
                 }
-                lhs.xor_assign(&rhs);
-                diff_cols[c] = lhs;
+                batch_res[b_idx * k_cur + v_idx] = diff;
             }
+        }
+
+        let mut eq_sub = Subspace512::new();
+        for b_idx in 0..batch_len {
+            if eq_sub.dim() >= k_cur - 1 {
+                break;
+            }
+            let base = b_idx * k_cur;
             for r in 0..d {
+                if eq_sub.dim() >= k_cur - 1 {
+                    break;
+                }
                 let mut er = BitVec512::zero();
                 let mut nz = false;
-                for c in 0..d {
-                    if diff_cols[c].get(r) {
-                        er.set(c);
+                for v_idx in 0..k_cur {
+                    if batch_res[base + v_idx].get(r) {
+                        er.set(v_idx);
                         nz = true;
                     }
                 }
                 if nz {
-                    eq.insert(er);
+                    eq_sub.insert(er);
                 }
             }
         }
+        if eq_sub.dim() > 0 {
+            let mut is_p: Vec<bool> = vec![false; k_cur];
+            for &p in &eq_sub.piv {
+                is_p[p] = true;
+            }
+            let mut new_c: Vec<BitVec512> = Vec::with_capacity(k_cur - eq_sub.dim());
+            for fc in 0..k_cur {
+                if is_p[fc] {
+                    continue;
+                }
+                let mut comb = c_cand[fc];
+                for i in 0..eq_sub.dim() {
+                    if eq_sub.vecs[i].get(fc) {
+                        comb.xor_assign(&c_cand[eq_sub.piv[i]]);
+                    }
+                }
+                new_c.push(comb);
+            }
+            c_cand = new_c;
+        }
+        p_off += batch_len;
     }
 
-    let cdim = d - eq.dim();
-    let mut is_p: Vec<bool> = vec![false; d];
-    for &p in &eq.piv {
-        is_p[p] = true;
-    }
-    let mut c_basis: Vec<BitVec512> = Vec::with_capacity(cdim);
+    let cdim = c_cand.len();
     let mut simple_ok = true;
-    for c in 0..d {
-        if is_p[c] {
-            continue;
-        }
-        let mut v0 = BitVec512::zero();
-        v0.set(c);
-        for i in 0..eq.dim() {
-            if eq.vecs[i].get(c) {
-                v0.set(eq.piv[i]);
-            }
-        }
-        c_basis.push(v0);
+    let check_end_invertible = |v0: BitVec512, vu: &mut [BitVec512], ve: &mut [BitVec512]| -> bool {
+        eval_end_map(v0, vu, ve);
         let mut im_t = Subspace512::new();
-        for j in 0..d {
-            let mut row = BitVec512::zero();
-            for m in 0..d {
-                if v0.get(m) {
-                    row.xor_assign(&std_op[j * d + m]);
-                }
-            }
-            im_t.insert(row);
+        for row in ve.iter().take(d) {
+            im_t.insert(*row);
         }
-        if im_t.dim() != d {
+        im_t.dim() == d
+    };
+
+    for &v0 in &c_cand {
+        if !check_end_invertible(v0, &mut val_u, &mut val_e) {
             simple_ok = false;
             break;
         }
     }
-    if simple_ok && c_basis.len() >= 2 && c_basis.len() <= 6 {
-        for mask in 1usize..(1usize << c_basis.len()) {
+    if simple_ok && c_cand.len() >= 2 && c_cand.len() <= 6 {
+        for mask in 1usize..(1usize << c_cand.len()) {
             if (mask & (mask - 1)) == 0 {
                 continue;
             }
             let mut v0 = BitVec512::zero();
-            for b in 0..c_basis.len() {
+            for (b, &cbv) in c_cand.iter().enumerate() {
                 if ((mask >> b) & 1) != 0 {
-                    v0.xor_assign(&c_basis[b]);
+                    v0.xor_assign(&cbv);
                 }
             }
-            let mut im_t = Subspace512::new();
-            for j in 0..d {
-                let mut row = BitVec512::zero();
-                for m in 0..d {
-                    if v0.get(m) {
-                        row.xor_assign(&std_op[j * d + m]);
-                    }
-                }
-                im_t.insert(row);
-            }
-            if im_t.dim() != d {
+            if !check_end_invertible(v0, &mut val_u, &mut val_e) {
                 simple_ok = false;
                 break;
             }
@@ -1230,68 +1543,162 @@ fn mat_square_512(mat_a: &[BitVec512], d: usize) -> Vec<BitVec512> {
     out
 }
 
-fn mat_to_opwords(mat: &[BitVec512], d: usize, nw: usize) -> Vec<u64> {
+fn square_ad_sparse(
+    csr: &CsrAdjoint512,
+    i: usize,
+    row_buf: &mut [BitVec512],
+    out_sparse: &mut Vec<(usize, BitVec512)>,
+) {
+    let d = csr.d;
     let bw = (d + 63) >> 6;
-    let mut out: Vec<u64> = vec![0u64; nw];
-    for r in 0..d {
+    out_sparse.clear();
+    let s = csr.row_ptr[i] as usize;
+    let e = csr.row_ptr[i + 1] as usize;
+    if s == e {
+        return;
+    }
+    csr.unpack_row(i, row_buf);
+    for idx in s..e {
+        let r = csr.col_idx[idx] as usize;
+        let vr = csr.col_val[idx];
+        let mut acc = BitVec512::zero();
         for w in 0..bw {
-            let mut wd = mat[r].words[w];
+            let mut wd = vr.words[w];
             while wd != 0 {
-                let c = (w << 6) + (wd.trailing_zeros() as usize);
-                if c < d {
-                    let bit = r * d + c;
-                    out[bit >> 6] |= 1u64 << (bit & 63);
+                let k = (w << 6) + (wd.trailing_zeros() as usize);
+                if k < d {
+                    acc.xor_assign(&row_buf[k]);
                 }
                 wd &= wd - 1;
             }
         }
+        if !acc.is_zero() {
+            out_sparse.push((r, acc));
+        }
     }
-    out
 }
 
 pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
     let d = alg.d;
-    let mut full_l = Subspace512::new();
-    for i in 0..d {
-        let mut e = BitVec512::zero();
-        e.set(i);
-        full_l.insert(e);
-    }
-    let zero_s = Subspace512::new();
-    let zl = transporter_in(alg, &full_l, &full_l, &zero_s);
-    let z_is_zero = zl.dim() == 0;
+    let csr = &alg.csr;
+    let bw = (d + 63) >> 6;
 
+    // 1. Exact pivot functional extractor for V_0 = ad(g) (O(d) memory, replaces dense V_0 in OpBasis512).
+    let mut piv_j: Vec<usize> = vec![0; d];
+    let mut piv_m: Vec<usize> = vec![0; d];
+    let mut col_to_slot: Vec<Option<usize>> = vec![None; d];
+    let mut ad_piv_row: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut ad_inv_comb: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut r_ad: usize = 0;
+    let mut cols_b: Vec<BitVec512> = vec![BitVec512::zero(); d];
+
+    for j in 0..d {
+        if r_ad == d {
+            break;
+        }
+        if csr.sym_errors == 0 {
+            csr.unpack_row(j, &mut cols_b);
+        } else {
+            for b in 0..d {
+                cols_b[b] = csr.bracket_ij(b, j);
+            }
+        }
+        for m in 0..d {
+            if r_ad == d {
+                break;
+            }
+            let mut row = BitVec512::zero();
+            let mut any = false;
+            for b in 0..d {
+                if cols_b[b].get(m) {
+                    row.set(b);
+                    any = true;
+                }
+            }
+            if !any {
+                continue;
+            }
+            let mut comb = BitVec512::zero();
+            let mut tmp = row;
+            while let Some(bc) = tmp.first_set_bit() {
+                if let Some(sl) = col_to_slot[bc] {
+                    tmp.xor_assign(&ad_piv_row[sl]);
+                    comb.xor_assign(&ad_inv_comb[sl]);
+                } else {
+                    piv_j[r_ad] = j;
+                    piv_m[r_ad] = m;
+                    ad_piv_row[r_ad] = tmp;
+                    comb.flip(r_ad);
+                    ad_inv_comb[r_ad] = comb;
+                    col_to_slot[bc] = Some(r_ad);
+                    r_ad += 1;
+                    break;
+                }
+            }
+        }
+    }
+    drop(cols_b);
+    for bc in (0..d).rev() {
+        if let Some(sl) = col_to_slot[bc] {
+            let pv_r = ad_piv_row[sl];
+            let pv_c = ad_inv_comb[sl];
+            for b2 in 0..bc {
+                if let Some(sl2) = col_to_slot[b2] {
+                    if ad_piv_row[sl2].get(bc) {
+                        ad_piv_row[sl2].xor_assign(&pv_r);
+                        ad_inv_comb[sl2].xor_assign(&pv_c);
+                    }
+                }
+            }
+        }
+    }
+    drop(ad_piv_row);
+    let z_is_zero = r_ad == d;
+
+    // 2. Centroid, simplicity, and derivation algebra dimension.
     let (centroid_dim, is_simple) = compute_centroid_and_simplicity(alg);
     let der_dim = compute_der_dim(alg, z_is_zero);
 
-    let bw = (d + 63) >> 6;
+    // 3. Streaming KillRk, Minor2Rk, q2Rad0 (single d-row transpose buffer, zero d^2 buffers).
     let mut tr1: Vec<u8> = vec![0u8; d];
-    let mut ad_t: Vec<BitVec512> = vec![BitVec512::zero(); d * d];
     for i in 0..d {
         let mut t = 0u8;
-        for r in 0..d {
-            if alg.br[i * d + r].get(r) {
+        let s = csr.row_ptr[i] as usize;
+        let e = csr.row_ptr[i + 1] as usize;
+        for idx in s..e {
+            let r = csr.col_idx[idx] as usize;
+            if csr.col_val[idx].get(r) {
                 t ^= 1;
-            }
-            for w in 0..bw {
-                let mut wd = alg.br[i * d + r].words[w];
-                while wd != 0 {
-                    let c = (w << 6) + (wd.trailing_zeros() as usize);
-                    ad_t[i * d + c].set(r);
-                    wd &= wd - 1;
-                }
             }
         }
         tr1[i] = t;
     }
-
     let mut k_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
     let mut q2_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut ad_i_t: Vec<BitVec512> = vec![BitVec512::zero(); d];
     for i in 0..d {
+        ad_i_t.fill(BitVec512::zero());
+        let si = csr.row_ptr[i] as usize;
+        let ei = csr.row_ptr[i + 1] as usize;
+        for idx in si..ei {
+            let r = csr.col_idx[idx] as usize;
+            let val = csr.col_val[idx];
+            for w in 0..bw {
+                let mut wd = val.words[w];
+                while wd != 0 {
+                    let c = (w << 6) + (wd.trailing_zeros() as usize);
+                    ad_i_t[c].set(r);
+                    wd &= wd - 1;
+                }
+            }
+        }
         for j in i..d {
             let mut tr_ij = 0u8;
-            for r in 0..d {
-                tr_ij ^= alg.br[i * d + r].parity_and(&ad_t[j * d + r]);
+            let sj = csr.row_ptr[j] as usize;
+            let ej = csr.row_ptr[j + 1] as usize;
+            for idx in sj..ej {
+                let c = csr.col_idx[idx] as usize;
+                tr_ij ^= csr.col_val[idx].parity_and(&ad_i_t[c]);
             }
             if tr_ij != 0 {
                 k_mat[i].set(j);
@@ -1304,6 +1711,8 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
             }
         }
     }
+    drop(ad_i_t);
+
     let mut ks = Subspace512::new();
     for row in &k_mat {
         ks.insert(*row);
@@ -1312,16 +1721,10 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
     let rad_q2 = nullspace_512(&q2_mat, d);
     let minor2_rk = d - rad_q2.dim();
     let mut q2_rad0 = true;
+    let mut mx: Vec<BitVec512> = vec![BitVec512::zero(); d];
     for vec_a in &rad_q2.vecs {
-        let mut mx: Vec<BitVec512> = vec![BitVec512::zero(); d];
         for r in 0..d {
-            let mut acc = BitVec512::zero();
-            for u in 0..d {
-                if vec_a.get(u) {
-                    acc.xor_assign(&alg.br[u * d + r]);
-                }
-            }
-            mx[r] = acc;
+            mx[r] = csr.ad_apply(r, vec_a);
         }
         let mut q2v = 0u8;
         for r in 0..d {
@@ -1338,157 +1741,251 @@ pub fn compute_inv27(alg: &LieAlgebra512) -> (Inv27Signature, bool) {
             break;
         }
     }
+    drop(mx);
 
-    let mut cur_pow: Vec<BitVec512> = vec![BitVec512::zero(); d * d];
-    for i in 0..d {
-        let sq = mat_square_512(&alg.br[i * d..(i + 1) * d], d);
-        cur_pow[i * d..(i + 1) * d].copy_from_slice(&sq);
-    }
-    let mut ad2_t: Vec<BitVec512> = vec![BitVec512::zero(); d * d];
-    for i in 0..d {
-        for r in 0..d {
-            for w in 0..bw {
-                let mut wd = cur_pow[i * d + r].words[w];
-                while wd != 0 {
-                    let c = (w << 6) + (wd.trailing_zeros() as usize);
-                    ad2_t[i * d + c].set(r);
-                    wd &= wd - 1;
+    // 4. Tiled streaming E4Rk (tile = 4 -> <= 128 KiB at d = 512, zero d^2 buffers).
+    const E4_TILE: usize = 4;
+    let mut e4_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut ad2_t_tile: Vec<Vec<BitVec512>> = vec![vec![BitVec512::zero(); d]; E4_TILE];
+    let mut tile_nz: Vec<bool> = vec![false; E4_TILE];
+    let mut row_buf: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut sp_buf: Vec<(usize, BitVec512)> = Vec::with_capacity(d);
+
+    let mut i0: usize = 0;
+    while i0 < d {
+        let tlen = (d - i0).min(E4_TILE);
+        for ti in 0..tlen {
+            ad2_t_tile[ti].fill(BitVec512::zero());
+            square_ad_sparse(csr, i0 + ti, &mut row_buf, &mut sp_buf);
+            tile_nz[ti] = !sp_buf.is_empty();
+            for &(r, val) in &sp_buf {
+                for w in 0..bw {
+                    let mut wd = val.words[w];
+                    while wd != 0 {
+                        let c = (w << 6) + (wd.trailing_zeros() as usize);
+                        ad2_t_tile[ti][c].set(r);
+                        wd &= wd - 1;
+                    }
                 }
             }
         }
-    }
-    let mut e4_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
-    for i in 0..d {
-        for j in i..d {
-            let mut tr4 = 0u8;
-            for r in 0..d {
-                tr4 ^= cur_pow[i * d + r].parity_and(&ad2_t[j * d + r]);
+        for j in i0..d {
+            square_ad_sparse(csr, j, &mut row_buf, &mut sp_buf);
+            if sp_buf.is_empty() {
+                continue;
             }
-            if tr4 != 0 {
-                e4_mat[i].set(j);
-                e4_mat[j].set(i);
+            for ti in 0..tlen {
+                let i = i0 + ti;
+                if j < i || !tile_nz[ti] {
+                    continue;
+                }
+                let mut tr4 = 0u8;
+                for &(c, val) in &sp_buf {
+                    tr4 ^= val.parity_and(&ad2_t_tile[ti][c]);
+                }
+                if tr4 != 0 {
+                    e4_mat[i].set(j);
+                    e4_mat[j].set(i);
+                }
             }
         }
+        i0 += tlen;
     }
+    drop(ad2_t_tile);
     let mut e4s = Subspace512::new();
     for row in &e4_mat {
         e4s.insert(*row);
     }
     let e4_rk = e4s.dim();
 
-    let mut vprev = OpBasis512::with_capacity(d, 2 * d + 160);
-    let nw = vprev.nw;
-    cur_pow.copy_from_slice(&alg.br[0..d * d]);
-    for i in 0..d {
-        let wds = mat_to_opwords(&cur_pow[i * d..(i + 1) * d], d, nw);
-        vprev.insert_plain(wds);
-    }
-    let v0_dim = vprev.dim();
+    // 5. Row-streamed Frob8, TwoClosureDim, WP8, and Series8 using pi_perp quotient projection.
+    let pi_perp = |mat: &[BitVec512], out_w: &mut [u64]| -> bool {
+        let mut p_bits = BitVec512::zero();
+        let mut any_p = false;
+        for s in 0..r_ad {
+            if mat[piv_j[s]].get(piv_m[s]) {
+                p_bits.set(s);
+                any_p = true;
+            }
+        }
+        let mut c_vec = BitVec512::zero();
+        if any_p {
+            for b in 0..d {
+                if let Some(sl) = col_to_slot[b] {
+                    if ad_inv_comb[sl].parity_and(&p_bits) != 0 {
+                        c_vec.set(b);
+                    }
+                }
+            }
+        }
+        out_w.fill(0);
+        let mut rem_nz = false;
+        for j in 0..d {
+            let mut rem_j = mat[j];
+            if !c_vec.is_zero() {
+                let adj_c = csr.ad_apply(j, &c_vec);
+                rem_j.xor_assign(&adj_c);
+            }
+            for w in 0..bw {
+                let mut wd = rem_j.words[w];
+                if wd != 0 {
+                    rem_nz = true;
+                }
+                while wd != 0 {
+                    let m = (w << 6) + (wd.trailing_zeros() as usize);
+                    let bit = j * d + m;
+                    out_w[bit >> 6] |= 1u64 << (bit & 63);
+                    wd &= wd - 1;
+                }
+            }
+        }
+        rem_nz
+    };
 
-    let mut frob8: [usize; 8] = [0; 8];
-    let mut w_prev = full_l.clone();
+    let nw_op = (d * d + 63) >> 6;
+    let mut op_w: Vec<u64> = vec![0u64; nw_op];
+    let mut cur_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
+    let mut quo1 = OpBasis512::with_capacity(d, 16);
     let mut u1 = Subspace512::new();
-    let mut n1 = Subspace512::new();
-    let mut w1 = Subspace512::new();
+
+    for a in 0..d {
+        square_ad_sparse(csr, a, &mut row_buf, &mut sp_buf);
+        cur_mat.fill(BitVec512::zero());
+        for &(r, val) in &sp_buf {
+            cur_mat[r] = val;
+        }
+        let mut cur_c = BitVec512::zero();
+        cur_c.set(a);
+        if !pi_perp(&cur_mat, &mut op_w) {
+            u1.insert(cur_c);
+        } else if let Err(ker_comb) = quo1.insert_tracked(op_w.clone(), cur_c) {
+            u1.insert(ker_comb);
+        }
+    }
+
+    let mut vprev_mod = quo1;
+    let mut frob8: [usize; 8] = [0; 8];
+    frob8[0] = vprev_mod.dim();
+
+    let mut full_l = Subspace512::new();
+    for i in 0..d {
+        let mut e = BitVec512::zero();
+        e.set(i);
+        full_l.insert(e);
+    }
+    let zero_s = Subspace512::new();
+    let n1;
+    let w1;
     let mut u2 = Subspace512::new();
     let mut w2 = Subspace512::new();
     let mut u3 = Subspace512::new();
     let mut w3 = Subspace512::new();
 
-    for k in 1..=8usize {
-        if k >= 2 && frob8[0] == 0 && z_is_zero {
-            frob8[k - 1] = 0;
-            if k == 2 {
-                u2 = full_l.clone();
-                w2 = full_l.clone();
-            } else if k == 3 {
-                u3 = full_l.clone();
-                w3 = full_l.clone();
-            }
-            continue;
-        }
-        if k >= 5 && frob8[k - 2] == frob8[k - 3] {
-            frob8[k - 1] = frob8[k - 2];
-            continue;
+    if frob8[0] == 0 && z_is_zero {
+        n1 = full_l.clone();
+        w1 = full_l.clone();
+        u2 = full_l.clone();
+        w2 = full_l.clone();
+        u3 = full_l.clone();
+        w3 = full_l.clone();
+    } else {
+        n1 = transporter_in(alg, &u1, &full_l, &u1);
+        w1 = transporter_in(alg, &u1, &u1, &u1);
+
+        let mut step_spans: Vec<OpBasis512> = Vec::with_capacity(7);
+        for _ in 0..7 {
+            step_spans.push(OpBasis512::with_capacity(d, 16));
         }
         for i in 0..d {
-            let sq = mat_square_512(&cur_pow[i * d..(i + 1) * d], d);
-            cur_pow[i * d..(i + 1) * d].copy_from_slice(&sq);
-        }
-        if k <= 3 {
-            let wdim = w_prev.dim();
-            if wdim == 0 {
-                let emp = Subspace512::new();
-                if k == 1 {
-                    u1 = emp.clone();
-                    w1 = emp.clone();
-                } else if k == 2 {
-                    u2 = emp.clone();
-                    w2 = emp.clone();
-                } else {
-                    u3 = emp.clone();
-                    w3 = emp.clone();
+            square_ad_sparse(csr, i, &mut row_buf, &mut sp_buf);
+            if sp_buf.is_empty() {
+                continue;
+            }
+            cur_mat.fill(BitVec512::zero());
+            for &(r, val) in &sp_buf {
+                cur_mat[r] = val;
+            }
+            for step_span in step_spans.iter_mut() {
+                cur_mat = mat_square_512(&cur_mat, d);
+                if cur_mat.iter().all(|v| v.is_zero()) {
+                    break;
                 }
-                w_prev = emp;
-            } else {
-                let mut quo_span = OpBasis512::with_capacity(d, wdim + 4);
-                let mut uk = Subspace512::new();
-                for a in 0..wdim {
-                    let mut op_w: Vec<u64>;
-                    if k == 1 {
-                        op_w = mat_to_opwords(&cur_pow[a * d..(a + 1) * d], d, nw);
+                if pi_perp(&cur_mat, &mut op_w) {
+                    vprev_mod.reduce_words(&mut op_w);
+                    if op_w.iter().any(|&x| x != 0) {
+                        step_span.insert_plain(op_w.clone());
+                    }
+                }
+            }
+        }
+
+        let mut w_prev = w1.clone();
+        for k in 2..=8usize {
+            if k >= 5 && frob8[k - 2] == frob8[k - 3] {
+                frob8[k - 1] = frob8[k - 2];
+                continue;
+            }
+            if k <= 3 {
+                let wdim = w_prev.dim();
+                if wdim == 0 {
+                    let emp = Subspace512::new();
+                    if k == 2 {
+                        u2 = emp.clone();
+                        w2 = emp.clone();
                     } else {
+                        u3 = emp.clone();
+                        w3 = emp.clone();
+                    }
+                    w_prev = emp;
+                } else {
+                    let mut quo_span = OpBasis512::with_capacity(d, 16);
+                    let mut uk = Subspace512::new();
+                    for a in 0..wdim {
                         let mut m_mat: Vec<BitVec512> = vec![BitVec512::zero(); d];
                         for j in 0..d {
-                            let mut acc = BitVec512::zero();
-                            for u in 0..d {
-                                if w_prev.vecs[a].get(u) {
-                                    acc.xor_assign(&alg.br[u * d + j]);
-                                }
-                            }
-                            m_mat[j] = acc;
+                            m_mat[j] = csr.ad_apply(j, &w_prev.vecs[a]);
                         }
                         for _ in 0..k {
                             m_mat = mat_square_512(&m_mat, d);
                         }
-                        op_w = mat_to_opwords(&m_mat, d, nw);
-                    }
-                    vprev.reduce_words(&mut op_w);
-                    let mut cur_c = BitVec512::zero();
-                    cur_c.set(a);
-                    if let Err(ker_comb) = quo_span.insert_tracked(op_w, cur_c) {
-                        let mut kv = BitVec512::zero();
-                        for b in 0..wdim {
-                            if ker_comb.get(b) {
-                                kv.xor_assign(&w_prev.vecs[b]);
-                            }
+                        let nz = pi_perp(&m_mat, &mut op_w);
+                        if nz {
+                            vprev_mod.reduce_words(&mut op_w);
                         }
-                        uk.insert(kv);
+                        let mut cur_c = BitVec512::zero();
+                        cur_c.set(a);
+                        if !nz || op_w.iter().all(|&x| x == 0) {
+                            uk.insert(w_prev.vecs[a]);
+                        } else if let Err(ker_comb) = quo_span.insert_tracked(op_w.clone(), cur_c) {
+                            let mut kv = BitVec512::zero();
+                            for b in 0..wdim {
+                                if ker_comb.get(b) {
+                                    kv.xor_assign(&w_prev.vecs[b]);
+                                }
+                            }
+                            uk.insert(kv);
+                        }
                     }
+                    let wk = transporter_in(alg, &uk, &uk, &uk);
+                    if k == 2 {
+                        u2 = uk;
+                        w2 = wk.clone();
+                    } else {
+                        u3 = uk;
+                        w3 = wk.clone();
+                    }
+                    w_prev = wk;
                 }
-                let wk = transporter_in(alg, &uk, &uk, &uk);
-                if k == 1 {
-                    u1 = uk;
-                    n1 = transporter_in(alg, &u1, &full_l, &u1);
-                    w1 = wk.clone();
-                } else if k == 2 {
-                    u2 = uk;
-                    w2 = wk.clone();
-                } else {
-                    u3 = uk;
-                    w3 = wk.clone();
-                }
-                w_prev = wk;
             }
+            let sp_vecs = std::mem::take(&mut step_spans[k - 2].vecs);
+            for v in sp_vecs {
+                vprev_mod.insert_plain(v);
+            }
+            frob8[k - 1] = vprev_mod.dim();
         }
-        for i in 0..d {
-            let wds = mat_to_opwords(&cur_pow[i * d..(i + 1) * d], d, nw);
-            vprev.insert_plain(wds);
-        }
-        frob8[k - 1] = vprev.dim() - v0_dim;
     }
 
-    let two_closure_dim = v0_dim + frob8[7];
+    let two_closure_dim = r_ad + frob8[7];
     let wp8: [usize; 8];
     let series8: [usize; 8];
     if frob8[0] == 0 && z_is_zero && is_simple {
@@ -1532,7 +2029,7 @@ pub fn build_brown_melikyan_core(n4: usize, n5: usize) -> LieAlgebra512 {
     let s1 = 1usize << n5;
     let nm = s0 * s1;
     let dtot = 4 * nm;
-    let mut raw = LieAlgebra512::new("me_raw", dtot);
+    let mut raw = SparseLieBuilder512::new("me_raw", dtot);
     let mul2 = |a1: usize, b1: usize, a2: usize, b2: usize| -> Option<usize> {
         if ((a1 & a2) != 0) || ((b1 & b2) != 0) || (a1 + a2 >= s0) || (b1 + b2 >= s1) {
             None
@@ -1623,7 +2120,8 @@ pub fn build_brown_melikyan_core(n4: usize, n5: usize) -> LieAlgebra512 {
         }
     }
     let lbl = format!("me_prime(5;1^3,{},{})", n4, n5);
-    let (core, _, _) = extract_simple_core(&raw, &lbl);
+    let raw_alg = raw.into_lie_algebra();
+    let (core, _, _) = extract_simple_core(&raw_alg, &lbl);
     core
 }
 
@@ -1717,7 +2215,7 @@ pub fn build_po_or_sle_core(
         sub_b.insert(&bv);
     }
     let bdim = sub_b.rows.len();
-    let mut sub_alg = LieAlgebra512::new("po_sub", bdim);
+    let mut sub_alg = SparseLieBuilder512::new("po_sub", bdim);
     let mut comm: Vec<u64> = vec![0u64; nw];
     for a in 0..bdim {
         for b in (a + 1)..bdim {
@@ -1807,6 +2305,7 @@ pub fn build_po_or_sle_core(
             sub_alg.set_sym(a, b, coord);
         }
     }
+    let sub_alg = sub_alg.into_lie_algebra();
     let (core, _, _) = extract_simple_core(&sub_alg, label);
     core
 }
@@ -1912,7 +2411,7 @@ pub fn build_vle7_core(m1: usize, m2: usize, m3: usize) -> LieAlgebra512 {
     }
 
     let bdim = basis.rows.len();
-    let mut raw = LieAlgebra512::new("vle_raw", bdim);
+    let mut raw = SparseLieBuilder512::new("vle_raw", bdim);
     let mut comm: Vec<u64> = vec![0u64; nw];
     for a in 0..bdim {
         for b in (a + 1)..bdim {
@@ -1993,7 +2492,8 @@ pub fn build_vle7_core(m1: usize, m2: usize, m3: usize) -> LieAlgebra512 {
         }
     }
     let lbl = format!("vle7_prime({},{},{})", m1, m2, m3);
-    let (core, _, _) = extract_simple_core(&raw, &lbl);
+    let raw_alg = raw.into_lie_algebra();
+    let (core, _, _) = extract_simple_core(&raw_alg, &lbl);
     core
 }
 
@@ -2080,7 +2580,7 @@ pub fn build_kle15(heights: &[usize; 5]) -> LieAlgebra512 {
     }
     let (n0, n1) = (b0.rows.len(), b1.rows.len());
     let d = n0 + n1;
-    let mut alg = LieAlgebra512::new("kle15", d);
+    let mut alg = SparseLieBuilder512::new("kle15", d);
     let mut mul5: Vec<Option<usize>> = vec![None; n_mon * n_mon];
     let mut der5: Vec<Option<usize>> = vec![None; n_mon * 5];
     for m1 in 0..n_mon {
@@ -2255,7 +2755,7 @@ pub fn build_kle15(heights: &[usize; 5]) -> LieAlgebra512 {
             alg.set_sym(n0 + a, n0 + b, coord);
         }
     }
-    alg
+    alg.into_lie_algebra()
 }
 
 /// General Jacobson-Witt W(m; N) = vect(m; N) = F(vect(a; N_0|b)).
@@ -2271,7 +2771,7 @@ pub fn build_witt(m: usize, heights: &[usize]) -> LieAlgebra512 {
         nm *= sv;
     }
     let d = m * nm;
-    let mut alg = LieAlgebra512::new("W", d);
+    let mut alg = SparseLieBuilder512::new("W", d);
     for m1 in 0..nm {
         let mut e1: Vec<usize> = vec![0; m];
         let mut t1 = m1;
@@ -2331,7 +2831,7 @@ pub fn build_witt(m: usize, heights: &[usize]) -> LieAlgebra512 {
             }
         }
     }
-    alg
+    alg.into_lie_algebra()
 }
 
 /// Special Witt svect^(1)(m; N) (mode=0), Wilson-Tyurin svect_{1+u}^(1)(m; N) (mode=1),
@@ -2412,7 +2912,7 @@ pub fn build_svect_family(m: usize, heights: &[usize], mode: u8, exp_var: usize,
         sub_b.insert(&bv);
     }
     let bdim = sub_b.rows.len();
-    let mut raw = LieAlgebra512::new("svect_raw", bdim);
+    let mut raw = SparseLieBuilder512::new("svect_raw", bdim);
     let mut comm: Vec<u64> = vec![0u64; vw];
     for a in 0..bdim {
         for b in (a + 1)..bdim {
@@ -2492,7 +2992,8 @@ pub fn build_svect_family(m: usize, heights: &[usize], mode: u8, exp_var: usize,
             raw.set_sym(a, b, coord);
         }
     }
-    let (core, _, _) = extract_simple_core(&raw, label);
+    let raw_alg = raw.into_lie_algebra();
+    let (core, _, _) = extract_simple_core(&raw_alg, label);
     core
 }
 

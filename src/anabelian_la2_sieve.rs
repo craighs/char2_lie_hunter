@@ -1184,7 +1184,7 @@ pub fn build_d3_benchmark_suite() -> Vec<LieAlgebraF2> {
 
 #[inline]
 fn binom_mod2_odd(n: usize, k: usize) -> bool {
-    k <= n && (k & (n - k)) == 0
+    char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(n as u64, k as u64) != 0
 }
 
 fn build_w1_4_base() -> LieAlgebraF2 {
@@ -3020,7 +3020,10 @@ pub mod phase2_d31 {
     // -------------------------------------------------------------------------
     #[inline]
     fn binom_mod2_disjoint(u: usize, v: usize) -> bool {
-        (u & v) == 0
+        char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(
+            (u as u64).wrapping_add(v as u64),
+            u as u64,
+        ) != 0
     }
 
     pub fn build_d31_w1_5_zassenhaus() -> LieBracketD31 {

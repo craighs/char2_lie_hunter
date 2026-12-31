@@ -42,7 +42,7 @@ const CHECKPOINT_FSYNC_INTERVAL: usize = 25;
 enum JVal {
     Null,
     Bool(bool),
-    Num(f64),
+    Num(String),
     Str(String),
     Arr(Vec<JVal>),
     Obj(BTreeMap<String, JVal>),
@@ -58,10 +58,22 @@ impl JVal {
     fn as_str(&self) -> Option<&str> {
         if let JVal::Str(s) = self { Some(s.as_str()) } else { None }
     }
+    fn parse_nonneg_int_token(raw: &str) -> Option<usize> {
+        let s = raw.trim();
+        if let Ok(v) = s.parse::<usize>() {
+            return Some(v);
+        }
+        if let Some((whole, frac)) = s.split_once('.') {
+            if !frac.is_empty() && frac.bytes().all(|b| b == b'0') {
+                return whole.parse::<usize>().ok();
+            }
+        }
+        None
+    }
     fn as_usize(&self) -> Option<usize> {
         match self {
-            JVal::Num(n) if *n >= 0.0 => Some(*n as usize),
-            JVal::Str(s) => s.trim().parse::<usize>().ok(),
+            JVal::Num(s) => Self::parse_nonneg_int_token(s),
+            JVal::Str(s) => Self::parse_nonneg_int_token(s),
             _ => None,
         }
     }
@@ -238,8 +250,13 @@ impl<'a> JsonParser<'a> {
         }
         let s = std::str::from_utf8(&self.src[start..self.pos])
             .map_err(|e| format!("Invalid UTF-8 in number: {}", e))?;
-        let v = s.parse::<f64>().map_err(|e| format!("Bad number '{}': {}", s, e))?;
-        Ok(JVal::Num(v))
+        if s.is_empty()
+            || !s.bytes().any(|b| b.is_ascii_digit())
+            || !s.bytes().all(|b| b.is_ascii_digit() || matches!(b, b'-' | b'+' | b'.' | b'e' | b'E'))
+        {
+            return Err(format!("Bad number '{}'", s));
+        }
+        Ok(JVal::Num(s.to_string()))
     }
 }
 
@@ -410,7 +427,7 @@ impl SweepResult {
             _ => return None,
         };
         let h3_bockstein_rank = match obj.get("h3_bockstein_rank") {
-            Some(JVal::Num(n)) if *n >= 0.0 => Some(*n as u8),
+            Some(v @ JVal::Num(_)) => u8::try_from(v.as_usize()?).ok(),
             Some(JVal::Null) | None => None,
             _ => return None,
         };
@@ -1171,7 +1188,9 @@ fn build_w1_3_prime_triples() -> (usize, Vec<(u16, u16, u16)>) {
     // Wait: exact Zassenhaus W(1;3)' has basis x^{(a)} d/dx for a=0..6 (dim 7):
     // [x^{(a)} d, x^{(b)} d] = (C(a+b-1, a) + C(a+b-1, b)) x^{(a+b-1)} d (mod 2)
     let d = 7usize;
-    let binom_odd = |n: usize, k: usize| -> bool { k <= n && (k & (n - k)) == 0 };
+    let binom_odd = |n: usize, k: usize| -> bool {
+        char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(n as u64, k as u64) != 0
+    };
     let mut triples = Vec::new();
     for a in 0..d {
         for b in (a + 1)..d {
@@ -2046,9 +2065,12 @@ fn main() {
         .expect("Failed to atomically write results_03_lift_sweep.json");
 
     println!(
-        "[DONE] Swept {} records in {:.2}s. Regime counts: {:?}",
+        "[DONE] Swept {} records in {}s. Regime counts: {:?}",
         results.len(),
-        sweep_t0.elapsed().as_secs_f64(),
+        {
+            let ms = sweep_t0.elapsed().as_millis();
+            format!("{}.{:02}", ms / 1000, (ms % 1000) / 10)
+        },
         regime_counts
     );
     println!(

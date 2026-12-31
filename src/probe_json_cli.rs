@@ -160,60 +160,67 @@ fn parse_val(b: &[u8], pos: &mut usize) -> Result<JVal, String> {
     }
 }
 
-fn xor_into(dst: &mut [u64], src: &[u64]) {
-    for (d, s) in dst.iter_mut().zip(src.iter()) {
-        *d ^= *s;
-    }
+// [CHAR2_KERNEL_WIRED_V1] Delegate F_2 bit-slice primitives to char2_kernel::bitmat
+use char2_kernel::bitmat::{
+    first_set_bit_words as first_set_bit,
+    gf2_rank_words,
+    is_zero_words as is_zero,
+    xor_words_into as xor_into,
+};
+
+struct AdSlab {
+    data: Vec<u64>,
+    d: usize,
+    words: usize,
 }
 
-fn is_zero(v: &[u64]) -> bool {
-    v.iter().all(|&w| w == 0)
-}
-
-fn first_set_bit(v: &[u64]) -> Option<usize> {
-    for (wi, &w) in v.iter().enumerate() {
-        if w != 0 {
-            return Some(wi * 64 + (w.trailing_zeros() as usize));
+impl AdSlab {
+    fn new(d: usize, words: usize) -> Self {
+        Self {
+            data: vec![0u64; d * d * words],
+            d,
+            words,
         }
     }
-    None
-}
 
-fn gf2_rank_words(rows: &[Vec<u64>]) -> usize {
-    let mut pivots: BTreeMap<usize, Vec<u64>> = BTreeMap::new();
-    for r in rows {
-        let mut cur = r.clone();
-        while let Some(bit) = first_set_bit(&cur) {
-            if let Some(piv) = pivots.get(&bit) {
-                xor_into(&mut cur, piv);
-            } else {
-                pivots.insert(bit, cur);
-                break;
+    #[inline]
+    fn cell(&self, i: usize, j: usize) -> &[u64] {
+        let start = (i * self.d + j) * self.words;
+        &self.data[start..start + self.words]
+    }
+
+    #[inline]
+    fn set_cell(&mut self, i: usize, j: usize, src: &[u64]) {
+        let start = (i * self.d + j) * self.words;
+        self.data[start..start + self.words].copy_from_slice(src);
+    }
+
+    fn apply_ad(&self, i: usize, vec_mask: &[u64]) -> Vec<u64> {
+        let mut out = vec![0u64; self.words];
+        for (wi, &w0) in vec_mask.iter().enumerate() {
+            let mut w = w0;
+            while w != 0 {
+                let b = w.trailing_zeros() as usize;
+                let idx = wi * 64 + b;
+                if idx < self.d {
+                    xor_into(&mut out, self.cell(i, idx));
+                }
+                w &= w - 1;
             }
         }
+        out
     }
-    pivots.len()
-}
-
-fn apply_ad(ad_row: &[Vec<u64>], vec_mask: &[u64], words: usize) -> Vec<u64> {
-    let mut out = vec![0u64; words];
-    for (wi, &w0) in vec_mask.iter().enumerate() {
-        let mut w = w0;
-        while w != 0 {
-            let b = w.trailing_zeros() as usize;
-            let idx = wi * 64 + b;
-            if idx < ad_row.len() {
-                xor_into(&mut out, &ad_row[idx]);
-            }
-            w &= w - 1;
-        }
-    }
-    out
 }
 
 pub fn run_probe_json_stdin() -> Result<(), String> {
     let mut buf = String::new();
     io::stdin().read_to_string(&mut buf).map_err(|e| e.to_string())?;
+    let rendered = probe_json_str(&buf)?;
+    println!("{}", rendered);
+    Ok(())
+}
+
+pub fn probe_json_str(buf: &str) -> Result<String, String> {
     let mut pos = 0usize;
     let root = parse_val(buf.as_bytes(), &mut pos)?;
     let obj = match &root {
@@ -226,8 +233,7 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         _ => return Err("Missing or invalid dim (0..=2048)".to_string()),
     };
     if d == 0 {
-        println!("{{\"dim\":0,\"nnz_pairs\":0,\"alternating_mod2\":true,\"jacobi_mod2\":true,\"jacobi_failures\":0,\"derived_dim\":0,\"center_dim\":0,\"rank\":0,\"max_kirillov_rank_f2\":0,\"inner_2map_restrictable\":true}}");
-        return Ok(());
+        return Ok("{\"dim\":0,\"nnz_pairs\":0,\"alternating_mod2\":true,\"jacobi_mod2\":true,\"jacobi_failures\":0,\"derived_dim\":0,\"center_dim\":0,\"rank\":0,\"max_kirillov_rank_f2\":0,\"inner_2map_restrictable\":true}".to_string());
     }
 
     let words = (d + 63) / 64;
@@ -306,14 +312,14 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         }
     }
 
-    let mut ad_table: Vec<Vec<Vec<u64>>> = vec![vec![vec![0u64; words]; d]; d];
+    let mut ad_slab = AdSlab::new(d, words);
     let mut derived_rows: Vec<Vec<u64>> = Vec::new();
     let mut nnz_pairs = 0usize;
     for (&(i, j), mask) in &upper {
         if !is_zero(mask) {
             nnz_pairs += 1;
-            ad_table[i][j] = mask.clone();
-            ad_table[j][i] = mask.clone();
+            ad_slab.set_cell(i, j, mask);
+            ad_slab.set_cell(j, i, mask);
             derived_rows.push(mask.clone());
         }
     }
@@ -325,7 +331,7 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         for k in 0..d {
             let mut row = vec![0u64; words];
             for i in 0..d {
-                if ((ad_table[i][j][k / 64] >> (k % 64)) & 1) == 1 {
+                if ((ad_slab.cell(i, j)[k / 64] >> (k % 64)) & 1) == 1 {
                     row[i / 64] |= 1u64 << (i % 64);
                 }
             }
@@ -341,9 +347,9 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         for i in 0..d {
             for j in (i + 1)..d {
                 for k in (j + 1)..d {
-                    let mut t1 = apply_ad(&ad_table[i], &ad_table[j][k], words);
-                    let t2 = apply_ad(&ad_table[j], &ad_table[k][i], words);
-                    let t3 = apply_ad(&ad_table[k], &ad_table[i][j], words);
+                    let mut t1 = ad_slab.apply_ad(i, ad_slab.cell(j, k));
+                    let t2 = ad_slab.apply_ad(j, ad_slab.cell(k, i));
+                    let t3 = ad_slab.apply_ad(k, ad_slab.cell(i, j));
                     xor_into(&mut t1, &t2);
                     xor_into(&mut t1, &t3);
                     if !is_zero(&t1) {
@@ -404,21 +410,18 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
 
     let restrictable_json = if d <= 96 {
         let mat_words = (d * d + 63) / 64;
-        let flatten = |cols: &[Vec<u64>]| -> Vec<u64> {
-            let mut flat = vec![0u64; mat_words];
+        let mut ad_pivots: BTreeMap<usize, Vec<u64>> = BTreeMap::new();
+        for k in 0..d {
+            let mut cur = vec![0u64; mat_words];
             for j in 0..d {
+                let col_j = ad_slab.cell(k, j);
                 for r in 0..d {
-                    if ((cols[j][r / 64] >> (r % 64)) & 1) == 1 {
+                    if ((col_j[r / 64] >> (r % 64)) & 1) == 1 {
                         let bit = j * d + r;
-                        flat[bit / 64] |= 1u64 << (bit % 64);
+                        cur[bit / 64] |= 1u64 << (bit % 64);
                     }
                 }
             }
-            flat
-        };
-        let mut ad_pivots: BTreeMap<usize, Vec<u64>> = BTreeMap::new();
-        for k in 0..d {
-            let mut cur = flatten(&ad_table[k]);
             while let Some(bit) = first_set_bit(&cur) {
                 if let Some(piv) = ad_pivots.get(&bit) {
                     xor_into(&mut cur, piv);
@@ -430,11 +433,16 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         }
         let mut all_in = true;
         for k in 0..d {
-            let mut sq_cols = vec![vec![0u64; words]; d];
+            let mut cur = vec![0u64; mat_words];
             for j in 0..d {
-                sq_cols[j] = apply_ad(&ad_table[k], &ad_table[k][j], words);
+                let col_j = ad_slab.apply_ad(k, ad_slab.cell(k, j));
+                for r in 0..d {
+                    if ((col_j[r / 64] >> (r % 64)) & 1) == 1 {
+                        let bit = j * d + r;
+                        cur[bit / 64] |= 1u64 << (bit % 64);
+                    }
+                }
             }
-            let mut cur = flatten(&sq_cols);
             while let Some(bit) = first_set_bit(&cur) {
                 if let Some(piv) = ad_pivots.get(&bit) {
                     xor_into(&mut cur, piv);
@@ -452,7 +460,7 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         "null"
     };
 
-    println!(
+    Ok(format!(
         "{{\"dim\":{},\"nnz_pairs\":{},\"alternating_mod2\":{},\"jacobi_mod2\":{},\"jacobi_failures\":{},\"derived_dim\":{},\"center_dim\":{},\"rank\":{},\"max_kirillov_rank_f2\":{},\"inner_2map_restrictable\":{}}}",
         d,
         nnz_pairs,
@@ -464,6 +472,26 @@ pub fn run_probe_json_stdin() -> Result<(), String> {
         derived_dim,
         max_kirillov,
         restrictable_json
-    );
-    Ok(())
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn verify_probe_json_slab_kernel() {
+        let so3 = probe_json_str("{\"dim\":3,\"brackets\":[[0,1,2],[1,2,0],[0,2,1]]}").unwrap();
+        assert!(so3.contains("\"jacobi_mod2\":true"));
+        assert!(so3.contains("\"derived_dim\":3"));
+        assert!(so3.contains("\"center_dim\":0"));
+
+        let h65 = probe_json_str("{\"dim\":65,\"brackets\":[[0,64,1]]}").unwrap();
+        assert!(h65.contains("\"dim\":65"));
+        assert!(h65.contains("\"jacobi_mod2\":true"));
+        assert!(h65.contains("\"derived_dim\":1"));
+        assert!(so3.contains("\"inner_2map_restrictable\":false"));
+        assert!(h65.contains("\"center_dim\":63"));
+        assert!(h65.contains("\"inner_2map_restrictable\":true"));
+    }
 }

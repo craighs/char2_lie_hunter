@@ -7,12 +7,16 @@
 //
 // DEVIL'S ADVOCATE / MATHEMATICAL ARCHITECTURE & FAILURE-MODE ANALYSIS
 // ----------------------------------------------------------------------------
-// 1. BREAKING THE u128 CEILING (Stage 13A Word-Packed Arena Upgrade):
+// 1. BREAKING THE u128 CEILING (Stage 13A Word-Packed Arena & Regime B Sealing):
 //    `BitLie128` in `src/triality_fano_d63_d127.rs` caps dimension at d <= 127.
 //    At n = 8 (d = 255), n = 9 (d = 511), or when packing d x d matrices in
 //    gl_d(F_2) for Frobenius squaring Phi_1 (65,025 bits at d = 255), fixed
 //    primitives overflow. `DynamicBitVec` uses contiguous `Vec<u64>` word slices
 //    with hardware `trailing_zeros()`, `leading_zeros()`, and `count_ones()`.
+//    Bracket tables (`FlatBracketTable`) and adjoint matrices (`FlatBitMat`)
+//    use a SINGLE contiguous `Vec<u64>` buffer (stride `dim * nwords`), eliminating
+//    O(d^2) fragmented `Vec<Vec<DynamicBitVec>>` allocations (65,792 -> 1 at d = 256)
+//    and guaranteeing zero raw rank-3 tensors for Regime B (d >= 64).
 //
 // 2. KUMMER DIVIDED-POWER MULTIPLICATION & SYMMETRIC GRAM POISSON BRACKETS:
 //    In O(D; m) over F_2 with heights m = (m_1, ..., m_D) and p_k = 2^{m_k},
@@ -47,7 +51,9 @@
 // ============================================================================
 
 pub mod dgrid_arbitrary_dim {
-    use std::collections::{BTreeMap, BTreeSet};
+    use char2_kernel::bitmat::{first_set_bit_words, is_zero_words, xor_words_into, BitRow};
+    use char2_kernel::lie_stratum::LieOperatorStratum;
+    use std::collections::{BTreeMap, BTreeSet, VecDeque};
     use std::fs::{self, File, OpenOptions};
     use std::io::Write;
     use std::path::Path;
@@ -102,21 +108,20 @@ pub mod dgrid_arbitrary_dim {
 
         #[inline]
         pub fn is_zero(&self) -> bool {
-            self.words.iter().all(|&w| w == 0)
+            is_zero_words(&self.words)
         }
 
         #[inline]
-        pub fn xor_assign(&mut self, other: &Self) {
-            debug_assert_eq!(self.words.len(), other.words.len());
-            for (a, &b) in self.words.iter_mut().zip(other.words.iter()) {
-                *a ^= b;
-            }
+        pub fn xor_assign<T: AsRef<[u64]> + ?Sized>(&mut self, other: &T) {
+            let rhs = other.as_ref();
+            debug_assert_eq!(self.words.len(), rhs.len());
+            xor_words_into(&mut self.words, rhs);
         }
 
         #[inline]
-        pub fn dot_mod2(&self, other: &Self) -> u8 {
+        pub fn dot_mod2<T: AsRef<[u64]> + ?Sized>(&self, other: &T) -> u8 {
             let mut acc = 0u32;
-            for (&a, &b) in self.words.iter().zip(other.words.iter()) {
+            for (&a, &b) in self.words.iter().zip(other.as_ref().iter()) {
                 acc ^= (a & b).count_ones();
             }
             (acc & 1) as u8
@@ -124,12 +129,7 @@ pub mod dgrid_arbitrary_dim {
 
         #[inline]
         pub fn lowest_set_bit(&self) -> Option<usize> {
-            for (wi, &w) in self.words.iter().enumerate() {
-                if w != 0 {
-                    return Some((wi << 6) + (w.trailing_zeros() as usize));
-                }
-            }
-            None
+            first_set_bit_words(&self.words)
         }
 
         #[inline]
@@ -144,16 +144,383 @@ pub mod dgrid_arbitrary_dim {
 
         pub fn iter_ones(&self) -> Vec<usize> {
             let mut out = Vec::new();
-            for (wi, &w0) in self.words.iter().enumerate() {
-                let mut w = w0;
+            for_each_one_words(&self.words, |idx| out.push(idx));
+            out
+        }
+    }
+
+    impl AsRef<[u64]> for DynamicBitVec {
+        #[inline]
+        fn as_ref(&self) -> &[u64] {
+            &self.words
+        }
+    }
+
+    #[inline]
+    fn for_each_one_words<F: FnMut(usize)>(words: &[u64], mut f: F) {
+        for (wi, &w0) in words.iter().enumerate() {
+            let mut w = w0;
+            while w != 0 {
+                let tz = w.trailing_zeros() as usize;
+                f((wi << 6) + tz);
+                w &= w - 1;
+            }
+        }
+    }
+
+    /// Exact O(1) integer recovery of `nwords = (dim + 63) >> 6` from `row_len = dim * nwords`.
+    /// Disjoint intervals `[64*k*(k-1)+k ..= 64*k*k]` guarantee uniqueness for every `dim >= 1`.
+    #[inline]
+    fn nwords_from_row_len(len: usize) -> usize {
+        if len <= 64 {
+            1
+        } else if len <= 256 {
+            2
+        } else if len <= 576 {
+            3
+        } else if len <= 1024 {
+            4
+        } else {
+            let mut k = 5usize;
+            while 64usize.saturating_mul(k).saturating_mul(k) < len {
+                k += 1;
+            }
+            k
+        }
+    }
+
+    /// Zero-copy view of a single word-packed bracket vector inside `FlatBracketTable`.
+    #[repr(transparent)]
+    pub struct BracketEntry {
+        pub words: [u64],
+    }
+
+    impl BracketEntry {
+        #[inline]
+        pub fn from_slice(words: &[u64]) -> &Self {
+            // SAFETY: BracketEntry is #[repr(transparent)] over [u64].
+            unsafe { &*(words as *const [u64] as *const Self) }
+        }
+
+        #[inline]
+        pub fn from_slice_mut(words: &mut [u64]) -> &mut Self {
+            // SAFETY: BracketEntry is #[repr(transparent)] over [u64].
+            unsafe { &mut *(words as *mut [u64] as *mut Self) }
+        }
+
+        #[inline]
+        pub fn set_bit(&mut self, bit: usize) {
+            self.words[bit >> 6] |= 1u64 << (bit & 63);
+        }
+
+        #[inline]
+        pub fn flip_bit(&mut self, bit: usize) {
+            self.words[bit >> 6] ^= 1u64 << (bit & 63);
+        }
+
+        #[inline]
+        pub fn get_bit(&self, bit: usize) -> bool {
+            let wi = bit >> 6;
+            if wi >= self.words.len() {
+                return false;
+            }
+            ((self.words[wi] >> (bit & 63)) & 1) != 0
+        }
+
+        #[inline]
+        pub fn is_zero(&self) -> bool {
+            is_zero_words(&self.words)
+        }
+
+        #[inline]
+        pub fn dot_mod2<T: AsRef<[u64]> + ?Sized>(&self, other: &T) -> u8 {
+            let mut acc = 0u32;
+            for (&a, &b) in self.words.iter().zip(other.as_ref().iter()) {
+                acc ^= (a & b).count_ones();
+            }
+            (acc & 1) as u8
+        }
+
+        pub fn iter_ones(&self) -> Vec<usize> {
+            let mut out = Vec::new();
+            for_each_one_words(&self.words, |idx| out.push(idx));
+            out
+        }
+
+        #[inline]
+        pub fn clone(&self) -> DynamicBitVec {
+            DynamicBitVec {
+                nbits: self.words.len() << 6,
+                words: self.words.to_vec(),
+            }
+        }
+    }
+
+    impl AsRef<[u64]> for BracketEntry {
+        #[inline]
+        fn as_ref(&self) -> &[u64] {
+            &self.words
+        }
+    }
+
+    impl std::fmt::Debug for BracketEntry {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("BracketEntry")
+                .field("words", &&self.words)
+                .finish()
+        }
+    }
+
+    /// Zero-copy view of one `ad_{e_i}` row (`dim * nwords` u64 words) inside `FlatBracketTable`.
+    #[repr(transparent)]
+    pub struct FlatBracketRow {
+        data: [u64],
+    }
+
+    impl FlatBracketRow {
+        #[inline]
+        pub fn from_slice(data: &[u64]) -> &Self {
+            // SAFETY: FlatBracketRow is #[repr(transparent)] over [u64].
+            unsafe { &*(data as *const [u64] as *const Self) }
+        }
+
+        #[inline]
+        pub fn from_slice_mut(data: &mut [u64]) -> &mut Self {
+            // SAFETY: FlatBracketRow is #[repr(transparent)] over [u64].
+            unsafe { &mut *(data as *mut [u64] as *mut Self) }
+        }
+
+        #[inline]
+        pub fn nwords(&self) -> usize {
+            nwords_from_row_len(self.data.len())
+        }
+    }
+
+    impl std::ops::Index<usize> for FlatBracketRow {
+        type Output = BracketEntry;
+
+        #[inline]
+        fn index(&self, j: usize) -> &Self::Output {
+            let nw = self.nwords();
+            let off = j * nw;
+            BracketEntry::from_slice(&self.data[off..off + nw])
+        }
+    }
+
+    impl std::ops::IndexMut<usize> for FlatBracketRow {
+        #[inline]
+        fn index_mut(&mut self, j: usize) -> &mut Self::Output {
+            let nw = self.nwords();
+            let off = j * nw;
+            BracketEntry::from_slice_mut(&mut self.data[off..off + nw])
+        }
+    }
+
+    /// Single contiguous word-packed Lie bracket buffer (1 heap allocation total).
+    /// Layout: entry `(i, j)` occupies `words[i * row_stride + j * nwords .. + nwords]`
+    /// with `row_stride = dim * nwords` and `nwords = (dim + 63) >> 6`.
+    #[derive(Clone, PartialEq, Eq, Debug)]
+    pub struct FlatBracketTable {
+        pub dim: usize,
+        pub nwords: usize,
+        pub row_stride: usize,
+        pub words: Vec<u64>,
+    }
+
+    impl FlatBracketTable {
+        pub fn zero(dim: usize) -> Self {
+            let nwords = (dim + 63) >> 6;
+            let row_stride = dim * nwords;
+            Self {
+                dim,
+                nwords,
+                row_stride,
+                words: vec![0u64; dim * row_stride],
+            }
+        }
+
+        #[inline]
+        pub fn entry_words(&self, i: usize, j: usize) -> &[u64] {
+            let off = i * self.row_stride + j * self.nwords;
+            &self.words[off..off + self.nwords]
+        }
+
+        #[inline]
+        pub fn entry_words_mut(&mut self, i: usize, j: usize) -> &mut [u64] {
+            let off = i * self.row_stride + j * self.nwords;
+            &mut self.words[off..off + self.nwords]
+        }
+
+        #[inline]
+        pub fn row_words(&self, i: usize) -> &[u64] {
+            let off = i * self.row_stride;
+            &self.words[off..off + self.row_stride]
+        }
+
+        #[inline]
+        pub fn set_entry_words(&mut self, i: usize, j: usize, src: &[u64]) {
+            debug_assert_eq!(src.len(), self.nwords);
+            self.entry_words_mut(i, j).copy_from_slice(src);
+        }
+
+        #[inline]
+        pub fn set_sym_entry_words(&mut self, i: usize, j: usize, src: &[u64]) {
+            self.set_entry_words(i, j, src);
+            self.set_entry_words(j, i, src);
+        }
+
+        #[inline]
+        pub fn set_bit(&mut self, i: usize, j: usize, bit: usize) {
+            debug_assert!(bit < self.dim);
+            let off = i * self.row_stride + j * self.nwords;
+            self.words[off + (bit >> 6)] |= 1u64 << (bit & 63);
+        }
+
+        #[inline]
+        pub fn flip_sym_bit(&mut self, i: usize, j: usize, bit: usize) {
+            debug_assert!(bit < self.dim);
+            let mask = 1u64 << (bit & 63);
+            let wi = bit >> 6;
+            let off_ij = i * self.row_stride + j * self.nwords + wi;
+            let off_ji = j * self.row_stride + i * self.nwords + wi;
+            self.words[off_ij] ^= mask;
+            self.words[off_ji] ^= mask;
+        }
+
+        #[inline]
+        pub fn get_bit(&self, i: usize, j: usize, bit: usize) -> bool {
+            if bit >= self.dim {
+                return false;
+            }
+            let off = i * self.row_stride + j * self.nwords;
+            ((self.words[off + (bit >> 6)] >> (bit & 63)) & 1) != 0
+        }
+
+        #[inline]
+        pub fn is_zero(&self, i: usize, j: usize) -> bool {
+            is_zero_words(self.entry_words(i, j))
+        }
+
+        #[inline]
+        pub fn heap_alloc_count(&self) -> usize {
+            if self.words.capacity() > 0 { 1 } else { 0 }
+        }
+    }
+
+    impl std::ops::Index<usize> for FlatBracketTable {
+        type Output = FlatBracketRow;
+
+        #[inline]
+        fn index(&self, i: usize) -> &Self::Output {
+            assert!(i < self.dim, "FlatBracketTable row index {} out of bounds for dim {}", i, self.dim);
+            let off = i * self.row_stride;
+            FlatBracketRow::from_slice(&self.words[off..off + self.row_stride])
+        }
+    }
+
+    impl std::ops::IndexMut<usize> for FlatBracketTable {
+        #[inline]
+        fn index_mut(&mut self, i: usize) -> &mut Self::Output {
+            assert!(i < self.dim, "FlatBracketTable row index {} out of bounds for dim {}", i, self.dim);
+            let off = i * self.row_stride;
+            FlatBracketRow::from_slice_mut(&mut self.words[off..off + self.row_stride])
+        }
+    }
+
+    /// Single contiguous word-packed d x d GF(2) matrix (1 heap allocation).
+    #[derive(Clone, PartialEq, Eq, Debug)]
+    pub struct FlatBitMat {
+        pub dim: usize,
+        pub nwords: usize,
+        pub words: Vec<u64>,
+    }
+
+    impl FlatBitMat {
+        pub fn zero(dim: usize) -> Self {
+            let nwords = (dim + 63) >> 6;
+            Self {
+                dim,
+                nwords,
+                words: vec![0u64; dim * nwords],
+            }
+        }
+
+        pub fn from_row_slice(dim: usize, nwords: usize, row_words: &[u64]) -> Self {
+            debug_assert_eq!(row_words.len(), dim * nwords);
+            Self {
+                dim,
+                nwords,
+                words: row_words.to_vec(),
+            }
+        }
+
+        #[inline]
+        pub fn row_mut(&mut self, r: usize) -> &mut [u64] {
+            let off = r * self.nwords;
+            &mut self.words[off..off + self.nwords]
+        }
+
+        pub fn square(&self) -> Self {
+            mat_square_flat(&self.words, self.dim, self.nwords)
+        }
+
+        pub fn pack(&self) -> DynamicBitVec {
+            pack_flat_matrix(&self.words, self.dim, self.nwords)
+        }
+
+        pub fn rank(&self) -> usize {
+            gf2_rank_flat_rows(&self.words, self.dim, self.nwords, self.dim)
+        }
+    }
+
+    fn mat_square_flat(src: &[u64], d: usize, nwords: usize) -> FlatBitMat {
+        let mut out = FlatBitMat::zero(d);
+        for i in 0..d {
+            let row_base = i * nwords;
+            for wi in 0..nwords {
+                let mut w = src[row_base + wi];
                 while w != 0 {
                     let tz = w.trailing_zeros() as usize;
-                    out.push((wi << 6) + tz);
+                    let k = (wi << 6) + tz;
+                    let k_base = k * nwords;
+                    xor_words_into(
+                        &mut out.words[row_base..row_base + nwords],
+                        &src[k_base..k_base + nwords],
+                    );
                     w &= w - 1;
                 }
             }
-            out
         }
+        out
+    }
+
+    fn pack_flat_matrix(src: &[u64], d: usize, nwords: usize) -> DynamicBitVec {
+        let mut out = DynamicBitVec::zero(d * d);
+        for i in 0..d {
+            let base = i * nwords;
+            let row_bit_off = i * d;
+            for wi in 0..nwords {
+                let mut w = src[base + wi];
+                while w != 0 {
+                    let tz = w.trailing_zeros() as usize;
+                    out.set_bit(row_bit_off + (wi << 6) + tz);
+                    w &= w - 1;
+                }
+            }
+        }
+        out
+    }
+
+    fn gf2_rank_flat_rows(flat_words: &[u64], nrows: usize, nwords: usize, nbits: usize) -> usize {
+        let mut bas = LinearBasisGF2::new(nbits);
+        for r in 0..nrows {
+            let off = r * nwords;
+            let row = &flat_words[off..off + nwords];
+            if !is_zero_words(row) {
+                bas.insert_words(row);
+            }
+        }
+        bas.rank()
     }
 
     #[derive(Clone, Debug)]
@@ -199,6 +566,22 @@ pub mod dgrid_arbitrary_dim {
 
         pub fn insert(&mut self, vec: &DynamicBitVec) -> bool {
             let mut v = vec.clone();
+            while let Some(msb) = v.highest_set_bit() {
+                if let Some(p) = self.pivots.get(&msb) {
+                    v.xor_assign(p);
+                } else {
+                    self.pivots.insert(msb, v);
+                    return true;
+                }
+            }
+            false
+        }
+
+        pub fn insert_words(&mut self, slice: &[u64]) -> bool {
+            let mut v = DynamicBitVec {
+                nbits: self.nbits,
+                words: slice.to_vec(),
+            };
             while let Some(msb) = v.highest_set_bit() {
                 if let Some(p) = self.pivots.get(&msb) {
                     v.xor_assign(p);
@@ -291,7 +674,49 @@ pub mod dgrid_arbitrary_dim {
         pub monomials: Vec<Vec<u32>>,
         pub idx_of: BTreeMap<Vec<u32>, usize>,
         pub gram: Vec<Vec<u8>>,
-        pub br: Vec<Vec<DynamicBitVec>>,
+        pub br: FlatBracketTable,
+    }
+
+    impl LieOperatorStratum for DGridLieAlgebra {
+        #[inline]
+        fn dim(&self) -> usize {
+            self.dim
+        }
+
+        #[inline]
+        fn bracket(&self, i: usize, j: usize) -> BitRow {
+            BitRow {
+                words: self.br.entry_words(i, j).to_vec(),
+                nbits: self.dim,
+            }
+        }
+    }
+
+    #[inline]
+    fn dp_mul_deriv_into(a: &[u32], di: usize, b: &[u32], dj: usize, out: &mut [u32]) -> bool {
+        if a[di] == 0 || b[dj] == 0 {
+            return false;
+        }
+        for k in 0..a.len() {
+            let ak = if k == di { a[k] - 1 } else { a[k] };
+            let bk = if k == dj { b[k] - 1 } else { b[k] };
+            if (ak & bk) != 0 {
+                return false;
+            }
+            out[k] = ak | bk;
+        }
+        true
+    }
+
+    #[inline]
+    fn dp_mul_into(a: &[u32], b: &[u32], out: &mut [u32]) -> bool {
+        for k in 0..a.len() {
+            if (a[k] & b[k]) != 0 {
+                return false;
+            }
+            out[k] = a[k] | b[k];
+        }
+        true
     }
 
     impl DGridLieAlgebra {
@@ -356,63 +781,51 @@ pub mod dgrid_arbitrary_dim {
                 gram[k][k] = 1;
             }
 
-            let mut br = vec![vec![DynamicBitVec::zero(dim); dim]; dim];
-            let mut derivs: Vec<Vec<Option<Vec<u32>>>> = Vec::with_capacity(dim);
-            for a in &monomials {
-                let mut row_d = Vec::with_capacity(d_vars);
-                for k in 0..d_vars {
-                    if a[k] == 0 {
-                        row_d.push(None);
-                    } else {
-                        let mut dec = a.clone();
-                        dec[k] -= 1;
-                        row_d.push(Some(dec));
-                    }
-                }
-                derivs.push(row_d);
-            }
+            let mut br = FlatBracketTable::zero(dim);
+            let mut acc = vec![0u64; br.nwords];
+            let mut prod_buf = vec![0u32; d_vars];
+            let mut p12_buf = vec![0u32; d_vars];
 
             for u in 0..dim {
+                let au = &monomials[u];
                 for v in (u + 1)..dim {
-                    let mut acc = DynamicBitVec::zero(dim);
+                    let bv = &monomials[v];
+                    acc.fill(0);
                     for i in 0..d_vars {
-                        let Some(ref da_i) = derivs[u][i] else { continue };
+                        if au[i] == 0 {
+                            continue;
+                        }
                         for j in 0..d_vars {
-                            if gram[i][j] == 0 {
+                            if gram[i][j] == 0 || bv[j] == 0 {
                                 continue;
                             }
-                            let Some(ref db_j) = derivs[v][j] else { continue };
-                            if let Some(prod) = dp_mul(da_i, db_j) {
-                                if prod != zero_mono {
-                                    if let Some(&w_idx) = idx_of.get(&prod) {
-                                        acc.flip_bit(w_idx);
-                                    }
+                            if dp_mul_deriv_into(au, i, bv, j, &mut prod_buf)
+                                && prod_buf != zero_mono
+                            {
+                                if let Some(&w_idx) = idx_of.get(&prod_buf) {
+                                    acc[w_idx >> 6] ^= 1u64 << (w_idx & 63);
                                 }
                             }
                         }
                     }
 
                     for kk in &spec.kk_twists {
-                        for (t1_opt, t2_opt) in [
-                            (&derivs[u][kk.partner_symp_var], &derivs[v][kk.diag_var]),
-                            (&derivs[u][kk.diag_var], &derivs[v][kk.partner_symp_var]),
+                        for &(d1, d2) in &[
+                            (kk.partner_symp_var, kk.diag_var),
+                            (kk.diag_var, kk.partner_symp_var),
                         ] {
-                            if let (Some(t1), Some(t2)) = (t1_opt, t2_opt) {
-                                if let Some(p12) = dp_mul(t1, t2) {
-                                    if let Some(ptot) = dp_mul(&kk.carrier_monomial, &p12) {
-                                        if ptot != zero_mono {
-                                            if let Some(&w_idx) = idx_of.get(&ptot) {
-                                                acc.flip_bit(w_idx);
-                                            }
-                                        }
-                                    }
+                            if dp_mul_deriv_into(au, d1, bv, d2, &mut p12_buf)
+                                && dp_mul_into(&kk.carrier_monomial, &p12_buf, &mut prod_buf)
+                                && prod_buf != zero_mono
+                            {
+                                if let Some(&w_idx) = idx_of.get(&prod_buf) {
+                                    acc[w_idx >> 6] ^= 1u64 << (w_idx & 63);
                                 }
                             }
                         }
                     }
 
-                    br[v][u] = acc.clone();
-                    br[u][v] = acc;
+                    br.set_sym_entry_words(u, v, &acc);
                 }
             }
 
@@ -426,8 +839,7 @@ pub mod dgrid_arbitrary_dim {
                 let u10 = *idx_of.get(&vec![1, 0]).ok_or("Missing x_1^(1)")?;
                 let u01 = *idx_of.get(&vec![0, 1]).ok_or("Missing x_2^(1)")?;
                 let utop = *idx_of.get(&top_mono).ok_or("Missing top monomial")?;
-                br[u10][u01].flip_bit(utop);
-                br[u01][u10].flip_bit(utop);
+                br.flip_sym_bit(u10, u01, utop);
             }
 
             Ok(Self {
@@ -463,25 +875,39 @@ pub mod dgrid_arbitrary_dim {
         }
 
         #[inline]
-        pub fn ad_on_vec(&self, x_idx: usize, mask_vec: &DynamicBitVec) -> DynamicBitVec {
+        pub fn ad_on_words_into(&self, x_idx: usize, mask_words: &[u64], out: &mut [u64]) {
+            let row = self.br.row_words(x_idx);
+            let nw = self.br.nwords;
+            for_each_one_words(mask_words, |idx| {
+                let off = idx * nw;
+                xor_words_into(out, &row[off..off + nw]);
+            });
+        }
+
+        #[inline]
+        pub fn ad_on_words(&self, x_idx: usize, mask_words: &[u64]) -> DynamicBitVec {
             let mut out = DynamicBitVec::zero(self.dim);
-            let row = &self.br[x_idx];
-            for idx in mask_vec.iter_ones() {
-                out.xor_assign(&row[idx]);
-            }
+            self.ad_on_words_into(x_idx, mask_words, &mut out.words);
             out
+        }
+
+        #[inline]
+        pub fn ad_on_vec(&self, x_idx: usize, mask_vec: &DynamicBitVec) -> DynamicBitVec {
+            self.ad_on_words(x_idx, &mask_vec.words)
         }
 
     pub fn jacobi_error_count(&self) -> usize {
       let mut errs = 0usize;
+      let mut v = vec![0u64; self.br.nwords];
       for i in 0..self.dim {
         for j in (i + 1)..self.dim {
-          let bij = &self.br[i][j];
+          let bij = self.br.entry_words(i, j);
           for k in (j + 1)..self.dim {
-            let mut v = self.ad_on_vec(k, bij);
-            v.xor_assign(&self.ad_on_vec(i, &self.br[j][k]));
-            v.xor_assign(&self.ad_on_vec(j, &self.br[k][i]));
-            if !v.is_zero() { errs += 1; }
+            v.fill(0);
+            self.ad_on_words_into(k, bij, &mut v);
+            self.ad_on_words_into(i, self.br.entry_words(j, k), &mut v);
+            self.ad_on_words_into(j, self.br.entry_words(k, i), &mut v);
+            if !is_zero_words(&v) { errs += 1; }
           }
         }
       }
@@ -492,8 +918,9 @@ pub mod dgrid_arbitrary_dim {
       let mut bas = LinearBasisGF2::new(self.dim);
       for i in 0..self.dim {
         for j in (i + 1)..self.dim {
-          if !self.br[i][j].is_zero() {
-            bas.insert(&self.br[i][j]);
+          let w = self.br.entry_words(i, j);
+          if !is_zero_words(w) {
+            bas.insert_words(w);
             if bas.rank() == self.dim { return self.dim; }
           }
         }
@@ -528,23 +955,38 @@ pub mod dgrid_arbitrary_dim {
 
     pub fn basis_rank_and_sandwich_stats(&self, check_sandwiches: bool) -> (usize, usize, usize, Option<usize>) {
       let (mut rmin, mut rmax, mut sq0_cnt, mut sand_cnt) = (self.dim, 0usize, 0usize, 0usize);
+      let mut s1 = vec![0u64; self.br.nwords];
+      let mut s2 = vec![0u64; self.br.nwords];
       for i in 0..self.dim {
-        let rk = gf2_rank(&self.br[i], self.dim);
+        let rk = gf2_rank_flat_rows(self.br.row_words(i), self.dim, self.br.nwords, self.dim);
         if rk < rmin { rmin = rk; }
         if rk > rmax { rmax = rk; }
-        let is_sq0 = (0..self.dim).all(|j| self.ad_on_vec(i, &self.br[i][j]).is_zero());
+        let mut is_sq0 = true;
+        for j in 0..self.dim {
+          s1.fill(0);
+          self.ad_on_words_into(i, self.br.entry_words(i, j), &mut s1);
+          if !is_zero_words(&s1) {
+            is_sq0 = false;
+            break;
+          }
+        }
         if is_sq0 {
           sq0_cnt += 1;
           if check_sandwiches {
             let mut is_sand = true;
             'outer_y: for y in 0..self.dim {
               for z in 0..self.dim {
-                let v1 = &self.br[i][z];
-                if v1.is_zero() { continue; }
-                let v2 = self.ad_on_vec(y, v1);
-                if !v2.is_zero() && !self.ad_on_vec(i, &v2).is_zero() {
-                  is_sand = false;
-                  break 'outer_y;
+                let v1 = self.br.entry_words(i, z);
+                if is_zero_words(v1) { continue; }
+                s1.fill(0);
+                self.ad_on_words_into(y, v1, &mut s1);
+                if !is_zero_words(&s1) {
+                  s2.fill(0);
+                  self.ad_on_words_into(i, &s1, &mut s2);
+                  if !is_zero_words(&s2) {
+                    is_sand = false;
+                    break 'outer_y;
+                  }
                 }
               }
             }
@@ -604,16 +1046,20 @@ pub mod dgrid_arbitrary_dim {
 
   pub fn compute_two_closure_dim(alg: &DGridLieAlgebra) -> usize {
     let d = alg.dim;
+    let nw = alg.br.nwords;
     let mut bas = LinearBasisGF2::new(d * d);
-    let mut queue: Vec<Vec<DynamicBitVec>> = Vec::new();
+    let mut queue: VecDeque<FlatBitMat> = VecDeque::new();
     for i in 0..d {
-      if bas.insert(&pack_matrix_gf2(&alg.br[i], d)) { queue.push(alg.br[i].clone()); }
+      let row_w = alg.br.row_words(i);
+      if bas.insert(&pack_flat_matrix(row_w, d, nw)) {
+        queue.push_back(FlatBitMat::from_row_slice(d, nw, row_w));
+      }
     }
-    let mut q_idx = 0usize;
-    while q_idx < queue.len() {
-      let sq = mat_square_gf2(&queue[q_idx], d);
-      q_idx += 1;
-      if bas.insert(&pack_matrix_gf2(&sq, d)) { queue.push(sq); }
+    while let Some(mat) = queue.pop_front() {
+      let sq = mat.square();
+      if bas.insert(&sq.pack()) {
+        queue.push_back(sq);
+      }
     }
     bas.rank()
   }
@@ -625,9 +1071,9 @@ pub mod dgrid_arbitrary_dim {
       for j in i..d {
         let mut tr = 0u8;
         for u in 0..d {
-          for k in alg.br[j][u].iter_ones() {
-            if alg.br[i][k].get_bit(u) { tr ^= 1; }
-          }
+          for_each_one_words(alg.br.entry_words(j, u), |k| {
+            if alg.br.get_bit(i, k, u) { tr ^= 1; }
+          });
         }
         if tr != 0 { rows[i].set_bit(j); rows[j].set_bit(i); }
       }
@@ -649,7 +1095,11 @@ pub mod dgrid_arbitrary_dim {
     for u in 0..d {
       for v in (u + 1)..d {
         let exp = par_of[u] ^ par_of[v];
-        if alg.br[u][v].iter_ones().into_iter().any(|w| par_of[w] != exp) { return None; }
+        let mut ok = true;
+        for_each_one_words(alg.br.entry_words(u, v), |w| {
+          if par_of[w] != exp { ok = false; }
+        });
+        if !ok { return None; }
       }
     }
     let mut buckets: Vec<Vec<usize>> = vec![Vec::new(); 1usize << r_bits];
@@ -671,23 +1121,21 @@ pub mod dgrid_arbitrary_dim {
           let out_b = &buckets[pi ^ pj ^ delta];
           if out_b.is_empty() { continue; }
           let mut eq_l: BTreeMap<usize, DynamicBitVec> = out_b.iter().map(|&l| (l, DynamicBitVec::zero(n_vars))).collect();
-          for k in alg.br[i][j].iter_ones() {
+          for_each_one_words(alg.br.entry_words(i, j), |k| {
             for &l in out_b {
               if let Some(&vid) = var_map.get(&(k, l)) { eq_l.get_mut(&l).unwrap().flip_bit(vid); }
             }
-          }
+          });
           for &m_i in ti_list {
-            let br_mj = &alg.br[m_i][j];
-            if !br_mj.is_zero() {
+            if !alg.br.is_zero(m_i, j) {
               let vid = var_map[&(i, m_i)];
-              for &l in out_b { if br_mj.get_bit(l) { eq_l.get_mut(&l).unwrap().flip_bit(vid); } }
+              for &l in out_b { if alg.br.get_bit(m_i, j, l) { eq_l.get_mut(&l).unwrap().flip_bit(vid); } }
             }
           }
           for &m_j in tj_list {
-            let br_im = &alg.br[i][m_j];
-            if !br_im.is_zero() {
+            if !alg.br.is_zero(i, m_j) {
               let vid = var_map[&(j, m_j)];
-              for &l in out_b { if br_im.get_bit(l) { eq_l.get_mut(&l).unwrap().flip_bit(vid); } }
+              for &l in out_b { if alg.br.get_bit(i, m_j, l) { eq_l.get_mut(&l).unwrap().flip_bit(vid); } }
             }
           }
           for rvec in eq_l.values() { if !rvec.is_zero() { eq_basis.insert(rvec); } }
@@ -714,12 +1162,13 @@ pub mod dgrid_arbitrary_dim {
 
   pub fn compute_weisfeiler_profile(alg: &DGridLieAlgebra, include_der: bool) -> WeisfeilerInvariantProfile {
     let d = alg.dim;
+    let nw = alg.br.nwords;
     let mut v0 = LinearBasisGF2::new(d * d);
-    for i in 0..d { v0.insert(&pack_matrix_gf2(&alg.br[i], d)); }
+    for i in 0..d { v0.insert(&pack_flat_matrix(alg.br.row_words(i), d, nw)); }
 
     let g_dom: Vec<DynamicBitVec> = (0..d).map(|i| DynamicBitVec::unit(d, i)).collect();
     let phi_imgs: Vec<DynamicBitVec> = (0..d)
-      .map(|i| v0.reduce_quotient(&pack_matrix_gf2(&mat_square_gf2(&alg.br[i], d), d)))
+      .map(|i| v0.reduce_quotient(&mat_square_flat(alg.br.row_words(i), d, nw).pack()))
       .collect();
     let (rk_phi1, u1_basis) = map_kernel_basis(&g_dom, &phi_imgs);
 
@@ -1059,8 +1508,7 @@ pub mod dgrid_arbitrary_dim {
     let mut out = alg.clone();
     out.spec.name = new_name.to_string();
     for &(u, v, w) in cocycle_triples {
-      out.br[u][v].flip_bit(w);
-      out.br[v][u].flip_bit(w);
+      out.br.flip_sym_bit(u, v, w);
     }
     out
   }
@@ -1370,8 +1818,7 @@ pub mod dgrid_arbitrary_dim {
             }
           }
           for t_idx in extra_bits {
-            alg.br[i][j].flip_bit(t_idx);
-            alg.br[j][i].flip_bit(t_idx);
+            alg.br.flip_sym_bit(i, j, t_idx);
           }
         }
       }
@@ -1491,18 +1938,18 @@ pub mod dgrid_arbitrary_dim {
 
       let w_dim = n_mons * d_vars;
       let img_bits = pairs.len() * n_mons;
-      let mut dom_vecs = Vec::with_capacity(w_dim);
-      let mut img_vecs = Vec::with_capacity(w_dim);
+      let mut pivs: BTreeMap<usize, (DynamicBitVec, DynamicBitVec)> = BTreeMap::new();
+      let mut ker: Vec<DynamicBitVec> = Vec::new();
       for u_idx in 0..n_mons {
         let f_poly = DynamicBitVec::unit(n_mons, u_idx);
         for k in 0..d_vars {
-          dom_vecs.push(DynamicBitVec::unit(w_dim, u_idx * d_vars + k));
+          let mut xm = DynamicBitVec::unit(w_dim, u_idx * d_vars + k);
           let eta_f = if k == var_i {
             mul_poly(&f_poly, &xi_poly)
           } else {
             DynamicBitVec::zero(n_mons)
           };
-          let mut img = DynamicBitVec::zero(img_bits);
+          let mut v = DynamicBitVec::zero(img_bits);
           for (p_i, &(a, b)) in pairs.iter().enumerate() {
             let om_ab = &omega[&(a, b)];
             let mut term = mul_poly(&f_poly, &part_poly(om_ab, k));
@@ -1511,19 +1958,34 @@ pub mod dgrid_arbitrary_dim {
             if !eta_f.is_zero() {
               term.xor_assign(&mul_poly(&eta_f, om_ab));
             }
-            for bit in term.iter_ones() {
-              img.set_bit(p_i * n_mons + bit);
+            for_each_one_words(&term.words, |bit| {
+              v.set_bit(p_i * n_mons + bit);
+            });
+          }
+          loop {
+            match v.highest_set_bit() {
+              Some(msb) => {
+                if let Some((pv, px)) = pivs.get(&msb) {
+                  v.xor_assign(pv);
+                  xm.xor_assign(px);
+                } else {
+                  pivs.insert(msb, (v, xm));
+                  break;
+                }
+              }
+              None => {
+                ker.push(xm);
+                break;
+              }
             }
           }
-          img_vecs.push(img);
         }
       }
-      let (_, ker) = map_kernel_basis(&dom_vecs, &img_vecs);
+      drop(pivs);
 
-      let br_w_basis = |id1: usize, id2: usize| -> DynamicBitVec {
+      let xor_br_w_basis = |id1: usize, id2: usize, out: &mut DynamicBitVec| {
         let (u1, k1) = (id1 / d_vars, id1 % d_vars);
         let (u2, k2) = (id2 / d_vars, id2 % d_vars);
-        let mut out = DynamicBitVec::zero(w_dim);
         if let Some(p2) = part_mon(&mons[u2], k1) {
           if let Some(pr) = mul_mon(&mons[u1], &mons[p2]) {
             out.flip_bit(pr * d_vars + k2);
@@ -1534,18 +1996,17 @@ pub mod dgrid_arbitrary_dim {
             out.flip_bit(pr * d_vars + k1);
           }
         }
-        out
       };
       let derived_basis = |sub: &[DynamicBitVec]| -> Vec<DynamicBitVec> {
         let mut bas = LinearBasisGF2::new(w_dim);
+        let ones_all: Vec<Vec<usize>> = sub.iter().map(|v| v.iter_ones()).collect();
+        let mut wv = DynamicBitVec::zero(w_dim);
         for i in 0..sub.len() {
-          let ones_i = sub[i].iter_ones();
           for j in (i + 1)..sub.len() {
-            let mut wv = DynamicBitVec::zero(w_dim);
-            let ones_j = sub[j].iter_ones();
-            for &b1 in &ones_i {
-              for &b2 in &ones_j {
-                wv.xor_assign(&br_w_basis(b1, b2));
+            wv.words.fill(0);
+            for &b1 in &ones_all[i] {
+              for &b2 in &ones_all[j] {
+                xor_br_w_basis(b1, b2, &mut wv);
               }
             }
             if !wv.is_zero() {
@@ -1557,7 +2018,9 @@ pub mod dgrid_arbitrary_dim {
       };
 
       let h1 = derived_basis(&ker);
+      drop(ker);
       let h2 = derived_basis(&h1);
+      drop(h1);
       let sdim = h2.len();
       if sdim == 0 {
         return Err("Skryabin Type-I derived core collapsed to 0.".to_string());
@@ -1571,22 +2034,24 @@ pub mod dgrid_arbitrary_dim {
             v.xor_assign(pv);
             cm.xor_assign(pc);
           } else {
-            piv_coord.insert(msb, (v.clone(), cm.clone()));
+            piv_coord.insert(msb, (v, cm));
             break;
           }
         }
       }
-      let mut br = vec![vec![DynamicBitVec::zero(sdim); sdim]; sdim];
+      let h2_ones: Vec<Vec<usize>> = h2.iter().map(|v| v.iter_ones()).collect();
+      let mut br = FlatBracketTable::zero(sdim);
+      let mut wv = DynamicBitVec::zero(w_dim);
+      let mut cm = DynamicBitVec::zero(sdim);
       for i in 0..sdim {
-        let ones_i = h2[i].iter_ones();
         for j in (i + 1)..sdim {
-          let mut wv = DynamicBitVec::zero(w_dim);
-          for &b1 in &ones_i {
-            for &b2 in &h2[j].iter_ones() {
-              wv.xor_assign(&br_w_basis(b1, b2));
+          wv.words.fill(0);
+          for &b1 in &h2_ones[i] {
+            for &b2 in &h2_ones[j] {
+              xor_br_w_basis(b1, b2, &mut wv);
             }
           }
-          let mut cm = DynamicBitVec::zero(sdim);
+          cm.words.fill(0);
           while let Some(msb) = wv.highest_set_bit() {
             if let Some((pv, pc)) = piv_coord.get(&msb) {
               wv.xor_assign(pv);
@@ -1595,8 +2060,7 @@ pub mod dgrid_arbitrary_dim {
               return Err("Subalgebra closure violated in Type-I core.".to_string());
             }
           }
-          br[i][j] = cm.clone();
-          br[j][i] = cm;
+          br.set_sym_entry_words(i, j, &cm.words);
         }
       }
       Ok(Self {
@@ -1621,9 +2085,9 @@ pub mod dgrid_arbitrary_dim {
       let mut out = vec![vec![0u128; d]; d];
       for i in 0..d {
         for j in 0..d {
-          let v = &self.br[i][j];
-          let lo = v.words.first().copied().unwrap_or(0) as u128;
-          let hi = v.words.get(1).copied().unwrap_or(0) as u128;
+          let words = self.br.entry_words(i, j);
+          let lo = words.first().copied().unwrap_or(0) as u128;
+          let hi = words.get(1).copied().unwrap_or(0) as u128;
           out[i][j] = lo | (hi << 64);
         }
       }
@@ -1632,14 +2096,17 @@ pub mod dgrid_arbitrary_dim {
 
     /// Bidirectional u128 bracket import (d <= 128) for auditing BitLie128 algebras.
     pub fn from_u128_brackets(name: &str, dim: usize, rows: &[Vec<u128>]) -> Self {
-      let mut br = vec![vec![DynamicBitVec::zero(dim); dim]; dim];
+      let mut br = FlatBracketTable::zero(dim);
+      let dim_mask = if dim >= 128 { u128::MAX } else { (1u128 << dim) - 1 };
       for i in 0..dim {
         for j in 0..dim {
-          let mask = rows[i][j];
-          for b in 0..dim {
-            if ((mask >> b) & 1) != 0 {
-              br[i][j].set_bit(b);
-            }
+          let mask = rows[i][j] & dim_mask;
+          let dst = br.entry_words_mut(i, j);
+          if !dst.is_empty() {
+            dst[0] = mask as u64;
+          }
+          if dst.len() > 1 {
+            dst[1] = (mask >> 64) as u64;
           }
         }
       }
@@ -1702,23 +2169,22 @@ pub mod dgrid_arbitrary_dim {
     let d = alg.dim;
     let mut tr_vec = vec![0u8; d];
     let mut q2_diag = vec![0u8; d];
-    let mut cols: Vec<Vec<DynamicBitVec>> = vec![vec![DynamicBitVec::zero(d); d]; d];
+    let mut cols = FlatBracketTable::zero(d);
     for i in 0..d {
-      let mat = &alg.br[i];
       let mut diag_wt = 0usize;
       for u in 0..d {
-        if mat[u].get_bit(u) {
+        if alg.br.get_bit(i, u, u) {
           diag_wt += 1;
         }
-        for v in mat[u].iter_ones() {
-          cols[i][v].set_bit(u);
-        }
+        for_each_one_words(alg.br.entry_words(i, u), |v| {
+          cols.set_bit(i, v, u);
+        });
       }
       tr_vec[i] = (diag_wt & 1) as u8;
       let mut acc = (((diag_wt.wrapping_mul(diag_wt.wrapping_sub(1))) >> 1) & 1) as u8;
       for u in 0..d {
         for v in (u + 1)..d {
-          if mat[u].get_bit(v) && mat[v].get_bit(u) {
+          if alg.br.get_bit(i, u, v) && alg.br.get_bit(i, v, u) {
             acc ^= 1;
           }
         }
@@ -1727,29 +2193,32 @@ pub mod dgrid_arbitrary_dim {
     }
     let mut b2_rows = vec![DynamicBitVec::zero(d); d];
     for i in 0..d {
-      let mat_i = &alg.br[i];
       let tri = tr_vec[i];
       for j in (i + 1)..d {
-        let cols_j = &cols[j];
-        let mut tr_ab = 0u8;
+        let mut tr_ab = 0u32;
         for u in 0..d {
-          tr_ab ^= mat_i[u].dot_mod2(&cols_j[u]);
+          let a = alg.br.entry_words(i, u);
+          let b = cols.entry_words(j, u);
+          for (&aw, &bw) in a.iter().zip(b.iter()) {
+            tr_ab ^= (aw & bw).count_ones();
+          }
         }
-        let bij = (tri & tr_vec[j]) ^ tr_ab;
+        let bij = (tri & tr_vec[j]) ^ ((tr_ab & 1) as u8);
         if bij != 0 {
           b2_rows[i].set_bit(j);
           b2_rows[j].set_bit(i);
         }
       }
     }
+    drop(cols);
     let minor2_rk = gf2_rank(&b2_rows, d);
     let rad_basis = gf2_nullspace(&b2_rows, d);
     let mut q2_rad_zero = true;
     for rv in &rad_basis {
       let mut val = 0u8;
-      for idx in rv.iter_ones() {
+      for_each_one_words(&rv.words, |idx| {
         val ^= q2_diag[idx];
-      }
+      });
       if val != 0 {
         q2_rad_zero = false;
         break;
@@ -1762,11 +2231,13 @@ pub mod dgrid_arbitrary_dim {
   /// hardened with descending-pivot quotient reduction `reduce_quotient` at every step.
   pub fn compute_weisfeiler_20(alg: &DGridLieAlgebra) -> Weisfeiler20Profile {
     let d = alg.dim;
+    let nw = alg.br.nwords;
     let mut v0 = LinearBasisGF2::new(d * d);
-    let mut curr_gen: Vec<Vec<DynamicBitVec>> = Vec::with_capacity(d);
+    let mut curr_gen: Vec<FlatBitMat> = Vec::with_capacity(d);
     for i in 0..d {
-      v0.insert(&pack_matrix_gf2(&alg.br[i], d));
-      curr_gen.push(alg.br[i].clone());
+      let row_w = alg.br.row_words(i);
+      v0.insert(&pack_flat_matrix(row_w, d, nw));
+      curr_gen.push(FlatBitMat::from_row_slice(d, nw, row_w));
     }
     let base_v0_rk = v0.rank();
 
@@ -1775,20 +2246,23 @@ pub mod dgrid_arbitrary_dim {
     for step in 0..4 {
       let mut nxt_gen = Vec::new();
       for m in &curr_gen {
-        let sq = mat_square_gf2(m, d);
-        if vk_bas.insert(&pack_matrix_gf2(&sq, d)) {
+        let sq = m.square();
+        if vk_bas.insert(&sq.pack()) {
           nxt_gen.push(sq);
         }
       }
       frob_out[step] = vk_bas.rank() - base_v0_rk;
       curr_gen = nxt_gen;
     }
+    drop(curr_gen);
+    drop(vk_bas);
 
     let g_dom: Vec<DynamicBitVec> = (0..d).map(|i| DynamicBitVec::unit(d, i)).collect();
     let phi1_imgs: Vec<DynamicBitVec> = (0..d)
-      .map(|i| v0.reduce_quotient(&pack_matrix_gf2(&mat_square_gf2(&alg.br[i], d), d)))
+      .map(|i| v0.reduce_quotient(&mat_square_flat(alg.br.row_words(i), d, nw).pack()))
       .collect();
     let (_, u1) = map_kernel_basis(&g_dom, &phi1_imgs);
+    drop(phi1_imgs);
 
     let mut u1_span = LinearBasisGF2::new(d);
     for b in &u1 {
@@ -1797,22 +2271,21 @@ pub mod dgrid_arbitrary_dim {
 
     let br_vecs = |x: &DynamicBitVec, y: &DynamicBitVec| -> DynamicBitVec {
       let mut acc = DynamicBitVec::zero(d);
-      for ix in x.iter_ones() {
-        acc.xor_assign(&alg.ad_on_vec(ix, y));
-      }
+      for_each_one_words(&x.words, |ix| {
+        alg.ad_on_words_into(ix, &y.words, &mut acc.words);
+      });
       acc
     };
-    let ad_mat_of = |x: &DynamicBitVec| -> Vec<DynamicBitVec> {
+    let ad_mat_of = |x: &DynamicBitVec| -> FlatBitMat {
       let ones = x.iter_ones();
-      (0..d)
-        .map(|j| {
-          let mut row = DynamicBitVec::zero(d);
-          for &ix in &ones {
-            row.xor_assign(&alg.br[ix][j]);
-          }
-          row
-        })
-        .collect()
+      let mut mat = FlatBitMat::zero(d);
+      for j in 0..d {
+        let dst = mat.row_mut(j);
+        for &ix in &ones {
+          xor_words_into(dst, alg.br.entry_words(ix, j));
+        }
+      }
+      mat
     };
 
     let n1_imgs: Vec<DynamicBitVec> = u1
@@ -1828,6 +2301,7 @@ pub mod dgrid_arbitrary_dim {
       })
       .collect();
     let (_, n1) = map_kernel_basis(&u1, &n1_imgs);
+    drop(n1_imgs);
 
     let core_w = |uk: &[DynamicBitVec]| -> Vec<DynamicBitVec> {
       if uk.is_empty() {
@@ -1862,9 +2336,9 @@ pub mod dgrid_arbitrary_dim {
         .map(|b| {
           let mut m = ad_mat_of(b);
           for _ in 0..p2_exp {
-            m = mat_square_gf2(&m, d);
+            m = m.square();
           }
-          v0.reduce_quotient(&pack_matrix_gf2(&m, d))
+          v0.reduce_quotient(&m.pack())
         })
         .collect();
       map_kernel_basis(wk, &imgs).1
@@ -2136,11 +2610,13 @@ pub mod dgrid_arbitrary_dim {
   /// (Stage 10B canonical GL(d, F_2) invariant when 1 <= dim Z(N_1) <= 8).
   pub fn compute_frob7_and_zn1_spectrum(alg: &DGridLieAlgebra) -> ([usize; 7], Vec<((usize, usize), usize)>) {
     let d = alg.dim;
+    let nw = alg.br.nwords;
     let mut v0 = LinearBasisGF2::new(d * d);
-    let mut curr_gen: Vec<Vec<DynamicBitVec>> = Vec::with_capacity(d);
+    let mut curr_gen: Vec<FlatBitMat> = Vec::with_capacity(d);
     for i in 0..d {
-      v0.insert(&pack_matrix_gf2(&alg.br[i], d));
-      curr_gen.push(alg.br[i].clone());
+      let row_w = alg.br.row_words(i);
+      v0.insert(&pack_flat_matrix(row_w, d, nw));
+      curr_gen.push(FlatBitMat::from_row_slice(d, nw, row_w));
     }
     let base_rk = v0.rank();
     let mut vk_bas = v0.clone();
@@ -2148,29 +2624,32 @@ pub mod dgrid_arbitrary_dim {
     for step in 0..7 {
       let mut nxt = Vec::new();
       for m in &curr_gen {
-        let sq = mat_square_gf2(m, d);
-        if vk_bas.insert(&pack_matrix_gf2(&sq, d)) {
+        let sq = m.square();
+        if vk_bas.insert(&sq.pack()) {
           nxt.push(sq);
         }
       }
       frob7[step] = vk_bas.rank() - base_rk;
       curr_gen = nxt;
     }
+    drop(curr_gen);
+    drop(vk_bas);
 
     let g_dom: Vec<DynamicBitVec> = (0..d).map(|i| DynamicBitVec::unit(d, i)).collect();
     let phi1_imgs: Vec<DynamicBitVec> = (0..d)
-      .map(|i| v0.reduce_quotient(&pack_matrix_gf2(&mat_square_gf2(&alg.br[i], d), d)))
+      .map(|i| v0.reduce_quotient(&mat_square_flat(alg.br.row_words(i), d, nw).pack()))
       .collect();
     let (_, u1) = map_kernel_basis(&g_dom, &phi1_imgs);
+    drop(phi1_imgs);
     let mut u1_span = LinearBasisGF2::new(d);
     for b in &u1 {
       u1_span.insert(b);
     }
     let br_vecs = |x: &DynamicBitVec, y: &DynamicBitVec| -> DynamicBitVec {
       let mut acc = DynamicBitVec::zero(d);
-      for ix in x.iter_ones() {
-        acc.xor_assign(&alg.ad_on_vec(ix, y));
-      }
+      for_each_one_words(&x.words, |ix| {
+        alg.ad_on_words_into(ix, &y.words, &mut acc.words);
+      });
       acc
     };
     let n1_imgs: Vec<DynamicBitVec> = u1
@@ -2186,6 +2665,7 @@ pub mod dgrid_arbitrary_dim {
       })
       .collect();
     let (_, n1) = map_kernel_basis(&u1, &n1_imgs);
+    drop(n1_imgs);
     let zn1 = if n1.is_empty() {
       Vec::new()
     } else {
@@ -2215,17 +2695,15 @@ pub mod dgrid_arbitrary_dim {
           }
         }
         let ones = x.iter_ones();
-        let adm: Vec<DynamicBitVec> = (0..d)
-          .map(|j| {
-            let mut row = DynamicBitVec::zero(d);
-            for &ix in &ones {
-              row.xor_assign(&alg.br[ix][j]);
-            }
-            row
-          })
-          .collect();
-        let r1 = gf2_rank(&adm, d);
-        let r2 = gf2_rank(&mat_square_gf2(&adm, d), d);
+        let mut adm = FlatBitMat::zero(d);
+        for j in 0..d {
+          let dst = adm.row_mut(j);
+          for &ix in &ones {
+            xor_words_into(dst, alg.br.entry_words(ix, j));
+          }
+        }
+        let r1 = adm.rank();
+        let r2 = adm.square().rank();
         *hist.entry((r1, r2)).or_insert(0) += 1;
       }
     }
@@ -2420,11 +2898,13 @@ pub mod dgrid_arbitrary_dim {
     alg: &DGridLieAlgebra,
   ) -> ([usize; 8], Vec<((usize, usize), usize)>) {
     let d = alg.dim;
+    let nw = alg.br.nwords;
     let mut v0 = LinearBasisGF2::new(d * d);
-    let mut curr_gen: Vec<Vec<DynamicBitVec>> = Vec::with_capacity(d);
+    let mut curr_gen: Vec<FlatBitMat> = Vec::with_capacity(d);
     for i in 0..d {
-      v0.insert(&pack_matrix_gf2(&alg.br[i], d));
-      curr_gen.push(alg.br[i].clone());
+      let row_w = alg.br.row_words(i);
+      v0.insert(&pack_flat_matrix(row_w, d, nw));
+      curr_gen.push(FlatBitMat::from_row_slice(d, nw, row_w));
     }
     let base_rk = v0.rank();
     let mut vk_bas = v0.clone();
@@ -2432,29 +2912,32 @@ pub mod dgrid_arbitrary_dim {
     for step in 0..8 {
       let mut nxt = Vec::new();
       for m in &curr_gen {
-        let sq = mat_square_gf2(m, d);
-        if vk_bas.insert(&pack_matrix_gf2(&sq, d)) {
+        let sq = m.square();
+        if vk_bas.insert(&sq.pack()) {
           nxt.push(sq);
         }
       }
       frob8[step] = vk_bas.rank() - base_rk;
       curr_gen = nxt;
     }
+    drop(curr_gen);
+    drop(vk_bas);
 
     let g_dom: Vec<DynamicBitVec> = (0..d).map(|i| DynamicBitVec::unit(d, i)).collect();
     let phi1_imgs: Vec<DynamicBitVec> = (0..d)
-      .map(|i| v0.reduce_quotient(&pack_matrix_gf2(&mat_square_gf2(&alg.br[i], d), d)))
+      .map(|i| v0.reduce_quotient(&mat_square_flat(alg.br.row_words(i), d, nw).pack()))
       .collect();
     let (_, u1) = map_kernel_basis(&g_dom, &phi1_imgs);
+    drop(phi1_imgs);
     let mut u1_span = LinearBasisGF2::new(d);
     for b in &u1 {
       u1_span.insert(b);
     }
     let br_vecs = |x: &DynamicBitVec, y: &DynamicBitVec| -> DynamicBitVec {
       let mut acc = DynamicBitVec::zero(d);
-      for ix in x.iter_ones() {
-        acc.xor_assign(&alg.ad_on_vec(ix, y));
-      }
+      for_each_one_words(&x.words, |ix| {
+        alg.ad_on_words_into(ix, &y.words, &mut acc.words);
+      });
       acc
     };
     let n1_imgs: Vec<DynamicBitVec> = u1
@@ -2470,6 +2953,7 @@ pub mod dgrid_arbitrary_dim {
       })
       .collect();
     let (_, n1) = map_kernel_basis(&u1, &n1_imgs);
+    drop(n1_imgs);
     let zn1 = if n1.is_empty() {
       Vec::new()
     } else {
@@ -2499,17 +2983,15 @@ pub mod dgrid_arbitrary_dim {
           }
         }
         let ones = x.iter_ones();
-        let adm: Vec<DynamicBitVec> = (0..d)
-          .map(|j| {
-            let mut row = DynamicBitVec::zero(d);
-            for &ix in &ones {
-              row.xor_assign(&alg.br[ix][j]);
-            }
-            row
-          })
-          .collect();
-        let r1 = gf2_rank(&adm, d);
-        let r2 = gf2_rank(&mat_square_gf2(&adm, d), d);
+        let mut adm = FlatBitMat::zero(d);
+        for j in 0..d {
+          let dst = adm.row_mut(j);
+          for &ix in &ones {
+            xor_words_into(dst, alg.br.entry_words(ix, j));
+          }
+        }
+        let r1 = adm.rank();
+        let r2 = adm.square().rank();
         *hist.entry((r1, r2)).or_insert(0) += 1;
       }
     }
@@ -2584,6 +3066,7 @@ pub mod dgrid_arbitrary_dim {
       ref_63_map.insert((cl2, frob8, w20, zn1), (*gd, alg.spec.name.clone()));
     }
     assert_eq!(ref_63_map.len(), 25, "Expected 25 canonical d=63 D=1..6 grid/twist classes");
+    drop(ref_63_list);
 
     // Complete n=7 6D & 7D new classes (2 at d=126 + 4 new 6D classes at d=127)
     let n7_d126_new: Vec<DGridLieAlgebra> = vec![
@@ -2652,6 +3135,7 @@ pub mod dgrid_arbitrary_dim {
       ref_127_map.insert((cl2, frob8, w20, zn1), (*gd, alg.spec.name.clone()));
     }
     assert_eq!(ref_127_map.len(), 43, "Expected all 43 d=127 D=1..6 grid/twist classes to be pairwise distinct!");
+    drop(ref_127_list);
 
     // ------------------------------------------------------------------------
     // PART 1: FULL 89-ENTRY STAGE 12C DEFORMED 2D/3D COHOMOLOGY AUDIT
@@ -2821,57 +3305,76 @@ pub mod dgrid_arbitrary_dim {
       ));
     }
     println!("  ==> Verified 43/43 pairwise distinct D=1..6 grid & twist classes at d=127 (including TWO new 2Cl=129 Skryabin_H6_TypeI classes!).");
+    drop(n7_all);
 
     // ------------------------------------------------------------------------
     // PART 3: n = 8 6D, 7D, & 8D CENSUS BEYOND u128 (d = 254, 255, 256)
+    // Streamed one algebra at a time via FlatBracketTable to keep peak RSS < 64 MiB.
     // ------------------------------------------------------------------------
-    println!("\n--- PART 3: n = 8 6D, 7D, & 8D CENSUS BEYOND u128 (d = 254, 255, 256 via DynamicBitVec) ---");
-    let n8_specs: Vec<(&str, DGridLieAlgebra)> = vec![
+    println!("\n--- PART 3: n = 8 6D, 7D, & 8D CENSUS BEYOND u128 (d = 254, 255, 256 via FlatBracketTable) ---");
+    enum N8Spec {
+      DropTop(&'static str, &'static str, &'static [u32], usize),
+      Plain(&'static str, &'static str, &'static [u32], usize),
+      Kk(&'static str, &'static str, &'static [u32], usize, usize, usize, usize),
+      Kap2(&'static str, &'static str, &'static [u32]),
+      Skr(&'static str, &'static str, &'static [u32], usize),
+    }
+    let n8_specs: Vec<N8Spec> = vec![
       // 5 pairwise distinct d = 254 6D/8D derived cores:
-      ("d254_Derived", build_drop_top("H8_Pi8_Derived(1^8)_d254", &[1, 1, 1, 1, 1, 1, 1, 1], 4)),
-      ("d254_Derived", build_drop_top("H6_Pi6_Derived(1,1;1,1;1,3)_d254", &[1, 1, 1, 1, 1, 3], 3)),
-      ("d254_Derived", build_drop_top("H6_Pi6_Derived(1,1;1,1;2,2)_d254", &[1, 1, 1, 1, 2, 2], 3)),
-      ("d254_Derived", build_drop_top("H6_Pi6_Derived(1,1;1,2;1,2)_d254", &[1, 1, 1, 2, 1, 2], 3)),
-      ("d254_Derived", build_drop_top("Kaplansky_Kap1(8)_d254", &[1, 1, 1, 1, 1, 1, 1, 1], 0)),
+      N8Spec::DropTop("d254_Derived", "H8_Pi8_Derived(1^8)_d254", &[1, 1, 1, 1, 1, 1, 1, 1], 4),
+      N8Spec::DropTop("d254_Derived", "H6_Pi6_Derived(1,1;1,1;1,3)_d254", &[1, 1, 1, 1, 1, 3], 3),
+      N8Spec::DropTop("d254_Derived", "H6_Pi6_Derived(1,1;1,1;2,2)_d254", &[1, 1, 1, 1, 2, 2], 3),
+      N8Spec::DropTop("d254_Derived", "H6_Pi6_Derived(1,1;1,2;1,2)_d254", &[1, 1, 1, 2, 1, 2], 3),
+      N8Spec::DropTop("d254_Derived", "Kaplansky_Kap1(8)_d254", &[1, 1, 1, 1, 1, 1, 1, 1], 0),
       // 7 pairwise distinct 6D non-alternating simple algebras at d = 255:
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("PG42_H6_I6(1,1,1,1,1,3)_d255", &[1, 1, 1, 1, 1, 3], 0)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("H6_I6(1,1,1,1,2,2)_d255", &[1, 1, 1, 1, 2, 2], 0)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("H6_Pi2I4(1,2;1,1,1,2)_d255", &[1, 2, 1, 1, 1, 2], 1)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("H6_Pi4I2(1,1,1,1;2,2)_d255", &[1, 1, 1, 1, 2, 2], 2)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::kk_rescued("KK_H6_Pi2I4(1,3;1,1,1,1)_d255", &[1, 3, 1, 1, 1, 1], 1, 0, 1, 5)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::kk_rescued("KK_H6_Pi2I4(2,2;1,1,1,1)_d255", &[2, 2, 1, 1, 1, 1], 1, 0, 1, 5)).unwrap()),
-      ("d255_6D_NonAlt", DGridLieAlgebra::build(DGridSpec::kk_rescued("KK_H6_Pi4I2(1,2,1,2;1,1)_d255", &[1, 2, 1, 2, 1, 1], 2, 0, 1, 5)).unwrap()),
+      N8Spec::Plain("d255_6D_NonAlt", "PG42_H6_I6(1,1,1,1,1,3)_d255", &[1, 1, 1, 1, 1, 3], 0),
+      N8Spec::Plain("d255_6D_NonAlt", "H6_I6(1,1,1,1,2,2)_d255", &[1, 1, 1, 1, 2, 2], 0),
+      N8Spec::Plain("d255_6D_NonAlt", "H6_Pi2I4(1,2;1,1,1,2)_d255", &[1, 2, 1, 1, 1, 2], 1),
+      N8Spec::Plain("d255_6D_NonAlt", "H6_Pi4I2(1,1,1,1;2,2)_d255", &[1, 1, 1, 1, 2, 2], 2),
+      N8Spec::Kk("d255_6D_NonAlt", "KK_H6_Pi2I4(1,3;1,1,1,1)_d255", &[1, 3, 1, 1, 1, 1], 1, 0, 1, 5),
+      N8Spec::Kk("d255_6D_NonAlt", "KK_H6_Pi2I4(2,2;1,1,1,1)_d255", &[2, 2, 1, 1, 1, 1], 1, 0, 1, 5),
+      N8Spec::Kk("d255_6D_NonAlt", "KK_H6_Pi4I2(1,2,1,2;1,1)_d255", &[1, 2, 1, 2, 1, 1], 2, 0, 1, 5),
       // 3 pairwise distinct 6D alternating Kap_2 twists at d = 255:
-      ("d255_6D_Kap2", DGridLieAlgebra::build_kap2_alternating("Alt_H6_Kap2(1,1;1,1;1,3)_d255", &[1, 1, 1, 1, 1, 3]).unwrap()),
-      ("d255_6D_Kap2", DGridLieAlgebra::build_kap2_alternating("Alt_H6_Kap2(1,1;1,1;2,2)_d255", &[1, 1, 1, 1, 2, 2]).unwrap()),
-      ("d255_6D_Kap2", DGridLieAlgebra::build_kap2_alternating("Alt_H6_Kap2(1,1;1,2;1,2)_d255", &[1, 1, 1, 2, 1, 2]).unwrap()),
+      N8Spec::Kap2("d255_6D_Kap2", "Alt_H6_Kap2(1,1;1,1;1,3)_d255", &[1, 1, 1, 1, 1, 3]),
+      N8Spec::Kap2("d255_6D_Kap2", "Alt_H6_Kap2(1,1;1,1;2,2)_d255", &[1, 1, 1, 1, 2, 2]),
+      N8Spec::Kap2("d255_6D_Kap2", "Alt_H6_Kap2(1,1;1,2;1,2)_d255", &[1, 1, 1, 2, 1, 2]),
       // 3 pairwise distinct 6D alternating Skryabin Type-I cores at d = 255 (2Cl = 258!):
-      ("d255_6D_Skryabin", DGridLieAlgebra::build_skryabin_type1_core("Skryabin_H6_TypeI(1,1,1,1,1,3)_v5_d255", &[1, 1, 1, 1, 1, 3], 5).unwrap()),
-      ("d255_6D_Skryabin", DGridLieAlgebra::build_skryabin_type1_core("Skryabin_H6_TypeI(1,1,1,1,1,3)_v0_d255", &[1, 1, 1, 1, 1, 3], 0).unwrap()),
-      ("d255_6D_Skryabin", DGridLieAlgebra::build_skryabin_type1_core("Skryabin_H6_TypeI(1,1,1,1,2,2)_v0_d255", &[1, 1, 1, 1, 2, 2], 0).unwrap()),
+      N8Spec::Skr("d255_6D_Skryabin", "Skryabin_H6_TypeI(1,1,1,1,1,3)_v5_d255", &[1, 1, 1, 1, 1, 3], 5),
+      N8Spec::Skr("d255_6D_Skryabin", "Skryabin_H6_TypeI(1,1,1,1,1,3)_v0_d255", &[1, 1, 1, 1, 1, 3], 0),
+      N8Spec::Skr("d255_6D_Skryabin", "Skryabin_H6_TypeI(1,1,1,1,2,2)_v0_d255", &[1, 1, 1, 1, 2, 2], 0),
       // 3 pairwise distinct 7D non-alternating simple algebras at d = 255:
-      ("d255_7D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("PG52_H7_I7(1,1,1,1,1,1,2)_d255", &[1, 1, 1, 1, 1, 1, 2], 0)).unwrap()),
-      ("d255_7D_NonAlt", DGridLieAlgebra::build(DGridSpec::plain("H7_Pi6I1(1,1,1,1,1,1;2)_d255", &[1, 1, 1, 1, 1, 1, 2], 3)).unwrap()),
-      ("d255_7D_NonAlt", DGridLieAlgebra::build(DGridSpec::kk_rescued("KK_H7_Pi2I5(1,2;1,1,1,1,1)_d255", &[1, 2, 1, 1, 1, 1, 1], 1, 0, 1, 6)).unwrap()),
+      N8Spec::Plain("d255_7D_NonAlt", "PG52_H7_I7(1,1,1,1,1,1,2)_d255", &[1, 1, 1, 1, 1, 1, 2], 0),
+      N8Spec::Plain("d255_7D_NonAlt", "H7_Pi6I1(1,1,1,1,1,1;2)_d255", &[1, 1, 1, 1, 1, 1, 2], 3),
+      N8Spec::Kk("d255_7D_NonAlt", "KK_H7_Pi2I5(1,2;1,1,1,1,1)_d255", &[1, 2, 1, 1, 1, 1, 1], 1, 0, 1, 6),
       // 8D alternating Kap_2(8) at d = 255 + 8D Skryabin Type-I at d = 256 (s=4 even => dim 2^8 = 256!):
-      ("d255_8D_Kap2", DGridLieAlgebra::build_kap2_alternating("Kaplansky_Kap2(8)_d255", &[1, 1, 1, 1, 1, 1, 1, 1]).unwrap()),
-      ("d256_8D_Skryabin", DGridLieAlgebra::build_skryabin_type1_core("Skryabin_H8_TypeI(1^8)_d256", &[1, 1, 1, 1, 1, 1, 1, 1], 0).unwrap()),
+      N8Spec::Kap2("d255_8D_Kap2", "Kaplansky_Kap2(8)_d255", &[1, 1, 1, 1, 1, 1, 1, 1]),
+      N8Spec::Skr("d256_8D_Skryabin", "Skryabin_H8_TypeI(1^8)_d256", &[1, 1, 1, 1, 1, 1, 1, 1], 0),
     ];
 
     let mut classes_n8: BTreeMap<(usize, CanonKey), Vec<String>> = BTreeMap::new();
-    for (tier_tag, alg) in &n8_specs {
+    for entry in &n8_specs {
       let ti = Instant::now();
+      let (tier_tag, alg) = match *entry {
+        N8Spec::DropTop(tag, nm, hts, sp) => (tag, build_drop_top(nm, hts, sp)),
+        N8Spec::Plain(tag, nm, hts, sp) => (tag, DGridLieAlgebra::build(DGridSpec::plain(nm, hts, sp)).unwrap()),
+        N8Spec::Kk(tag, nm, hts, sp, pv, hv, dv) => (
+          tag,
+          DGridLieAlgebra::build(DGridSpec::kk_rescued(nm, hts, sp, pv, hv, dv)).unwrap(),
+        ),
+        N8Spec::Kap2(tag, nm, hts) => (tag, DGridLieAlgebra::build_kap2_alternating(nm, hts).unwrap()),
+        N8Spec::Skr(tag, nm, hts, vi) => (tag, DGridLieAlgebra::build_skryabin_type1_core(nm, hts, vi).unwrap()),
+      };
       assert_eq!(alg.jacobi_error_count(), 0, "Jacobi failed on {}", alg.spec.name);
       assert!(alg.is_simple(), "Simplicity failed on {}", alg.spec.name);
       let (rmin, rmax, sq0, _) = alg.basis_rank_and_sandwich_stats(false);
       let der = if !alg.monomials.is_empty() && (alg.grid_dim - alg.spec.symp_pairs) >= 5 {
-        compute_graded_derivation_dim(alg)
+        compute_graded_derivation_dim(&alg)
       } else {
         None
       };
-      let cl2 = compute_two_closure_dim(alg);
-      let (frob8, zn1) = compute_frob8_and_zn1_spectrum(alg);
-      let w20 = compute_weisfeiler_20(alg);
+      let cl2 = compute_two_closure_dim(&alg);
+      let (frob8, zn1) = compute_frob8_and_zn1_spectrum(&alg);
+      let w20 = compute_weisfeiler_20(&alg);
       println!(
         "  [D={} d={:3}] {:<40} | Der/2Cl:{:?}/{:3} | AdRk:{:2}..{:3} (Sq0:{:3}) | Frob8={:?} | WP={:?} ({:.1?})",
         alg.grid_dim, alg.dim, alg.spec.name, der, cl2, rmin, rmax, sq0, frob8, &w20.wp[..4], ti.elapsed()
@@ -3034,5 +3537,39 @@ mod tests {
     let def5 = deform_by_cocycle(&base5, "Def5_W+4", &coh.h2_representatives[0]);
     let wp = compute_weisfeiler_profile(&def5, true);
     assert!(def5.dim + wp.rk_phi1 <= wp.two_closure_dim);
+  }
+
+  #[test]
+  fn test_stage13g_flat_contiguous_bracket_regime_b() {
+    use char2_kernel::lie_stratum::LieOperatorStratum;
+
+    // Verify Regime B d=64 Skryabin Type-I core uses 1 contiguous Vec<u64> allocation.
+    let skr64 = DGridLieAlgebra::build_skryabin_type1_core("Skryabin_H4_TypeI_v0_d64", &[1, 1, 2, 2], 0).unwrap();
+    assert_eq!(skr64.dim, 64);
+    assert_eq!(skr64.br.heap_alloc_count(), 1);
+    assert_eq!(skr64.br.words.len(), 64 * 64);
+    assert_eq!(skr64.jacobi_error_count(), 0);
+    assert!(skr64.is_simple());
+    assert_eq!(LieOperatorStratum::dim(&skr64), 64);
+    let br_01 = LieOperatorStratum::bracket(&skr64, 0, 1);
+    assert_eq!(br_01.nbits, 64);
+    assert_eq!(br_01.words.as_slice(), &skr64.br[0][1].words);
+
+    // Verify d=256 flat bracket buffer layout (1 allocation, 2 MiB exact, zero fragmentation).
+    let mut tab256 = FlatBracketTable::zero(256);
+    assert_eq!(tab256.heap_alloc_count(), 1);
+    assert_eq!(tab256.nwords, 4);
+    assert_eq!(tab256.row_stride, 1024);
+    assert_eq!(tab256.words.len(), 256 * 256 * 4);
+    tab256.flip_sym_bit(3, 255, 193);
+    assert!(tab256[3][255].get_bit(193));
+    assert!(tab256[255][3].get_bit(193));
+    assert!(!tab256[3][255].is_zero());
+    let cloned: DynamicBitVec = tab256[3][255].clone();
+    assert!(cloned.get_bit(193));
+    let mut acc = DynamicBitVec::zero(256);
+    acc.xor_assign(&tab256[3][255]);
+    assert!(acc.get_bit(193));
+    assert_eq!(acc.iter_ones(), vec![193]);
   }
 }

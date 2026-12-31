@@ -105,13 +105,11 @@ use crate::procedural_d511_invariants::{
 
 /// Lucas's theorem in characteristic 2: `binom(n, r) mod 2 == 1` iff `(n & r) == r`.
 #[inline(always)]
-pub const fn binom_mod2_i32(n: i32, r: i32) -> u8 {
+pub fn binom_mod2_i32(n: i32, r: i32) -> u8 {
     if n < 0 || r < 0 || r > n {
         0
-    } else if ((n as u32) & (r as u32)) == (r as u32) {
-        1
     } else {
-        0
+        char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(n as u64, r as u64)
     }
 }
 

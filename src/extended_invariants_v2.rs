@@ -30,6 +30,11 @@
 //!    `nilpotent_cone_density_permille` uses pure integer rounding `(n*1000 + tot/2)/tot`.
 //! ============================================================================
 
+use char2_kernel::bitmat::{
+    first_set_bit_words, gf2_kernel_basis, gf2_rank, gf2_rank_words, gf2_rref, is_zero_words,
+    xor_words_into,
+};
+
 /// Schema version nibble stored in `InvV2::flags_ver` bits `12..16`.
 pub const INV_V2_SCHEMA_VERSION: u16 = 2;
 
@@ -438,25 +443,15 @@ impl DynBitVec {
 
     #[inline]
     pub fn xor_assign(&mut self, rhs: &Self) {
-        for (a, &b) in self.words.iter_mut().zip(rhs.words.iter()) {
-            *a ^= b;
-        }
+        xor_words_into(&mut self.words, &rhs.words);
     }
 
     pub fn is_zero(&self) -> bool {
-        self.words.iter().all(|&w| w == 0)
+        is_zero_words(&self.words)
     }
 
     pub fn first_set_bit(&self) -> Option<usize> {
-        for (w_idx, &w) in self.words.iter().enumerate() {
-            if w != 0 {
-                let pos = (w_idx << 6) + (w.trailing_zeros() as usize);
-                if pos < self.nbits {
-                    return Some(pos);
-                }
-            }
-        }
-        None
+        first_set_bit_words(&self.words).filter(|&pos| pos < self.nbits)
     }
 
     pub fn dot(&self, rhs: &Self) -> u8 {
@@ -526,6 +521,24 @@ impl DynGf2Basis {
 
     /// Computes exact kernel basis of the linear system `A * x = 0` formed by inserted rows.
     pub fn kernel_basis(&self) -> Vec<DynBitVec> {
+        if self.ncols == 0 {
+            return Vec::new();
+        }
+        if self.ncols <= 64 {
+            let rows_u64: Vec<u64> = self
+                .pivots
+                .iter()
+                .filter_map(|slot| slot.as_ref().map(|r| r.words[0]))
+                .collect();
+            return gf2_kernel_basis(&rows_u64, self.ncols)
+                .into_iter()
+                .map(|mask| DynBitVec {
+                    words: vec![mask],
+                    nbits: self.ncols,
+                })
+                .collect();
+        }
+
         // Put pivot rows into full RREF (clear entries to the right of later pivots)
         let mut rref = self.pivots.clone();
         for p in (0..self.ncols).rev() {
@@ -574,6 +587,7 @@ pub struct Char2Structure {
 
 impl Char2Structure {
     pub fn new_ordinary(name: &str, d: usize, bracket: Vec<Vec<DynBitVec>>) -> Self {
+        char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(d).expect("Regime B dense tensor forbidden in Char2Structure::new_ordinary");
         Self {
             name: name.to_string(),
             d,
@@ -591,10 +605,12 @@ impl Char2Structure {
         bracket: Vec<Vec<DynBitVec>>,
         odd_sq: Vec<DynBitVec>,
     ) -> Self {
+        let d = even_dim + odd_dim;
+        char2_kernel::lie_stratum::assert_no_dense_tensor_ge_64(d).expect("Regime B dense tensor forbidden in Char2Structure::new_super");
         assert_eq!(odd_sq.len(), odd_dim);
         Self {
             name: name.to_string(),
-            d: even_dim + odd_dim,
+            d,
             is_super: true,
             even_dim,
             bracket,
@@ -672,11 +688,19 @@ fn pack_op_cols(cols: &[DynBitVec], d: usize) -> DynBitVec {
 
 #[inline]
 fn rank_of_cols(cols: &[DynBitVec], nrows: usize) -> usize {
-    let mut b = DynGf2Basis::new(nrows);
-    for c in cols {
-        b.insert(c.clone());
+    if nrows == 0 || cols.is_empty() {
+        return 0;
     }
-    b.rank
+    if nrows <= 64 {
+        let rows_u64: Vec<u64> = cols
+            .iter()
+            .map(|c| c.words.first().copied().unwrap_or(0))
+            .collect();
+        gf2_rank(&rows_u64)
+    } else {
+        let rows_words: Vec<Vec<u64>> = cols.iter().map(|c| c.words.clone()).collect();
+        gf2_rank_words(&rows_words)
+    }
 }
 
 // ============================================================================
@@ -1414,37 +1438,351 @@ fn close_subalgebra(alg: &Char2Structure, seeds: &[DynBitVec]) -> (DynGf2Basis, 
     (b, vecs)
 }
 
+#[derive(Clone, Copy, Debug)]
+enum CentroidForestNode {
+    Seed { seed_slot: usize },
+    Edge { parent: usize, right_basis: usize },
+}
+
+#[derive(Clone, Debug)]
+struct CentroidSpanningForest {
+    seeds: Vec<usize>,
+    u_vecs: Vec<DynBitVec>,
+    recipes: Vec<CentroidForestNode>,
+}
+
+fn build_centroid_forest_with_order(
+    alg: &Char2Structure,
+    order: &[usize],
+) -> CentroidSpanningForest {
+    let d = alg.d;
+    let mut span_basis = DynGf2Basis::new(d);
+    let mut seeds: Vec<usize> = Vec::new();
+    let mut u_vecs: Vec<DynBitVec> = Vec::with_capacity(d);
+    let mut recipes: Vec<CentroidForestNode> = Vec::with_capacity(d);
+
+    for &cand in order {
+        if u_vecs.len() == d {
+            break;
+        }
+        let root_vec = DynBitVec::basis(d, cand);
+        if !span_basis.insert(root_vec.clone()) {
+            continue;
+        }
+        let seed_slot = seeds.len();
+        seeds.push(cand);
+        let root_idx = u_vecs.len();
+        u_vecs.push(root_vec);
+        recipes.push(CentroidForestNode::Seed { seed_slot });
+
+        let mut qh = root_idx;
+        while qh < u_vecs.len() && u_vecs.len() < d {
+            let cur = u_vecs[qh].clone();
+            for y in 0..d {
+                if u_vecs.len() == d {
+                    break;
+                }
+                let mut prod = DynBitVec::zero(d);
+                cur.for_each_one(|a| {
+                    if a != y {
+                        prod.xor_assign(&alg.bracket[a][y]);
+                    }
+                });
+                if !prod.is_zero() && span_basis.insert(prod.clone()) {
+                    u_vecs.push(prod);
+                    recipes.push(CentroidForestNode::Edge {
+                        parent: qh,
+                        right_basis: y,
+                    });
+                }
+            }
+            qh += 1;
+        }
+    }
+
+    debug_assert_eq!(u_vecs.len(), d);
+    CentroidSpanningForest {
+        seeds,
+        u_vecs,
+        recipes,
+    }
+}
+
+/// Builds a compact `ad(g)`-closure spanning forest of `alg` with `s <= d` root seeds.
+/// Simple algebras, `Kap_3(4) = o'_I(4)`, and `q(L)^u` collapse to `s = 1`;
+/// non-perfect or disconnected algebras automatically seed remaining basis directions
+/// so the resulting spanning forest always has full rank `d`.
+fn build_centroid_spanning_forest(alg: &Char2Structure) -> CentroidSpanningForest {
+    let d = alg.d;
+    let mut degs: Vec<(usize, usize)> = (0..d)
+        .map(|i| {
+            let deg = (0..d)
+                .filter(|&j| i != j && !alg.bracket[i][j].is_zero())
+                .count();
+            (deg, i)
+        })
+        .collect();
+    degs.sort_unstable_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+    let order: Vec<usize> = degs.into_iter().map(|(_, i)| i).collect();
+
+    let forest = build_centroid_forest_with_order(alg, &order);
+    if forest.seeds.len() > 1 && forest.seeds.len() < d {
+        let mut rev_order: Vec<usize> = Vec::with_capacity(d);
+        let mut seen = vec![false; d];
+        for &s_idx in forest.seeds.iter().rev() {
+            if !seen[s_idx] {
+                seen[s_idx] = true;
+                rev_order.push(s_idx);
+            }
+        }
+        for &idx in &order {
+            if !seen[idx] {
+                seen[idx] = true;
+                rev_order.push(idx);
+            }
+        }
+        let alt = build_centroid_forest_with_order(alg, &rev_order);
+        if alt.seeds.len() < forest.seeds.len() {
+            return alt;
+        }
+    }
+    forest
+}
+
+/// Inverts the `d x d` GF(2) matrix whose rows are `u_vecs[0..d]`.
+/// Row `j` of the returned matrix satisfies `XOR_{k: inv[j][k] == 1} u_vecs[k] == e_j`.
+fn invert_gf2_basis_rows(u_vecs: &[DynBitVec], d: usize) -> Vec<DynBitVec> {
+    let mut mat: Vec<DynBitVec> = u_vecs.to_vec();
+    let mut inv: Vec<DynBitVec> = (0..d).map(|r| DynBitVec::basis(d, r)).collect();
+    for col in 0..d {
+        let mut piv = col;
+        while piv < d && !mat[piv].get_bit(col) {
+            piv += 1;
+        }
+        assert!(piv < d, "Spanning forest basis must be invertible over GF(2)");
+        if piv != col {
+            mat.swap(col, piv);
+            inv.swap(col, piv);
+        }
+        let p_mat = mat[col].clone();
+        let p_inv = inv[col].clone();
+        for r in 0..d {
+            if r != col && mat[r].get_bit(col) {
+                mat[r].xor_assign(&p_mat);
+                inv[r].xor_assign(&p_inv);
+            }
+        }
+    }
+    inv
+}
+
+/// Exact `O(s * d^2)` generator spanning-forest solver for the centroid
+/// `End_g(g) = { T in End(g) : T([x, y]) = [T(x), y] = [x, T(y)] for all x, y in g }`.
+/// Returns a basis of `End_g(g)` where each operator is stored as its `d` column vectors
+/// `[T(e_0), ..., T(e_{d-1})]`. Exact on all ordinary and Z_2-graded Lie (super)algebras,
+/// including non-perfect, disconnected, abelian, queerification `q(L)^u`, and `Kap_3(4) = o'_I(4)` traps.
+pub fn compute_centroid_basis_spanning_tree(alg: &Char2Structure) -> Vec<Vec<DynBitVec>> {
+    let d = alg.d;
+    if d == 0 {
+        return Vec::new();
+    }
+
+    let forest = build_centroid_spanning_forest(alg);
+    let s = forest.seeds.len();
+    let n_vars = s * d;
+    let u_inv = invert_gf2_basis_rows(&forest.u_vecs, d);
+
+    // Parameterize every candidate T in End_g(g) by its images on the s root seeds:
+    // p = seed_slot * d + target_b encodes the component e_{target_b} of T(e_{seeds[seed_slot]}).
+    let mut t_e: Vec<DynBitVec> = vec![DynBitVec::zero(d); n_vars * d];
+    let mut t_u: Vec<DynBitVec> = vec![DynBitVec::zero(d); d];
+
+    for seed_slot in 0..s {
+        for target_b in 0..d {
+            let p = seed_slot * d + target_b;
+            for (k, &recipe) in forest.recipes.iter().enumerate() {
+                t_u[k] = match recipe {
+                    CentroidForestNode::Seed { seed_slot: rs } => {
+                        if rs == seed_slot {
+                            DynBitVec::basis(d, target_b)
+                        } else {
+                            DynBitVec::zero(d)
+                        }
+                    }
+                    CentroidForestNode::Edge {
+                        parent,
+                        right_basis,
+                    } => {
+                        if t_u[parent].is_zero() {
+                            DynBitVec::zero(d)
+                        } else {
+                            let mut img = DynBitVec::zero(d);
+                            t_u[parent].for_each_one(|m| {
+                                if m != right_basis {
+                                    img.xor_assign(&alg.bracket[m][right_basis]);
+                                }
+                            });
+                            img
+                        }
+                    }
+                };
+            }
+
+            let base = p * d;
+            for j in 0..d {
+                let mut acc = DynBitVec::zero(d);
+                u_inv[j].for_each_one(|k| {
+                    if !t_u[k].is_zero() {
+                        acc.xor_assign(&t_u[k]);
+                    }
+                });
+                t_e[base + j] = acc;
+            }
+        }
+    }
+
+    // Enforce T([e_i, e_j]) == [T(e_i), e_j] for ALL 0 <= i, j < d (including i == j,
+    // which enforces [T(e_i), e_i] == 0 and ensures exactness on non-perfect algebras;
+    // by symmetry in char 2, swapping (i, j) also enforces T([e_i, e_j]) == [e_i, T(e_j)]).
+    let mut diff: Vec<DynBitVec> = vec![DynBitVec::zero(d); n_vars];
+
+    let ker_vecs: Vec<DynBitVec> = if n_vars <= 64 {
+        let mut piv_rows: Vec<u64> = Vec::new();
+        let mut eq_batch: Vec<u64> = Vec::new();
+
+        'outer_u64: for i in 0..d {
+            for j in 0..d {
+                let mut any_nz = false;
+                for p in 0..n_vars {
+                    let base = p * d;
+                    let mut res = DynBitVec::zero(d);
+                    if i != j {
+                        alg.bracket[i][j].for_each_one(|k| {
+                            res.xor_assign(&t_e[base + k]);
+                        });
+                    }
+                    t_e[base + i].for_each_one(|m| {
+                        if m != j {
+                            res.xor_assign(&alg.bracket[m][j]);
+                        }
+                    });
+                    if !res.is_zero() {
+                        any_nz = true;
+                    }
+                    diff[p] = res;
+                }
+                if !any_nz {
+                    continue;
+                }
+                for r in 0..d {
+                    let mut eq_mask = 0u64;
+                    for (p, dp) in diff.iter().enumerate() {
+                        if dp.get_bit(r) {
+                            eq_mask |= 1u64 << p;
+                        }
+                    }
+                    if eq_mask != 0 {
+                        eq_batch.push(eq_mask);
+                    }
+                }
+                if eq_batch.len() >= 128 {
+                    piv_rows.extend_from_slice(&eq_batch);
+                    eq_batch.clear();
+                    let rref = gf2_rref(&piv_rows, n_vars);
+                    piv_rows = rref.into_iter().map(|(_, row)| row).collect();
+                    if piv_rows.len() >= n_vars - 1 {
+                        break 'outer_u64;
+                    }
+                }
+            }
+        }
+        if !eq_batch.is_empty() {
+            piv_rows.extend_from_slice(&eq_batch);
+            let rref = gf2_rref(&piv_rows, n_vars);
+            piv_rows = rref.into_iter().map(|(_, row)| row).collect();
+        }
+        gf2_kernel_basis(&piv_rows, n_vars)
+            .into_iter()
+            .map(|mask| DynBitVec {
+                words: vec![mask],
+                nbits: n_vars,
+            })
+            .collect()
+    } else {
+        let mut eq_sys = DynGf2Basis::new(n_vars);
+        'outer_dyn: for i in 0..d {
+            for j in 0..d {
+                if eq_sys.rank >= n_vars - 1 {
+                    break 'outer_dyn;
+                }
+                let mut any_nz = false;
+                for p in 0..n_vars {
+                    let base = p * d;
+                    let mut res = DynBitVec::zero(d);
+                    if i != j {
+                        alg.bracket[i][j].for_each_one(|k| {
+                            res.xor_assign(&t_e[base + k]);
+                        });
+                    }
+                    t_e[base + i].for_each_one(|m| {
+                        if m != j {
+                            res.xor_assign(&alg.bracket[m][j]);
+                        }
+                    });
+                    if !res.is_zero() {
+                        any_nz = true;
+                    }
+                    diff[p] = res;
+                }
+                if !any_nz {
+                    continue;
+                }
+                for r in 0..d {
+                    let mut eq = DynBitVec::zero(n_vars);
+                    for (p, dp) in diff.iter().enumerate() {
+                        if dp.get_bit(r) {
+                            eq.set_bit(p);
+                        }
+                    }
+                    if !eq.is_zero() {
+                        eq_sys.insert(eq);
+                        if eq_sys.rank >= n_vars - 1 {
+                            break 'outer_dyn;
+                        }
+                    }
+                }
+            }
+        }
+        eq_sys.kernel_basis()
+    };
+
+    let mut basis: Vec<Vec<DynBitVec>> = Vec::with_capacity(ker_vecs.len());
+    for c in &ker_vecs {
+        let mut cols = vec![DynBitVec::zero(d); d];
+        c.for_each_one(|p| {
+            let base = p * d;
+            for j in 0..d {
+                cols[j].xor_assign(&t_e[base + j]);
+            }
+        });
+        basis.push(cols);
+    }
+    basis
+}
+
+/// Returns `dim_{GF(2)} End_g(g)` via the `O(s * d^2)` generator spanning-forest solver.
+pub fn compute_centroid_dim_spanning_tree(alg: &Char2Structure) -> usize {
+    compute_centroid_basis_spanning_tree(alg).len()
+}
+
 /// Group 5: Cohomology & Centroid Invariants (`centroid_dim`, `galois_frob_param_orbit`,
 /// `out_der_dim`, `h2_central_ext_dim`, `h2_deform_dim_graded0`).
 pub fn compute_group5_cohomology_and_centroid(alg: &Char2Structure, inv: &mut InvV2) {
     let d = alg.d;
 
-    // 1. Exact Centroid Cent(g) = { C in End(g) : C([e_i, e_j]) = [C(e_i), e_j] for all i, j }
-    // On a simple (or generated) algebra, C is uniquely determined by C(e_0) in g (d variables!!)!
-    let mut cent_sys = DynGf2Basis::new(d * d);
-    for i in 0..d {
-        for j in 0..d {
-            if i == j {
-                continue;
-            }
-            let ij = &alg.bracket[i][j];
-            for r in 0..d {
-                // Equation: (C([e_i, e_j]))_r + ([C(e_i), e_j])_r == 0
-                // Variables: c_{m, k} = m * d + k where C(e_k) = sum_m c_{m, k} e_m
-                let mut eq = DynBitVec::zero(d * d);
-                ij.for_each_one(|k| eq.xor_bit(r * d + k));
-                for m in 0..d {
-                    if m != j && alg.bracket[m][j].get_bit(r) {
-                        eq.xor_bit(m * d + i);
-                    }
-                }
-                if !eq.is_zero() {
-                    cent_sys.insert(eq);
-                }
-            }
-        }
-    }
-    let cent_dim = (d * d).saturating_sub(cent_sys.rank);
+    // 1. Exact Centroid End_g(g) = { T in End(g) : T([x, y]) = [T(x), y] = [x, T(y)] }
+    // via O(s * d^2) generator spanning-forest propagation (s <= d seeds).
+    let cent_dim = compute_centroid_dim_spanning_tree(alg);
     inv.centroid_dim = cent_dim.min(255) as u8;
     inv.galois_frob_param_orbit = 1;
 
@@ -2011,5 +2349,265 @@ mod tests {
         b6[3].set_bit(2);
         let (rk6, rad0_6, code6) = compute_quadratic_arf_and_rad0(&b6, &[0, 0, 1, 1, 0, 0]);
         assert_eq!((rk6, rad0_6, code6), (4, 2, ArfQ4Code::Arf1));
+    }
+
+    fn build_kap3_oi_prime(n: usize) -> Char2Structure {
+        let mut pairs: Vec<(usize, usize)> = Vec::new();
+        for a in 0..n {
+            for b in (a + 1)..n {
+                pairs.push((a, b));
+            }
+        }
+        let d = pairs.len();
+        let mut pair_to_idx = vec![vec![usize::MAX; n]; n];
+        for (idx, &(a, b)) in pairs.iter().enumerate() {
+            pair_to_idx[a][b] = idx;
+            pair_to_idx[b][a] = idx;
+        }
+        let mut bracket = vec![vec![DynBitVec::zero(d); d]; d];
+        for i in 0..d {
+            let (a1, b1) = pairs[i];
+            let m1 = (1usize << a1) | (1usize << b1);
+            for j in (i + 1)..d {
+                let (a2, b2) = pairs[j];
+                let m2 = (1usize << a2) | (1usize << b2);
+                if (m1 & m2).count_ones() == 1 {
+                    let xr = m1 ^ m2;
+                    let u = xr.trailing_zeros() as usize;
+                    let v = (xr ^ (1usize << u)).trailing_zeros() as usize;
+                    let k = pair_to_idx[u][v];
+                    let res = DynBitVec::basis(d, k);
+                    bracket[i][j] = res.clone();
+                    bracket[j][i] = res;
+                }
+            }
+        }
+        Char2Structure::new_ordinary(&format!("Kap_3({n})_oI_prime"), d, bracket)
+    }
+
+    fn build_queerification_super(base: &Char2Structure, dual_eps_basis: bool) -> Char2Structure {
+        let n = base.d;
+        let d = 2 * n;
+        let mut bracket = vec![vec![DynBitVec::zero(d); d]; d];
+        for i in 0..n {
+            for j in (i + 1)..n {
+                let bij = &base.bracket[i][j];
+                if bij.is_zero() {
+                    continue;
+                }
+                let mut ev = DynBitVec::zero(d);
+                let mut od = DynBitVec::zero(d);
+                bij.for_each_one(|k| {
+                    ev.set_bit(k);
+                    od.set_bit(n + k);
+                });
+                bracket[i][j] = ev.clone();
+                bracket[j][i] = ev.clone();
+                bracket[i][n + j] = od.clone();
+                bracket[n + j][i] = od.clone();
+                bracket[n + i][j] = od.clone();
+                bracket[j][n + i] = od;
+                if !dual_eps_basis {
+                    bracket[n + i][n + j] = ev.clone();
+                    bracket[n + j][n + i] = ev;
+                }
+            }
+        }
+        let odd_sq = vec![DynBitVec::zero(d); n];
+        Char2Structure::new_super(&format!("q({})", base.name), n, n, bracket, odd_sq)
+    }
+
+    fn build_oo_i_pi_1_2() -> Char2Structure {
+        // Non-perfect 3|2 Lie superalgebra oo'_{I Pi}(1|2):
+        // g_0 = span(e_0, e_1, e_2), g_1 = span(f_0, f_1), [g, g] = span(e_1, f_0, f_1) (3D < 5D).
+        let d = 5usize;
+        let mut bracket = vec![vec![DynBitVec::zero(d); d]; d];
+        let mut set_br = |i: usize, j: usize, k: usize| {
+            let v = DynBitVec::basis(d, k);
+            bracket[i][j] = v.clone();
+            bracket[j][i] = v;
+        };
+        set_br(0, 2, 1);
+        set_br(0, 4, 3);
+        set_br(2, 3, 4);
+        set_br(1, 3, 3);
+        set_br(1, 4, 4);
+        set_br(3, 4, 1);
+        let odd_sq = vec![DynBitVec::basis(d, 0), DynBitVec::basis(d, 2)];
+        Char2Structure::new_super("oo'_IPi(1|2)", 3, 2, bracket, odd_sq)
+    }
+
+    fn assert_valid_centroid_basis(alg: &Char2Structure, basis: &[Vec<DynBitVec>]) {
+        let d = alg.d;
+        // Verify linear independence of returned operators via char2_kernel::bitmat::gf2_rank_words
+        let flat_rows: Vec<Vec<u64>> = basis
+            .iter()
+            .map(|t_cols| {
+                assert_eq!(t_cols.len(), d);
+                pack_op_cols(t_cols, d).words
+            })
+            .collect();
+        assert_eq!(
+            gf2_rank_words(&flat_rows),
+            basis.len(),
+            "centroid basis operators must be linearly independent"
+        );
+        for t_cols in basis {
+            // Verify T([e_i, e_j]) == [T(e_i), e_j] == [e_i, T(e_j)] for ALL 0 <= i, j < d
+            for i in 0..d {
+                for j in 0..d {
+                    let mut lhs = DynBitVec::zero(d);
+                    if i != j {
+                        alg.bracket[i][j].for_each_one(|k| lhs.xor_assign(&t_cols[k]));
+                    }
+                    let mut rhs1 = DynBitVec::zero(d);
+                    t_cols[i].for_each_one(|m| {
+                        if m != j {
+                            rhs1.xor_assign(&alg.bracket[m][j]);
+                        }
+                    });
+                    let mut rhs2 = DynBitVec::zero(d);
+                    t_cols[j].for_each_one(|m| {
+                        if m != i {
+                            rhs2.xor_assign(&alg.bracket[i][m]);
+                        }
+                    });
+                    assert_eq!(lhs, rhs1, "T([e_{i}, e_{j}]) != [T(e_{i}), e_{j}]");
+                    assert_eq!(lhs, rhs2, "T([e_{i}, e_{j}]) != [e_{i}, T(e_{j})]");
+                }
+            }
+        }
+    }
+
+    fn brute_centroid_dim_le8(alg: &Char2Structure) -> usize {
+        let d = alg.d;
+        assert!(d <= 8);
+        let nvars = d * d;
+        let mut eqs: Vec<u64> = Vec::new();
+        for i in 0..d {
+            for j in 0..d {
+                for r in 0..d {
+                    let mut mask = 0u64;
+                    if i != j {
+                        alg.bracket[i][j].for_each_one(|k| mask ^= 1u64 << (r * d + k));
+                    }
+                    for m in 0..d {
+                        if m != j && alg.bracket[m][j].get_bit(r) {
+                            mask ^= 1u64 << (m * d + i);
+                        }
+                    }
+                    if mask != 0 {
+                        eqs.push(mask);
+                    }
+                }
+            }
+        }
+        nvars - gf2_rank(&eqs)
+    }
+
+    #[test]
+    fn test_spanning_tree_centroid_exact_traps_and_nonperfect() {
+        // 1. Simple Lie algebras: sl_3(F_2), su_3(F_2), W(3;1,1,1) -> dim Cent == 1, s == 1
+        let sl3 = build_sl_m_f2(3);
+        let sl3_forest = build_centroid_spanning_forest(&sl3);
+        assert_eq!(sl3_forest.seeds.len(), 1);
+        let sl3_cent = compute_centroid_basis_spanning_tree(&sl3);
+        assert_valid_centroid_basis(&sl3, &sl3_cent);
+        assert_eq!(sl3_cent.len(), 1);
+        assert_eq!(sl3_cent.len(), brute_centroid_dim_le8(&sl3));
+
+        let su3 = build_su_m_f2(3);
+        let su3_cent = compute_centroid_basis_spanning_tree(&su3);
+        assert_valid_centroid_basis(&su3, &su3_cent);
+        assert_eq!(su3_cent.len(), 1);
+        assert_eq!(su3_cent.len(), brute_centroid_dim_le8(&su3));
+
+        let w3 = build_w3_111_d24();
+        assert_eq!(build_centroid_spanning_forest(&w3).seeds.len(), 1);
+        let w3_cent = compute_centroid_basis_spanning_tree(&w3);
+        assert_valid_centroid_basis(&w3, &w3_cent);
+        assert_eq!(w3_cent.len(), 1);
+
+        // 2. Centerless perfect trap Kap_3(4) = o'_I(4) (d = 6): End_g(g) ~= GF(2)[eps]/(eps^2), dim == 2
+        let kap3_4 = build_kap3_oi_prime(4);
+        assert_eq!(build_centroid_spanning_forest(&kap3_4).seeds.len(), 1);
+        let kap3_4_cent = compute_centroid_basis_spanning_tree(&kap3_4);
+        assert_valid_centroid_basis(&kap3_4, &kap3_4_cent);
+        assert_eq!(kap3_4_cent.len(), 2);
+        assert_eq!(kap3_4_cent.len(), brute_centroid_dim_le8(&kap3_4));
+
+        // 3. Queerifications q(o'_I(3)) (d = 6) and q(sl_3(F_2))^u (d = 16) in both {1, Pi} and {1, eps} bases
+        let oi3 = build_kap3_oi_prime(3);
+        let q_oi3 = build_queerification_super(&oi3, false);
+        let q_oi3_cent = compute_centroid_basis_spanning_tree(&q_oi3);
+        assert_valid_centroid_basis(&q_oi3, &q_oi3_cent);
+        assert_eq!(q_oi3_cent.len(), 2);
+        assert_eq!(q_oi3_cent.len(), brute_centroid_dim_le8(&q_oi3));
+
+        let q_sl3_pi = build_queerification_super(&sl3, false);
+        let q_sl3_pi_cent = compute_centroid_basis_spanning_tree(&q_sl3_pi);
+        assert_valid_centroid_basis(&q_sl3_pi, &q_sl3_pi_cent);
+        assert_eq!(q_sl3_pi_cent.len(), 2);
+
+        let q_sl3_eps = build_queerification_super(&sl3, true);
+        let q_sl3_eps_cent = compute_centroid_basis_spanning_tree(&q_sl3_eps);
+        assert_valid_centroid_basis(&q_sl3_eps, &q_sl3_eps_cent);
+        assert_eq!(q_sl3_eps_cent.len(), 2);
+
+        // 4. Non-perfect Z_2-graded superalgebra oo'_{I Pi}(1|2) (3|2, [g,g] = 3D < 5D): dim == 1
+        let oo12 = build_oo_i_pi_1_2();
+        let oo12_cent = compute_centroid_basis_spanning_tree(&oo12);
+        assert_valid_centroid_basis(&oo12, &oo12_cent);
+        assert_eq!(oo12_cent.len(), 1);
+        assert_eq!(oo12_cent.len(), brute_centroid_dim_le8(&oo12));
+
+        // 5. Disconnected direct sum o'_I(3) (+) o'_I(3) (d = 6): s == 2, dim == 2
+        let mut ds_br = vec![vec![DynBitVec::zero(6); 6]; 6];
+        for blk in 0..2 {
+            let off = blk * 3;
+            for i in 0..3 {
+                for j in (i + 1)..3 {
+                    let mut v = DynBitVec::zero(6);
+                    oi3.bracket[i][j].for_each_one(|k| v.set_bit(off + k));
+                    ds_br[off + i][off + j] = v.clone();
+                    ds_br[off + j][off + i] = v;
+                }
+            }
+        }
+        let ds = Char2Structure::new_ordinary("o'_I(3)+o'_I(3)", 6, ds_br);
+        assert_eq!(build_centroid_spanning_forest(&ds).seeds.len(), 2);
+        let ds_cent = compute_centroid_basis_spanning_tree(&ds);
+        assert_valid_centroid_basis(&ds, &ds_cent);
+        assert_eq!(ds_cent.len(), 2);
+        assert_eq!(ds_cent.len(), brute_centroid_dim_le8(&ds));
+
+        // 6. Non-perfect 2D solvable [e_0, e_1] = e_1 -> dim == 1 (requires [T(e_0), e_0] == 0!)
+        let mut solv_br = vec![vec![DynBitVec::zero(2); 2]; 2];
+        solv_br[0][1] = DynBitVec::basis(2, 1);
+        solv_br[1][0] = DynBitVec::basis(2, 1);
+        let solv = Char2Structure::new_ordinary("solv2", 2, solv_br);
+        let solv_cent = compute_centroid_basis_spanning_tree(&solv);
+        assert_valid_centroid_basis(&solv, &solv_cent);
+        assert_eq!(solv_cent.len(), 1);
+        assert_eq!(solv_cent.len(), brute_centroid_dim_le8(&solv));
+
+        // 7. Non-perfect 3D Heisenberg [e_0, e_1] = e_2 -> dim == 3
+        let mut heis_br = vec![vec![DynBitVec::zero(3); 3]; 3];
+        heis_br[0][1] = DynBitVec::basis(3, 2);
+        heis_br[1][0] = DynBitVec::basis(3, 2);
+        let heis = Char2Structure::new_ordinary("heis3", 3, heis_br);
+        let heis_cent = compute_centroid_basis_spanning_tree(&heis);
+        assert_valid_centroid_basis(&heis, &heis_cent);
+        assert_eq!(heis_cent.len(), 3);
+        assert_eq!(heis_cent.len(), brute_centroid_dim_le8(&heis));
+
+        // 8. Pure 4D abelian (disconnected, s == 4): dim == 16
+        let abel_br = vec![vec![DynBitVec::zero(4); 4]; 4];
+        let abel = Char2Structure::new_ordinary("abel4", 4, abel_br);
+        assert_eq!(build_centroid_spanning_forest(&abel).seeds.len(), 4);
+        let abel_cent = compute_centroid_basis_spanning_tree(&abel);
+        assert_valid_centroid_basis(&abel, &abel_cent);
+        assert_eq!(abel_cent.len(), 16);
+        assert_eq!(abel_cent.len(), brute_centroid_dim_le8(&abel));
     }
 }

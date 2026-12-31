@@ -3,9 +3,14 @@
 version = 4
 
 [[package]]
+name = "char2-kernel"
+version = "1.0.0"
+
+[[package]]
 name = "char2_lie_hunter"
 version = "0.2.0"
 dependencies = [
+ "char2-kernel",
  "rayon",
 ]
 

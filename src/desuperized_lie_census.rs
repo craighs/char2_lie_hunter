@@ -3818,9 +3818,9 @@ pub fn build_w1_prime_8_csr() -> CsrAdjoint512 {
             // `[x^{(a)} d, x^{(b)} d] = (binom(a+b-1, a) + binom(a+b-1, b)) x^{(a+b-1)} d`
             if a + b >= 1 && a + b - 1 < d {
                 let n_comb = a + b - 1;
-                // By Lucas's theorem over GF(2), `binom(n, k) == 1 (mod 2)` iff `(k & !n) == 0`.
-                let c1 = if (a & !n_comb) == 0 { 1u8 } else { 0u8 };
-                let c2 = if (b & !n_comb) == 0 { 1u8 } else { 0u8 };
+                // Delegate GF(2) Lucas parity to canonical char2-kernel primitive.
+                let c1 = char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(n_comb as u64, a as u64);
+                let c2 = char2_kernel::hasse_schmidt::lucas_binom_mod2_u64(n_comb as u64, b as u64);
                 if (c1 ^ c2) != 0 {
                     row[b] = BitVec512::unit(n_comb);
                 }
